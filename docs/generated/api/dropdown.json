@@ -1,0 +1,516 @@
+{
+    "folder": "dropdown",
+    "level": "molecule",
+    "components": [
+        {
+            "name": "UiDropdown",
+            "description": "css-ui's dropdown. The button that opens it is yours, and names its `id`.",
+            "props": [
+                {
+                    "name": "id",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The id its button names: `popovertarget=\"…\"`. Needed, except with `inPage`."
+                },
+                {
+                    "name": "open",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "unset": "closed",
+                    "description": "Whether it is open, for `v-model:open`. Unset: closed at first, then it keeps its own state."
+                },
+                {
+                    "name": "inPage",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Always there, in its place in the page, as a menu at its side. It needs no button."
+                },
+                {
+                    "name": "as",
+                    "type": "'ul' | 'div' | 'nav'",
+                    "kind": "choice",
+                    "values": [
+                        "ul",
+                        "div",
+                        "nav"
+                    ],
+                    "required": false,
+                    "default": "'ul'",
+                    "description": "The element. A `ul` holds entries; a `div` or a `nav` holds `UiDropdownGroup`s."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name of the list. Give a `nav` one. Unset: none."
+                },
+                {
+                    "name": "placement",
+                    "type": "'bottom' | 'top' | 'start' | 'end'",
+                    "kind": "choice",
+                    "values": [
+                        "bottom",
+                        "top",
+                        "start",
+                        "end"
+                    ],
+                    "required": false,
+                    "unset": "bottom",
+                    "description": "Where it stands: under its button, over it (`top`), or beside it, where the text starts or ends. It turns over where there is no room. Unset: `bottom`."
+                },
+                {
+                    "name": "align",
+                    "type": "'start' | 'center' | 'end'",
+                    "kind": "choice",
+                    "values": [
+                        "start",
+                        "center",
+                        "end"
+                    ],
+                    "required": false,
+                    "unset": "start",
+                    "description": "Along its button: in the middle, or up to its end. Unset: the two start on one line."
+                },
+                {
+                    "name": "variant",
+                    "type": "'outlined' | 'tonal'",
+                    "kind": "choice",
+                    "values": [
+                        "outlined",
+                        "tonal"
+                    ],
+                    "required": false,
+                    "description": "A line in the role colour, or a pale tint of it. Unset: the page's surface."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the icons, the chosen entry and the one that reacts. Unset takes the colours of the page."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiDropdownProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values. They are written on the box itself."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The `UiDropdownItem`s, or with `as=\"div\"` or `\"nav\"` the `UiDropdownGroup`s."
+                }
+            ],
+            "events": [
+                {
+                    "name": "update:open",
+                    "type": "[open: boolean]",
+                    "description": "It was opened or closed by the user, by its button or by an entry. Not sent for a change of your own."
+                }
+            ],
+            "classes": [
+                {
+                    "option": "placement",
+                    "value": "bottom",
+                    "classes": []
+                },
+                {
+                    "option": "placement",
+                    "value": "top",
+                    "classes": [
+                        "popover-top"
+                    ]
+                },
+                {
+                    "option": "placement",
+                    "value": "start",
+                    "classes": [
+                        "popover-start"
+                    ]
+                },
+                {
+                    "option": "placement",
+                    "value": "end",
+                    "classes": [
+                        "popover-end"
+                    ]
+                },
+                {
+                    "option": "align",
+                    "value": "start",
+                    "classes": []
+                },
+                {
+                    "option": "align",
+                    "value": "center",
+                    "classes": [
+                        "popover-align-center"
+                    ]
+                },
+                {
+                    "option": "align",
+                    "value": "end",
+                    "classes": [
+                        "popover-align-end"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "popover-outlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "tonal",
+                    "classes": [
+                        "popover-tonal"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "dropdown"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "item-padding",
+                    "css": "--dropdown-item-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`8px`",
+                    "description": "Space above and below the text of an entry. One and a half times it at its sides."
+                },
+                {
+                    "name": "padding",
+                    "css": "--dropdown-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`4px`",
+                    "description": "Space between the edge of the box and its entries."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--dropdown-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`8px`",
+                    "description": "Corner of the box. An entry has it less the padding."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--dropdown-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`1px`",
+                    "description": "Line around the box, with its unit."
+                },
+                {
+                    "name": "outlined-border-width",
+                    "css": "--dropdown-outlined-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "The same line with `variant=\"outlined\"`."
+                },
+                {
+                    "name": "gap",
+                    "css": "--dropdown-gap",
+                    "type": "css",
+                    "single": true,
+                    "start": "`4px`",
+                    "description": "Distance between the box and its button."
+                },
+                {
+                    "name": "max-width",
+                    "css": "--dropdown-max-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`20em`",
+                    "description": "Never wider than this, unless its button is, nor than the screen."
+                },
+                {
+                    "name": "max-height",
+                    "css": "--dropdown-max-height",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24em`",
+                    "description": "Taller than this it scrolls. Never more than the room there is."
+                },
+                {
+                    "name": "tonal-opacity",
+                    "css": "--dropdown-tonal-opacity",
+                    "type": "css",
+                    "start": "`12%`",
+                    "description": "Share of the role in the fill of `variant=\"tonal\"`: a percentage, `'12%'`."
+                },
+                {
+                    "name": "duration",
+                    "css": "--dropdown-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "It arrives in two thirds of this time and leaves in half."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--dropdown-main-color",
+                    "type": "triplet",
+                    "start": "the role",
+                    "description": "Colour of the icons and the chosen entry, and the fill of an entry that reacts."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--dropdown-on-main-color",
+                    "type": "triplet",
+                    "start": "the role",
+                    "description": "Text of an entry that reacts."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--dropdown-active-main-color",
+                    "type": "triplet",
+                    "start": "the role's active pair, then the two above",
+                    "description": "Another fill for the entry that reacts."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--dropdown-active-on-main-color",
+                    "type": "triplet",
+                    "start": "the role's active pair, then the two above",
+                    "description": "The text on that fill."
+                },
+                {
+                    "name": "danger-color",
+                    "css": "--dropdown-danger-color",
+                    "type": "triplet",
+                    "start": "`--error`, then `211 47 47`",
+                    "description": "Colour of the entries with `danger`."
+                }
+            ]
+        },
+        {
+            "name": "UiDropdownGroup",
+            "description": "A group of entries. Every attribute, `class` and `style` too, goes on its `<ul>`.",
+            "props": [
+                {
+                    "name": "title",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A small title over the group, which also names it. The slot `title` wins. Unset: none."
+                },
+                {
+                    "name": "headingLevel",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6",
+                    "kind": "choice",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6
+                    ],
+                    "required": false,
+                    "default": "3",
+                    "description": "Level of the title, 1 to 6."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name of a group without a title."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "title",
+                    "type": "",
+                    "description": "The title, in place of the prop."
+                },
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The `UiDropdownItem`s."
+                }
+            ],
+            "events": [],
+            "classes": [],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "dropdown-group"
+                },
+                {
+                    "part": "title",
+                    "class": "popover-header"
+                }
+            ],
+            "hostClasses": [],
+            "variables": []
+        },
+        {
+            "name": "UiDropdownItem",
+            "description": "An entry of a dropdown: a button, or a link with `href` or `to`. Every attribute, `class` and `style` too, goes on that link or button.",
+            "props": [
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Makes the entry a link. Unset, and without `to`, it is a button."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`. The entry of the open page is marked by itself."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The open page: writes `aria-current=\"page\"` and looks chosen. Unset follows the router with `to`; `false` never marks it."
+                },
+                {
+                    "name": "pressed",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "Makes a button one that is on or off: chosen look and `aria-pressed`. The list then stays open. Unset: a plain action. Not for links."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`. Only a look."
+                },
+                {
+                    "name": "danger",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Something that cannot be taken back: red, or the theme's `error`."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Cannot be used, and Tab goes past it. A link loses its address and is announced as disabled."
+                },
+                {
+                    "name": "keepOpen",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "Whether the list stays open when the entry is used. Unset: it closes, except by an entry with `pressed`."
+                },
+                {
+                    "name": "note",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A few words at the end of the entry. The slot `note` wins."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of this entry alone. Unset takes the list's."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The words."
+                },
+                {
+                    "name": "icon",
+                    "type": "",
+                    "description": "An svg, a picture or an icon component, before the words. It gets css-ui's class by itself."
+                },
+                {
+                    "name": "note",
+                    "type": "",
+                    "description": "One element at the end in place of the prop `note`, such as a `<kbd>` with the shortcut."
+                },
+                {
+                    "name": "nested",
+                    "type": "",
+                    "description": "A second `UiDropdown`, which this entry opens. Give the entry `popovertarget` with its `id`."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "danger",
+                    "value": "true",
+                    "classes": [
+                        "dropdown-danger"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "item",
+                    "class": "dropdown-item"
+                },
+                {
+                    "part": "icon",
+                    "class": "dropdown-icon"
+                },
+                {
+                    "part": "note",
+                    "class": "dropdown-note"
+                }
+            ],
+            "hostClasses": [],
+            "variables": []
+        }
+    ],
+    "types": []
+}

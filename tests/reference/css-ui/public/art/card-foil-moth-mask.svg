@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+<defs><g id="g"><path d="M200 142C222 92 292 70 330 100C340 138 296 176 240 172C220 170 206 160 200 150Z"/><path d="M203 154C238 166 266 188 258 218C253 242 264 264 250 290C247 264 236 242 226 224C213 201 204 180 200 162Z"/></g></defs>
+<use xlink:href="#g" href="#g"/><use xlink:href="#g" href="#g" transform="matrix(-1 0 0 1 400 0)"/>
+<path d="M60 62l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM338 82l1.6 5 5 1.6-5 1.6-1.6 5-1.6-5-5-1.6 5-1.6z"/>
+</svg>

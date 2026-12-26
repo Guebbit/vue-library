@@ -1,18 +1,38 @@
 {
-  "extends": "@tsconfig/node22/tsconfig.json",
-  "include": [
-    "vite.config.*",
-    "vitest.config.*",
-    "cypress.config.*",
-    "nightwatch.conf.*",
-    "playwright.config.*"
-  ],
-  "compilerOptions": {
-    "composite": true,
-    "noEmit": true,
-    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "types": ["node"]
-  }
+    "extends": "@tsconfig/node26/tsconfig.json",
+    // The tools' configs, the scripts, and what the scripts read from `src`.
+    "include": [
+        "*.config.ts",
+        "vitest.config.mutation.ts",
+        "vite.shared.ts",
+        "scripts/**/*.ts",
+        "scripts/**/*.mts",
+        "tests/support/unit/order-seed.ts",
+        "tests/support/browser/projects.ts",
+        "tests/support/browser/servers.ts",
+        "tests/install/*.ts",
+        "src/**/*.options.ts",
+        "src/internal/**/*.ts",
+        "src/generated/**/*.ts"
+    ],
+    // These re-export components, whose `.tsx` files belong to tsconfig.src.json alone.
+    "exclude": [
+        "src/generated/components.ts",
+        "src/generated/global.ts",
+        "src/generated/props.ts",
+        "src/internal/fixture/index.ts"
+    ],
+    "compilerOptions": {
+        "composite": true,
+        "noEmit": true,
+        "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+
+        "strict": true,
+        "lib": ["ES2025", "ESNext.Collection", "ESNext.Temporal", "DOM", "DOM.Iterable"],
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
+        // Options files import each other with the `.ts` ending, so plain Node can read them.
+        "allowImportingTsExtensions": true,
+        "types": ["node"]
+    }
 }

@@ -1,0 +1,365 @@
+{
+    "folder": "list-opening-hours",
+    "level": "molecule",
+    "components": [
+        {
+            "name": "UiListOpeningHours",
+            "description": "css-ui's opening hours, on a `<ul>`.",
+            "props": [
+                {
+                    "name": "items",
+                    "type": "readonly OpeningHoursItem[]",
+                    "kind": "other",
+                    "required": true,
+                    "description": "The rows, drawn in the order given."
+                },
+                {
+                    "name": "today",
+                    "type": "'auto' | 1 | 2 | 3 | 4 | 5 | 6 | 7",
+                    "kind": "choice",
+                    "values": [
+                        "auto",
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                    ],
+                    "required": false,
+                    "description": "Which day is today: `'auto'` finds it in `timeZone` once the page has loaded, a number (1 is Monday, 7 is Sunday) marks that day in the server's HTML too. Unset marks no row."
+                },
+                {
+                    "name": "locale",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "en",
+                    "description": "Language of the day names. Unset means `en`."
+                },
+                {
+                    "name": "timeZone",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "UTC",
+                    "description": "Time zone of the shop, not of the visitor, for `today=\"auto\"`. Unset means `UTC`."
+                },
+                {
+                    "name": "closedLabel",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "default": "'Closed'",
+                    "description": "What a closed row says when its item has no `hours`."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always' | ('hover' | 'active' | 'always')[]",
+                    "kind": "choices",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "Which rows get a deeper stripe: under the pointer or the keyboard, those with `active`, or all. Unset, no row reacts."
+                },
+                {
+                    "name": "infinite",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The stripes run to both edges of the window."
+                },
+                {
+                    "name": "horizontal",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Rows side by side."
+                },
+                {
+                    "name": "elevation",
+                    "type": "'elevated'",
+                    "kind": "choice",
+                    "values": [
+                        "elevated"
+                    ],
+                    "required": false,
+                    "description": "`elevated`: a shadow under each row. Unset casts none."
+                },
+                {
+                    "name": "spring",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Rows as wide as their content; the engaged row stretches."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the ordinary stripes. Unset takes the role around the list, or the page's text colour."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiListOpeningHoursProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "day",
+                    "type": "{ item: OpeningHoursItem; text: string; short: string; today: boolean; }",
+                    "description": "What stands in the day's place. `short` is the short name; for a text day it equals `text`."
+                },
+                {
+                    "name": "hours",
+                    "type": "{ item: OpeningHoursItem; text: string; today: boolean; }",
+                    "description": "What stands in the place of the hours. `text` is empty on a note."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "infinite",
+                    "value": "true",
+                    "classes": [
+                        "background-infinite"
+                    ]
+                },
+                {
+                    "option": "horizontal",
+                    "value": "true",
+                    "classes": [
+                        "horizontal-list"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "elevated",
+                    "classes": [
+                        "with-shadow"
+                    ]
+                },
+                {
+                    "option": "spring",
+                    "value": "true",
+                    "classes": [
+                        "spring-list"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "list-opening-hours"
+                },
+                {
+                    "part": "today",
+                    "class": "today"
+                },
+                {
+                    "part": "closed",
+                    "class": "closed"
+                },
+                {
+                    "part": "active",
+                    "class": "active"
+                },
+                {
+                    "part": "disabled",
+                    "class": "disabled"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "padding",
+                    "css": "--list-opening-hours-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`0.4em`",
+                    "description": "Padding of a row: 1.5 times this above and below, 2.5 times at the sides."
+                },
+                {
+                    "name": "margin",
+                    "css": "--list-opening-hours-margin",
+                    "type": "css",
+                    "start": "`0`",
+                    "description": "Margin of a row."
+                },
+                {
+                    "name": "duration",
+                    "css": "--list-opening-hours-duration",
+                    "type": "css",
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of every change."
+                },
+                {
+                    "name": "success-color",
+                    "css": "--list-opening-hours-success-color",
+                    "type": "triplet",
+                    "start": "`--success-color`, then `25 135 84`",
+                    "description": "Stripe of today's row."
+                },
+                {
+                    "name": "error-color",
+                    "css": "--list-opening-hours-error-color",
+                    "type": "triplet",
+                    "start": "`--error-color`, then `220 53 69`",
+                    "description": "Stripe of a closed row."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--list-opening-hours-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Stripe of an ordinary row."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--list-opening-hours-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting colour",
+                    "description": "Stripe of an engaged ordinary row."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--list-opening-hours-border-radius",
+                    "type": "css",
+                    "start": "`--border-radius`, then none",
+                    "description": "Corner radius of a row."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--list-opening-hours-border-width",
+                    "type": "css",
+                    "start": "`--border-width`, then `0`",
+                    "description": "Border width of a row."
+                },
+                {
+                    "name": "border-color",
+                    "css": "--list-opening-hours-border-color",
+                    "type": "triplet",
+                    "start": "the role colour, then `--border-color`, then the text colour",
+                    "description": "Border colour of a row."
+                },
+                {
+                    "name": "border-color-opacity",
+                    "css": "--list-opening-hours-border-color-opacity",
+                    "type": "number",
+                    "start": "the opacity of the role colour, then `1`",
+                    "description": "Opacity of the border."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--list-opening-hours-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of an icon, and of a border in the role colour."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--list-opening-hours-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of an icon in an engaged row."
+                },
+                {
+                    "name": "active-shadow-color",
+                    "css": "--list-opening-hours-active-shadow-color",
+                    "type": "triplet",
+                    "start": "`--active-shadow-color`, then the resting `--shadow-color`",
+                    "description": "Shadow colour of an engaged row, with `elevation`."
+                }
+            ]
+        }
+    ],
+    "types": [
+        {
+            "name": "OpeningHoursItem",
+            "fields": [
+                {
+                    "name": "day",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6 | 7 | string",
+                    "required": true,
+                    "description": "A number is named in `locale`, a text is drawn as it is."
+                },
+                {
+                    "name": "hours",
+                    "type": "string",
+                    "required": false,
+                    "description": "Drawn as it is. Without it, and not `closed`, the row is a note."
+                },
+                {
+                    "name": "closed",
+                    "type": "boolean",
+                    "required": false,
+                    "description": "The stripe of a closed day."
+                },
+                {
+                    "name": "today",
+                    "type": "boolean",
+                    "required": false,
+                    "description": "Wins over the prop `today`, both ways. For rows whose day is a text."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "required": false,
+                    "description": "Engaged while the list has `active` in `animate`."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "required": false,
+                    "description": "Dimmed, no reaction."
+                },
+                {
+                    "name": "animate",
+                    "type": "'always'",
+                    "required": false,
+                    "description": "This row is always engaged."
+                }
+            ],
+            "description": "One row: a day and its hours."
+        }
+    ]
+}

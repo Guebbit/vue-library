@@ -1,0 +1,470 @@
+{
+    "folder": "card-diorama",
+    "level": "organism",
+    "components": [
+        {
+            "name": "UiCardDiorama",
+            "description": "css-ui's paper theatre. A block, or one link with `href` or `to`.",
+            "props": [
+                {
+                    "name": "layers",
+                    "type": "two to five of ImageSource & { depth?: number | undefined }",
+                    "kind": "other",
+                    "required": false,
+                    "description": "The pictures of the scene, two to five, the farthest first. `depth` sets how many steps a picture stands behind the frame: `0` does not move, a larger number moves more, a negative one stands in front. Without it: from the order. The slot `layers` wins."
+                },
+                {
+                    "name": "overline",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Small text above the title: the place, the date, the kind. Unset: not drawn."
+                },
+                {
+                    "name": "title",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The title. The slot `title` wins. Unset: not drawn."
+                },
+                {
+                    "name": "headingLevel",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6",
+                    "kind": "choice",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6
+                    ],
+                    "required": false,
+                    "default": "3",
+                    "description": "Level of the heading, 1 to 6. The size stays the same. No effect on a link card, whose title is no heading."
+                },
+                {
+                    "name": "reverse",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Turned to the other side."
+                },
+                {
+                    "name": "portrait",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "An upright window, 3 to 4. Without it 4 to 3, lying."
+                },
+                {
+                    "name": "drift",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Engaged, the card sways from side to side and does not turn to face you. It moves only with `animate`."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the frame. Unset: a light tone of the page."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always' | 'once'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always",
+                        "once"
+                    ],
+                    "required": false,
+                    "description": "When the card is engaged: on hover and keyboard focus, while `active`, always, or `once` for one sway there and back, only with `drift`. Unset: it stays turned."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The card does not react. A link card loses its link; on any other card links inside still work."
+                },
+                {
+                    "name": "as",
+                    "type": "'article' | 'div'",
+                    "kind": "choice",
+                    "values": [
+                        "article",
+                        "div"
+                    ],
+                    "required": false,
+                    "default": "'article'",
+                    "description": "Tag of the card. Ignored when it is a link."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Makes the whole card one link. Put no other link or button in it. Unset: no link."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The open page: writes `aria-current=\"page\"`, and `animate=\"active\"` answers to it. Unset: not marked."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiCardDioramaProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "layers",
+                    "type": "",
+                    "description": "Your own scene in place of the pictures: `<svg>`, `<video>`, `<img>` or a `<div>` with a background, the farthest first. Each gets css-ui's class by itself."
+                },
+                {
+                    "name": "overline",
+                    "type": "",
+                    "description": "The small line above the title, in place of `overline`."
+                },
+                {
+                    "name": "title",
+                    "type": "",
+                    "description": "What stands inside the title, in place of `title`."
+                },
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "Text after the title. Put it in elements, `<p>`, or `<span>` in a link card: bare words have no space above and do not move with the scene."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "reverse",
+                    "value": "true",
+                    "classes": [
+                        "card-diorama-reverse"
+                    ]
+                },
+                {
+                    "option": "portrait",
+                    "value": "true",
+                    "classes": [
+                        "card-diorama-portrait"
+                    ]
+                },
+                {
+                    "option": "drift",
+                    "value": "true",
+                    "classes": [
+                        "card-diorama-drift"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "once",
+                    "classes": [
+                        "animate-once"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "card-diorama"
+                },
+                {
+                    "part": "layer",
+                    "class": "card-diorama-layer"
+                },
+                {
+                    "part": "content",
+                    "class": "card-diorama-content"
+                },
+                {
+                    "part": "overline",
+                    "class": "card-diorama-subtitle"
+                },
+                {
+                    "part": "title",
+                    "class": "card-diorama-title"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "depth-step",
+                    "css": "--card-diorama-depth-step",
+                    "type": "css",
+                    "single": true,
+                    "start": "`7cqi`",
+                    "description": "Length of one step of depth. `7cqi` is 7 % of the card's width; `0px` makes the scene flat."
+                },
+                {
+                    "name": "turn",
+                    "css": "--card-diorama-turn",
+                    "type": "css",
+                    "single": true,
+                    "start": "`14deg`",
+                    "description": "Angle of the card at rest, around its upright axis. Under about `20deg` the text stays easy to read."
+                },
+                {
+                    "name": "lean",
+                    "css": "--card-diorama-lean",
+                    "type": "css",
+                    "single": true,
+                    "start": "`5deg`",
+                    "description": "Angle its top leans back at rest."
+                },
+                {
+                    "name": "perspective",
+                    "css": "--card-diorama-perspective",
+                    "type": "css",
+                    "start": "`900px`",
+                    "description": "Distance of the eye. Smaller is stronger."
+                },
+                {
+                    "name": "duration",
+                    "css": "--card-diorama-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`0.6s`",
+                    "description": "Time the card takes to turn."
+                },
+                {
+                    "name": "drift-duration",
+                    "css": "--card-diorama-drift-duration",
+                    "type": "css",
+                    "start": "`7s`",
+                    "description": "Time of one sway of `drift`, from one side to the other."
+                },
+                {
+                    "name": "ratio",
+                    "css": "--card-diorama-ratio",
+                    "type": "css",
+                    "start": "`4 / 3`",
+                    "description": "Width to height of the card: `4 / 3`. Wins over `portrait`."
+                },
+                {
+                    "name": "frame-width",
+                    "css": "--card-diorama-frame-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`10px`",
+                    "description": "Width of the frame. No frame is `0px`, with the unit: a bare `0` also loses the round corners."
+                },
+                {
+                    "name": "frame-depth",
+                    "css": "--card-diorama-frame-depth",
+                    "type": "css",
+                    "single": true,
+                    "start": "`14px`",
+                    "description": "Thickness of the frame: its inner side shows while the card is turned."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--card-diorama-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`14px`",
+                    "description": "Corner radius of the card."
+                },
+                {
+                    "name": "padding",
+                    "css": "--card-diorama-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`20px`",
+                    "description": "Padding of the texts."
+                },
+                {
+                    "name": "margin",
+                    "css": "--card-diorama-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "overlay-color",
+                    "css": "--card-diorama-overlay-color",
+                    "type": "triplet",
+                    "start": "`0 0 0`",
+                    "description": "Colour of the ground under the texts."
+                },
+                {
+                    "name": "overlay-opacity",
+                    "css": "--card-diorama-overlay-opacity",
+                    "type": "number",
+                    "start": "`0.7`",
+                    "description": "Opacity of that ground. Under `0.7` white text is no longer sure to be read on a light picture."
+                },
+                {
+                    "name": "on-overlay-color",
+                    "css": "--card-diorama-on-overlay-color",
+                    "type": "triplet",
+                    "start": "`255 255 255`",
+                    "description": "Colour of the texts."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--card-diorama-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then a light tone of the page",
+                    "description": "Colour of the frame. Unset: the role, then a light tone of the page."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--card-diorama-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting one",
+                    "description": "Colour of the engaged frame. Unset: the role's, then the resting one."
+                }
+            ]
+        }
+    ],
+    "types": [
+        {
+            "name": "ImageSource",
+            "fields": [
+                {
+                    "name": "src",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "alt",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "width",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "height",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "srcset",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "sizes",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "loading",
+                    "type": "'lazy' | 'eager'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "fetchpriority",
+                    "type": "'high' | 'low' | 'auto'",
+                    "required": false,
+                    "description": "`high`: the browser fetches it before the others, for the large picture a page opens with."
+                },
+                {
+                    "name": "decoding",
+                    "type": "'async' | 'sync' | 'auto'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "crossorigin",
+                    "type": "'anonymous' | 'use-credentials' | ''",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "referrerpolicy",
+                    "type": "| '' | 'no-referrer' | 'no-referrer-when-downgrade' | 'origin' | 'origin-when-cross-origin' | 'same-origin' | 'strict-origin' | 'strict-origin-when-cross-origin' | 'unsafe-url'",
+                    "required": false,
+                    "description": ""
+                }
+            ],
+            "description": "A picture. The keys are the native attributes: `<img {...props.image} />`. `alt` is required and may be `''`; a bare address is not accepted, because it would hide a missing `alt`."
+        }
+    ]
+}

@@ -1,0 +1,237 @@
+{
+    "folder": "reveal-slash-container",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiRevealSlashContainer",
+            "description": "css-ui's slanted slab over one side of a container, not the container. Put it inside an element of your own.",
+            "props": [
+                {
+                    "name": "side",
+                    "type": "'left' | 'right'",
+                    "kind": "choice",
+                    "values": [
+                        "left",
+                        "right"
+                    ],
+                    "required": false,
+                    "unset": "left",
+                    "description": "The side of the container the slab covers. It does not follow the text direction. Unset: `left`."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "The slab reacts by itself, also in a disabled container. `hover`: only while the pointer is on a part of the slab that nothing covers, never on keyboard focus. `active` needs `active`. Unset, the usual case: it follows the container, which has `revealSlashContainerHostClass`."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Stops the slab's own `animate`. It still follows its container: to stop that, disable the container."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of this slab alone; a text over it does not follow. Unset: the container's role, else the page's text colour."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiRevealSlashContainerProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [],
+            "events": [],
+            "classes": [
+                {
+                    "option": "side",
+                    "value": "left",
+                    "classes": []
+                },
+                {
+                    "option": "side",
+                    "value": "right",
+                    "classes": [
+                        "shape-slash-inverted"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "reveal-slash-container"
+                }
+            ],
+            "hostClasses": [
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "reveal-slash-container-animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "reveal-slash-container-animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "reveal-slash-container-animate-active"
+                    ]
+                }
+            ],
+            "variables": [
+                {
+                    "name": "size",
+                    "css": "--reveal-slash-container-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`50%`",
+                    "description": "How far the slab reaches, from its own side to where the slanted edge crosses the middle: a length or a percentage of the container. Write `0%`, never `0`. Unset: `50%`."
+                },
+                {
+                    "name": "active-size",
+                    "css": "--reveal-slash-container-active-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`60%`",
+                    "description": "The same while engaged. It does not follow `size`: set both. Unset: `60%`."
+                },
+                {
+                    "name": "degree",
+                    "css": "--reveal-slash-container-degree",
+                    "type": "css",
+                    "single": true,
+                    "start": "`20deg`",
+                    "description": "Slant of the edge, an angle. Unset: `20deg`."
+                },
+                {
+                    "name": "active-degree",
+                    "css": "--reveal-slash-container-active-degree",
+                    "type": "css",
+                    "single": true,
+                    "start": "`-20deg`",
+                    "description": "Slant while engaged. It does not follow `degree`: set both. Unset: `-20deg`."
+                },
+                {
+                    "name": "opacity",
+                    "css": "--reveal-slash-container-opacity",
+                    "type": "number",
+                    "start": "`0.5`",
+                    "description": "Opacity of the slab, from 0 to 1. Under text take `0.8` or more. Unset: `0.5`, for a tint only."
+                },
+                {
+                    "name": "duration",
+                    "css": "--reveal-slash-container-duration",
+                    "type": "css",
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of the shift. Unset: the theme's `--duration`, then `0.3s`."
+                },
+                {
+                    "name": "margin",
+                    "css": "--reveal-slash-container-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin: it shifts the slab. Unset: the page's `--margin`, else none."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--reveal-slash-container-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Colour. In a container with a role set `active-main-color` too, or the role's engaged colour takes its place."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--reveal-slash-container-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting colour",
+                    "description": "Colour while engaged. Unset: the role's engaged colour, else the resting one."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--reveal-slash-container-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the colour, from 0 to 1, on top of `opacity`."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--reveal-slash-container-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the colour while engaged. Unset: the resting one."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

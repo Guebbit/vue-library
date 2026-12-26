@@ -1,0 +1,387 @@
+{
+    "folder": "button-cyberpunk",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiButtonCyberpunk",
+            "description": "css-ui's cyberpunk button. A native `<button>`, or a link with `href` or `to`.",
+            "props": [
+                {
+                    "name": "flickerText",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The second word, about as long as the label: the glitch turns the label into it. Needs `animate`. Unset or blank: the label stays."
+                },
+                {
+                    "name": "size",
+                    "type": "'sm' | 'md'",
+                    "kind": "choice",
+                    "values": [
+                        "sm",
+                        "md"
+                    ],
+                    "required": false,
+                    "unset": "md",
+                    "description": "`sm` is as tall as a `UiButton`, for use inside a page. Unset is `md`, the size for a hero."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "When it glitches: `hover`, once, under the pointer and on keyboard focus; `active`, once, when it becomes active; `always`, in a loop. Unset: never."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role. Unset takes the page's text colour as the fill, and its surface as the text."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look. For a toggle use `pressed`."
+                },
+                {
+                    "name": "pressed",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "Makes it a toggle and writes `aria-pressed`. Seen only with `animate=\"active\"`. Unset: a plain button. Not for links."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The open page: writes `aria-current=\"page\"`, and `animate=\"active\"` answers to it. Unset: not marked."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Cannot be used. A link loses its address and is announced as disabled."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name. Unset: the text of the slot. Needed with `flickerText` when a component draws that text."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Makes it a link."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "type",
+                    "type": "'button' | 'submit' | 'reset'",
+                    "kind": "choice",
+                    "values": [
+                        "button",
+                        "submit",
+                        "reset"
+                    ],
+                    "required": false,
+                    "unset": "button",
+                    "description": "Unset is `button`, so in a form write `submit`. Not used on a link."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiButtonCyberpunkProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The label."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "size",
+                    "value": "sm",
+                    "classes": [
+                        "button-cyberpunk-sm"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "md",
+                    "classes": []
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "button-cyberpunk"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "duration",
+                    "css": "--button-cyberpunk-duration",
+                    "type": "css",
+                    "start": "`1s`",
+                    "description": "Time of one round of the glitch."
+                },
+                {
+                    "name": "iteration-count",
+                    "css": "--button-cyberpunk-iteration-count",
+                    "type": "css",
+                    "start": "`1`",
+                    "description": "Rounds of the glitch: `'3'`, or `'infinite'` for a loop. `animate=\"always\"` loops by itself."
+                },
+                {
+                    "name": "padding",
+                    "css": "--button-cyberpunk-padding",
+                    "type": "css",
+                    "start": "`20px 24px`",
+                    "description": "Space between the edge and the label."
+                },
+                {
+                    "name": "min-width",
+                    "css": "--button-cyberpunk-min-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`300px`",
+                    "description": "Least width, where there is room for it."
+                },
+                {
+                    "name": "font-size",
+                    "css": "--button-cyberpunk-font-size",
+                    "type": "css",
+                    "start": "`30px`",
+                    "description": "Size of the label."
+                },
+                {
+                    "name": "strip-width",
+                    "css": "--button-cyberpunk-strip-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`6px`",
+                    "description": "Width of the strip."
+                },
+                {
+                    "name": "cut",
+                    "css": "--button-cyberpunk-cut",
+                    "type": "css",
+                    "single": true,
+                    "start": "`13px`",
+                    "description": "The cut corner, measured along the diagonal."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--button-cyberpunk-border-radius",
+                    "type": "css",
+                    "start": "`--border-radius`, then none",
+                    "description": "Corner radius."
+                },
+                {
+                    "name": "margin",
+                    "css": "--button-cyberpunk-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--button-cyberpunk-border-width",
+                    "type": "css",
+                    "start": "`--border-width`, then `0`",
+                    "description": "Border width. On a link nothing is drawn."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--button-cyberpunk-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Fill."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--button-cyberpunk-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--surface`",
+                    "description": "Text. Set it when you set the fill."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--button-cyberpunk-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting colour",
+                    "description": "Fill while engaged."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--button-cyberpunk-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-on-main-color`, then the resting colour",
+                    "description": "Text while engaged."
+                },
+                {
+                    "name": "border-color",
+                    "css": "--button-cyberpunk-border-color",
+                    "type": "triplet",
+                    "start": "the fill darkened by half; with no role, half way between `--on-surface` and `--surface`",
+                    "description": "Second colour: the strip, and the edge and text shadow of the glitch. Unset: the fill, darker."
+                },
+                {
+                    "name": "active-border-color",
+                    "css": "--button-cyberpunk-active-border-color",
+                    "type": "triplet",
+                    "start": "the resting second colour, then the engaged fill darkened by half",
+                    "description": "The strip while engaged, and the edge of the second word."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--button-cyberpunk-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the fill."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--button-cyberpunk-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the text."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--button-cyberpunk-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the fill while engaged."
+                },
+                {
+                    "name": "active-on-main-color-opacity",
+                    "css": "--button-cyberpunk-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the text while engaged."
+                },
+                {
+                    "name": "border-color-opacity",
+                    "css": "--button-cyberpunk-border-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the second colour, when you set one."
+                },
+                {
+                    "name": "active-border-color-opacity",
+                    "css": "--button-cyberpunk-active-border-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the engaged strip, when you set its colour."
+                },
+                {
+                    "name": "slice-0",
+                    "css": "--button-cyberpunk-slice-0",
+                    "type": "css",
+                    "start": "`inset(50% 50% 50% 50%)`",
+                    "description": "The slice at rest: nothing. A `clip-path` shape, as the next five."
+                },
+                {
+                    "name": "slice-1",
+                    "css": "--button-cyberpunk-slice-1",
+                    "type": "css",
+                    "start": "`inset(80% -6px 0 0)`",
+                    "description": "The first slice the glitch shows."
+                },
+                {
+                    "name": "slice-2",
+                    "css": "--button-cyberpunk-slice-2",
+                    "type": "css",
+                    "start": "`inset(50% -6px 30% 0)`",
+                    "description": "The second slice."
+                },
+                {
+                    "name": "slice-3",
+                    "css": "--button-cyberpunk-slice-3",
+                    "type": "css",
+                    "start": "`inset(10% -6px 85% 0)`",
+                    "description": "The third slice."
+                },
+                {
+                    "name": "slice-4",
+                    "css": "--button-cyberpunk-slice-4",
+                    "type": "css",
+                    "start": "`inset(40% -6px 43% 0)`",
+                    "description": "The fourth slice."
+                },
+                {
+                    "name": "slice-5",
+                    "css": "--button-cyberpunk-slice-5",
+                    "type": "css",
+                    "start": "`inset(80% -6px 5% 0)`",
+                    "description": "The fifth slice."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

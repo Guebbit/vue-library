@@ -1,0 +1,126 @@
+<!-- #region tags -->
+<div class="input-select use-brand input-select-paired input-outlined animate-on-hover" style="width: 21em">
+    <span class="input-select-tag">Basil<label class="input-select-remove" for="isb-t1"></label></span>
+    <span class="input-select-tag">Black olives<label class="input-select-remove" for="isb-t2"></label></span>
+    <span class="input-select-tag">Capers<label class="input-select-remove" for="isb-t3"></label></span>
+    <span class="input-select-tag">Buffalo mozzarella<label class="input-select-remove" for="isb-t4"></label></span>
+    <span class="input-select-tag">Rocket<label class="input-select-remove" for="isb-t5"></label></span>
+    <span class="input-select-tag">Anchovies<label class="input-select-remove" for="isb-t6"></label></span>
+    <details>
+        <summary class="input-select-toggle"><span class="input-select-placeholder">Toppings</span></summary>
+        <div class="input-select-list" role="group" aria-label="Toppings">
+            <label class="input-select-option"><input type="checkbox" id="isb-t1" name="isb-topping" value="basil" checked /> Basil</label>
+            <label class="input-select-option"><input type="checkbox" id="isb-t2" name="isb-topping" value="olives" checked /> Black olives</label>
+            <label class="input-select-option"><input type="checkbox" id="isb-t3" name="isb-topping" value="capers" /> Capers</label>
+            <label class="input-select-option"><input type="checkbox" id="isb-t4" name="isb-topping" value="mozzarella" checked /> Buffalo mozzarella</label>
+            <label class="input-select-option"><input type="checkbox" id="isb-t5" name="isb-topping" value="rocket" /> Rocket</label>
+            <label class="input-select-option"><input type="checkbox" id="isb-t6" name="isb-topping" value="anchovies" disabled /> Anchovies, sold out</label>
+        </div>
+    </details>
+</div>
+<!-- #endregion tags -->
+<!-- #region open -->
+<div style="width: 21em; max-width: 100%; min-height: 24em">
+    <div class="input-select use-brand input-select-paired input-tonal animate-on-hover" style="width: 100%">
+        <span class="input-select-tag">Lisbon</span>
+        <span class="input-select-tag">Bergen</span>
+        <span class="input-select-tag">Wellington</span>
+        <span class="input-select-tag">Bologna</span>
+        <span class="input-select-tag">Porto</span>
+        <details open>
+            <summary class="input-select-toggle"><span class="input-select-placeholder">Stops on the way</span></summary>
+            <div class="input-select-list" role="group" aria-label="Stops on the way">
+                <input class="input-select-filter" type="search" aria-label="Filter the stops" placeholder="Filter" />
+                <span class="input-select-group">By the sea</span>
+                <label class="input-select-option">
+                    <input type="checkbox" name="isb-stop" value="lisbon" checked />
+                    <span class="input-select-text">Lisbon <span class="input-select-note">2 nights, tram 28 at the door</span></span>
+                </label>
+                <label class="input-select-option">
+                    <input type="checkbox" name="isb-stop" value="bergen" />
+                    <span class="input-select-text">Bergen <span class="input-select-note">1 night, the fish market</span></span>
+                </label>
+                <label class="input-select-option">
+                    <input type="checkbox" name="isb-stop" value="wellington" checked />
+                    <span class="input-select-text">Wellington <span class="input-select-note">3 nights, wind included</span></span>
+                </label>
+                <span class="input-select-group">Inland</span>
+                <label class="input-select-option">
+                    <input type="checkbox" name="isb-stop" value="bologna" />
+                    <span class="input-select-text">Bologna <span class="input-select-note">1 night, 40 km of arcades</span></span>
+                </label>
+                <label class="input-select-option">
+                    <input type="checkbox" name="isb-stop" value="porto" />
+                    <span class="input-select-text">Porto <span class="input-select-note">2 nights, six bridges</span></span>
+                </label>
+                <p class="input-select-empty">Nothing found</p>
+            </div>
+        </details>
+    </div>
+</div>
+<!-- #endregion open -->
+<!-- #region compact -->
+<div class="input-select use-brand input-select-paired input-select-compact input-outlined animate-on-hover" style="width: 13em">
+    <span class="input-select-tag">Monday</span>
+    <span class="input-select-tag">Tuesday</span>
+    <span class="input-select-tag">Wednesday</span>
+    <span class="input-select-tag">Thursday</span>
+    <span class="input-select-tag">Friday</span>
+    <details>
+        <summary class="input-select-toggle">
+            <span class="input-select-placeholder">Office days</span>
+            <span class="input-select-count">days chosen</span>
+        </summary>
+        <div class="input-select-list" role="group" aria-label="Office days">
+            <label class="input-select-option"><input type="checkbox" name="isb-day" value="1" checked /> Monday</label>
+            <label class="input-select-option"><input type="checkbox" name="isb-day" value="2" /> Tuesday</label>
+            <label class="input-select-option"><input type="checkbox" name="isb-day" value="3" checked /> Wednesday</label>
+            <label class="input-select-option"><input type="checkbox" name="isb-day" value="4" checked /> Thursday</label>
+            <label class="input-select-option"><input type="checkbox" name="isb-day" value="5" /> Friday</label>
+        </div>
+    </details>
+</div>
+<!-- #endregion compact -->
+<!-- #region popover -->
+<div class="input-select use-brand input-select-paired input-outlined input-pill animate-on-hover" style="width: 17em">
+    <span class="input-select-tag">Email</span>
+    <span class="input-select-tag">Text message</span>
+    <span class="input-select-tag">Phone call</span>
+    <button type="button" class="input-select-toggle" popovertarget="isb-reach"><span class="input-select-placeholder">Reach me by</span></button>
+    <div class="input-select-list" popover id="isb-reach" role="group" aria-label="Reach me by">
+        <label class="input-select-option"><input type="checkbox" name="isb-reach" value="email" checked /> Email</label>
+        <label class="input-select-option"><input type="checkbox" name="isb-reach" value="text" /> Text message</label>
+        <label class="input-select-option"><input type="checkbox" name="isb-reach" value="call" /> Phone call</label>
+    </div>
+</div>
+<!-- #endregion popover -->
+<!-- #region one -->
+<div class="input-select use-brand input-select-paired input-outlined animate-on-hover" style="width: 14em">
+    <span class="input-select-tag">Window</span>
+    <span class="input-select-tag">Aisle</span>
+    <span class="input-select-tag">No wish</span>
+    <details>
+        <summary class="input-select-toggle"><span class="input-select-placeholder">Seat</span></summary>
+        <div class="input-select-list" role="radiogroup" aria-label="Seat">
+            <label class="input-select-option"><input type="radio" name="isb-seat" value="window" checked /> Window</label>
+            <label class="input-select-option"><input type="radio" name="isb-seat" value="aisle" /> Aisle</label>
+            <label class="input-select-option"><input type="radio" name="isb-seat" value="none" /> No wish</label>
+        </div>
+    </details>
+</div>
+<!-- #endregion one -->
+<!-- #region error -->
+<div class="input-select use-brand input-select-paired input-outlined input-error animate-on-hover" style="width: 17em">
+    <span class="input-select-tag">Peanuts</span>
+    <span class="input-select-tag">Shellfish</span>
+    <span class="input-select-tag">None of these</span>
+    <details>
+        <summary class="input-select-toggle"><span class="input-select-placeholder">Allergies: choose one or more</span></summary>
+        <div class="input-select-list" role="group" aria-label="Allergies">
+            <label class="input-select-option"><input type="checkbox" name="isb-allergy" value="peanuts" /> Peanuts</label>
+            <label class="input-select-option"><input type="checkbox" name="isb-allergy" value="shellfish" /> Shellfish</label>
+            <label class="input-select-option"><input type="checkbox" name="isb-allergy" value="none" /> None of these</label>
+        </div>
+    </details>
+</div>
+<!-- #endregion error -->

@@ -1,0 +1,7 @@
+- dialog "Ten years with us":
+  - banner:
+    - heading "Ten years with us" [level=3]
+    - button "Close"
+  - paragraph: Here is a day off, to spend however you like.
+  - contentinfo:
+    - button "Pick the day"

@@ -1,0 +1,374 @@
+{
+    "folder": "disclosure",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiDisclosure",
+            "description": "css-ui's disclosure. A native `name` joins it to others that stand elsewhere.",
+            "props": [
+                {
+                    "name": "open",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "unset": "closed",
+                    "description": "Whether the content shows, for `v-model:open`. Unset: closed at first, then it keeps its own state."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The words of the title row. The slot `label` wins. One of the two is needed: it is the name of the row."
+                },
+                {
+                    "name": "variant",
+                    "type": "'filled' | 'tonal' | 'outlined' | 'plain' | 'transparent'",
+                    "kind": "choice",
+                    "values": [
+                        "filled",
+                        "tonal",
+                        "outlined",
+                        "plain",
+                        "transparent"
+                    ],
+                    "required": false,
+                    "unset": "filled",
+                    "description": "Fill and border. Unset draws the filled one: a coloured title row over a content in the page's colours. `transparent` writes in the colour of the place it sits in. In a group, unset takes the group's."
+                },
+                {
+                    "name": "sign",
+                    "type": "'chevron' | 'plus'",
+                    "kind": "choice",
+                    "values": [
+                        "chevron",
+                        "plus"
+                    ],
+                    "required": false,
+                    "unset": "chevron",
+                    "description": "The sign at the end of the title row. `plus` turns into a cross. Unset draws the chevron. In a group, unset takes the group's."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | ('hover' | 'active')[]",
+                    "kind": "choices",
+                    "values": [
+                        "hover",
+                        "active"
+                    ],
+                    "required": false,
+                    "description": "What the title row answers to: `hover` is the pointer and the keyboard focus, `active` keeps the active colour while the content is open. One or a list. Unset: the row does not react. In a group, unset takes the group's."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The user cannot open or close it, and Tab goes past it. `open` still does."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the title row. Unset takes the colours of the surface. In a group, unset takes the group's."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiDisclosureProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values. They are written on the box itself."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "label",
+                    "type": "",
+                    "description": "The title row, in place of the prop `label`: an icon and words, or a heading. No button or link in it."
+                },
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "What opens. It stands in one element of css-ui's."
+                }
+            ],
+            "events": [
+                {
+                    "name": "update:open",
+                    "type": "[open: boolean]",
+                    "description": "It was opened or closed by the user, the page search, or another row of its group. Not sent for a change of your own."
+                }
+            ],
+            "classes": [
+                {
+                    "option": "variant",
+                    "value": "filled",
+                    "classes": []
+                },
+                {
+                    "option": "variant",
+                    "value": "tonal",
+                    "classes": [
+                        "disclosure-tonal"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "disclosure-outlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "plain",
+                    "classes": [
+                        "disclosure-plain"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "transparent",
+                    "classes": [
+                        "disclosure-transparent"
+                    ]
+                },
+                {
+                    "option": "sign",
+                    "value": "chevron",
+                    "classes": []
+                },
+                {
+                    "option": "sign",
+                    "value": "plus",
+                    "classes": [
+                        "disclosure-plus"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "disclosure"
+                },
+                {
+                    "part": "header",
+                    "class": "disclosure-header"
+                },
+                {
+                    "part": "content",
+                    "class": "disclosure-content"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "padding",
+                    "css": "--disclosure-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`16px`",
+                    "description": "Room at the sides of the title row and around the content. The row has three quarters of it above and below."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--disclosure-border-radius",
+                    "type": "css",
+                    "start": "`2px`",
+                    "description": "Corner of the box. In a group set it on the group."
+                },
+                {
+                    "name": "outlined-border-width",
+                    "css": "--disclosure-outlined-border-width",
+                    "type": "css",
+                    "start": "`2px`",
+                    "description": "Line of `variant=\"outlined\"`."
+                },
+                {
+                    "name": "sign",
+                    "css": "--disclosure-sign",
+                    "type": "css",
+                    "start": "a chevron",
+                    "description": "The sign: any mask image, such as `'url(arrow.svg)'`. Wins over `sign`."
+                },
+                {
+                    "name": "sign-turn",
+                    "css": "--disclosure-sign-turn",
+                    "type": "css",
+                    "start": "`180deg`",
+                    "description": "How far the sign turns when the content opens: `'90deg'`."
+                },
+                {
+                    "name": "duration",
+                    "css": "--disclosure-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of the opening and of the sign. Closing takes two thirds of it."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--disclosure-main-color",
+                    "type": "triplet",
+                    "start": "the role",
+                    "description": "Colour of the title row, in place of the role's."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--disclosure-on-main-color",
+                    "type": "triplet",
+                    "start": "the role",
+                    "description": "Text and sign of the title row."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--disclosure-active-main-color",
+                    "type": "triplet",
+                    "start": "the role",
+                    "description": "Colour of the title row while it reacts."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--disclosure-active-on-main-color",
+                    "type": "triplet",
+                    "start": "the role",
+                    "description": "Text and sign of the title row while it reacts."
+                }
+            ]
+        },
+        {
+            "name": "UiDisclosureGroup",
+            "description": "css-ui's disclosure group: one row open at a time, or several with `multiple`.",
+            "props": [
+                {
+                    "name": "multiple",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Several rows can be open. Unset: opening one closes the other."
+                },
+                {
+                    "name": "name",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The native `name` the rows share. Unset: the group makes one. Set it only if the same group is spread over several places. Not used with `multiple`."
+                },
+                {
+                    "name": "variant",
+                    "type": "'filled' | 'tonal' | 'outlined' | 'plain' | 'transparent'",
+                    "kind": "choice",
+                    "values": [
+                        "filled",
+                        "tonal",
+                        "outlined",
+                        "plain",
+                        "transparent"
+                    ],
+                    "required": false,
+                    "description": "Fill and border of its rows. A row's own wins. Unset: each row's own."
+                },
+                {
+                    "name": "sign",
+                    "type": "'chevron' | 'plus'",
+                    "kind": "choice",
+                    "values": [
+                        "chevron",
+                        "plus"
+                    ],
+                    "required": false,
+                    "description": "The sign of its rows. A row's own wins. Unset: each row's own."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | ('hover' | 'active')[]",
+                    "kind": "choices",
+                    "values": [
+                        "hover",
+                        "active"
+                    ],
+                    "required": false,
+                    "description": "What its title rows answer to, one word or a list. A row's own wins. Unset: each row's own."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of its rows. A row's own wins. Unset: each row's own."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiDisclosureGroupProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values. Here only the corner of the whole group."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The `UiDisclosure` rows, directly."
+                }
+            ],
+            "events": [],
+            "classes": [],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "disclosure-group"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "border-radius",
+                    "css": "--disclosure-border-radius",
+                    "type": "css",
+                    "start": "`2px`",
+                    "description": "Corner of the whole group."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

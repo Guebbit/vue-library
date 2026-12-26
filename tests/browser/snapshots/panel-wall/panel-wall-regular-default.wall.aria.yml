@@ -1,0 +1,69 @@
+- region "What people say":
+  - checkbox "Pause"
+  - text: Pause
+  - figure "Marta Support lead":
+    - blockquote:
+      - text: We moved the whole help centre in a weekend.
+      - mark: Nobody noticed
+      - text: ", which was the point."
+    - text: Marta Support lead
+  - figure "Jonas Studio owner":
+    - blockquote: The first tool my team opens without being asked.
+    - text: Jonas Studio owner
+  - figure "Ines Freelance illustrator":
+    - blockquote:
+      - text: I wrote to support at midnight and had an answer,
+      - mark: with a fix
+      - text: ", before my coffee."
+    - text: Ines Freelance illustrator
+  - figure "Tobias Engineer":
+    - blockquote: Simple where it can be. Deep where it has to be.
+    - text: Tobias Engineer
+  - figure "Aiko Bakery owner":
+    - blockquote:
+      - text: Our invoices used to take a day each month. Now they take
+      - mark: the time of a tea
+      - text: .
+    - text: Aiko Bakery owner
+  - figure "Pavel Photographer":
+    - blockquote: It does one thing and it does not try to sell me nine others.
+    - text: Pavel Photographer
+  - figure "Leila Teacher":
+    - blockquote:
+      - text: My students set it up alone. I only found out when the homework arrived
+      - mark: on time
+      - text: .
+    - text: Leila Teacher
+  - figure "Noor Courier":
+    - blockquote: Fast.
+    - text: Noor Courier
+  - figure "Elio Shop owner":
+    - blockquote: We tried four others first. This is the one that was still in use after a month, and the only one my partner did not complain about.
+    - text: Elio Shop owner
+  - figure "Greta Gardener":
+    - blockquote:
+      - text: I stopped keeping a paper list. That has not happened
+      - mark: in twenty years
+      - text: .
+    - text: Greta Gardener
+  - figure "Samir Accountant":
+    - blockquote: The export just works. I checked three times because I did not believe it.
+    - text: Samir Accountant
+  - figure "Oda Writer":
+    - blockquote:
+      - text: Quiet, quick and
+      - mark: out of the way
+      - text: .
+    - text: Oda Writer
+  - figure "Bruno Site manager":
+    - blockquote: Half our meetings were about where things are. Those meetings are gone.
+    - text: Bruno Site manager
+  - figure "Yara Nurse":
+    - blockquote: I showed it to my father. He uses it more than I do now.
+    - text: Yara Nurse
+  - figure "Milan Guide":
+    - blockquote:
+      - text: It paid for itself
+      - mark: in the first week
+      - text: of the season.
+    - text: Milan Guide

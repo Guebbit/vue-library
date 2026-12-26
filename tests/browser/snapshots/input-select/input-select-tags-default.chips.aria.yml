@@ -1,0 +1,11 @@
+- group "Diet":
+  - checkbox "Vegetarian" [checked]
+  - text: Vegetarian
+  - checkbox "Vegan"
+  - text: Vegan
+  - checkbox "No gluten" [checked]
+  - text: No gluten
+  - checkbox "No lactose"
+  - text: No lactose
+  - checkbox "No nuts" [disabled]
+  - text: No nuts

@@ -1,0 +1,350 @@
+{
+    "folder": "highlight-border",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiHighlightBorder",
+            "description": "css-ui's lines along the edges of a link, a button, or one of our components.",
+            "props": [
+                {
+                    "name": "as",
+                    "type": "tag name | component",
+                    "kind": "other",
+                    "required": false,
+                    "default": "'div'",
+                    "description": "The element or component that gets the lines. Unset: a `div`, or an `a` with `href` or `to`. Not a tag without content, such as `img`: put the picture inside."
+                },
+                {
+                    "name": "lines",
+                    "type": "'top' | 'bottom' | 'left' | 'right' | ('top' | 'bottom' | 'left' | 'right')[]",
+                    "kind": "choices",
+                    "values": [
+                        "top",
+                        "bottom",
+                        "left",
+                        "right"
+                    ],
+                    "required": false,
+                    "unset": "all four",
+                    "description": "The edges that get a line. Unset: all four. An empty list draws none."
+                },
+                {
+                    "name": "reverse",
+                    "type": "'top' | 'bottom' | 'left' | 'right' | ('top' | 'bottom' | 'left' | 'right')[]",
+                    "kind": "choices",
+                    "values": [
+                        "top",
+                        "bottom",
+                        "left",
+                        "right"
+                    ],
+                    "required": false,
+                    "description": "The lines that grow from the other end: top and bottom from the left, left and right from the bottom. No effect with `reveal`. Unset: top and bottom grow from the right, left and right from the top."
+                },
+                {
+                    "name": "reveal",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The lines are at full length and grow in thickness."
+                },
+                {
+                    "name": "invert",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "For an element filled in its colour role: the lines take the colour of its text."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the lines, and of a component that has one. Unset: the role around it, or the page's text colour."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "What draws the lines. `hover` answers to keyboard focus too, on the element or inside it; `active` needs `active`. Unset: they never show."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "No lines, and faded. A button gets the native attribute, a link loses its address, any other tag only the look."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Address: the element becomes a link. For `target` or `rel` write `as=\"a\"` too."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The open page: writes `aria-current=\"page\"`, and `animate=\"active\"` answers to it. Unset: not marked."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiHighlightBorderProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values. The element's own go in `style`."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The content. A component in `as` keeps all its own slots; its `label` is not drawn."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "lines",
+                    "value": "top",
+                    "classes": [
+                        "highlight-border-top"
+                    ]
+                },
+                {
+                    "option": "lines",
+                    "value": "bottom",
+                    "classes": [
+                        "highlight-border-bottom"
+                    ]
+                },
+                {
+                    "option": "lines",
+                    "value": "left",
+                    "classes": [
+                        "highlight-border-left"
+                    ]
+                },
+                {
+                    "option": "lines",
+                    "value": "right",
+                    "classes": [
+                        "highlight-border-right"
+                    ]
+                },
+                {
+                    "option": "reverse",
+                    "value": "top",
+                    "classes": [
+                        "highlight-border-reverse"
+                    ]
+                },
+                {
+                    "option": "reverse",
+                    "value": "bottom",
+                    "classes": [
+                        "highlight-border-reverse"
+                    ]
+                },
+                {
+                    "option": "reverse",
+                    "value": "left",
+                    "classes": [
+                        "highlight-border-reverse"
+                    ]
+                },
+                {
+                    "option": "reverse",
+                    "value": "right",
+                    "classes": [
+                        "highlight-border-reverse"
+                    ]
+                },
+                {
+                    "option": "reveal",
+                    "value": "true",
+                    "classes": [
+                        "highlight-border-reveal"
+                    ]
+                },
+                {
+                    "option": "invert",
+                    "value": "true",
+                    "classes": [
+                        "highlight-invert"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "highlight-border"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "size",
+                    "css": "--highlight-border-size",
+                    "type": "css",
+                    "start": "`2px`",
+                    "description": "Thickness of the lines."
+                },
+                {
+                    "name": "duration",
+                    "css": "--highlight-border-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "two thirds of the theme's `--duration`: `0.2s`",
+                    "description": "Time a line takes to leave. It arrives in one and a half times that."
+                },
+                {
+                    "name": "padding",
+                    "css": "--highlight-border-padding",
+                    "type": "css",
+                    "start": "`1em 2em`",
+                    "description": "Padding of a box that brings none of its own."
+                },
+                {
+                    "name": "margin",
+                    "css": "--highlight-border-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin of a box that brings none of its own."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--highlight-border-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Colour of the lines at rest. For your own colour set `active-main-color` too."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--highlight-border-main-color-opacity",
+                    "type": "number",
+                    "start": "`--main-color-opacity`, then `1`",
+                    "description": "Opacity of the resting colour."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--highlight-border-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the colour above",
+                    "description": "Colour of the lines while they are drawn, which is when they are seen."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--highlight-border-active-main-color-opacity",
+                    "type": "number",
+                    "start": "`--active-main-color-opacity`, then the opacity above",
+                    "description": "Opacity of the colour while drawn."
+                },
+                {
+                    "name": "background",
+                    "css": "--highlight-border-background",
+                    "type": "css",
+                    "start": "none",
+                    "description": "Any CSS background for the lines, such as a gradient, in place of the colour."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--highlight-border-border-radius",
+                    "type": "css",
+                    "start": "`--border-radius`, then none",
+                    "description": "Corner of a box that brings none of its own. The lines stay straight."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--highlight-border-border-width",
+                    "type": "css",
+                    "start": "`--border-width`, then `0`",
+                    "description": "Width of a steady border around the box, beside the lines."
+                },
+                {
+                    "name": "border-color",
+                    "css": "--highlight-border-border-color",
+                    "type": "triplet",
+                    "start": "the main colour, then `--border-color`",
+                    "description": "Colour of that steady border."
+                },
+                {
+                    "name": "border-color-opacity",
+                    "css": "--highlight-border-border-color-opacity",
+                    "type": "number",
+                    "start": "the opacity of the main colour, then `--border-color-opacity`, then `1`",
+                    "description": "Opacity of that steady border."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

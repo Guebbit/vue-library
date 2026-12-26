@@ -1,0 +1,3 @@
+- text: Card number
+- textbox "Card number" [invalid] [required]: 4242 4242 42
+- paragraph: Six digits are missing.

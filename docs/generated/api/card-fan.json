@@ -1,0 +1,501 @@
+{
+    "folder": "card-fan",
+    "level": "organism",
+    "components": [
+        {
+            "name": "UiCardFan",
+            "description": "css-ui's hand of cards, on a `<ul>`.",
+            "props": [
+                {
+                    "name": "items",
+                    "type": "readonly T[], each a UiCardFanItem",
+                    "kind": "other",
+                    "required": true,
+                    "description": "The cards, first to last: three to seven look best."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Name of the list for screen readers. Unset: it has none, so give one."
+                },
+                {
+                    "name": "closed",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "A pile that opens when the pointer or the keyboard is in it. Not seen on touch and in a narrow fan."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "No card rises and the links of the cards are off; a closed deck lies open. The covered parts cannot be read then. In the slot `item` pass it on to your card."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the built-in faces. Unset: the page's surface and text."
+                },
+                {
+                    "name": "itemKey",
+                    "type": "(item: T, index: number) => string | number",
+                    "kind": "other",
+                    "required": false,
+                    "description": "The key of an item, for lists that change their order. Unset: its place in the list."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiCardFanProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "item",
+                    "type": "FanItemScope<T>",
+                    "description": "Another card for each item: one element, without `<li>`. `active`: this card is up. `current`: its page is open. `disabled`: the fan is. Give the last two to your card. Empty for one item: the built-in face."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "closed",
+                    "value": "true",
+                    "classes": [
+                        "card-fan-closed"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "card-fan"
+                },
+                {
+                    "part": "active",
+                    "class": "active"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "card-width",
+                    "css": "--card-fan-card-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`208px`",
+                    "description": "Width of a card. On a phone a card is narrower, so that the next one shows its edge."
+                },
+                {
+                    "name": "card-min-height",
+                    "css": "--card-fan-card-min-height",
+                    "type": "css",
+                    "single": true,
+                    "start": "`280px`",
+                    "description": "Least height of a card. All cards are as tall as the tallest."
+                },
+                {
+                    "name": "angle",
+                    "css": "--card-fan-angle",
+                    "type": "css",
+                    "single": true,
+                    "start": "`5deg`",
+                    "description": "Turn between two neighbours: `'5deg'`. Negative turns the arc upside down."
+                },
+                {
+                    "name": "overlap",
+                    "css": "--card-fan-overlap",
+                    "type": "number",
+                    "start": "`0.45`",
+                    "description": "Share of a card that lies under the next one, from 0 to 1. More when the fan is short of room."
+                },
+                {
+                    "name": "rise",
+                    "css": "--card-fan-rise",
+                    "type": "css",
+                    "single": true,
+                    "start": "`32px`",
+                    "description": "How far a card rises. With a unit: `0px`, not `0`."
+                },
+                {
+                    "name": "room",
+                    "css": "--card-fan-room",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`",
+                    "description": "How far the neighbours of the risen card move aside. With a unit: `0px`, not `0`."
+                },
+                {
+                    "name": "lean",
+                    "css": "--card-fan-lean",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2deg`",
+                    "description": "How much more those neighbours turn: `'2deg'`."
+                },
+                {
+                    "name": "gap",
+                    "css": "--card-fan-gap",
+                    "type": "css",
+                    "single": true,
+                    "start": "`16px`",
+                    "description": "Space between two cards of the row, on touch and in a narrow fan."
+                },
+                {
+                    "name": "hue-step",
+                    "css": "--card-fan-hue-step",
+                    "type": "number",
+                    "start": "`8`",
+                    "description": "Degrees of hue between two faces that have a colour. `0`: all the same."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--card-fan-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`14px`",
+                    "description": "Corner radius of the face. One length: with several values the picture loses its corners."
+                },
+                {
+                    "name": "padding",
+                    "css": "--card-fan-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`16px`",
+                    "description": "Padding of the face. With a unit: `0px`, not `0`."
+                },
+                {
+                    "name": "duration",
+                    "css": "--card-fan-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`--duration`, then `0.3s`",
+                    "description": "Time of the rise."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--card-fan-main-color",
+                    "type": "triplet",
+                    "start": "the role, else the page",
+                    "description": "Fill of the face. Each card turns it by `hue-step`. Set `on-main-color` with it."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--card-fan-on-main-color",
+                    "type": "triplet",
+                    "start": "the role, else the page",
+                    "description": "Text of the face."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--card-fan-active-main-color",
+                    "type": "triplet",
+                    "start": "the role's active pair, else unchanged",
+                    "description": "Fill of the risen face, the same for every card. Unset: the colour's own engaged one, else no change."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--card-fan-active-on-main-color",
+                    "type": "triplet",
+                    "start": "the role's active pair, else unchanged",
+                    "description": "Text of the risen face. Unset: as above."
+                }
+            ]
+        },
+        {
+            "name": "UiCardFanCard",
+            "description": "css-ui's own face of a card in the fan. It has a look only inside `UiCardFan`.",
+            "props": [
+                {
+                    "name": "title",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The title. Unset: not drawn."
+                },
+                {
+                    "name": "text",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Smaller text under the title. Unset: not drawn."
+                },
+                {
+                    "name": "image",
+                    "type": "ImageSource",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Picture at the top, from edge to edge; `alt` is required. The slot `media` wins. Unset: no picture."
+                },
+                {
+                    "name": "as",
+                    "type": "'div' | 'article'",
+                    "kind": "choice",
+                    "values": [
+                        "div",
+                        "article"
+                    ],
+                    "required": false,
+                    "default": "'div'",
+                    "description": "Tag of the card. Ignored when it is a link."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Makes the whole card one link. Put no other link or button in it. Unset: no link."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "This card is the open page: writes `aria-current=\"page\"`. Unset follows the router with `to`; `false` never marks it."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Turns the link off. Give it the slot's `disabled`. On a card that is no link it does nothing."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "media",
+                    "type": "",
+                    "description": "A picture, svg or video in place of `image`. It gets css-ui's class by itself."
+                },
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "After the text: a badge, a price. In a card that is no link also a link or a button."
+                }
+            ],
+            "events": [],
+            "classes": [],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "card-fan-card"
+                },
+                {
+                    "part": "media",
+                    "class": "card-fan-media"
+                },
+                {
+                    "part": "title",
+                    "class": "card-fan-title"
+                },
+                {
+                    "part": "text",
+                    "class": "card-fan-text"
+                }
+            ],
+            "hostClasses": [],
+            "variables": []
+        }
+    ],
+    "types": [
+        {
+            "name": "UiCardFanItem",
+            "fields": [
+                {
+                    "name": "title",
+                    "type": "string",
+                    "required": true,
+                    "description": "The title. Always needed, also with the slot `item`."
+                },
+                {
+                    "name": "text",
+                    "type": "string",
+                    "required": false,
+                    "description": "Smaller text under the title."
+                },
+                {
+                    "name": "image",
+                    "type": "ImageSource",
+                    "required": false,
+                    "description": "Picture at the top, from edge to edge."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "required": false,
+                    "description": "Makes the card a link."
+                },
+                {
+                    "name": "to",
+                    "type": "To",
+                    "required": false,
+                    "description": "Router address: makes the card a link. Wins over `href`. The card of the open page is up by itself."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "required": false,
+                    "description": "This card is the open page. Unset follows the router with `to`; `false` never marks it."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "required": false,
+                    "description": "The card is up from the start. Only a look."
+                }
+            ],
+            "description": "A card of the fan. Fields of your own may stand beside these; the slot `item` gets them all."
+        },
+        {
+            "name": "ImageSource",
+            "fields": [
+                {
+                    "name": "src",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "alt",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "width",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "height",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "srcset",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "sizes",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "loading",
+                    "type": "'lazy' | 'eager'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "fetchpriority",
+                    "type": "'high' | 'low' | 'auto'",
+                    "required": false,
+                    "description": "`high`: the browser fetches it before the others, for the large picture a page opens with."
+                },
+                {
+                    "name": "decoding",
+                    "type": "'async' | 'sync' | 'auto'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "crossorigin",
+                    "type": "'anonymous' | 'use-credentials' | ''",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "referrerpolicy",
+                    "type": "| '' | 'no-referrer' | 'no-referrer-when-downgrade' | 'origin' | 'origin-when-cross-origin' | 'same-origin' | 'strict-origin' | 'strict-origin-when-cross-origin' | 'unsafe-url'",
+                    "required": false,
+                    "description": ""
+                }
+            ],
+            "description": "A picture. The keys are the native attributes: `<img {...props.image} />`. `alt` is required and may be `''`; a bare address is not accepted, because it would hide a missing `alt`."
+        },
+        {
+            "name": "To",
+            "type": "string | PlainLocation",
+            "fields": [],
+            "description": "`to`: the router's own location type when the app has vue-router, else a plain location. It is read from Vue's list of global components, so vue-router is never imported."
+        },
+        {
+            "name": "PlainLocation",
+            "fields": [
+                {
+                    "name": "path",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "name",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "params",
+                    "type": "Record<string, string>",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "query",
+                    "type": "Record<string, string>",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "hash",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "replace",
+                    "type": "boolean",
+                    "required": false,
+                    "description": ""
+                }
+            ],
+            "description": "What `to` takes in an app without vue-router's types."
+        }
+    ]
+}

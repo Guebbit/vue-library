@@ -1,0 +1,40 @@
+@use 'sass:map';
+@use '@guebbit/css-ui/tools';
+@use '@guebbit/css-ui/atoms/card/variables' as card;
+@use '@guebbit/css-ui/atoms/card/architecture' as *;
+
+$prefix: 'ticket-'; // your variables are `--ticket-…`
+
+.ticket {
+    // 1. A surface: it paints the role colour and writes in its "on" colour.
+    @include tools.base-parameters-background($prefix);
+    @include tools.base-parameters-on-background($prefix);
+
+    // 2. The variables: Card's, with one changed and one added.
+    @include tools.generate-vars(map.merge(card.$component-variables-map, (padding: tools.space(4), stub-size: 7em)), $prefix);
+
+    // 3. The rules of Card: sections, variants, states, focus ring.
+    @include card-architecture($prefix);
+
+    // 4. What makes it a ticket.
+    flex-direction: row;
+
+    .card-content {
+        flex: 1;
+    }
+
+    .ticket-stub {
+        display: grid;
+        flex: 0 0 var(--ticket-stub-size);
+        place-content: center;
+        border-inline-start: 2px dashed currentcolor;
+        text-align: center;
+        font-weight: 700;
+    }
+
+    @include tools.interaction-states() {
+        .ticket-stub {
+            border-style: solid;
+        }
+    }
+}

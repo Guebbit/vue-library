@@ -1,0 +1,332 @@
+{
+    "folder": "highlight-popup",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiHighlightPopup",
+            "description": "css-ui's fill behind a link, a button, or one of our components.",
+            "props": [
+                {
+                    "name": "as",
+                    "type": "tag name | component",
+                    "kind": "other",
+                    "required": false,
+                    "default": "'div'",
+                    "description": "The element or component that gets the effect. Unset: a `div`, or an `a` with `href` or `to`."
+                },
+                {
+                    "name": "motion",
+                    "type": "'horizontal' | 'vertical' | 'explosion' | 'fill' | 'drop' | 'bounce' | 'slide'",
+                    "kind": "choice",
+                    "values": [
+                        "horizontal",
+                        "vertical",
+                        "explosion",
+                        "fill",
+                        "drop",
+                        "bounce",
+                        "slide"
+                    ],
+                    "required": true,
+                    "description": "How the fill arrives. `horizontal`, `vertical`: opens from the centre. `explosion`: grows from the centre as the border closes into it. `fill`: grows as an ellipse. `drop`: starts larger and settles. `bounce`: grows, then bounces once with its text. `slide`: from the bottom left corner."
+                },
+                {
+                    "name": "outlined",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "A border in the fill's colour, until the fill arrives."
+                },
+                {
+                    "name": "invert",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Swaps fill and text colour, for an element already filled in its colour role. Without a role it changes nothing."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role. Unset: the role around it, or the page's text colour."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "What brings the fill; `hover` also answers to keyboard focus, `active` needs `active`. Unset: it never comes."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "No reaction, faded. A button or a link is really disabled, any other tag only looks so."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Address: the element becomes a link. For `target` or `rel` write `as=\"a\"` too."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The open page: writes `aria-current=\"page\"`, and `animate=\"active\"` answers to it. Unset: not marked."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiHighlightPopupProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values. The element's own go in `style`."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The content. A component in `as` keeps all its own slots. With `motion=\"bounce\"` a text alone is put in one `<span>`."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "motion",
+                    "value": "horizontal",
+                    "classes": [
+                        "highlight-popup-horizontal"
+                    ]
+                },
+                {
+                    "option": "motion",
+                    "value": "vertical",
+                    "classes": [
+                        "highlight-popup-vertical"
+                    ]
+                },
+                {
+                    "option": "motion",
+                    "value": "explosion",
+                    "classes": [
+                        "highlight-popup-explosion"
+                    ]
+                },
+                {
+                    "option": "motion",
+                    "value": "fill",
+                    "classes": [
+                        "highlight-popup-fill"
+                    ]
+                },
+                {
+                    "option": "motion",
+                    "value": "drop",
+                    "classes": [
+                        "highlight-popup-drop"
+                    ]
+                },
+                {
+                    "option": "motion",
+                    "value": "bounce",
+                    "classes": [
+                        "highlight-popup-bounce"
+                    ]
+                },
+                {
+                    "option": "motion",
+                    "value": "slide",
+                    "classes": [
+                        "highlight-popup-slide"
+                    ]
+                },
+                {
+                    "option": "outlined",
+                    "value": "true",
+                    "classes": [
+                        "highlight-border"
+                    ]
+                },
+                {
+                    "option": "invert",
+                    "value": "true",
+                    "classes": [
+                        "highlight-invert"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "highlight-popup"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "padding",
+                    "css": "--highlight-popup-padding",
+                    "type": "css",
+                    "start": "`1em 2em`",
+                    "description": "Space around the content. Only where the element has none of its own: a button or a card keeps its padding."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--highlight-popup-border-width",
+                    "type": "css",
+                    "start": "`2px`",
+                    "description": "Width of the border of `outlined`."
+                },
+                {
+                    "name": "duration",
+                    "css": "--highlight-popup-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`0.3s`",
+                    "description": "Time the fill takes."
+                },
+                {
+                    "name": "delay",
+                    "css": "--highlight-popup-delay",
+                    "type": "css",
+                    "start": "nine tenths of `--highlight-popup-duration`",
+                    "description": "Wait before the bounce of `motion=\"bounce\"`. Unset: nine tenths of `duration`."
+                },
+                {
+                    "name": "slide-easing",
+                    "css": "--highlight-popup-slide-easing",
+                    "type": "css",
+                    "start": "`cubic-bezier(0.31, -0.105, 0.43, 1.59)`",
+                    "description": "Easing of `motion=\"slide\"`."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--highlight-popup-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Colour of the border at rest, and of the fill when no engaged colour is set. A role may bring one: then set `active-main-color` too."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--highlight-popup-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--surface`",
+                    "description": "Colour of the text on the fill, when no engaged colour is set."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--highlight-popup-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting colour",
+                    "description": "Colour of the fill."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--highlight-popup-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-on-main-color`, then `--highlight-popup-on-main-color`",
+                    "description": "Colour of the text on the fill."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--highlight-popup-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the border at rest, and of the fill when it has none of its own."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--highlight-popup-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the text on the fill, when it has none of its own."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--highlight-popup-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the fill."
+                },
+                {
+                    "name": "active-on-main-color-opacity",
+                    "css": "--highlight-popup-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`--highlight-popup-on-main-color-opacity`",
+                    "description": "Opacity of the text on the fill."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

@@ -1,0 +1,21 @@
+/* Your colours: red, green and blue, each from 0 to 255.
+   Each `--on-…` is the text on that colour. */
+:root {
+    color-scheme: light;
+    --primary: 79 70 229;
+    --on-primary: 255 255 255;
+    --secondary: 15 118 110;
+    --on-secondary: 255 255 255;
+    --success: 22 101 52;
+    --on-success: 255 255 255;
+    --error: 185 28 28;
+    --on-error: 255 255 255;
+    --surface: 255 255 255;
+    --on-surface: 24 24 27;
+}
+
+body {
+    background: rgb(var(--surface));
+    color: rgb(var(--on-surface));
+    font-family: system-ui, sans-serif;
+}

@@ -1,0 +1,86 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the place of a prop in the panel > Content: these names 1`] = `"label ×53, title ×25, image ×19, text ×9, overline ×8, subtitle ×7, items ×6, note ×6, options ×6, date ×5, number ×3, value ×3, background ×2, details ×2, hint ×2, initials ×2, labels ×2, placeholder ×2, prefix ×2, seal ×2, src ×2, suffix ×2, activeImage, author, avatar, badge, barcode, browse, caption, cite, counter, countText, currency, email, emptyText, error, expiration, features, figure, figureLabel, filterPlaceholder, fixed, flickerText, glyph, holder, iframe, job, layers, meta, period, price, quote, rarity, route, serial, spineImage, spineTitle, stamp, stubDetails, tagError, unit, units, until"`;
+
+exports[`the place of a prop in the panel > Look: these names 1`] = `"color ×90, animate ×80, variant ×39, size ×26, elevation ×24, shape ×24, border ×9, blurred ×8, placement ×8, reverse ×6, align ×4, column ×4, inPage ×4, invert ×4, layout ×4, overlay ×4, stacked ×4, chip ×3, iconOnly ×3, iconPlacement ×3, sign ×3, actionsAlign ×2, actionsPlacement ×2, airmail ×2, direction ×2, from ×2, glow ×2, horizontal ×2, kind ×2, line ×2, loose ×2, mode ×2, noClose ×2, openOn ×2, pattern ×2, pushDown ×2, sizeFromMedia ×2, spring ×2, titlePlacement ×2, tooltip ×2, alert, alertCentered, alternate, arrows, band, bars, bend, block, boxed, calm, chevron, citeAlign, citeTag, closed, colored, compact, confetti, contained, corner, cornerColumn, crooked, currencyPlacement, danger, datePlacement, decoration, display, divided, drift, edge, effect, end, ends, enlarge, entrance, featured, figurePart, filled, filterable, frameOnly, height, hideHead, hideYear, highlight, infinite, leaving, letters, lines, mediaPlacement, mediaZoom, metal, motion, mutedTime, numbered, orbits, outline, outlined, picture, portrait, position, quotePlacement, quotes, reveal, short, showNumber, showTime, side, sky, solid, span, squeeze, stampPart, start, swap, textShadow, tracks, vertical, voice, when"`;
+
+exports[`the place of a prop in the panel > State: these names 1`] = `"disabled ×74, active ×62, current ×29, modelValue ×19, status ×16, readonly ×12, open ×10, loading ×9, pressed ×7, required ×7, over ×3, paused ×3, flipped, indeterminate, invalid"`;
+
+exports[`the place of a prop in the panel > Tag and behaviour: these names 1`] = `"as ×30, href ×30, to ×30, headingLevel ×25, locale ×11, type ×9, multiple ×8, name ×8, timeZone ×8, form ×7, id ×7, value ×5, dateLabel ×4, accept ×3, contentAttrs ×3, itemKey ×3, maxSize ×3, closedby ×2, closeLabel ×2, focusable ×2, formScope ×2, itemLabel ×2, modelModifiers ×2, nonModal ×2, pauseLabel ×2, removeLabel ×2, scrollable ×2, button, citeUrl, closedLabel, contentAs, doneLabel, errorLabel, filterLabel, group, htmlSize, keepOpen, max, popover, removable, retryLabel, stopLabel, today, waitingLabel"`;
+
+exports[`the place of a prop in the panel > Variables: these names 1`] = `"vars ×92"`;
+
+exports[`the place of a prop in the panel > by control and group 1`] = `
+{
+  "Content": {
+    "date": 5,
+    "number": 2,
+    "reason": 1,
+    "select": 1,
+    "text": 148,
+    "words": 54,
+  },
+  "Look": {
+    "checkboxes": 9,
+    "reason": 4,
+    "select": 10,
+    "swatches": 90,
+    "switch": 95,
+    "text": 1,
+    "words": 261,
+  },
+  "State": {
+    "reason": 9,
+    "switch": 162,
+    "text": 1,
+    "three": 53,
+    "words": 29,
+  },
+  "Tag and behaviour": {
+    "number": 5,
+    "reason": 59,
+    "select": 1,
+    "switch": 9,
+    "text": 79,
+    "three": 2,
+    "words": 76,
+  },
+  "Variables": {
+    "sliders": 92,
+  },
+}
+`;
+
+exports[`the place of a prop in the panel > is a select only for what no line holds 1`] = `
+[
+  "UiButtonGroup.variant",
+  "UiButtonExpressive.effect",
+  "UiCard.direction",
+  "UiCardImageSlash.border",
+  "UiCardOverflow.border",
+  "UiCardPricing.border",
+  "UiDisclosureGroup.variant",
+  "UiHighlightPopup.motion",
+  "UiHighlightRollup.from",
+  "UiInput.type",
+  "UiPanelStrips.items",
+  "UiRevealAdvancingMoon.start",
+]
+`;
+
+exports[`the place of a prop in the panel > is moved by a comment only where the rule is wrong 1`] = `
+[
+  "UiCardCountdownUnit.unit: look → content",
+  "UiCardCountdownUnit.value: behaviour → content",
+  "UiCardImageHover.height: content → look",
+  "UiCardTicket.figureLabel: behaviour → content",
+  "UiField.group: look → behaviour",
+  "UiInputSelectList.popover: look → behaviour",
+  "UiListItem.button: look → behaviour",
+  "UiPanelStack.boxed: content → look",
+  "UiProgressCircularCss.value: behaviour → content",
+  "UiProgressCircularSvg.value: behaviour → content",
+  "UiRevealAdvancingMoon.start: content → look",
+  "UiRevealAdvancingMoon.end: content → look",
+]
+`;

@@ -1,0 +1,27 @@
+@use '@guebbit/css-ui/tools';
+@use '@guebbit/css-ui/atoms/button/variables' as button;
+@use '@guebbit/css-ui/atoms/button/architecture' as *;
+
+$prefix: 'button-next-';
+
+.button-next {
+    @include tools.base-parameters-background($prefix);
+    @include tools.base-parameters-on-background($prefix);
+    @include tools.generate-vars(button.$component-variables-map, $prefix);
+    @include button-architecture($prefix);
+
+    // Your own part: an arrow that moves on when the button is engaged.
+    .button-next-arrow {
+        transition: translate var(--button-next-duration);
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+
+    @include tools.interaction-states() {
+        .button-next-arrow {
+            translate: tools.space(1) 0;
+        }
+    }
+}

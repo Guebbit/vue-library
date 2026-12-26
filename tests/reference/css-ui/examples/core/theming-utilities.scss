@@ -1,0 +1,41 @@
+// Literal colors (not token strings) here so the demo doesn't depend on the
+// host palette's RGB-triplet custom properties — resolve-var() passes
+// non-string values straight through, so this is a supported input shape.
+$demo-roles: (
+    'demo-success': (#2f9e44, #fff),
+    'demo-warning': (#f08c00, #111, #e03131, #fff),
+);
+
+// #region roles
+@include utils.generate-theme-utilities($demo-roles);
+
+.swatch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 140px;
+    height: 64px;
+    border-radius: 8px;
+    border-width: 3px;
+    border-style: solid;
+    border-color: transparent;
+    font-weight: 600;
+    font-size: 0.85em;
+}
+// #endregion roles
+
+// #region interaction
+.interaction-demo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 160px;
+    height: 80px;
+    border-radius: 8px;
+    background-color: var(--surface, #eee);
+    color: var(--on-surface, #111);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+// #endregion interaction

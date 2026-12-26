@@ -1,0 +1,167 @@
+/*
+ * The site's own look, loaded last: css-ui's site as it is, in plain css.
+ * The order of the sheets is in `index.ts`.
+ */
+
+.vp-code {
+    max-height: 500px;
+    overflow: auto;
+}
+
+.vp-doc h2:not(:where(.vp-raw *)) {
+    margin-top: 3em;
+}
+
+/*
+ * css-ui is loaded whole on every page, and VitePress names parts of its own menus `button`, `text`
+ * and so on. Its scoped rules win where they say something; what follows takes away what only
+ * css-ui says there. `:where` keeps these rules weaker than VitePress's own.
+ */
+:where(.VPNav, .VPLocalNav, .VPSidebar, .VPNavScreen, .VPLocalSearchBox) :is(.button, .text) {
+    position: static;
+    z-index: auto;
+    display: revert;
+    gap: normal;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+    color: inherit;
+    vertical-align: baseline;
+    letter-spacing: normal;
+    overflow-wrap: break-word;
+    text-transform: none;
+    transition: none;
+}
+
+:where(.VPNav, .VPNavScreen) .button {
+    width: auto;
+    font-weight: inherit;
+}
+
+:where(.VPNav, .VPNavScreen) :is(.text .text-icon, .button .button-icon) {
+    flex-shrink: 1;
+    width: 1em;
+    max-height: none;
+}
+
+/* VitePress's arrow down is its arrow right, turned; css-ui's rule for the icon is as strong. */
+.VPNav .VPFlyout > .button .text-icon {
+    display: inline-block;
+    margin: 0 0 0 4px;
+    color: inherit;
+    font-size: 14px;
+    line-height: inherit;
+    transform: rotate(90deg);
+    transition: none;
+}
+
+/* VitePress's own grey is too faint to read. */
+.vp-doc [class*='language-'] > span.lang {
+    color: var(--vp-c-text-2);
+}
+
+/* A long variable name stays on one line; a table too wide scrolls in its own box. */
+.vp-doc td code {
+    white-space: nowrap;
+}
+
+.vp-doc td code.api-type {
+    white-space: normal;
+}
+
+/*
+ * The tables of the reference fit the text column: what is long wraps, and Description is never out
+ * of sight. A name stays whole.
+ */
+.vp-doc .api-table table {
+    display: table;
+    width: 100%;
+    margin: 16px 0 24px;
+}
+
+.vp-doc .api-table :is(th, td) {
+    padding: 8px 10px;
+    vertical-align: top;
+}
+
+.vp-doc .api-table td {
+    overflow-wrap: break-word;
+}
+
+.vp-doc .api-table td:not(:first-child) code {
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.vp-doc .api-table td[data-label='Description'] {
+    width: 42%;
+}
+
+.vp-doc .api-table td[data-label='Default'] {
+    min-width: 8em;
+}
+
+/* A short name leaves the room to its description. */
+.vp-doc .api-table td:is([data-label='Slot'], [data-label='Event']) {
+    width: 20%;
+}
+
+/* No room for columns: each row is a block, its name, type and default on one line. */
+@media (max-width: 639px) {
+    .vp-doc .api-table :is(table, tbody) {
+        display: block;
+    }
+
+    .vp-doc .api-table thead {
+        position: absolute;
+        overflow: hidden;
+        width: 1px;
+        height: 1px;
+        clip-path: inset(50%);
+    }
+
+    .vp-doc .api-table tr {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        align-items: baseline;
+        padding: 12px 8px;
+    }
+
+    .vp-doc .api-table td {
+        max-width: 100%;
+        padding: 0;
+        border: 0;
+    }
+
+    .vp-doc .api-table td:first-child code {
+        white-space: normal;
+    }
+
+    .vp-doc .api-table td[data-label='Description'] {
+        order: 1;
+        width: 100%;
+    }
+
+    .vp-doc .api-table td:is([data-label='Default'], [data-label='Takes'])::before {
+        content: attr(data-label) ': ';
+        color: var(--vp-c-text-2);
+    }
+}
+
+/* The pages of wide components: the examples take the room, the text keeps its measure. */
+.wide-page .VPDoc:not(.has-aside) :is(.container, .content, .content-container) {
+    max-width: 1100px;
+}
+
+.wide-page .VPDoc:not(.has-aside) .vp-doc > div > :is(p, ul) {
+    max-width: 688px;
+}
+
+.home-page .vp-doc h2:not(:where(.vp-raw *)) {
+    margin-top: 48px;
+}

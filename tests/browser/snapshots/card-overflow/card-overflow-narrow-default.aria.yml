@@ -1,0 +1,8 @@
+- heading "The Long Way Down" [level=2]
+- paragraph:
+  - text: Nunc orci metus, ornare non molestie ac,
+  - link "ultrices eget dolor":
+    - /url: "#narrow"
+  - text: . Mauris ac mattis lectus.
+- link "Lorem Ipsum":
+  - /url: "#narrow"

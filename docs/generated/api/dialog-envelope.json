@@ -1,0 +1,603 @@
+{
+    "folder": "dialog-envelope",
+    "level": "organism",
+    "components": [
+        {
+            "name": "UiDialogEnvelope",
+            "description": "css-ui's envelope with a letter in it. Its `UiDialogEnvelopeOpener` stands right before it.",
+            "props": [
+                {
+                    "name": "open",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "unset": "closed",
+                    "description": "Whether it is open, for `v-model:open`. Unset: closed at first, then it keeps its own state."
+                },
+                {
+                    "name": "id",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The id of the dialog, for a button's `commandfor`. Unset: one is made."
+                },
+                {
+                    "name": "title",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The heading, which also names the dialog. The slot `title` wins. Without one, set `label`."
+                },
+                {
+                    "name": "headingLevel",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6",
+                    "kind": "choice",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6
+                    ],
+                    "required": false,
+                    "default": "3",
+                    "description": "Level of the heading, 1 to 6."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name of a dialog without a title. Not used when there is one."
+                },
+                {
+                    "name": "nonModal",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The page behind stays in use, and there is no dark layer. Escape does not close it, unless `closedby` says so. Read when it opens."
+                },
+                {
+                    "name": "closedby",
+                    "type": "'any' | 'closerequest' | 'none'",
+                    "kind": "choice",
+                    "values": [
+                        "any",
+                        "closerequest",
+                        "none"
+                    ],
+                    "required": false,
+                    "unset": "closerequest, and none with nonModal",
+                    "description": "What closes it besides its buttons: `closerequest` is Escape or the phone's back gesture, `any` also a click outside, `none` nothing. Unset: `closerequest`, and `none` with `nonModal`."
+                },
+                {
+                    "name": "noClose",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Leaves the close button out. Then give another way to close it."
+                },
+                {
+                    "name": "closeLabel",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "default": "'Close'",
+                    "description": "The accessible name of the close button."
+                },
+                {
+                    "name": "size",
+                    "type": "'sm' | 'md' | 'lg'",
+                    "kind": "choice",
+                    "values": [
+                        "sm",
+                        "md",
+                        "lg"
+                    ],
+                    "required": false,
+                    "unset": "md",
+                    "description": "Width of the envelope: `sm` is 22em, `lg` 48em. Unset is `md`, 34em."
+                },
+                {
+                    "name": "airmail",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Pale paper with a striped border. Set it on the opener too."
+                },
+                {
+                    "name": "confetti",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Bits of paper fly out with the letter."
+                },
+                {
+                    "name": "seal",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "One to three letters on the seal, a drawing nobody hears. Set the same on the opener. Unset: a plain seal."
+                },
+                {
+                    "name": "image",
+                    "type": "ImageSource",
+                    "kind": "other",
+                    "required": false,
+                    "description": "A picture along the top of the letter; `alt` is required. The slot `media` wins. Unset: none."
+                },
+                {
+                    "name": "formScope",
+                    "type": "'actions' | 'all'",
+                    "kind": "choice",
+                    "values": [
+                        "actions",
+                        "all"
+                    ],
+                    "required": false,
+                    "description": "Which part is a form that closes the dialog. `all`: the whole letter, so each `type=\"submit\"` button closes it and Enter in a field sends it. `actions`: the slot `actions`. Unset: none."
+                },
+                {
+                    "name": "contentAttrs",
+                    "type": "HTMLAttributes",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Attributes, `class` and `style` for the element of the content. Unset: none."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the paper, the seal and the line; the buttons inside take it too. Unset: a dark envelope, in the colour of the text."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiDialogEnvelopeProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values. They are written on the dialog itself."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "media",
+                    "type": "",
+                    "description": "A picture of your own along the top of the letter, such as an `<svg>`. It gets css-ui's class by itself."
+                },
+                {
+                    "name": "title",
+                    "type": "",
+                    "description": "The heading, in place of the prop `title`. Text only."
+                },
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The text of the letter. Only this part scrolls."
+                },
+                {
+                    "name": "actions",
+                    "type": "",
+                    "description": "The buttons, in the last row."
+                }
+            ],
+            "events": [
+                {
+                    "name": "close",
+                    "type": "[value: string]",
+                    "description": "It has closed. `value` is that of the button that did it, else an empty text. Comes after `update:open`, also for a change of your own."
+                },
+                {
+                    "name": "update:open",
+                    "type": "[open: boolean]",
+                    "description": "It was opened or closed by the user or by a native command. Not sent for a change of your own."
+                }
+            ],
+            "classes": [
+                {
+                    "option": "size",
+                    "value": "sm",
+                    "classes": [
+                        "dialog-sm"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "md",
+                    "classes": []
+                },
+                {
+                    "option": "size",
+                    "value": "lg",
+                    "classes": [
+                        "dialog-lg"
+                    ]
+                },
+                {
+                    "option": "airmail",
+                    "value": "true",
+                    "classes": [
+                        "dialog-envelope-airmail"
+                    ]
+                },
+                {
+                    "option": "confetti",
+                    "value": "true",
+                    "classes": [
+                        "dialog-envelope-confetti"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "dialog-envelope"
+                },
+                {
+                    "part": "letter",
+                    "class": "dialog-envelope-letter"
+                },
+                {
+                    "part": "media",
+                    "class": "dialog-envelope-media"
+                },
+                {
+                    "part": "header",
+                    "class": "dialog-header"
+                },
+                {
+                    "part": "title",
+                    "class": "dialog-title"
+                },
+                {
+                    "part": "close",
+                    "class": "dialog-close"
+                },
+                {
+                    "part": "content",
+                    "class": "dialog-content"
+                },
+                {
+                    "part": "footer",
+                    "class": "dialog-footer"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "width",
+                    "css": "--dialog-envelope-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`34em`",
+                    "description": "Width of the open envelope; never more than the screen. The letter is a little narrower. Wins over `size`."
+                },
+                {
+                    "name": "inset",
+                    "css": "--dialog-envelope-inset",
+                    "type": "css",
+                    "single": true,
+                    "start": "`16px`",
+                    "description": "The least distance to the edge of the screen."
+                },
+                {
+                    "name": "padding",
+                    "css": "--dialog-envelope-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`",
+                    "description": "Padding inside the letter."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--dialog-envelope-border-radius",
+                    "type": "css",
+                    "start": "`2px`",
+                    "description": "Corners of the envelope and of the letter."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--dialog-envelope-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`4px`, `8px` with airmail",
+                    "description": "Height of the line along the top of the letter. With a unit: `'0px'` for none, not `'0'`."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--dialog-envelope-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then the text colour",
+                    "description": "The paper of the envelope and the line of the letter."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--dialog-envelope-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--surface`",
+                    "description": "What reads on the paper: here it only shades the side folds. Give it the opener's."
+                },
+                {
+                    "name": "seal-color",
+                    "css": "--dialog-envelope-seal-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then `--main-color`, then `--surface`",
+                    "description": "The seal and the lining."
+                },
+                {
+                    "name": "on-seal-color",
+                    "css": "--dialog-envelope-on-seal-color",
+                    "type": "triplet",
+                    "start": "`--active-on-main-color`, then `--on-main-color`, then `--on-surface`",
+                    "description": "The text on the seal."
+                },
+                {
+                    "name": "overlay-opacity",
+                    "css": "--dialog-envelope-overlay-opacity",
+                    "type": "number",
+                    "start": "`0.5`",
+                    "description": "Opacity of the layer over the page behind, 0 to 1."
+                },
+                {
+                    "name": "overlay-color",
+                    "css": "--dialog-envelope-overlay-color",
+                    "type": "triplet",
+                    "start": "`--overlay-color`, then black",
+                    "description": "Colour of that layer."
+                },
+                {
+                    "name": "layer",
+                    "css": "--dialog-envelope-layer",
+                    "type": "number",
+                    "start": "`100`",
+                    "description": "How high (z-index) one with `nonModal` lies. A modal one is over everything."
+                },
+                {
+                    "name": "duration",
+                    "css": "--dialog-envelope-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of the closing. The opening takes twice as long, the confetti four times."
+                }
+            ]
+        },
+        {
+            "name": "UiDialogEnvelopeOpener",
+            "description": "css-ui's closed envelope. Name its dialog with `commandfor`, or open it with `@click`.",
+            "props": [
+                {
+                    "name": "seal",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "One to three letters on the seal, a drawing nobody hears. Unset: a plain seal."
+                },
+                {
+                    "name": "airmail",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Pale paper with a striped border."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover'",
+                    "kind": "choice",
+                    "values": [
+                        "hover"
+                    ],
+                    "required": false,
+                    "description": "`hover`: the flap lifts under the pointer and on keyboard focus. Unset: it stays down."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Cannot be used: it fades and the flap stays down."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name, for an envelope without words. Unset: the text is the name."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the paper and the seal. Unset: a dark envelope, in the colour of the text."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiDialogEnvelopeOpenerProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values. They are written on the opener itself."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The address: `<strong>` for the first line, then plain text."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "airmail",
+                    "value": "true",
+                    "classes": [
+                        "dialog-envelope-airmail"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "dialog-envelope-opener"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "opener-width",
+                    "css": "--dialog-envelope-opener-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`18em`",
+                    "description": "Width of the envelope on the page. Its height follows."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--dialog-envelope-border-radius",
+                    "type": "css",
+                    "start": "`2px`",
+                    "description": "Corners of the envelope."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--dialog-envelope-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then the text colour",
+                    "description": "The paper."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--dialog-envelope-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--surface`",
+                    "description": "The text."
+                },
+                {
+                    "name": "seal-color",
+                    "css": "--dialog-envelope-seal-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then `--main-color`, then `--surface`",
+                    "description": "The seal and the lining."
+                },
+                {
+                    "name": "on-seal-color",
+                    "css": "--dialog-envelope-on-seal-color",
+                    "type": "triplet",
+                    "start": "`--active-on-main-color`, then `--on-main-color`, then `--on-surface`",
+                    "description": "The text on the seal."
+                },
+                {
+                    "name": "duration",
+                    "css": "--dialog-envelope-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of the lifting flap."
+                }
+            ]
+        }
+    ],
+    "types": [
+        {
+            "name": "ImageSource",
+            "fields": [
+                {
+                    "name": "src",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "alt",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "width",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "height",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "srcset",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "sizes",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "loading",
+                    "type": "'lazy' | 'eager'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "fetchpriority",
+                    "type": "'high' | 'low' | 'auto'",
+                    "required": false,
+                    "description": "`high`: the browser fetches it before the others, for the large picture a page opens with."
+                },
+                {
+                    "name": "decoding",
+                    "type": "'async' | 'sync' | 'auto'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "crossorigin",
+                    "type": "'anonymous' | 'use-credentials' | ''",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "referrerpolicy",
+                    "type": "| '' | 'no-referrer' | 'no-referrer-when-downgrade' | 'origin' | 'origin-when-cross-origin' | 'same-origin' | 'strict-origin' | 'strict-origin-when-cross-origin' | 'unsafe-url'",
+                    "required": false,
+                    "description": ""
+                }
+            ],
+            "description": "A picture. The keys are the native attributes: `<img {...props.image} />`. `alt` is required and may be `''`; a bare address is not accepted, because it would hide a missing `alt`."
+        }
+    ]
+}

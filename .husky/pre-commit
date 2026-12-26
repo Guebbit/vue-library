@@ -1,0 +1,12 @@
+# The LIGHT gate: lint-staged FIXES eslint and prettier on the staged files and stages the fixes into
+# this same commit, then the consistency checks, the types and the unit tests run on the whole project.
+#
+# Left out, because they take minutes: the build, the packed package, the docs site and the browser
+# comparison. `npm run complete` runs them, and so does CI.
+#
+# Lint and format touch the STAGED files only: a tree-wide `--write` would rewrite and commit someone
+# else's unrelated file. `--concurrent false` runs the globs one after another, so no two tasks touch
+# the same file at once.
+npx lint-staged --concurrent false
+
+npm run verify:consistency && npm run type-check && npm run test:unit

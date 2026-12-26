@@ -1,0 +1,24 @@
+{
+    // An app of today, with nothing switched off: `skipLibCheck: false` reads our types too. With
+    // `composite`, as a project of a larger repo has it: every exported type must have a name.
+    "compilerOptions": {
+        "target": "ESNext",
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "lib": ["ESNext", "DOM", "DOM.Iterable"],
+        "jsx": "preserve",
+        "jsxImportSource": "vue",
+        "strict": true,
+        "composite": true,
+        "tsBuildInfoFile": "node_modules/.tmp/app.tsbuildinfo",
+        "noEmit": true,
+        "skipLibCheck": false,
+        "types": ["vite/client"]
+    },
+    "vueCompilerOptions": {
+        "strictTemplates": true,
+        // What a wrapper does not declare falls through to our component: so do its types.
+        "fallthroughAttributes": true
+    },
+    "include": ["src"]
+}

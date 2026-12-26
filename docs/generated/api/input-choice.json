@@ -1,0 +1,2281 @@
+{
+    "folder": "input-choice",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiInputChoiceCard",
+            "description": "css-ui's choice card. Several checkbox cards may share a list, radio cards stand in a group.",
+            "props": [
+                {
+                    "name": "modelValue",
+                    "type": "boolean or T[], or T | null with type=\"radio\"",
+                    "kind": "other",
+                    "required": false,
+                    "description": "`type=\"checkbox\"`: ticked or not, or a list. `type=\"radio\"`: the chosen value, `null` for none. Inside a UiInputChoiceRadioGroup the group holds it."
+                },
+                {
+                    "name": "type",
+                    "type": "'checkbox' | 'radio'",
+                    "kind": "other",
+                    "required": false,
+                    "unset": "checkbox",
+                    "description": "`radio`: one of many. Unset: `radio` inside a UiInputChoiceRadioGroup, else `checkbox`."
+                },
+                {
+                    "name": "value",
+                    "type": "T",
+                    "kind": "other",
+                    "required": false,
+                    "description": "What it is worth in the list, or as the choice; also the text a form sends."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The visible title. The slot wins."
+                },
+                {
+                    "name": "note",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A second, quieter line. Unset: none."
+                },
+                {
+                    "name": "meta",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A line that stands out, such as a price. Unset: none."
+                },
+                {
+                    "name": "size",
+                    "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+                    "kind": "choice",
+                    "values": [
+                        "xs",
+                        "sm",
+                        "md",
+                        "lg",
+                        "xl"
+                    ],
+                    "required": false,
+                    "unset": "md",
+                    "description": "Size. Unset is `md`."
+                },
+                {
+                    "name": "variant",
+                    "type": "'tonal'",
+                    "kind": "choice",
+                    "values": [
+                        "tonal"
+                    ],
+                    "required": false,
+                    "description": "`tonal`: a pale fill before the choice. Unset: only the line."
+                },
+                {
+                    "name": "status",
+                    "type": "'error' | 'success'",
+                    "kind": "choice",
+                    "values": [
+                        "error",
+                        "success"
+                    ],
+                    "required": false,
+                    "description": "`error` also writes `aria-invalid=\"true\"`; `success` is only a look. Unset: css-ui reads the control. Say in a text what is wrong."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover'",
+                    "kind": "choice",
+                    "values": [
+                        "hover"
+                    ],
+                    "required": false,
+                    "description": "Answers to the pointer and to keyboard focus. Unset: no answer."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role: the theme's, or your own. Unset: the page's text colour."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Cannot be used and is not sent with a form."
+                },
+                {
+                    "name": "readonly",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Cannot be changed. It keeps its focus stop and is sent with a form."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiInputChoiceCardProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "icon",
+                    "type": "",
+                    "description": "An svg or an icon component. It gets css-ui's class by itself."
+                },
+                {
+                    "name": "meta",
+                    "type": "",
+                    "description": "Replaces the text of `meta`."
+                },
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The text. Wins over `label`."
+                },
+                {
+                    "name": "note",
+                    "type": "",
+                    "description": "Replaces the text of `note`."
+                }
+            ],
+            "events": [
+                {
+                    "name": "update:modelValue",
+                    "type": "[value: boolean], or [value: T[]] with a list, or [value: T] with type=\"radio\"",
+                    "description": "The new tick, or a new list with the newest value last; with `type=\"radio\"` the chosen value. With `type=\"radio\"` a form's reset sends the first value again: `null` where there was none, which the type leaves out so that `v-model` takes a plain `ref`."
+                }
+            ],
+            "classes": [
+                {
+                    "option": "size",
+                    "value": "xs",
+                    "classes": [
+                        "input-xs"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "sm",
+                    "classes": [
+                        "input-sm"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "md",
+                    "classes": []
+                },
+                {
+                    "option": "size",
+                    "value": "lg",
+                    "classes": [
+                        "input-lg"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xl",
+                    "classes": [
+                        "input-xl"
+                    ]
+                },
+                {
+                    "option": "status",
+                    "value": "error",
+                    "classes": [
+                        "input-error"
+                    ]
+                },
+                {
+                    "option": "status",
+                    "value": "success",
+                    "classes": [
+                        "input-success"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "readonly",
+                    "value": "true",
+                    "classes": [
+                        "input-readonly"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "tonal",
+                    "classes": [
+                        "input-choice-tonal"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "input-choice input-choice-card"
+                },
+                {
+                    "part": "icon",
+                    "class": "input-choice-icon"
+                },
+                {
+                    "part": "title",
+                    "class": "input-choice-title"
+                },
+                {
+                    "part": "note",
+                    "class": "input-choice-text"
+                },
+                {
+                    "part": "meta",
+                    "class": "input-choice-meta"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "border-color",
+                    "css": "--input-choice-border-color",
+                    "type": "triplet",
+                    "start": "`--border-color`, then the text colour of the page at 60%",
+                    "description": "Colour of the lines before the choice. Unset takes the theme's border colour, else the page's text colour at 60%."
+                },
+                {
+                    "name": "active-border-color",
+                    "css": "--input-choice-active-border-color",
+                    "type": "triplet",
+                    "start": "`--input-choice-border-color`, then the fill a tone deeper",
+                    "description": "Colour of the lines when ticked or engaged. Unset takes `border-color`, else the fill a tone deeper."
+                },
+                {
+                    "name": "duration",
+                    "css": "--input-choice-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of the mark, the thumb and the gliding shape."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--input-choice-main-color",
+                    "type": "triplet",
+                    "start": "the role, then the text colour of the page",
+                    "description": "Colour of what is ticked. Prefer `color`."
+                },
+                {
+                    "name": "error-color",
+                    "css": "--input-choice-error-color",
+                    "type": "triplet",
+                    "start": "`--error`, then Input's settings",
+                    "description": "Colour of the error state. Unset takes the theme's `--error`."
+                },
+                {
+                    "name": "success-color",
+                    "css": "--input-choice-success-color",
+                    "type": "triplet",
+                    "start": "`--success`, then Input's settings",
+                    "description": "Colour of the success state. Unset takes the theme's `--success`."
+                },
+                {
+                    "name": "target",
+                    "css": "--input-choice-target",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`, `44px` for a finger from the medium size up",
+                    "description": "Least height of what reacts: `24px`, and `44px` for a finger from the medium size up."
+                },
+                {
+                    "name": "size",
+                    "css": "--input-choice-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`1.25em`",
+                    "description": "Side of the box, height of a switch."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--input-choice-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "Line of the box and of the track; a card takes half of it, a chosen card all. With a unit: `0px` for none, then add `variant=\"tonal\"`."
+                },
+                {
+                    "name": "padding",
+                    "css": "--input-choice-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`8px`",
+                    "description": "Step of the distances: beside the mark, and inside a card."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--input-choice-on-main-color",
+                    "type": "triplet",
+                    "start": "the role, then the text colour of the page",
+                    "description": "Colour of the mark on the fill."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--input-choice-active-main-color",
+                    "type": "triplet",
+                    "start": "the resting pair",
+                    "description": "Colour of what is ticked while engaged."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--input-choice-active-on-main-color",
+                    "type": "triplet",
+                    "start": "the resting pair",
+                    "description": "Colour of the mark while engaged."
+                },
+                {
+                    "name": "mark-color",
+                    "css": "--input-choice-mark-color",
+                    "type": "triplet",
+                    "start": "none: no mark; the line colour in a switch",
+                    "description": "Colour of the mark before the choice. With it the mark is seen before the tick, and a switch colours its thumb. Not in the error state."
+                },
+                {
+                    "name": "mark-size",
+                    "css": "--input-choice-mark-size",
+                    "type": "number",
+                    "start": "`1`; `0.72` in a switch that is off",
+                    "description": "Size of the mark, a number: `1` is css-ui's."
+                },
+                {
+                    "name": "active-mark-size",
+                    "css": "--input-choice-active-mark-size",
+                    "type": "number",
+                    "start": "`--input-choice-mark-size`, then `1`",
+                    "description": "Size of the mark when ticked. Unset takes `mark-size`."
+                },
+                {
+                    "name": "mark-icon",
+                    "css": "--input-choice-mark-icon",
+                    "type": "css",
+                    "start": "the check, the star; nothing on a thumb",
+                    "description": "The drawing of the mark as a mask, `url(heart.svg)`, black where it is drawn. On a thumb: the drawing that lies on it. In a rating: the empty star."
+                },
+                {
+                    "name": "active-mark-icon",
+                    "css": "--input-choice-active-mark-icon",
+                    "type": "css",
+                    "start": "`--input-choice-mark-icon`",
+                    "description": "The drawing when ticked. In a rating: the full star. Unset takes `mark-icon`."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--input-choice-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`8px`",
+                    "description": "Corner of the card and of its box."
+                }
+            ]
+        },
+        {
+            "name": "UiInputChoiceCheckbox",
+            "description": "css-ui's checkbox in its label. Several that share a list hold the values that are ticked.",
+            "props": [
+                {
+                    "name": "modelValue",
+                    "type": "boolean, or T[]",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Ticked or not; or a list, in which the box puts its `value`. Unset: the box keeps it itself."
+                },
+                {
+                    "name": "value",
+                    "type": "T",
+                    "kind": "other",
+                    "required": false,
+                    "description": "What it is worth in the list, or as the choice; also the text a form sends."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The visible text. The slot wins."
+                },
+                {
+                    "name": "note",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A second, quieter line. Unset: none."
+                },
+                {
+                    "name": "size",
+                    "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+                    "kind": "choice",
+                    "values": [
+                        "xs",
+                        "sm",
+                        "md",
+                        "lg",
+                        "xl"
+                    ],
+                    "required": false,
+                    "unset": "md",
+                    "description": "Size. Unset is `md`."
+                },
+                {
+                    "name": "variant",
+                    "type": "'tonal'",
+                    "kind": "choice",
+                    "values": [
+                        "tonal"
+                    ],
+                    "required": false,
+                    "description": "`tonal`: a pale fill before the choice. Unset: only the line."
+                },
+                {
+                    "name": "status",
+                    "type": "'error' | 'success'",
+                    "kind": "choice",
+                    "values": [
+                        "error",
+                        "success"
+                    ],
+                    "required": false,
+                    "description": "`error` also writes `aria-invalid=\"true\"`; `success` is only a look. Unset: css-ui reads the control. Say in a text what is wrong."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover'",
+                    "kind": "choice",
+                    "values": [
+                        "hover"
+                    ],
+                    "required": false,
+                    "description": "Answers to the pointer and to keyboard focus. Unset: no answer."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role: the theme's, or your own. Unset: the page's text colour."
+                },
+                {
+                    "name": "reverse",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The text first and the mark at the end of the row, at full width."
+                },
+                {
+                    "name": "indeterminate",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Some of what it stands for is ticked. It looks and reads as mixed until you set it back; a press still sends true or false."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Cannot be used and is not sent with a form."
+                },
+                {
+                    "name": "readonly",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Cannot be changed. It keeps its focus stop and is sent with a form."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiInputChoiceCheckboxProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The text. Wins over `label`."
+                },
+                {
+                    "name": "note",
+                    "type": "",
+                    "description": "Replaces the text of `note`."
+                }
+            ],
+            "events": [
+                {
+                    "name": "update:modelValue",
+                    "type": "[value: boolean], or [value: T[]] with a list",
+                    "description": "The new tick, or a new list with the newest value last."
+                }
+            ],
+            "classes": [
+                {
+                    "option": "size",
+                    "value": "xs",
+                    "classes": [
+                        "input-xs"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "sm",
+                    "classes": [
+                        "input-sm"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "md",
+                    "classes": []
+                },
+                {
+                    "option": "size",
+                    "value": "lg",
+                    "classes": [
+                        "input-lg"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xl",
+                    "classes": [
+                        "input-xl"
+                    ]
+                },
+                {
+                    "option": "status",
+                    "value": "error",
+                    "classes": [
+                        "input-error"
+                    ]
+                },
+                {
+                    "option": "status",
+                    "value": "success",
+                    "classes": [
+                        "input-success"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "readonly",
+                    "value": "true",
+                    "classes": [
+                        "input-readonly"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "tonal",
+                    "classes": [
+                        "input-choice-tonal"
+                    ]
+                },
+                {
+                    "option": "reverse",
+                    "value": "true",
+                    "classes": [
+                        "input-choice-reverse"
+                    ]
+                },
+                {
+                    "option": "indeterminate",
+                    "value": "true",
+                    "classes": [
+                        "input-choice-mixed"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "input-choice"
+                },
+                {
+                    "part": "note",
+                    "class": "input-choice-text"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "border-color",
+                    "css": "--input-choice-border-color",
+                    "type": "triplet",
+                    "start": "`--border-color`, then the text colour of the page at 60%",
+                    "description": "Colour of the lines before the choice. Unset takes the theme's border colour, else the page's text colour at 60%."
+                },
+                {
+                    "name": "active-border-color",
+                    "css": "--input-choice-active-border-color",
+                    "type": "triplet",
+                    "start": "`--input-choice-border-color`, then the fill a tone deeper",
+                    "description": "Colour of the lines when ticked or engaged. Unset takes `border-color`, else the fill a tone deeper."
+                },
+                {
+                    "name": "duration",
+                    "css": "--input-choice-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of the mark, the thumb and the gliding shape."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--input-choice-main-color",
+                    "type": "triplet",
+                    "start": "the role, then the text colour of the page",
+                    "description": "Colour of what is ticked. Prefer `color`."
+                },
+                {
+                    "name": "error-color",
+                    "css": "--input-choice-error-color",
+                    "type": "triplet",
+                    "start": "`--error`, then Input's settings",
+                    "description": "Colour of the error state. Unset takes the theme's `--error`."
+                },
+                {
+                    "name": "success-color",
+                    "css": "--input-choice-success-color",
+                    "type": "triplet",
+                    "start": "`--success`, then Input's settings",
+                    "description": "Colour of the success state. Unset takes the theme's `--success`."
+                },
+                {
+                    "name": "target",
+                    "css": "--input-choice-target",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`, `44px` for a finger from the medium size up",
+                    "description": "Least height of what reacts: `24px`, and `44px` for a finger from the medium size up."
+                },
+                {
+                    "name": "size",
+                    "css": "--input-choice-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`1.25em`",
+                    "description": "Side of the box, height of a switch."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--input-choice-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "Line of the box and of the track; a card takes half of it, a chosen card all. With a unit: `0px` for none, then add `variant=\"tonal\"`."
+                },
+                {
+                    "name": "padding",
+                    "css": "--input-choice-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`8px`",
+                    "description": "Step of the distances: beside the mark, and inside a card."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--input-choice-on-main-color",
+                    "type": "triplet",
+                    "start": "the role, then the text colour of the page",
+                    "description": "Colour of the mark on the fill."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--input-choice-active-main-color",
+                    "type": "triplet",
+                    "start": "the resting pair",
+                    "description": "Colour of what is ticked while engaged."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--input-choice-active-on-main-color",
+                    "type": "triplet",
+                    "start": "the resting pair",
+                    "description": "Colour of the mark while engaged."
+                },
+                {
+                    "name": "mark-color",
+                    "css": "--input-choice-mark-color",
+                    "type": "triplet",
+                    "start": "none: no mark; the line colour in a switch",
+                    "description": "Colour of the mark before the choice. With it the mark is seen before the tick, and a switch colours its thumb. Not in the error state."
+                },
+                {
+                    "name": "mark-size",
+                    "css": "--input-choice-mark-size",
+                    "type": "number",
+                    "start": "`1`; `0.72` in a switch that is off",
+                    "description": "Size of the mark, a number: `1` is css-ui's."
+                },
+                {
+                    "name": "active-mark-size",
+                    "css": "--input-choice-active-mark-size",
+                    "type": "number",
+                    "start": "`--input-choice-mark-size`, then `1`",
+                    "description": "Size of the mark when ticked. Unset takes `mark-size`."
+                },
+                {
+                    "name": "mark-icon",
+                    "css": "--input-choice-mark-icon",
+                    "type": "css",
+                    "start": "the check, the star; nothing on a thumb",
+                    "description": "The drawing of the mark as a mask, `url(heart.svg)`, black where it is drawn. On a thumb: the drawing that lies on it. In a rating: the empty star."
+                },
+                {
+                    "name": "active-mark-icon",
+                    "css": "--input-choice-active-mark-icon",
+                    "type": "css",
+                    "start": "`--input-choice-mark-icon`",
+                    "description": "The drawing when ticked. In a rating: the full star. Unset takes `mark-icon`."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--input-choice-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`8px`",
+                    "description": "Corner of the box, at most a quarter of its side."
+                }
+            ]
+        },
+        {
+            "name": "UiInputChoiceRadio",
+            "description": "css-ui's radio in its label.",
+            "props": [
+                {
+                    "name": "modelValue",
+                    "type": "T | null",
+                    "kind": "other",
+                    "required": false,
+                    "description": "The chosen value; `null` for none. Inside a UiInputChoiceRadioGroup the group holds it."
+                },
+                {
+                    "name": "value",
+                    "type": "T",
+                    "kind": "other",
+                    "required": false,
+                    "description": "What it is worth as the choice; also the text a form sends."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The visible text. The slot wins."
+                },
+                {
+                    "name": "note",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A second, quieter line. Unset: none."
+                },
+                {
+                    "name": "size",
+                    "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+                    "kind": "choice",
+                    "values": [
+                        "xs",
+                        "sm",
+                        "md",
+                        "lg",
+                        "xl"
+                    ],
+                    "required": false,
+                    "unset": "md",
+                    "description": "Size. Unset is `md`."
+                },
+                {
+                    "name": "variant",
+                    "type": "'tonal'",
+                    "kind": "choice",
+                    "values": [
+                        "tonal"
+                    ],
+                    "required": false,
+                    "description": "`tonal`: a pale fill before the choice. Unset: only the line."
+                },
+                {
+                    "name": "status",
+                    "type": "'error' | 'success'",
+                    "kind": "choice",
+                    "values": [
+                        "error",
+                        "success"
+                    ],
+                    "required": false,
+                    "description": "`error` also writes `aria-invalid=\"true\"`; `success` is only a look. Unset: css-ui reads the control. Say in a text what is wrong."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover'",
+                    "kind": "choice",
+                    "values": [
+                        "hover"
+                    ],
+                    "required": false,
+                    "description": "Answers to the pointer and to keyboard focus. Unset: no answer."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role: the theme's, or your own. Unset: the page's text colour."
+                },
+                {
+                    "name": "reverse",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The text first and the mark at the end of the row, at full width."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Cannot be used and is not sent with a form."
+                },
+                {
+                    "name": "readonly",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Cannot be changed. It keeps its focus stop and is sent with a form."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiInputChoiceRadioProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The text. Wins over `label`."
+                },
+                {
+                    "name": "note",
+                    "type": "",
+                    "description": "Replaces the text of `note`."
+                }
+            ],
+            "events": [
+                {
+                    "name": "update:modelValue",
+                    "type": "[value: T]",
+                    "description": "The chosen value. A form's reset sends the first value again: `null` where there was none, which the type leaves out so that `v-model` takes a plain `ref`."
+                }
+            ],
+            "classes": [
+                {
+                    "option": "size",
+                    "value": "xs",
+                    "classes": [
+                        "input-xs"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "sm",
+                    "classes": [
+                        "input-sm"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "md",
+                    "classes": []
+                },
+                {
+                    "option": "size",
+                    "value": "lg",
+                    "classes": [
+                        "input-lg"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xl",
+                    "classes": [
+                        "input-xl"
+                    ]
+                },
+                {
+                    "option": "status",
+                    "value": "error",
+                    "classes": [
+                        "input-error"
+                    ]
+                },
+                {
+                    "option": "status",
+                    "value": "success",
+                    "classes": [
+                        "input-success"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "readonly",
+                    "value": "true",
+                    "classes": [
+                        "input-readonly"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "tonal",
+                    "classes": [
+                        "input-choice-tonal"
+                    ]
+                },
+                {
+                    "option": "reverse",
+                    "value": "true",
+                    "classes": [
+                        "input-choice-reverse"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "input-choice"
+                },
+                {
+                    "part": "note",
+                    "class": "input-choice-text"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "border-color",
+                    "css": "--input-choice-border-color",
+                    "type": "triplet",
+                    "start": "`--border-color`, then the text colour of the page at 60%",
+                    "description": "Colour of the lines before the choice. Unset takes the theme's border colour, else the page's text colour at 60%."
+                },
+                {
+                    "name": "active-border-color",
+                    "css": "--input-choice-active-border-color",
+                    "type": "triplet",
+                    "start": "`--input-choice-border-color`, then the fill a tone deeper",
+                    "description": "Colour of the lines when ticked or engaged. Unset takes `border-color`, else the fill a tone deeper."
+                },
+                {
+                    "name": "duration",
+                    "css": "--input-choice-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of the mark, the thumb and the gliding shape."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--input-choice-main-color",
+                    "type": "triplet",
+                    "start": "the role, then the text colour of the page",
+                    "description": "Colour of what is ticked. Prefer `color`."
+                },
+                {
+                    "name": "error-color",
+                    "css": "--input-choice-error-color",
+                    "type": "triplet",
+                    "start": "`--error`, then Input's settings",
+                    "description": "Colour of the error state. Unset takes the theme's `--error`."
+                },
+                {
+                    "name": "success-color",
+                    "css": "--input-choice-success-color",
+                    "type": "triplet",
+                    "start": "`--success`, then Input's settings",
+                    "description": "Colour of the success state. Unset takes the theme's `--success`."
+                },
+                {
+                    "name": "target",
+                    "css": "--input-choice-target",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`, `44px` for a finger from the medium size up",
+                    "description": "Least height of what reacts: `24px`, and `44px` for a finger from the medium size up."
+                },
+                {
+                    "name": "size",
+                    "css": "--input-choice-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`1.25em`",
+                    "description": "Side of the box, height of a switch."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--input-choice-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "Line of the box and of the track; a card takes half of it, a chosen card all. With a unit: `0px` for none, then add `variant=\"tonal\"`."
+                },
+                {
+                    "name": "padding",
+                    "css": "--input-choice-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`8px`",
+                    "description": "Step of the distances: beside the mark, and inside a card."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--input-choice-on-main-color",
+                    "type": "triplet",
+                    "start": "the role, then the text colour of the page",
+                    "description": "Colour of the mark on the fill."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--input-choice-active-main-color",
+                    "type": "triplet",
+                    "start": "the resting pair",
+                    "description": "Colour of what is ticked while engaged."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--input-choice-active-on-main-color",
+                    "type": "triplet",
+                    "start": "the resting pair",
+                    "description": "Colour of the mark while engaged."
+                },
+                {
+                    "name": "mark-color",
+                    "css": "--input-choice-mark-color",
+                    "type": "triplet",
+                    "start": "none: no mark; the line colour in a switch",
+                    "description": "Colour of the mark before the choice. With it the mark is seen before the tick, and a switch colours its thumb. Not in the error state."
+                },
+                {
+                    "name": "mark-size",
+                    "css": "--input-choice-mark-size",
+                    "type": "number",
+                    "start": "`1`; `0.72` in a switch that is off",
+                    "description": "Size of the mark, a number: `1` is css-ui's."
+                },
+                {
+                    "name": "active-mark-size",
+                    "css": "--input-choice-active-mark-size",
+                    "type": "number",
+                    "start": "`--input-choice-mark-size`, then `1`",
+                    "description": "Size of the mark when ticked. Unset takes `mark-size`."
+                }
+            ]
+        },
+        {
+            "name": "UiInputChoiceRadioGroup",
+            "description": "A group of css-ui's radios or radio cards, with one value.",
+            "props": [
+                {
+                    "name": "modelValue",
+                    "type": "T | null",
+                    "kind": "other",
+                    "required": false,
+                    "description": "The chosen value; `null` for none. Unset: the group keeps it itself."
+                },
+                {
+                    "name": "options",
+                    "type": "readonly ChoiceOption<T>[]",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Drawn as Radios, with their `note` and `disabled`. Unset: put Radios or Cards in the slot."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The name for screen readers, not drawn. In a UiField leave it out: the name is the field's."
+                },
+                {
+                    "name": "name",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Name in the form data. Unset: a made one, so that the arrow keys work."
+                },
+                {
+                    "name": "form",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Id of a form elsewhere on the page. Unset: the form around it."
+                },
+                {
+                    "name": "required",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "An answer is needed. Unset: what the Field says."
+                },
+                {
+                    "name": "size",
+                    "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+                    "kind": "choice",
+                    "values": [
+                        "xs",
+                        "sm",
+                        "md",
+                        "lg",
+                        "xl"
+                    ],
+                    "required": false,
+                    "unset": "md",
+                    "description": "Size of its radios. A radio's own wins, as with the looks below. Unset is `md`."
+                },
+                {
+                    "name": "variant",
+                    "type": "'tonal'",
+                    "kind": "choice",
+                    "values": [
+                        "tonal"
+                    ],
+                    "required": false,
+                    "description": "`tonal`: a pale fill before the choice. Unset: only the line."
+                },
+                {
+                    "name": "status",
+                    "type": "'success' | 'error'",
+                    "kind": "choice",
+                    "values": [
+                        "success",
+                        "error"
+                    ],
+                    "required": false,
+                    "description": "`error` also writes `aria-invalid=\"true\"` on the group; `success` is only a look. Unset: css-ui reads the control. Say in a text what is wrong."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover'",
+                    "kind": "choice",
+                    "values": [
+                        "hover"
+                    ],
+                    "required": false,
+                    "description": "Answers to the pointer and to keyboard focus. Unset: no answer."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role: the theme's, or your own. Unset: the page's text colour."
+                },
+                {
+                    "name": "reverse",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The text first and the mark at the end of the row, at full width."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "None can be used, and nothing is sent with a form."
+                },
+                {
+                    "name": "readonly",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The choice cannot be changed. It keeps its focus stop and is sent with a form."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "Radios and radio Cards, at any depth. Wins over `options`."
+                }
+            ],
+            "events": [
+                {
+                    "name": "update:modelValue",
+                    "type": "[value: T]",
+                    "description": "The chosen value. A form's reset sends the first value again: `null` where there was none, which the type leaves out so that `v-model` takes a plain `ref`."
+                }
+            ],
+            "classes": [],
+            "parts": [],
+            "hostClasses": [],
+            "variables": []
+        },
+        {
+            "name": "UiInputChoiceRating",
+            "description": "css-ui's rating, with a whole number of stars.",
+            "props": [
+                {
+                    "name": "modelValue",
+                    "type": "number | null",
+                    "kind": "other",
+                    "required": false,
+                    "description": "How many stars, a whole number; `null` or `0` for none. Unset: it keeps the value itself."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The name for screen readers, not drawn. In a UiField leave it out: the name is the field's."
+                },
+                {
+                    "name": "max",
+                    "type": "number",
+                    "kind": "number",
+                    "required": false,
+                    "default": "5",
+                    "description": "How many stars there are, a whole number."
+                },
+                {
+                    "name": "itemLabel",
+                    "type": "(value: number) => string",
+                    "kind": "other",
+                    "required": false,
+                    "unset": "1 star, 2 stars, …",
+                    "description": "The name of a star for screen readers. Unset is English: `1 star`, `3 stars`."
+                },
+                {
+                    "name": "name",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Name in the form data. Unset: a made one, so that the arrow keys work."
+                },
+                {
+                    "name": "form",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Id of a form elsewhere on the page. Unset: the form around it."
+                },
+                {
+                    "name": "required",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "An answer is needed. Unset: what the Field says."
+                },
+                {
+                    "name": "size",
+                    "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+                    "kind": "choice",
+                    "values": [
+                        "xs",
+                        "sm",
+                        "md",
+                        "lg",
+                        "xl"
+                    ],
+                    "required": false,
+                    "unset": "md",
+                    "description": "Size. Unset is `md`."
+                },
+                {
+                    "name": "status",
+                    "type": "'error' | 'success'",
+                    "kind": "choice",
+                    "values": [
+                        "error",
+                        "success"
+                    ],
+                    "required": false,
+                    "description": "`error` also writes `aria-invalid=\"true\"` on the group; `success` is only a look. Unset: css-ui reads the control. Say in a text what is wrong."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover'",
+                    "kind": "choice",
+                    "values": [
+                        "hover"
+                    ],
+                    "required": false,
+                    "description": "Answers to the pointer and to keyboard focus. Unset: no answer."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role: the theme's, or your own. Unset: the page's text colour."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "None can be used, and nothing is sent with a form."
+                },
+                {
+                    "name": "readonly",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The choice cannot be changed. It keeps its focus stop and is sent with a form."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiInputChoiceRatingProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [],
+            "events": [
+                {
+                    "name": "update:modelValue",
+                    "type": "[value: number]",
+                    "description": "The chosen number of stars. A form's reset sends the first value again: `null` where there was none, which the type leaves out so that `v-model` takes a plain `ref`."
+                }
+            ],
+            "classes": [
+                {
+                    "option": "size",
+                    "value": "xs",
+                    "classes": [
+                        "input-xs"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "sm",
+                    "classes": [
+                        "input-sm"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "md",
+                    "classes": []
+                },
+                {
+                    "option": "size",
+                    "value": "lg",
+                    "classes": [
+                        "input-lg"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xl",
+                    "classes": [
+                        "input-xl"
+                    ]
+                },
+                {
+                    "option": "status",
+                    "value": "error",
+                    "classes": [
+                        "input-error"
+                    ]
+                },
+                {
+                    "option": "status",
+                    "value": "success",
+                    "classes": [
+                        "input-success"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "readonly",
+                    "value": "true",
+                    "classes": [
+                        "input-readonly"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "input-choice input-choice-rating"
+                },
+                {
+                    "part": "star",
+                    "class": "input-choice-star"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "border-color",
+                    "css": "--input-choice-border-color",
+                    "type": "triplet",
+                    "start": "`--border-color`, then the text colour of the page at 60%",
+                    "description": "Colour of the lines before the choice. Unset takes the theme's border colour, else the page's text colour at 60%."
+                },
+                {
+                    "name": "active-border-color",
+                    "css": "--input-choice-active-border-color",
+                    "type": "triplet",
+                    "start": "`--input-choice-border-color`, then the fill a tone deeper",
+                    "description": "Colour of the lines when ticked or engaged. Unset takes `border-color`, else the fill a tone deeper."
+                },
+                {
+                    "name": "duration",
+                    "css": "--input-choice-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of the mark, the thumb and the gliding shape."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--input-choice-main-color",
+                    "type": "triplet",
+                    "start": "the role, then the text colour of the page",
+                    "description": "Colour of what is ticked. Prefer `color`."
+                },
+                {
+                    "name": "error-color",
+                    "css": "--input-choice-error-color",
+                    "type": "triplet",
+                    "start": "`--error`, then Input's settings",
+                    "description": "Colour of the error state. Unset takes the theme's `--error`."
+                },
+                {
+                    "name": "success-color",
+                    "css": "--input-choice-success-color",
+                    "type": "triplet",
+                    "start": "`--success`, then Input's settings",
+                    "description": "Colour of the success state. Unset takes the theme's `--success`."
+                },
+                {
+                    "name": "target",
+                    "css": "--input-choice-target",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`, `44px` for a finger from the medium size up",
+                    "description": "Least height of what reacts: `24px`, and `44px` for a finger from the medium size up."
+                },
+                {
+                    "name": "mark-icon",
+                    "css": "--input-choice-mark-icon",
+                    "type": "css",
+                    "start": "the check, the star; nothing on a thumb",
+                    "description": "The drawing of the mark as a mask, `url(heart.svg)`, black where it is drawn. On a thumb: the drawing that lies on it. In a rating: the empty star."
+                },
+                {
+                    "name": "active-mark-icon",
+                    "css": "--input-choice-active-mark-icon",
+                    "type": "css",
+                    "start": "`--input-choice-mark-icon`",
+                    "description": "The drawing when ticked. In a rating: the full star. Unset takes `mark-icon`."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--input-choice-active-main-color",
+                    "type": "triplet",
+                    "start": "the resting pair",
+                    "description": "Colour of the stars a click would give."
+                },
+                {
+                    "name": "star-size",
+                    "css": "--input-choice-star-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`1.5em`",
+                    "description": "Side of one star."
+                }
+            ]
+        },
+        {
+            "name": "UiInputChoiceSegmented",
+            "description": "css-ui's segmented control, with one value, or a list with `multiple`.",
+            "props": [
+                {
+                    "name": "modelValue",
+                    "type": "T | null, or T[] with multiple",
+                    "kind": "other",
+                    "required": false,
+                    "description": "The chosen value, `null` for none; with `multiple` a list. Unset: it keeps the value itself."
+                },
+                {
+                    "name": "options",
+                    "type": "readonly Omit<ChoiceOption<T>, 'note'>[]",
+                    "kind": "other",
+                    "required": true,
+                    "description": "The segments, each value once."
+                },
+                {
+                    "name": "multiple",
+                    "type": "boolean",
+                    "kind": "other",
+                    "required": false,
+                    "default": "false",
+                    "description": "Several can be chosen: `modelValue` is a list."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The name for screen readers, not drawn. In a UiField leave it out: the name is the field's."
+                },
+                {
+                    "name": "name",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Name in the form data. Unset: radios get a made one, checkboxes none."
+                },
+                {
+                    "name": "form",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Id of a form elsewhere on the page. Unset: the form around it."
+                },
+                {
+                    "name": "required",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "An answer is needed. Unset: what the Field says. Does nothing with `multiple`."
+                },
+                {
+                    "name": "size",
+                    "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+                    "kind": "choice",
+                    "values": [
+                        "xs",
+                        "sm",
+                        "md",
+                        "lg",
+                        "xl"
+                    ],
+                    "required": false,
+                    "unset": "md",
+                    "description": "Size. Unset is `md`."
+                },
+                {
+                    "name": "variant",
+                    "type": "'outlined'",
+                    "kind": "choice",
+                    "values": [
+                        "outlined"
+                    ],
+                    "required": false,
+                    "description": "`outlined`: a line in place of the fill. Unset: the filled box."
+                },
+                {
+                    "name": "status",
+                    "type": "'error' | 'success'",
+                    "kind": "choice",
+                    "values": [
+                        "error",
+                        "success"
+                    ],
+                    "required": false,
+                    "description": "`error` also writes `aria-invalid=\"true\"` on the group; `success` is only a look. Unset: css-ui reads the control. Say in a text what is wrong."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover'",
+                    "kind": "choice",
+                    "values": [
+                        "hover"
+                    ],
+                    "required": false,
+                    "description": "Answers to the pointer and to keyboard focus. Unset: no answer."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role: the theme's, or your own. Unset: the page's text colour."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "None can be used, and nothing is sent with a form."
+                },
+                {
+                    "name": "readonly",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The choice cannot be changed. It keeps its focus stop and is sent with a form."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiInputChoiceSegmentedProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "icon",
+                    "type": "{ option: ChoiceSegment<Offered<T>>; }",
+                    "description": "An icon before the text of a segment. It gets css-ui's class by itself."
+                }
+            ],
+            "events": [
+                {
+                    "name": "update:modelValue",
+                    "type": "[value: T], or [value: T[]] with multiple",
+                    "description": "The chosen value. With `multiple` a new list, the newest last. A form's reset sends the first value again: `null` where there was none, which the type leaves out so that `v-model` takes a plain `ref`."
+                }
+            ],
+            "classes": [
+                {
+                    "option": "size",
+                    "value": "xs",
+                    "classes": [
+                        "input-xs"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "sm",
+                    "classes": [
+                        "input-sm"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "md",
+                    "classes": []
+                },
+                {
+                    "option": "size",
+                    "value": "lg",
+                    "classes": [
+                        "input-lg"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xl",
+                    "classes": [
+                        "input-xl"
+                    ]
+                },
+                {
+                    "option": "status",
+                    "value": "error",
+                    "classes": [
+                        "input-error"
+                    ]
+                },
+                {
+                    "option": "status",
+                    "value": "success",
+                    "classes": [
+                        "input-success"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "readonly",
+                    "value": "true",
+                    "classes": [
+                        "input-readonly"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "input-choice-outlined"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "input-choice input-choice-segmented"
+                },
+                {
+                    "part": "segment",
+                    "class": "input-choice-segment"
+                },
+                {
+                    "part": "icon",
+                    "class": "input-choice-icon"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "border-color",
+                    "css": "--input-choice-border-color",
+                    "type": "triplet",
+                    "start": "`--border-color`, then the text colour of the page at 60%",
+                    "description": "Colour of the lines before the choice. Unset takes the theme's border colour, else the page's text colour at 60%."
+                },
+                {
+                    "name": "active-border-color",
+                    "css": "--input-choice-active-border-color",
+                    "type": "triplet",
+                    "start": "`--input-choice-border-color`, then the fill a tone deeper",
+                    "description": "Colour of the lines when ticked or engaged. Unset takes `border-color`, else the fill a tone deeper."
+                },
+                {
+                    "name": "duration",
+                    "css": "--input-choice-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of the mark, the thumb and the gliding shape."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--input-choice-main-color",
+                    "type": "triplet",
+                    "start": "the role, then the text colour of the page",
+                    "description": "Colour of what is ticked. Prefer `color`."
+                },
+                {
+                    "name": "error-color",
+                    "css": "--input-choice-error-color",
+                    "type": "triplet",
+                    "start": "`--error`, then Input's settings",
+                    "description": "Colour of the error state. Unset takes the theme's `--error`."
+                },
+                {
+                    "name": "success-color",
+                    "css": "--input-choice-success-color",
+                    "type": "triplet",
+                    "start": "`--success`, then Input's settings",
+                    "description": "Colour of the success state. Unset takes the theme's `--success`."
+                },
+                {
+                    "name": "target",
+                    "css": "--input-choice-target",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`, `44px` for a finger from the medium size up",
+                    "description": "Least height of what reacts: `24px`, and `44px` for a finger from the medium size up."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--input-choice-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "Line of the outlined box takes half of it."
+                },
+                {
+                    "name": "padding",
+                    "css": "--input-choice-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`8px`",
+                    "description": "Step of the distances inside a segment."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--input-choice-on-main-color",
+                    "type": "triplet",
+                    "start": "the role, then the text colour of the page",
+                    "description": "Text of the chosen segment."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--input-choice-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`8px`",
+                    "description": "Corner of the box."
+                }
+            ]
+        },
+        {
+            "name": "UiInputChoiceSwitch",
+            "description": "css-ui's switch in its label.",
+            "props": [
+                {
+                    "name": "modelValue",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "On or off. Unset: the switch keeps it itself."
+                },
+                {
+                    "name": "value",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "on",
+                    "description": "The text a form sends while it is on. Unset: `on`."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The visible text. The slot wins."
+                },
+                {
+                    "name": "note",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A second, quieter line. Unset: none."
+                },
+                {
+                    "name": "size",
+                    "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+                    "kind": "choice",
+                    "values": [
+                        "xs",
+                        "sm",
+                        "md",
+                        "lg",
+                        "xl"
+                    ],
+                    "required": false,
+                    "unset": "md",
+                    "description": "Size. Unset is `md`."
+                },
+                {
+                    "name": "variant",
+                    "type": "'tonal'",
+                    "kind": "choice",
+                    "values": [
+                        "tonal"
+                    ],
+                    "required": false,
+                    "description": "`tonal`: a pale fill before the choice. Unset: only the line."
+                },
+                {
+                    "name": "status",
+                    "type": "'error' | 'success'",
+                    "kind": "choice",
+                    "values": [
+                        "error",
+                        "success"
+                    ],
+                    "required": false,
+                    "description": "`error` also writes `aria-invalid=\"true\"`; `success` is only a look. Unset: css-ui reads the control. Say in a text what is wrong."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover'",
+                    "kind": "choice",
+                    "values": [
+                        "hover"
+                    ],
+                    "required": false,
+                    "description": "Answers to the pointer and to keyboard focus. Unset: no answer."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role: the theme's, or your own. Unset: the page's text colour."
+                },
+                {
+                    "name": "reverse",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The text first and the mark at the end of the row, at full width."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Cannot be used and is not sent with a form."
+                },
+                {
+                    "name": "readonly",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Cannot be changed. It keeps its focus stop and is sent with a form."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiInputChoiceSwitchProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The text. Wins over `label`."
+                },
+                {
+                    "name": "note",
+                    "type": "",
+                    "description": "Replaces the text of `note`."
+                }
+            ],
+            "events": [
+                {
+                    "name": "update:modelValue",
+                    "type": "[value: boolean]",
+                    "description": "The new state."
+                }
+            ],
+            "classes": [
+                {
+                    "option": "size",
+                    "value": "xs",
+                    "classes": [
+                        "input-xs"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "sm",
+                    "classes": [
+                        "input-sm"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "md",
+                    "classes": []
+                },
+                {
+                    "option": "size",
+                    "value": "lg",
+                    "classes": [
+                        "input-lg"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xl",
+                    "classes": [
+                        "input-xl"
+                    ]
+                },
+                {
+                    "option": "status",
+                    "value": "error",
+                    "classes": [
+                        "input-error"
+                    ]
+                },
+                {
+                    "option": "status",
+                    "value": "success",
+                    "classes": [
+                        "input-success"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "readonly",
+                    "value": "true",
+                    "classes": [
+                        "input-readonly"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "tonal",
+                    "classes": [
+                        "input-choice-tonal"
+                    ]
+                },
+                {
+                    "option": "reverse",
+                    "value": "true",
+                    "classes": [
+                        "input-choice-reverse"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "input-choice input-choice-switch"
+                },
+                {
+                    "part": "note",
+                    "class": "input-choice-text"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "border-color",
+                    "css": "--input-choice-border-color",
+                    "type": "triplet",
+                    "start": "`--border-color`, then the text colour of the page at 60%",
+                    "description": "Colour of the lines before the choice. Unset takes the theme's border colour, else the page's text colour at 60%."
+                },
+                {
+                    "name": "active-border-color",
+                    "css": "--input-choice-active-border-color",
+                    "type": "triplet",
+                    "start": "`--input-choice-border-color`, then the fill a tone deeper",
+                    "description": "Colour of the lines when ticked or engaged. Unset takes `border-color`, else the fill a tone deeper."
+                },
+                {
+                    "name": "duration",
+                    "css": "--input-choice-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of the mark, the thumb and the gliding shape."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--input-choice-main-color",
+                    "type": "triplet",
+                    "start": "the role, then the text colour of the page",
+                    "description": "Colour of what is ticked. Prefer `color`."
+                },
+                {
+                    "name": "error-color",
+                    "css": "--input-choice-error-color",
+                    "type": "triplet",
+                    "start": "`--error`, then Input's settings",
+                    "description": "Colour of the error state. Unset takes the theme's `--error`."
+                },
+                {
+                    "name": "success-color",
+                    "css": "--input-choice-success-color",
+                    "type": "triplet",
+                    "start": "`--success`, then Input's settings",
+                    "description": "Colour of the success state. Unset takes the theme's `--success`."
+                },
+                {
+                    "name": "target",
+                    "css": "--input-choice-target",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`, `44px` for a finger from the medium size up",
+                    "description": "Least height of what reacts: `24px`, and `44px` for a finger from the medium size up."
+                },
+                {
+                    "name": "size",
+                    "css": "--input-choice-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`1.25em`",
+                    "description": "Side of the box, height of a switch."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--input-choice-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "Line of the box and of the track; a card takes half of it, a chosen card all. With a unit: `0px` for none, then add `variant=\"tonal\"`."
+                },
+                {
+                    "name": "padding",
+                    "css": "--input-choice-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`8px`",
+                    "description": "Step of the distances: beside the mark, and inside a card."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--input-choice-on-main-color",
+                    "type": "triplet",
+                    "start": "the role, then the text colour of the page",
+                    "description": "Colour of the mark on the fill."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--input-choice-active-main-color",
+                    "type": "triplet",
+                    "start": "the resting pair",
+                    "description": "Colour of what is ticked while engaged."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--input-choice-active-on-main-color",
+                    "type": "triplet",
+                    "start": "the resting pair",
+                    "description": "Colour of the mark while engaged."
+                },
+                {
+                    "name": "mark-color",
+                    "css": "--input-choice-mark-color",
+                    "type": "triplet",
+                    "start": "none: no mark; the line colour in a switch",
+                    "description": "Colour of the mark before the choice. With it the mark is seen before the tick, and a switch colours its thumb. Not in the error state."
+                },
+                {
+                    "name": "mark-size",
+                    "css": "--input-choice-mark-size",
+                    "type": "number",
+                    "start": "`1`; `0.72` in a switch that is off",
+                    "description": "Size of the mark, a number: `1` is css-ui's."
+                },
+                {
+                    "name": "active-mark-size",
+                    "css": "--input-choice-active-mark-size",
+                    "type": "number",
+                    "start": "`--input-choice-mark-size`, then `1`",
+                    "description": "Size of the mark when ticked. Unset takes `mark-size`."
+                },
+                {
+                    "name": "mark-icon",
+                    "css": "--input-choice-mark-icon",
+                    "type": "css",
+                    "start": "the check, the star; nothing on a thumb",
+                    "description": "The drawing of the mark as a mask, `url(heart.svg)`, black where it is drawn. On a thumb: the drawing that lies on it. In a rating: the empty star."
+                },
+                {
+                    "name": "active-mark-icon",
+                    "css": "--input-choice-active-mark-icon",
+                    "type": "css",
+                    "start": "`--input-choice-mark-icon`",
+                    "description": "The drawing when ticked. In a rating: the full star. Unset takes `mark-icon`."
+                },
+                {
+                    "name": "switch-width",
+                    "css": "--input-choice-switch-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2.25em`",
+                    "description": "Length of the track."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

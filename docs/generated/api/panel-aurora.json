@@ -1,0 +1,389 @@
+{
+    "folder": "panel-aurora",
+    "level": "organism",
+    "components": [
+        {
+            "name": "UiPanelAurora",
+            "description": "css-ui's panel with slow light behind the text. A loop always comes with its pause control.",
+            "props": [
+                {
+                    "name": "sky",
+                    "type": "'clouds' | 'horizon' | 'curtain'",
+                    "kind": "choice",
+                    "values": [
+                        "clouds",
+                        "horizon",
+                        "curtain"
+                    ],
+                    "required": false,
+                    "unset": "clouds",
+                    "description": "The scene. `horizon`: the light rises behind the edge of a world. `curtain`: upright rays that slide past each other. Unset: `clouds`."
+                },
+                {
+                    "name": "placement",
+                    "type": "'center' | 'bottom'",
+                    "kind": "choice",
+                    "values": [
+                        "center",
+                        "bottom"
+                    ],
+                    "required": false,
+                    "description": "Where the text stands: in the middle and centred, or at the foot. Unset: at the start of the line, half way up."
+                },
+                {
+                    "name": "shape",
+                    "type": "'rounded'",
+                    "kind": "choice",
+                    "values": [
+                        "rounded"
+                    ],
+                    "required": false,
+                    "description": "Round corners, for a panel inside a page. Unset: straight, for a panel from edge to edge."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the light, and of the buttons inside. Unset: the role around the panel, else a silver light in the text colour."
+                },
+                {
+                    "name": "overline",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Short line above the title, with a point of light. The slot `overline` wins. Unset: not drawn."
+                },
+                {
+                    "name": "title",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The heading. The slot `title` wins. Unset: no heading."
+                },
+                {
+                    "name": "headingLevel",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6",
+                    "kind": "choice",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6
+                    ],
+                    "required": false,
+                    "default": "3",
+                    "description": "Level of the heading, 1 to 6. The size stays the same."
+                },
+                {
+                    "name": "text",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "One paragraph under the title. For more, use the default slot. Unset: none."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always' | 'once'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always",
+                        "once"
+                    ],
+                    "required": false,
+                    "description": "What moves the light. `hover`: the pointer or the keyboard focus on the panel. `active`: while `active` is set. `always`: from the start, with a rest while the pointer or the focus is on the text. These three draw the pause control. `once`: the light comes up one time and stays. Unset: still."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "paused",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The light is held where it is: `v-model:paused`. Without `v-model` it is the start value and the panel keeps the state itself. It has no effect while there is no pause control."
+                },
+                {
+                    "name": "pauseLabel",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "default": "'Pause animation'",
+                    "description": "Accessible name of the pause control, in the language of the page. It says what the tick does, so it stays the same while held. An empty text counts as unset."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The light rests and the pause control is hidden. Links and buttons inside still work."
+                },
+                {
+                    "name": "as",
+                    "type": "'section' | 'header' | 'div'",
+                    "kind": "choice",
+                    "values": [
+                        "section",
+                        "header",
+                        "div"
+                    ],
+                    "required": false,
+                    "default": "'section'",
+                    "description": "Tag of the panel."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiPanelAuroraProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "overline",
+                    "type": "",
+                    "description": "Content of the line above the title. Wins over the prop."
+                },
+                {
+                    "name": "title",
+                    "type": "",
+                    "description": "Content of the heading, inside its tag. Wins over the prop."
+                },
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "More text, after `text`. Each `<p>` at the top gets css-ui's paragraph class; anything else is left as it is."
+                },
+                {
+                    "name": "actions",
+                    "type": "",
+                    "description": "Buttons or links, in one row that wraps."
+                }
+            ],
+            "events": [
+                {
+                    "name": "update:paused",
+                    "type": "[value: boolean]",
+                    "description": "The user held the light (`true`) or let it move again (`false`)."
+                }
+            ],
+            "classes": [
+                {
+                    "option": "sky",
+                    "value": "clouds",
+                    "classes": []
+                },
+                {
+                    "option": "sky",
+                    "value": "horizon",
+                    "classes": [
+                        "panel-aurora-horizon"
+                    ]
+                },
+                {
+                    "option": "sky",
+                    "value": "curtain",
+                    "classes": [
+                        "panel-aurora-curtain"
+                    ]
+                },
+                {
+                    "option": "placement",
+                    "value": "center",
+                    "classes": [
+                        "centered-mode"
+                    ]
+                },
+                {
+                    "option": "placement",
+                    "value": "bottom",
+                    "classes": [
+                        "bottom-mode"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "rounded",
+                    "classes": [
+                        "panel-aurora-rounded"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "once",
+                    "classes": [
+                        "animate-once"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "panel-aurora"
+                },
+                {
+                    "part": "content",
+                    "class": "panel-content"
+                },
+                {
+                    "part": "overline",
+                    "class": "panel-label"
+                },
+                {
+                    "part": "title",
+                    "class": "panel-title"
+                },
+                {
+                    "part": "text",
+                    "class": "panel-text"
+                },
+                {
+                    "part": "actions",
+                    "class": "panel-actions"
+                },
+                {
+                    "part": "pause",
+                    "class": "panel-pause"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "duration",
+                    "css": "--panel-aurora-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24s`",
+                    "description": "Time of one sway of the light. The curtain crosses the panel in 2.5 times this. Unset: `24s`."
+                },
+                {
+                    "name": "padding",
+                    "css": "--panel-aurora-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`clamp(24px, 7%, 72px)`",
+                    "description": "Space around the text. A percentage is of the panel's width. Unset: `clamp(24px, 7%, 72px)`."
+                },
+                {
+                    "name": "min-height",
+                    "css": "--panel-aurora-min-height",
+                    "type": "css",
+                    "start": "`26em`",
+                    "description": "Least height of the panel. Unset: `26em`."
+                },
+                {
+                    "name": "text-width",
+                    "css": "--panel-aurora-text-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`34em`",
+                    "description": "Longest line of the title and the text. Unset: `34em`."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--panel-aurora-border-radius",
+                    "type": "css",
+                    "start": "`--border-radius`, then `0`",
+                    "description": "Corner radius. Works without `shape` too, and wins over it. Unset: `28px` with `shape=\"rounded\"`, else the page's `--border-radius`, then none."
+                },
+                {
+                    "name": "glow-opacity",
+                    "css": "--panel-aurora-glow-opacity",
+                    "type": "number",
+                    "start": "`0.8`",
+                    "description": "Strength of the light, 0 to 1. Unset: 0.8."
+                },
+                {
+                    "name": "pocket-opacity",
+                    "css": "--panel-aurora-pocket-opacity",
+                    "type": "number",
+                    "start": "`0.68`",
+                    "description": "How much of the ground lies between the light and the text, 0 to 1. Under 0.64 the text may be hard to read. Unset: 0.68."
+                },
+                {
+                    "name": "grain-opacity",
+                    "css": "--panel-aurora-grain-opacity",
+                    "type": "number",
+                    "start": "`0.1`",
+                    "description": "Strength of the film grain, 0 to 1. Unset: 0.1."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--panel-aurora-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "First colour of the light. Unset: the role's main colour, then the text colour."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--panel-aurora-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then a hue beside the first",
+                    "description": "Second colour of the light. Unset: the role's active colour, then a hue beside the first."
+                },
+                {
+                    "name": "third-color",
+                    "css": "--panel-aurora-third-color",
+                    "type": "triplet",
+                    "start": "a hue made from the first two",
+                    "description": "Third colour of the light. Unset: a hue made from the first two."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

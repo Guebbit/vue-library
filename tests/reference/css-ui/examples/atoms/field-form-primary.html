@@ -1,0 +1,57 @@
+<!-- #region booking -->
+<form class="use-brand" style="display: grid; gap: 16px; width: 22em; max-width: 100%" onsubmit="return false">
+    <div class="field field-required">
+        <label class="field-label" for="ffb-name">Name on the ticket</label>
+        <div class="input input-outlined animate-on-hover">
+            <input id="ffb-name" type="text" value="Inês Duarte" autocomplete="name" required />
+        </div>
+    </div>
+    <div class="field field-required">
+        <label class="field-label" for="ffb-email">Email</label>
+        <div class="input input-outlined animate-on-hover">
+            <input id="ffb-email" type="email" placeholder="name@example.com" autocomplete="email" required aria-describedby="ffb-email-help" aria-errormessage="ffb-email-error" />
+        </div>
+        <p class="field-help" id="ffb-email-help">We send the tickets to this address.</p>
+        <p class="field-error" aria-live="polite" id="ffb-email-error">Write an address with an @.</p>
+    </div>
+    <div class="field">
+        <label class="field-label" for="ffb-note">Note for the host</label>
+        <div class="input input-outlined animate-on-hover">
+            <textarea id="ffb-note" maxlength="140" aria-describedby="ffb-note-count">We land at 22:40.</textarea>
+        </div>
+        <span class="field-counter" id="ffb-note-count">17 / 140</span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end">
+        <button type="reset" class="button button-tonal animate-on-hover">Clear</button>
+        <button type="submit" class="button animate-on-hover">Book the trip</button>
+    </div>
+</form>
+<!-- #endregion booking -->
+<!-- #region one-row -->
+<form class="use-brand" style="display: flex; gap: 12px; align-items: end; width: 26em; max-width: 100%" onsubmit="return false">
+    <div class="field" style="flex: 1">
+        <label class="field-label" for="ffb-code">Discount code</label>
+        <div class="input input-outlined animate-on-hover">
+            <input id="ffb-code" type="text" value="SPRING27" />
+        </div>
+    </div>
+    <button type="submit" class="button button-outlined animate-on-hover">Apply</button>
+</form>
+<!-- #endregion one-row -->
+<!-- #region small -->
+<form class="use-brand" style="display: grid; gap: 12px; width: 16em; max-width: 100%" onsubmit="return false">
+    <div class="field">
+        <label class="field-label" for="ffb-user">User</label>
+        <div class="input input-tonal input-sm animate-on-hover">
+            <input id="ffb-user" type="text" value="ines.duarte" autocomplete="username" />
+        </div>
+    </div>
+    <div class="field">
+        <label class="field-label" for="ffb-pass">Password</label>
+        <div class="input input-tonal input-sm animate-on-hover">
+            <input id="ffb-pass" type="password" value="lisbon-porto" autocomplete="current-password" />
+        </div>
+    </div>
+    <button type="submit" class="button button-sm button-block animate-on-hover">Sign in</button>
+</form>
+<!-- #endregion small -->

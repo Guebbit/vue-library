@@ -1,0 +1,162 @@
+{
+    "folder": "progression-gear",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiProgressionGear",
+            "description": "css-ui's two gears.",
+            "props": [
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name: a screen reader hears a progress indicator with this name. Unset or blank: the drawing is hidden from screen readers, which is right beside a visible text."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always' | 'once'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always",
+                        "once"
+                    ],
+                    "required": false,
+                    "unset": "still",
+                    "description": "Unset: stands still. `always` keeps turning, `active` turns while the prop `active` is set, `hover` turns under the mouse pointer and never on a touch screen, `once` makes one full turn. A new `key` on the component plays `once` again."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Faded and at rest, whatever `animate` says. Unset: neither. What a screen reader hears does not change: say it in `label`, \"Loading, paused\"."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the gears. Unset takes the role of the element around them, else the page's text colour."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiProgressionGearProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [],
+            "events": [],
+            "classes": [
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "once",
+                    "classes": [
+                        "animate-once"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "progression-gear"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "size",
+                    "css": "--progression-gear-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`105px`",
+                    "description": "Width of the whole drawing, a length; the height is 0.84 times this. In `em` it follows the text beside it. A percentage is of the text size, not of the container."
+                },
+                {
+                    "name": "duration",
+                    "css": "--progression-gear-duration",
+                    "type": "css",
+                    "start": "`4s`",
+                    "description": "Time of one full turn."
+                },
+                {
+                    "name": "margin",
+                    "css": "--progression-gear-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--progression-gear-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Colour of both gears, three numbers without an opacity. Wins over `color`."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--progression-gear-main-color-opacity",
+                    "type": "number",
+                    "start": "`--main-color-opacity`, then `1`",
+                    "description": "Opacity of the whole drawing, from 0 to 1. Not used while `disabled`, which has its own."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

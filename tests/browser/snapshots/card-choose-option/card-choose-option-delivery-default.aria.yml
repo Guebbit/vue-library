@@ -1,0 +1,19 @@
+- heading "How should it arrive?" [level=3]
+- text: Order before six, prices with tax
+- list:
+  - listitem:
+    - heading "Standard" [level=4]
+    - paragraph: Friday, free
+    - button "Choose Standard"
+  - listitem:
+    - heading "Express" [level=4]
+    - paragraph: Tomorrow, € 6
+    - button "Choose Express" [pressed]
+  - listitem:
+    - heading "Pick up" [level=4]
+    - paragraph: Today, in the shop
+    - button "Choose Pick up"
+  - listitem:
+    - heading "On a Sunday" [level=4]
+    - paragraph: Not in your area
+    - button "Choose On a Sunday" [disabled]

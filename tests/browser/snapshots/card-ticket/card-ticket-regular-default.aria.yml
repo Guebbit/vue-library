@@ -1,0 +1,33 @@
+- link "Evening concert · Doors 19:30 The Glass Orchestra Riverside Hall, main stage Date 14 Mar 2027 Starts 20:30 Price € 38.00 Seat 14A Row C Door 2 Barcode of ticket 004 219 771 004 219 771":
+  - /url: "#booking"
+  - text: Evening concert · Doors 19:30 The Glass Orchestra Riverside Hall, main stage Date 14 Mar 2027 Starts 20:30 Price € 38.00 Seat 14A Row C Door 2
+  - img "Barcode of ticket 004 219 771"
+  - text: 004 219 771
+- article:
+  - paragraph: Night train · Coach 7
+  - text: LIS Lisbon OPO Porto
+  - term: Leaves
+  - definition: 22:05
+  - term: Arrives
+  - definition: 01:20
+  - term: Passenger
+  - definition: Ines Carvalho
+  - term: Platform
+  - definition: "5"
+  - term: Berth
+  - definition: "31"
+  - img "Barcode of booking R7 5521 08"
+  - paragraph: R7 5521 08
+- article:
+  - paragraph: Film club · Season pass
+  - heading "Ten films, any screen" [level=3]
+  - paragraph: Valid until 30 June 2027
+  - text: Paid
+  - term: Member
+  - definition: Tomas Lindqvist
+  - term: Left
+  - definition: 7 of 10
+  - paragraph: Entry
+  - paragraph: "03"
+  - img "Barcode of pass 88 104 3"
+  - paragraph: 88 104 3

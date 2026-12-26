@@ -1,157 +1,63 @@
-# Guebbit VUE Library
-Extension of @guebbit/css-ui library
+# vue-ui
 
+`@guebbit/vue-ui` is [css-ui](https://github.com/Guebbit/css-ui) as Vue 3 components: buttons, form fields, cards, panels, overlays, titles, highlights and loaders.
 
-# SCSS theming
+css-ui owns every look. A component writes the markup, the classes, the states and the script. Its props are typed, it renders on the server, and it imports no css: the colours are your app's.
 
-## Implement global theme css
+## Install
 
-- $css-ui-dark-theme-class: In case you want to toggle the dark theme via css class
-- $css-ui-var-prefix: In case you want to add a prefix to avoid name conflicts
-- $css-ui-root-prefix: Same as $css-ui-var-prefix but for global theme
-
-```scss
-@use "@guebbit/css-ui/src/theme" as ui with (
-  $css-ui-dark-theme-class: "theme--dark",
-  $css-ui-var-prefix: "my-prefix-",
-  $css-ui-root-prefix: "g-theme-",
-);
+```sh
+npm install "@guebbit/vue-ui@^2.0.0-beta.1" "@guebbit/css-ui@^2.0.0-beta.1"
 ```
 
-Example to setup your personalized color scheme through CSS
+**Not on npm yet.** Until then step 2 of [Getting started](docs/guide/getting-started.md) says how to install both from a copy of this repository.
 
-```scss
-$primary-color: #00bcd4 !default;
-$secondary-color: #ff9800 !default;
-$primary-color--dark: #00bcd4 !default;
-$secondary-color--dark: #ff9800 !default;
+This is a new library, no update of `@guebbit/vue-library` 1.x: the [changelog](CHANGELOG.md) says what that means for you.
 
-@use "@guebbit/css-ui/src/theme" as ui with (
-  $css-ui-dark-theme-class: "theme--dark",
-  $css-ui-var-prefix: "my-prefix-",
-  $css-ui-root-prefix: "g-theme-",
-  $color: $primary-color,
-  $color--dark: $primary-color--dark,
-  $active-color: $secondary-color,
-  $active-color--dark: $secondary-color--dark,
-);
+## The first component
 
-:root{
-  @include ui.theme-generic;
-  @include ui.theme-dark-builder;
-}
-.#{ui.$css-ui-dark-theme-class}{
-  :root{
-    @include ui.theme-dark-builder;
-  }
-}
-@media (prefers-color-scheme: dark) {
-  :root{
-    @include ui.theme-dark-builder;
-  }
-}
+`src/main.ts` loads css-ui, its colour roles, then your colours: <!-- doc-paths:ignore -->
+
+```ts
+import { createApp } from 'vue';
+import '@guebbit/css-ui/dist/css-ui.css';
+import '@guebbit/css-ui/dist/roles.css';
+import './theme.css';
+import App from './App.vue';
+
+createApp(App).mount('#app');
 ```
 
-You can use css-toolkit through here since it's a dependency.
-You can easily create new colors (css vars + various classes and helpers)
-or import default colors from the library
+`src/App.vue`: <!-- doc-paths:ignore -->
 
-```scss
-@use "@guebbit/css-toolkit" as guebbit;
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+import { UiButton } from '@guebbit/vue-ui';
 
-/**
- * Create specific colors (css vars and various classes),
- * unrelated to the componets but of global use
- * (optional)
- */
-@include guebbit.create-colors(guebbit.$colors-collection);
-@include guebbit.create-colors((
-        "primary": guebbit.create-collection($primary-color),
-        "secondary": guebbit.create-collection($secondary-color),
-        "primary--dark": guebbit.create-collection($primary-color--dark),
-        "secondary--dark": guebbit.create-collection($secondary-color--dark)
-));
+const count = ref(0);
+</script>
+
+<template>
+    <UiButton color="primary" animate="hover" @click="count++">
+        Clicked {{ count }} times
+    </UiButton>
+</template>
 ```
 
-Full example of a theme.scss for your repo.
+The third file, `theme.css`, is a few css variables, and a build with Vite 8 needs `build: { cssMinify: false }` in `vite.config.ts`. [Getting started](docs/guide/getting-started.md) has both, with every step. <!-- doc-paths:ignore -->
 
-```scss
-@use "@guebbit/css-toolkit" as guebbit;
-@forward "@guebbit/css-toolkit";
+## Documentation
 
+- The site, every component with its options to play with, and a Playground of the same examples, made with Storybook: `npm run dev` in a copy of this repository. The site is at `http://localhost:8084`, Storybook at `http://localhost:8086`: css-ui's docs have 8080 and 8082, so both can run at once. It is not hosted yet.
+- [Loading components](docs/guide/resolver.md) without an import, and only the css in use.
+- [What is supported](docs/library/support.md): Vue, browsers, server rendering.
+- [`llms.txt`](llms.txt): every component, prop, slot and event in one text, for a coding assistant. It is in the package too.
 
-/**
- * "Install" (via CSS) theme colors and settings
- * for all components of this library
- */
-@forward "../src/vars";
-@use "../src/vars" as theme;
-@use "@guebbit/css-ui/src/theme" as ui with (
-  $css-ui-dark-theme-class: theme.$css-ui-dark-theme-class,
-  $css-ui-var-prefix: theme.$css-ui-var-prefix,
-  $css-ui-root-prefix: theme.$css-ui-root-prefix,
-  $color: theme.$primary-color,
-  $color--dark: theme.$primary-color--dark,
-  $active-color: theme.$secondary-color,
-  $active-color--dark: theme.$secondary-color--dark,
-);
+## Contributing
 
-/**
- * Implement theme (insert in the css)
- */
-:root{
-    @include ui.theme-generic;
-    @include ui.theme-dark-builder;
-}
-.#{ui.$css-ui-dark-theme-class}{
-    :root{
-        @include ui.theme-dark-builder;
-    }
-}
-@media (prefers-color-scheme: dark) {
-    :root{
-        @include ui.theme-dark-builder;
-    }
-}
+[CONTRIBUTING.md](CONTRIBUTING.md) has the commands. [css-ui](https://github.com/Guebbit/css-ui) is where a look is changed.
 
-/**
- * Create specific colors (css vars and various classes),
- * unrelated to the componets but of global use
- */
-@include guebbit.create-colors(guebbit.$colors-collection);
-@include guebbit.create-colors((
-    "primary": guebbit.create-collection(theme.$primary-color),
-    "secondary": guebbit.create-collection(theme.$secondary-color),
-    "primary--dark": guebbit.create-collection(theme.$primary-color--dark),
-    "secondary--dark": guebbit.create-collection(theme.$secondary-color--dark)
-));
+## Licence
 
-```
---------------------------
-
-# TODO
-
- - tests/utils/nightwatchCheckRules.ts: Why rules[i].styles needs !, typescript is not inferring correcly? (html, classes, etc have all the same problem)
- - sometimes nightwatch test fails for no reason (normal?).
- - Nightwatch firefox and firefoxHeadless NOT working
- - SimpleButton social rollup
- - Icon.tsx todo?
- - Create tests
- - todo molecules/animations/*
- - Take @guebbit/css-ui component styles and put them as basic props in this repo components
-
-Vue3
-https://blog.vuejs.org/posts/vue-3-2
-https://blog.vuejs.org/posts/vue-3-3
-https://blog.vuejs.org/posts/vue-3-4
-https://blog.stackademic.com/learn-these-new-features-in-vue-3-5-now-2909e24aa58d
-https://vuejs.org/guide/components/v-model.html
-
-Typescript
-https://vuejs.org/guide/typescript/overview.html
-https://vuejs.org/guide/typescript/composition-api.html
-https://github.com/vuetifyjs/vuetify/discussions/13553
-
-Check
-https://lighthouse-metrics.com/lighthouse/checks/0a63a778-592d-4ae0-bf68-22c3cf8524a3
-https://medium.com/@blessingmba3/micro-frontends-with-vue-js-breaking-down-monolithic-structures-aac15f053047
+MIT, see [LICENSE](LICENSE).

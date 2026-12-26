@@ -1,0 +1,27 @@
+- heading "Starter" [level=3]
+- text: € 0
+- paragraph: For a first project, free for as long as you like.
+- list:
+  - listitem: One project
+  - listitem: Three people
+  - listitem: 30 days of history
+- button "Start free"
+- text: Most popular
+- heading "Team" [level=3]
+- text: € 29 / month
+- paragraph: For a team that plans its week together. Try it for two weeks before you pay.
+- list:
+  - listitem: Any number of projects
+  - listitem: 25 people
+  - listitem: Shared calendars
+  - listitem: A year of history
+- button "Try it for 14 days"
+- heading "Business" [level=3]
+- text: € 99 / month
+- paragraph: For several teams under one roof.
+- list:
+  - listitem: Everything in Team
+  - listitem: Single sign-on
+  - listitem: History without end
+  - listitem: An answer within four hours, every day of the year
+- button "Talk to us"

@@ -1,0 +1,412 @@
+{
+    "folder": "card-calendar",
+    "level": "organism",
+    "components": [
+        {
+            "name": "UiCardCalendar",
+            "description": "css-ui's calendar leaf. A block, or one link with `href` or `to`.",
+            "props": [
+                {
+                    "name": "date",
+                    "type": "DateInput | null",
+                    "kind": "date",
+                    "required": true,
+                    "description": "The date. A day such as `'2030-12-31'` is the same day everywhere; an instant is shown in `timeZone`. One that cannot be read draws an empty card and warns. `null` or `undefined`: it is still loading, an empty card without a warning."
+                },
+                {
+                    "name": "locale",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "en",
+                    "description": "Language of the names, such as `it`. Unset: `en`."
+                },
+                {
+                    "name": "timeZone",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "UTC",
+                    "description": "Time zone in which an instant is shown, such as `Europe/Rome`. It never moves a plain day. Unset: `UTC`."
+                },
+                {
+                    "name": "hideHead",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Leaves out the head with month and year: a small date badge. The slot `head` is not drawn either. Writes no class."
+                },
+                {
+                    "name": "short",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Short names of month and weekday: `Aug`, `Thu`. Writes no class."
+                },
+                {
+                    "name": "showTime",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Draws hours and minutes, 24 hours, under the day. Needs a `date` with a time. Writes no class."
+                },
+                {
+                    "name": "mutedTime",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Draws the time small and dimmed. Does nothing without `showTime`. Writes no class."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the head; body and clips are tints of it. Unset turns the page round: its text colour as fill, its surface as text."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "When it rises and takes the engaged colours: on hover and keyboard focus, while `active`, or always. Unset: it never reacts."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "No reaction. A link loses its address and is announced as disabled."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Makes the whole card one link. Put no other link or button in it. Unset: no link."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The open page: writes `aria-current=\"page\"`, and `animate=\"active\"` answers to it. Unset: not marked."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiCardCalendarProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "head",
+                    "type": "DateParts",
+                    "description": "What stands in the head, in place of month and year. Put the year in a `<small>`."
+                },
+                {
+                    "name": "date",
+                    "type": "DateParts",
+                    "description": "What stands in the body, in place of weekday, day and time. The accessible name stays the whole date."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "card-calendar"
+                },
+                {
+                    "part": "head",
+                    "class": "calendar-head"
+                },
+                {
+                    "part": "body",
+                    "class": "calendar-body"
+                },
+                {
+                    "part": "day",
+                    "class": "calendar-info-day"
+                },
+                {
+                    "part": "time",
+                    "class": "calendar-info-time"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "padding",
+                    "css": "--card-calendar-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`0.75em`",
+                    "description": "Padding of the body. The head has three times it at the sides."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--card-calendar-border-radius",
+                    "type": "css",
+                    "start": "`12px`",
+                    "description": "Corner of the card."
+                },
+                {
+                    "name": "margin",
+                    "css": "--card-calendar-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "duration",
+                    "css": "--card-calendar-duration",
+                    "type": "css",
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of every change."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--card-calendar-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Fill of the head. Body and clips are tints of it."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--card-calendar-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--surface`",
+                    "description": "Text of the head."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--card-calendar-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color` and `--active-on-main-color`, then the resting ones",
+                    "description": "Fill of the head while engaged."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--card-calendar-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color` and `--active-on-main-color`, then the resting ones",
+                    "description": "Text of the head while engaged."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--card-calendar-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the head's fill, from 0 to 1."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--card-calendar-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the head's text, from 0 to 1."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--card-calendar-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the head's fill while engaged. Unset: the resting one."
+                },
+                {
+                    "name": "active-on-main-color-opacity",
+                    "css": "--card-calendar-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the head's text while engaged. Unset: the resting one."
+                },
+                {
+                    "name": "body-color",
+                    "css": "--card-calendar-body-color",
+                    "type": "color",
+                    "start": "20% of the head's fill over `--surface`",
+                    "description": "Fill of the body, in place of the tint. Any CSS colour."
+                },
+                {
+                    "name": "on-body-color",
+                    "css": "--card-calendar-on-body-color",
+                    "type": "color",
+                    "start": "`--on-surface`",
+                    "description": "Text of the body. Any CSS colour."
+                },
+                {
+                    "name": "clip-color",
+                    "css": "--card-calendar-clip-color",
+                    "type": "color",
+                    "start": "60% of the head's fill over `--surface`",
+                    "description": "The two clips. Any CSS colour."
+                },
+                {
+                    "name": "active-body-color",
+                    "css": "--card-calendar-active-body-color",
+                    "type": "color",
+                    "start": "the resting colour if you set one, then the tint of the engaged head",
+                    "description": "Fill of the body while engaged. Unset: `body-color` if you set it, else the tint of the engaged head."
+                },
+                {
+                    "name": "active-clip-color",
+                    "css": "--card-calendar-active-clip-color",
+                    "type": "color",
+                    "start": "the resting colour if you set one, then the tint of the engaged head",
+                    "description": "The two clips while engaged. Unset: `clip-color` if you set it, else the tint of the engaged head."
+                }
+            ]
+        }
+    ],
+    "types": [
+        {
+            "name": "DateInput",
+            "type": "string | number | Date",
+            "fields": [],
+            "description": "What every date prop takes. A number is milliseconds. A string is ISO:\n\n- `'2026-12-25'` is a calendar day: `timeZone` never moves it. Pass this text for a day, not `new Date('2026-12-25')`, which is midnight UTC and still the 24th in America;\n- with an offset or `Z` it is an instant, shown in `timeZone`;\n- with a time and no offset (`'2026-12-25T20:00'`) it is the clock time in `timeZone`."
+        },
+        {
+            "name": "DateParts",
+            "fields": [
+                {
+                    "name": "datetime",
+                    "type": "string",
+                    "required": true,
+                    "description": "For `<time datetime>`: a day or a clock time as it was given, an instant as `toISOString()`."
+                },
+                {
+                    "name": "full",
+                    "type": "string",
+                    "required": true,
+                    "description": "The whole date in words, with the time if there is one: the accessible text."
+                },
+                {
+                    "name": "day",
+                    "type": "string",
+                    "required": true,
+                    "description": "`'25'`, without a leading zero."
+                },
+                {
+                    "name": "month",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "monthShort",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "year",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "weekday",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "weekdayShort",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "weekdayNumber",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6 | 7",
+                    "required": true,
+                    "description": "Monday is 1."
+                },
+                {
+                    "name": "hour",
+                    "type": "string",
+                    "required": true,
+                    "description": "Two digits, 24 hours. `undefined` for a calendar day."
+                },
+                {
+                    "name": "minute",
+                    "type": "string",
+                    "required": true,
+                    "description": "Two digits. `undefined` for a calendar day."
+                }
+            ],
+            "description": "What date slots receive, as one object: `<template #date=\"{ day, month }\">`. All texts are in `locale`."
+        }
+    ]
+}

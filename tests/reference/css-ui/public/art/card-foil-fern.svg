@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8e8"/><stop offset=".55" stop-color="#e8f6e4"/><stop offset="1" stop-color="#c9ecdf"/></linearGradient>
+<radialGradient id="o" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd9c2"/><stop offset=".7" stop-color="#ffe9d2"/><stop offset="1" stop-color="#ffe9d2" stop-opacity="0"/></radialGradient>
+<path id="l" d="M0 0C10-9 34-11 54-2C36 9 12 9 0 0Z"/>
+<g id="p"><use xlink:href="#l" href="#l" transform="rotate(-28)"/><use xlink:href="#l" href="#l" transform="scale(-1 1) rotate(-28)"/></g>
+<g id="f">
+<path d="M0 0V-232" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+<use xlink:href="#p" href="#p" transform="translate(0 -24) scale(1.5)"/>
+<use xlink:href="#p" href="#p" transform="translate(0 -50) scale(1.46)"/>
+<use xlink:href="#p" href="#p" transform="translate(0 -76) scale(1.36)"/>
+<use xlink:href="#p" href="#p" transform="translate(0 -101) scale(1.22)"/>
+<use xlink:href="#p" href="#p" transform="translate(0 -125) scale(1.06)"/>
+<use xlink:href="#p" href="#p" transform="translate(0 -147) scale(.9)"/>
+<use xlink:href="#p" href="#p" transform="translate(0 -167) scale(.74)"/>
+<use xlink:href="#p" href="#p" transform="translate(0 -185) scale(.58)"/>
+<use xlink:href="#p" href="#p" transform="translate(0 -201) scale(.44)"/>
+<use xlink:href="#p" href="#p" transform="translate(0 -214) scale(.32)"/>
+<use xlink:href="#p" href="#p" transform="translate(0 -224) scale(.2)"/>
+</g>
+</defs>
+<rect width="400" height="300" fill="url(#s)"/>
+<circle cx="286" cy="96" r="92" fill="url(#o)"/>
+<g fill="none" stroke="#9fd6c4" stroke-width="1" opacity=".6"><circle cx="286" cy="96" r="110"/><circle cx="286" cy="96" r="134"/><circle cx="286" cy="96" r="162"/></g>
+<g transform="translate(118 330) rotate(-24) scale(1.05)" fill="#a9dcc4" color="#8cc7ad" opacity=".85"><use xlink:href="#f" href="#f"/></g>
+<g transform="translate(300 340) rotate(22) scale(.95)" fill="#7fc8b2" color="#5fae98" opacity=".9"><use xlink:href="#f" href="#f"/></g>
+<g transform="translate(206 318) rotate(4) scale(1.18)" fill="#1f7a63" color="#14574a"><use xlink:href="#f" href="#f"/></g>
+<g fill="#f2a58c"><circle cx="64" cy="64" r="5"/><circle cx="92" cy="40" r="3"/><circle cx="346" cy="214" r="4"/></g>
+<g fill="#f7c66b"><circle cx="44" cy="120" r="3"/><circle cx="356" cy="40" r="3.500"/><circle cx="326" cy="252" r="2.500"/></g>
+</svg>

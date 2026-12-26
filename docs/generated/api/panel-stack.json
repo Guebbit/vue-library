@@ -1,0 +1,440 @@
+{
+    "folder": "panel-stack",
+    "level": "organism",
+    "components": [
+        {
+            "name": "UiPanelStack",
+            "description": "css-ui's deck of slabs. It holds `UiPanelStackSlab`s and nothing else.",
+            "props": [
+                {
+                    "name": "as",
+                    "type": "'ol' | 'ul' | 'div'",
+                    "kind": "choice",
+                    "values": [
+                        "ol",
+                        "ul",
+                        "div"
+                    ],
+                    "required": false,
+                    "default": "'ol'",
+                    "description": "Tag of the deck. `ol`: the order means something. `ul`: it does not. `div`: no list for a screen reader. The slabs follow with `li` or `div`."
+                },
+                {
+                    "name": "numbered",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Each slab starts with its number: 01, 02, … A slab with a `number` shows that instead."
+                },
+                {
+                    "name": "loose",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "A plain list: nothing sticks."
+                },
+                {
+                    "name": "boxed",
+                    "type": "{ label: string; height?: string }",
+                    "kind": "other",
+                    "required": false,
+                    "group": "look",
+                    "description": "The deck scrolls in a box of its own, not with the page. `label` is the name of the box for screen readers, not drawn. `height` is any CSS height; left out, it is 32em. Your attributes, `class` and `style` stay on the deck. Decide it once: a change draws the slabs anew. Unset: no box."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role: four tones made from it, in turn. Unset: tones of the page's own colours."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiPanelStackProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The slabs, and nothing else: css-ui counts them. `v-for` and `v-if` are fine."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "numbered",
+                    "value": "true",
+                    "classes": [
+                        "panel-stack-numbered"
+                    ]
+                },
+                {
+                    "option": "loose",
+                    "value": "true",
+                    "classes": [
+                        "panel-stack-loose"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "panel-stack"
+                },
+                {
+                    "part": "box",
+                    "class": "panel-stack-box"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "top",
+                    "css": "--panel-stack-top",
+                    "type": "css",
+                    "single": true,
+                    "start": "`16px`",
+                    "description": "Where the first slab stops, from the top of the screen or of the box. More under a fixed header. Write `0px`, never `0`: without a unit nothing sticks. Unset: 16px."
+                },
+                {
+                    "name": "step",
+                    "css": "--panel-stack-step",
+                    "type": "css",
+                    "single": true,
+                    "start": "`14px`",
+                    "description": "How much lower each next slab stops: the edge a covered slab leaves in sight. Write `0px`, never `0`. Unset: 14px."
+                },
+                {
+                    "name": "gap",
+                    "css": "--panel-stack-gap",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`",
+                    "description": "Space between two slabs before they meet, and in the plain list. Unset: 24px."
+                },
+                {
+                    "name": "shrink",
+                    "css": "--panel-stack-shrink",
+                    "type": "number",
+                    "start": "`0.04`",
+                    "description": "Share of its size a slab loses for each slab over it. `0`: none. Unset: 0.04."
+                },
+                {
+                    "name": "dim",
+                    "css": "--panel-stack-dim",
+                    "type": "number",
+                    "start": "`0.14`",
+                    "description": "How much darker a slab gets for each slab over it, 0 to 1. Unset: 0.14."
+                },
+                {
+                    "name": "slab-height",
+                    "css": "--panel-stack-slab-height",
+                    "type": "css",
+                    "start": "`min(26em, 100cqh - 6em)`",
+                    "description": "Least height of a slab. Not read in a box, where each slab fills the box. Unset: 26em, less on a low screen."
+                },
+                {
+                    "name": "padding",
+                    "css": "--panel-stack-padding",
+                    "type": "css",
+                    "start": "`clamp(24px, 6cqi, 48px)`",
+                    "description": "Padding of a slab, and the space between text and picture."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--panel-stack-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`32px`",
+                    "description": "Corner radius of a slab. The picture takes half of it. Unset: 32px."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--panel-stack-main-color",
+                    "type": "triplet",
+                    "start": "the tone of its place",
+                    "description": "Fill of every slab, in place of the four tones. Set it with `on-main-color`."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--panel-stack-on-main-color",
+                    "type": "triplet",
+                    "start": "the tone's text colour",
+                    "description": "Text of every slab. Set it with `main-color`."
+                },
+                {
+                    "name": "margin",
+                    "css": "--panel-stack-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Margin above and below the deck, `32px 0`. Not for a boxed deck. Unset: none."
+                }
+            ]
+        },
+        {
+            "name": "UiPanelStackSlab",
+            "description": "One slab of `UiPanelStack`. Its tag follows the deck: `li` in a list, else `div`.",
+            "props": [
+                {
+                    "name": "number",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A big figure or short word at the head: `24/7`. Unset: none, or the deck's own with `numbered`."
+                },
+                {
+                    "name": "overline",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Small line in capitals above the title. Without a number it stands at the head of the slab. The slot `overline` wins. Unset: not drawn."
+                },
+                {
+                    "name": "title",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The heading. The slot `title` wins. Unset: no heading."
+                },
+                {
+                    "name": "headingLevel",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6",
+                    "kind": "choice",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6
+                    ],
+                    "required": false,
+                    "default": "3",
+                    "description": "Level of the heading, 1 to 6. The size stays the same."
+                },
+                {
+                    "name": "text",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The running text. For more, use the default slot. Unset: none."
+                },
+                {
+                    "name": "image",
+                    "type": "ImageSource",
+                    "kind": "other",
+                    "required": false,
+                    "description": "The picture: under the text, beside it on a wide deck. Always cropped to fit. The slot `media` wins. Unset: the text takes the whole slab."
+                },
+                {
+                    "name": "loose",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "This slab does not stick. For one that is taller than the screen."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Fills the slab with the role. Unset: the tone of its place in the deck."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiPanelStackSlabProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values. The two colours of this slab; all others go on the deck."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "overline",
+                    "type": "",
+                    "description": "Content of the small line above the title. Wins over the prop."
+                },
+                {
+                    "name": "title",
+                    "type": "",
+                    "description": "Content of the heading, inside its tag. Wins over the prop."
+                },
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "More content, after `text`. Each `<p>` at the top gets css-ui's paragraph class; anything else is left as it is."
+                },
+                {
+                    "name": "actions",
+                    "type": "",
+                    "description": "Links and buttons in a row. A plain `<a>` gets css-ui's link look by itself. Only words, links and buttons: the row is a `<p>`."
+                },
+                {
+                    "name": "media",
+                    "type": "",
+                    "description": "Your own picture, drawing or video in place of `image`. One element; it gets css-ui's class by itself."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "loose",
+                    "value": "true",
+                    "classes": [
+                        "panel-stack-slab-loose"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "panel-stack-slab"
+                },
+                {
+                    "part": "body",
+                    "class": "panel-stack-body"
+                },
+                {
+                    "part": "number",
+                    "class": "panel-stack-number"
+                },
+                {
+                    "part": "overline",
+                    "class": "panel-stack-label"
+                },
+                {
+                    "part": "title",
+                    "class": "panel-stack-title"
+                },
+                {
+                    "part": "text",
+                    "class": "panel-stack-text"
+                },
+                {
+                    "part": "actions",
+                    "class": "panel-stack-actions"
+                },
+                {
+                    "part": "link",
+                    "class": "panel-stack-link"
+                },
+                {
+                    "part": "media",
+                    "class": "panel-stack-media"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "main-color",
+                    "css": "--panel-stack-main-color",
+                    "type": "triplet",
+                    "start": "the tone of its place",
+                    "description": "Fill of this slab, in place of its tone and of `color`. Set it with `on-main-color`."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--panel-stack-on-main-color",
+                    "type": "triplet",
+                    "start": "the tone's text colour",
+                    "description": "Text of this slab. Set it with `main-color`."
+                }
+            ]
+        }
+    ],
+    "types": [
+        {
+            "name": "ImageSource",
+            "fields": [
+                {
+                    "name": "src",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "alt",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "width",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "height",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "srcset",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "sizes",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "loading",
+                    "type": "'lazy' | 'eager'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "fetchpriority",
+                    "type": "'high' | 'low' | 'auto'",
+                    "required": false,
+                    "description": "`high`: the browser fetches it before the others, for the large picture a page opens with."
+                },
+                {
+                    "name": "decoding",
+                    "type": "'async' | 'sync' | 'auto'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "crossorigin",
+                    "type": "'anonymous' | 'use-credentials' | ''",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "referrerpolicy",
+                    "type": "| '' | 'no-referrer' | 'no-referrer-when-downgrade' | 'origin' | 'origin-when-cross-origin' | 'same-origin' | 'strict-origin' | 'strict-origin-when-cross-origin' | 'unsafe-url'",
+                    "required": false,
+                    "description": ""
+                }
+            ],
+            "description": "A picture. The keys are the native attributes: `<img {...props.image} />`. `alt` is required and may be `''`; a bare address is not accepted, because it would hide a missing `alt`."
+        }
+    ]
+}

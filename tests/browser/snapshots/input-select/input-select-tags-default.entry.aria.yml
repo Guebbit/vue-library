@@ -1,0 +1,7 @@
+- text: ines@example.org
+- button "Remove ines@example.org"
+- text: kofi@example.org
+- button "Remove kofi@example.org"
+- text: marta@example
+- button "Remove marta@example, not an address"
+- textbox "Add a guest"

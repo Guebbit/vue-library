@@ -1,0 +1,251 @@
+{
+    "folder": "animation-scroll-down-arrow",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiAnimationScrollDownArrow",
+            "description": "css-ui's falling chevrons. A link with `href` or `to`, else a plain box.",
+            "props": [
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Address of the next section, such as `#content`. Unset, and without `to`: a plain box, only decoration."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Accessible name of the link, written as `aria-label`. Needed when the slot has no words; beside words it is what is read, so repeat them in it. Unset: the words are the name. Not written on a plain box."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always' | 'once'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always",
+                        "once"
+                    ],
+                    "required": false,
+                    "unset": "runs",
+                    "description": "Unset: falls without end, in the resting colour. `always` is faster and in the active colour. `hover` stands still until pointer or keyboard focus, `active` until `active`, `once` runs one loop."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Faded and still; a link cannot be reached or followed. Unset: off."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the chevrons; the words keep the page's text colour. Unset: the page's text colour."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiAnimationScrollDownArrowProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The visible words above the chevrons, drawn in capitals. Empty: no element for them, and a link needs `label`."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "once",
+                    "classes": [
+                        "animate-once"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "animation-scroll-down-arrow"
+                },
+                {
+                    "part": "text",
+                    "class": "scroll-down-text"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "size",
+                    "css": "--animation-scroll-down-arrow-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2em`",
+                    "description": "Width of a chevron; its thickness and its fall follow it. Unset: `2em`."
+                },
+                {
+                    "name": "animation-duration",
+                    "css": "--animation-scroll-down-arrow-animation-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`3s`",
+                    "description": "Time of one loop at rest. Unset: `3s`."
+                },
+                {
+                    "name": "active-animation-duration",
+                    "css": "--animation-scroll-down-arrow-active-animation-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`animation-duration * 0.5`",
+                    "description": "Time of one loop while engaged. Unset: `1.5s`."
+                },
+                {
+                    "name": "duration",
+                    "css": "--animation-scroll-down-arrow-duration",
+                    "type": "css",
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of the colour change, not of the loop. Unset: the page's `--duration`, then `0.3s`."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--animation-scroll-down-arrow-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`, then the text colour",
+                    "description": "Chevrons. Unset: the role's colour, then the page's text colour."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--animation-scroll-down-arrow-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting colour",
+                    "description": "Chevrons while engaged. Unset: the role's active colour, then the resting colour."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--animation-scroll-down-arrow-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the resting colour. Unset: `1`."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--animation-scroll-down-arrow-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the engaged colour. Unset: the resting opacity."
+                },
+                {
+                    "name": "margin",
+                    "css": "--animation-scroll-down-arrow-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin. Unset: the page's `--margin`, then none."
+                },
+                {
+                    "name": "padding",
+                    "css": "--animation-scroll-down-arrow-padding",
+                    "type": "css",
+                    "start": "`--padding`, then none",
+                    "description": "Space around words and chevrons, inside the link. Unset: the page's `--padding`, then none."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--animation-scroll-down-arrow-border-radius",
+                    "type": "css",
+                    "start": "`--border-radius`, then none",
+                    "description": "Corner of the box and of the focus ring. Unset: the page's `--border-radius`, then none."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--animation-scroll-down-arrow-border-width",
+                    "type": "css",
+                    "start": "`--border-width`, then `0`",
+                    "description": "Border width. Seen only with a `border-style` of your own. Unset: the page's `--border-width`, then `0`."
+                },
+                {
+                    "name": "border-color",
+                    "css": "--animation-scroll-down-arrow-border-color",
+                    "type": "triplet",
+                    "start": "the main colour, then `--border-color`, then the text colour",
+                    "description": "Colour of that border. Unset: the resting colour, then the page's `--border-color`, then the text colour."
+                },
+                {
+                    "name": "border-color-opacity",
+                    "css": "--animation-scroll-down-arrow-border-color-opacity",
+                    "type": "number",
+                    "start": "the opacity of the main colour, then `1`",
+                    "description": "Opacity of that border. Unset: the opacity of the resting colour, then `1`."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

@@ -1,0 +1,6 @@
+{
+    // The build's own config. `skipLibCheck`: the plugin's types name bundlers that are not installed.
+    "extends": "./tsconfig.app.json",
+    "compilerOptions": { "skipLibCheck": true },
+    "include": ["vite.config.ts"]
+}

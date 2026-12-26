@@ -1,0 +1,11 @@
+- list:
+  - listitem:
+    - link "Profile":
+      - /url: "#"
+  - listitem:
+    - link "Payments":
+      - /url: "#"
+  - listitem:
+    - button "Lock" [disabled]
+  - listitem:
+    - button "Delete"

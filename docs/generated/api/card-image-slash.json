@@ -1,0 +1,685 @@
+{
+    "folder": "card-image-slash",
+    "level": "organism",
+    "components": [
+        {
+            "name": "UiCardImageSlash",
+            "description": "css-ui's card with a picture cut by a diagonal.",
+            "props": [
+                {
+                    "name": "title",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The heading. The slot `title` wins. Unset: no heading."
+                },
+                {
+                    "name": "headingLevel",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6",
+                    "kind": "choice",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6
+                    ],
+                    "required": false,
+                    "default": "3",
+                    "description": "Level of the heading, 1 to 6. The size stays the same."
+                },
+                {
+                    "name": "subtitle",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A quiet line under the title, never a heading. The slot `subtitle` wins. Unset: none."
+                },
+                {
+                    "name": "image",
+                    "type": "ImageSource",
+                    "kind": "other",
+                    "required": false,
+                    "description": "The picture, cut by the diagonal. `alt` is required: `''` when it only decorates. The slot `media` wins. Unset: none; with actions their half stays empty."
+                },
+                {
+                    "name": "direction",
+                    "type": "'media-left' | 'media-right'",
+                    "kind": "choice",
+                    "values": [
+                        "media-left",
+                        "media-right"
+                    ],
+                    "required": false,
+                    "unset": "media-left",
+                    "description": "Side of the picture, the same on right-to-left pages. In a card up to 500px wide `media-left` lies above the text and `media-right` below it. Unset: `media-left`."
+                },
+                {
+                    "name": "variant",
+                    "type": "'filled' | 'outlined' | 'plain' | 'transparent'",
+                    "kind": "choice",
+                    "values": [
+                        "filled",
+                        "outlined",
+                        "plain",
+                        "transparent"
+                    ],
+                    "required": false,
+                    "unset": "filled",
+                    "description": "Fill and border. Unset: filled with the role, or with the page's surface."
+                },
+                {
+                    "name": "elevation",
+                    "type": "'flat' | 'elevated'",
+                    "kind": "choice",
+                    "values": [
+                        "flat",
+                        "elevated"
+                    ],
+                    "required": false,
+                    "description": "Depth. Unset: css-ui's shadow."
+                },
+                {
+                    "name": "shape",
+                    "type": "'rounded'",
+                    "kind": "choice",
+                    "values": [
+                        "rounded"
+                    ],
+                    "required": false,
+                    "description": "Large corners. Unset: css-ui's small ones."
+                },
+                {
+                    "name": "blurred",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Blurs what is behind the card. Only seen with `outlined`, `plain` or `transparent`."
+                },
+                {
+                    "name": "border",
+                    "type": "CardBorder | readonly CardBorder[]",
+                    "kind": "other",
+                    "required": false,
+                    "description": "A line on one side or on all, always, while `active`, or on hover and keyboard focus. Give a list for several sides. Unset: none."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the card; the actions inside take it too. Unset: the page's surface and text."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "When the card answers: on hover and on keyboard focus of an action inside, while `active`, or always. Unset: it stays still."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look. Borders with `when: 'active'` answer to it too."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The card does not react. Only a look: its actions still work, disable each one."
+                },
+                {
+                    "name": "as",
+                    "type": "'div' | 'article'",
+                    "kind": "choice",
+                    "values": [
+                        "div",
+                        "article"
+                    ],
+                    "required": false,
+                    "default": "'div'",
+                    "description": "Tag of the card."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiCardImageSlashProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "media",
+                    "type": "",
+                    "description": "A video, or a `<div>` with a CSS picture, in place of `image`. Each top element is cut by the diagonal."
+                },
+                {
+                    "name": "actions",
+                    "type": "",
+                    "description": "Up to three icon buttons, which step along the cut. Each must be a top element of the slot. A fourth is hidden, with a warning."
+                },
+                {
+                    "name": "title",
+                    "type": "",
+                    "description": "What stands inside the heading, in place of `title`."
+                },
+                {
+                    "name": "subtitle",
+                    "type": "",
+                    "description": "What stands inside the quiet line, in place of `subtitle`. Text and inline elements only."
+                },
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The text, after title and subtitle. Give elements such as `<p>`: css-ui spaces those, not bare text."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "variant",
+                    "value": "filled",
+                    "classes": []
+                },
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "card-outlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "plain",
+                    "classes": [
+                        "card-plain"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "transparent",
+                    "classes": [
+                        "card-transparent"
+                    ]
+                },
+                {
+                    "option": "blurred",
+                    "value": "true",
+                    "classes": [
+                        "card-blurred"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "flat",
+                    "classes": [
+                        "card-flat"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "elevated",
+                    "classes": [
+                        "card-elevated"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "rounded",
+                    "classes": [
+                        "card-rounded"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "all-always",
+                    "classes": [
+                        "border-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "all-active",
+                    "classes": [
+                        "border-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "all-hover",
+                    "classes": [
+                        "border-on-hover"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "left-always",
+                    "classes": [
+                        "border-left-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "left-active",
+                    "classes": [
+                        "border-left-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "left-hover",
+                    "classes": [
+                        "border-left-on-hover"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "right-always",
+                    "classes": [
+                        "border-right-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "right-active",
+                    "classes": [
+                        "border-right-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "right-hover",
+                    "classes": [
+                        "border-right-on-hover"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "top-always",
+                    "classes": [
+                        "border-top-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "top-active",
+                    "classes": [
+                        "border-top-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "top-hover",
+                    "classes": [
+                        "border-top-on-hover"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "bottom-always",
+                    "classes": [
+                        "border-bottom-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "bottom-active",
+                    "classes": [
+                        "border-bottom-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "bottom-hover",
+                    "classes": [
+                        "border-bottom-on-hover"
+                    ]
+                },
+                {
+                    "option": "direction",
+                    "value": "media-left",
+                    "classes": []
+                },
+                {
+                    "option": "direction",
+                    "value": "media-right",
+                    "classes": [
+                        "card-media-right"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "card-image-slash"
+                },
+                {
+                    "part": "mediaWrapper",
+                    "class": "card-media-wrapper"
+                },
+                {
+                    "part": "background",
+                    "class": "card-background"
+                },
+                {
+                    "part": "actions",
+                    "class": "card-actions"
+                },
+                {
+                    "part": "content",
+                    "class": "card-content"
+                },
+                {
+                    "part": "title",
+                    "class": "card-title"
+                },
+                {
+                    "part": "subtitle",
+                    "class": "card-subtitle"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "height",
+                    "css": "--card-image-slash-height",
+                    "type": "css",
+                    "single": true,
+                    "start": "`400px`",
+                    "description": "Smallest height of the card: a longer text makes it taller. The cut is a fifth of it wide."
+                },
+                {
+                    "name": "padding",
+                    "css": "--card-image-slash-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`",
+                    "description": "Padding of the text."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--card-image-slash-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`6px`",
+                    "description": "Corner radius of the card and of the picture."
+                },
+                {
+                    "name": "rounded-border-radius",
+                    "css": "--card-image-slash-rounded-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`30px`",
+                    "description": "Corner radius with `shape=\"rounded\"`."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--card-image-slash-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`6px`",
+                    "description": "Width of the `border` lines; `outlined` takes half of it. Always with a unit: `0px`, not `0`."
+                },
+                {
+                    "name": "margin",
+                    "css": "--card-image-slash-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "duration",
+                    "css": "--card-image-slash-duration",
+                    "type": "css",
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of every transition."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--card-image-slash-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--surface`",
+                    "description": "Fill and border; the title of an outlined or plain card. Set `on-main-color` with it."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--card-image-slash-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--on-surface`",
+                    "description": "Text on the fill."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--card-image-slash-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color` and `--active-on-main-color`, then the resting ones, the fill with 8 % of its text colour",
+                    "description": "Fill while engaged."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--card-image-slash-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color` and `--active-on-main-color`, then the resting ones, the fill with 8 % of its text colour",
+                    "description": "Text while engaged."
+                },
+                {
+                    "name": "border-color",
+                    "css": "--card-image-slash-border-color",
+                    "type": "triplet",
+                    "start": "the role, then `--border-color`",
+                    "description": "Border, also of `outlined`, at rest and engaged. It wins over the role."
+                },
+                {
+                    "name": "title-color",
+                    "css": "--card-image-slash-title-color",
+                    "type": "triplet",
+                    "start": "the text colour",
+                    "description": "Title and subtitle."
+                },
+                {
+                    "name": "active-title-color",
+                    "css": "--card-image-slash-active-title-color",
+                    "type": "triplet",
+                    "start": "the resting colour",
+                    "description": "The same while engaged. Unset: the resting colour."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--card-image-slash-main-color-opacity",
+                    "type": "number",
+                    "start": "the theme's variable of the same name, then `1`",
+                    "description": "Opacity of `main-color`, from 0 to 1."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--card-image-slash-on-main-color-opacity",
+                    "type": "number",
+                    "start": "the theme's variable of the same name, then `1`",
+                    "description": "Opacity of `on-main-color`, from 0 to 1."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--card-image-slash-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of `active-main-color`, from 0 to 1. Unset: the resting opacity."
+                },
+                {
+                    "name": "active-on-main-color-opacity",
+                    "css": "--card-image-slash-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of `active-on-main-color`, from 0 to 1. Unset: the resting opacity."
+                },
+                {
+                    "name": "border-color-opacity",
+                    "css": "--card-image-slash-border-color-opacity",
+                    "type": "number",
+                    "start": "the theme's variable of the same name, then `1`",
+                    "description": "Opacity of `border-color`, from 0 to 1."
+                },
+                {
+                    "name": "title-color-opacity",
+                    "css": "--card-image-slash-title-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of `title-color`, from 0 to 1."
+                },
+                {
+                    "name": "active-title-color-opacity",
+                    "css": "--card-image-slash-active-title-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of `active-title-color`, from 0 to 1. Unset: the resting opacity."
+                }
+            ]
+        }
+    ],
+    "types": [
+        {
+            "name": "ImageSource",
+            "fields": [
+                {
+                    "name": "src",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "alt",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "width",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "height",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "srcset",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "sizes",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "loading",
+                    "type": "'lazy' | 'eager'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "fetchpriority",
+                    "type": "'high' | 'low' | 'auto'",
+                    "required": false,
+                    "description": "`high`: the browser fetches it before the others, for the large picture a page opens with."
+                },
+                {
+                    "name": "decoding",
+                    "type": "'async' | 'sync' | 'auto'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "crossorigin",
+                    "type": "'anonymous' | 'use-credentials' | ''",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "referrerpolicy",
+                    "type": "| '' | 'no-referrer' | 'no-referrer-when-downgrade' | 'origin' | 'origin-when-cross-origin' | 'same-origin' | 'strict-origin' | 'strict-origin-when-cross-origin' | 'unsafe-url'",
+                    "required": false,
+                    "description": ""
+                }
+            ],
+            "description": "A picture. The keys are the native attributes: `<img {...props.image} />`. `alt` is required and may be `''`; a bare address is not accepted, because it would hide a missing `alt`."
+        },
+        {
+            "name": "CardBorder",
+            "fields": [
+                {
+                    "name": "side",
+                    "type": "'all' | 'left' | 'right' | 'top' | 'bottom'",
+                    "required": false,
+                    "description": "The side. Unset means `all`."
+                },
+                {
+                    "name": "when",
+                    "type": "'hover' | 'active' | 'always'",
+                    "required": true,
+                    "description": "When the line is there."
+                }
+            ],
+            "description": "One `border` of the Card family. The prop takes one or a list."
+        }
+    ]
+}

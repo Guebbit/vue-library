@@ -1,0 +1,58 @@
+/* The stage of a live example, the same in the docs and in Storybook (`.storybook/preview.css`). */
+
+/*
+ * A worn theme paints each place that shows our components, and the page around it keeps its own ground,
+ * which may be a light one around a dark theme. The site's own words there take the browser's black or
+ * white, as `--worn-scheme` says. Without a theme these variables are not there, and nothing is painted.
+ */
+:root:has(#reader-theme) {
+    --worn-ground: rgb(var(--surface));
+    --worn-ink: CanvasText;
+}
+
+.demo-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--demo-min)), 1fr));
+    gap: 32px 24px;
+    padding: 32px 24px 16px;
+}
+
+.demo-tiles-wide {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.demo-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+}
+
+.demo-tile > figcaption {
+    margin-top: auto;
+    text-align: center;
+}
+
+.demo-live {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    /* The theme's text, as in an app, not the grey of these docs. */
+    color: rgb(var(--on-surface));
+}
+
+.demo-live > * {
+    max-width: 100%;
+}
+
+@media (max-width: 639px) {
+    .demo-tiles {
+        padding-inline: 12px;
+    }
+}

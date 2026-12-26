@@ -1,0 +1,495 @@
+{
+    "folder": "panel-timeline-tree",
+    "level": "organism",
+    "components": [
+        {
+            "name": "UiPanelTimelineTree",
+            "description": "css-ui's timeline. It holds `UiPanelTimelineTreeSlot`s and nothing else.",
+            "props": [
+                {
+                    "name": "alternate",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The pillar in the middle and the items on both sides in turn, where the timeline is at least 600px wide. Unset: all items on one side."
+                },
+                {
+                    "name": "size",
+                    "type": "'sm' | 'md'",
+                    "kind": "choice",
+                    "values": [
+                        "sm",
+                        "md"
+                    ],
+                    "required": false,
+                    "unset": "md",
+                    "description": "`sm` draws a dot, a thin pillar and closer steps, for short lines of text. Unset: `md`, with icons."
+                },
+                {
+                    "name": "decoration",
+                    "type": "'balloon' | 'line' | 'border'",
+                    "kind": "choice",
+                    "values": [
+                        "balloon",
+                        "line",
+                        "border"
+                    ],
+                    "required": false,
+                    "description": "What ties an item to the pillar: `balloon`, an arrow in the item's fill (set `slot-color` in `vars`); `line`, a short line from the icon (give the item an edge or a fill); `border`, the steps touch and a line closes each one. Unset: nothing."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active"
+                    ],
+                    "required": false,
+                    "description": "Which steps are engaged: the one under the pointer or holding the keyboard focus, or those with `active` or `current`. Unset: none, but for a step with its own `animate`."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of pillar, icons and lines. The items take no fill from it. Unset: the page's text colour."
+                },
+                {
+                    "name": "locale",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "en",
+                    "description": "Language of the dates, such as `it`. Unset: `en`."
+                },
+                {
+                    "name": "timeZone",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "UTC",
+                    "description": "Time zone in which an instant is shown, such as `Europe/Rome`. A plain day or month never moves. Unset: `UTC`."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiPanelTimelineTreeProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The `UiPanelTimelineTreeSlot`s, as direct children."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "alternate",
+                    "value": "true",
+                    "classes": [
+                        "timeline-tree-alternate"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "sm",
+                    "classes": [
+                        "timeline-tree-sm"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "md",
+                    "classes": []
+                },
+                {
+                    "option": "decoration",
+                    "value": "balloon",
+                    "classes": [
+                        "timeline-with-balloon"
+                    ]
+                },
+                {
+                    "option": "decoration",
+                    "value": "line",
+                    "classes": [
+                        "timeline-with-line"
+                    ]
+                },
+                {
+                    "option": "decoration",
+                    "value": "border",
+                    "classes": [
+                        "timeline-with-border"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "panel-timeline-tree"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "pillar-icon-size",
+                    "css": "--panel-timeline-tree-pillar-icon-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`40px`",
+                    "description": "Size of the icons, or of the dots. With a unit. Unset: `40px`, small `16px`."
+                },
+                {
+                    "name": "pillar-line-size",
+                    "css": "--panel-timeline-tree-pillar-line-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`4px`",
+                    "description": "Thickness of the pillar, the lines and the borders. With a unit. Unset: `4px`, small `2px`."
+                },
+                {
+                    "name": "pillar-distance",
+                    "css": "--panel-timeline-tree-pillar-distance",
+                    "type": "css",
+                    "single": true,
+                    "start": "centred under the icons",
+                    "description": "Distance of the pillar from the edge. With a unit. Unset: centred under the icons."
+                },
+                {
+                    "name": "slot-distance",
+                    "css": "--panel-timeline-tree-slot-distance",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`",
+                    "description": "Space between two steps, and between an icon and its item. With a unit: `0px`, not `0`. Unset: `24px`, small `16px`."
+                },
+                {
+                    "name": "pillar-icon-offset",
+                    "css": "--panel-timeline-tree-pillar-icon-offset",
+                    "type": "css",
+                    "single": true,
+                    "start": "`0px`",
+                    "description": "Pushes the icons down, to meet the first line of the items. With a unit: `0px`, not `0`. Unset: `0px`; small: the middle of the first line."
+                },
+                {
+                    "name": "duration",
+                    "css": "--panel-timeline-tree-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of every change. Unset: the page's `--duration`, then `0.3s`."
+                },
+                {
+                    "name": "margin",
+                    "css": "--panel-timeline-tree-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin. Unset: the page's `--margin`, then none."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--panel-timeline-tree-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Icons, lines and borders; the pillar at 30%. Unset: the role, then the page's text colour."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--panel-timeline-tree-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--surface`",
+                    "description": "What stands on an icon. Unset: the role's, then the page's surface."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--panel-timeline-tree-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color` and `--active-on-main-color`, then the resting ones",
+                    "description": "Icon and line of an engaged step. Unset: the role's active colour, then the resting one."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--panel-timeline-tree-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color` and `--active-on-main-color`, then the resting ones",
+                    "description": "What stands on the icon of an engaged step. Unset: the role's active one, then the resting one."
+                },
+                {
+                    "name": "slot-color",
+                    "css": "--panel-timeline-tree-slot-color",
+                    "type": "color",
+                    "start": "no fill, the text colour of the place",
+                    "description": "Fill of the items and of the balloon's arrow, any CSS colour. Not with `decoration=\"border\"`. Unset: no fill, so no arrow either."
+                },
+                {
+                    "name": "slot-on-color",
+                    "css": "--panel-timeline-tree-slot-on-color",
+                    "type": "color",
+                    "start": "no fill, the text colour of the place",
+                    "description": "Text of the items, any CSS colour. Unset: the text colour of the place."
+                },
+                {
+                    "name": "active-slot-color",
+                    "css": "--panel-timeline-tree-active-slot-color",
+                    "type": "color",
+                    "start": "the resting ones",
+                    "description": "Fill of the item of an engaged step, any CSS colour. Unset: the resting one."
+                },
+                {
+                    "name": "active-slot-on-color",
+                    "css": "--panel-timeline-tree-active-slot-on-color",
+                    "type": "color",
+                    "start": "the resting ones",
+                    "description": "Text of the item of an engaged step, any CSS colour. Unset: the resting one."
+                }
+            ]
+        },
+        {
+            "name": "UiPanelTimelineTreeSlot",
+            "description": "One step of css-ui's timeline.",
+            "props": [
+                {
+                    "name": "date",
+                    "type": "DateInput | null",
+                    "kind": "date",
+                    "required": false,
+                    "description": "Date of the step: a day, a moment, or a month alone, `'2026-12'`. Drawn as `12 Apr 2016`, with the time if there is one; a screen reader gets the whole date in words. One that cannot be read is not drawn, and warns. Unset or `null`: no date."
+                },
+                {
+                    "name": "dateLabel",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "the whole date",
+                    "description": "What a screen reader hears in place of the date. Needed when the slot `date` says more than the date, or those words are never heard. Unset: the whole date in words."
+                },
+                {
+                    "name": "datePlacement",
+                    "type": "'start' | 'end'",
+                    "kind": "choice",
+                    "values": [
+                        "start",
+                        "end"
+                    ],
+                    "required": false,
+                    "unset": "end",
+                    "description": "Where the date stands: before or after the item. Unset: after it."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The step the user is at: writes `aria-current=\"step\"`, and `animate=\"active\"` answers to it. The `animate` is that of the timeline. Unset: not marked."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look. The `animate` is that of the timeline. For the step the user is at take `current`."
+                },
+                {
+                    "name": "animate",
+                    "type": "'always'",
+                    "kind": "choice",
+                    "values": [
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "`always`: this step is engaged, whatever the timeline does. Unset: it follows the timeline."
+                },
+                {
+                    "name": "locale",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "the timeline's",
+                    "description": "Language of this date. Unset: the timeline's."
+                },
+                {
+                    "name": "timeZone",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "the timeline's",
+                    "description": "Time zone of this date. Unset: the timeline's."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The content of the step, inside css-ui's item box."
+                },
+                {
+                    "name": "item",
+                    "type": "",
+                    "description": "One element or component that is the item itself, such as a `UiCard`; no box around it. Wins over the default slot. A bare text gets no style here: use the default slot."
+                },
+                {
+                    "name": "icon",
+                    "type": "",
+                    "description": "A letter, a number or an svg in the disc on the pillar. Not drawn in a small timeline."
+                },
+                {
+                    "name": "date",
+                    "type": "MonthParts & Partial<Omit<DateParts, 'month' | 'year' | 'full' | 'datetime' | 'monthShort'>>",
+                    "description": "What is drawn in the date, in place of our text. Needs `date`. A month alone has no day, no weekday and no time. If it says more than the date, set `dateLabel`."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "timeline-tree-slot"
+                },
+                {
+                    "part": "icon",
+                    "class": "timeline-tree-icon"
+                },
+                {
+                    "part": "item",
+                    "class": "timeline-tree-item"
+                },
+                {
+                    "part": "date",
+                    "class": "timeline-tree-slot-date"
+                }
+            ],
+            "hostClasses": [],
+            "variables": []
+        }
+    ],
+    "types": [
+        {
+            "name": "DateInput",
+            "type": "string | number | Date",
+            "fields": [],
+            "description": "What every date prop takes. A number is milliseconds. A string is ISO:\n\n- `'2026-12-25'` is a calendar day: `timeZone` never moves it. Pass this text for a day, not `new Date('2026-12-25')`, which is midnight UTC and still the 24th in America;\n- with an offset or `Z` it is an instant, shown in `timeZone`;\n- with a time and no offset (`'2026-12-25T20:00'`) it is the clock time in `timeZone`."
+        },
+        {
+            "name": "MonthParts",
+            "type": "{ month: string; year: string; full: string; datetime: string; monthShort: string; }",
+            "fields": [],
+            "description": "A month alone, for the timeline's slots."
+        },
+        {
+            "name": "DateParts",
+            "fields": [
+                {
+                    "name": "datetime",
+                    "type": "string",
+                    "required": true,
+                    "description": "For `<time datetime>`: a day or a clock time as it was given, an instant as `toISOString()`."
+                },
+                {
+                    "name": "full",
+                    "type": "string",
+                    "required": true,
+                    "description": "The whole date in words, with the time if there is one: the accessible text."
+                },
+                {
+                    "name": "day",
+                    "type": "string",
+                    "required": true,
+                    "description": "`'25'`, without a leading zero."
+                },
+                {
+                    "name": "month",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "monthShort",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "year",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "weekday",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "weekdayShort",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "weekdayNumber",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6 | 7",
+                    "required": true,
+                    "description": "Monday is 1."
+                },
+                {
+                    "name": "hour",
+                    "type": "string",
+                    "required": true,
+                    "description": "Two digits, 24 hours. `undefined` for a calendar day."
+                },
+                {
+                    "name": "minute",
+                    "type": "string",
+                    "required": true,
+                    "description": "Two digits. `undefined` for a calendar day."
+                }
+            ],
+            "description": "What date slots receive, as one object: `<template #date=\"{ day, month }\">`. All texts are in `locale`."
+        }
+    ]
+}

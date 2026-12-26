@@ -1,0 +1,17 @@
+- link "Northern lakes · 4 nights Lake Orvelle at dusk":
+  - /url: "#lake"
+  - text: Northern lakes · 4 nights
+  - strong: Lake Orvelle at dusk
+- article:
+  - paragraph: Out now
+  - heading "Rooftop Signal" [level=3]
+  - paragraph:
+    - text: A night of radio puzzles above a sleeping city.
+    - link "Play the first hour":
+      - /url: "#city"
+- article:
+  - paragraph: Chosen
+  - heading "The card faces you" [level=3]
+- article:
+  - paragraph: Sold out
+  - heading "It stays turned" [level=3]

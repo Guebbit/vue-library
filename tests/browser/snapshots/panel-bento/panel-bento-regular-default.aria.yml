@@ -1,0 +1,30 @@
+- link "Reports The whole week in one look Every number your team follows, drawn again each morning.":
+  - /url: "#reports"
+  - paragraph: Reports
+  - heading "The whole week in one look" [level=3]
+  - paragraph: Every number your team follows, drawn again each morning.
+- link "Sync Always in step A change reaches every device in under a second.":
+  - /url: "#sync"
+  - paragraph: Sync
+  - heading "Always in step" [level=3]
+  - paragraph: A change reaches every device in under a second.
+- link "Messages Answers stay in the thread Ask next to the work, not in another tool.":
+  - /url: "#messages"
+  - paragraph: Messages
+  - heading "Answers stay in the thread" [level=3]
+  - paragraph: Ask next to the work, not in another tool.
+- link "Growth Six good months Compare any two periods with one click.":
+  - /url: "#growth"
+  - paragraph: Growth
+  - heading "Six good months" [level=3]
+  - paragraph: Compare any two periods with one click.
+- link "Rules Quiet by default You choose what may interrupt you.":
+  - /url: "#rules"
+  - paragraph: Rules
+  - heading "Quiet by default" [level=3]
+  - paragraph: You choose what may interrupt you.
+- link "Offline Work from anywhere Keep going without a network. It all syncs later.":
+  - /url: "#places"
+  - paragraph: Offline
+  - heading "Work from anywhere" [level=3]
+  - paragraph: Keep going without a network. It all syncs later.

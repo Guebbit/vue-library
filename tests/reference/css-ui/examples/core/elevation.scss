@@ -1,0 +1,48 @@
+.elevation-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 88px;
+    height: 88px;
+    border-radius: 8px;
+    background-color: var(--surface, #fff);
+    color: var(--on-surface, #111);
+    font-weight: 600;
+}
+
+@for $i from 0 through 5 {
+    .elevation-#{$i} {
+        @include elevation.elevation-generator($i);
+    }
+}
+
+// #region hover
+.elevation-hover-demo {
+    cursor: pointer;
+    @include elevation.elevation-generator(1);
+    transition: box-shadow 0.3s;
+
+    &:hover {
+        @include elevation.elevation-generator(5);
+    }
+}
+// #endregion hover
+
+.text-shadow-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 88px;
+    height: 88px;
+    border-radius: 8px;
+    background-color: #eee;
+    color: #fff;
+    font-size: 1.5em;
+    font-weight: 700;
+}
+
+@for $i from 0 through 5 {
+    .text-shadow-#{$i} {
+        @include elevation.text-shadow-generator($i);
+    }
+}

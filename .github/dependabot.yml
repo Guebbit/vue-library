@@ -1,0 +1,72 @@
+version: 2
+
+updates:
+    - package-ecosystem: npm
+      directory: /
+      schedule:
+          interval: weekly
+          day: tuesday
+          time: '07:35'
+          timezone: Etc/UTC
+      open-pull-requests-limit: 5
+      # Dependabot's PR title becomes the squash commit subject, so it must be conventional.
+      commit-message:
+          prefix: build
+          prefix-development: build
+          include: scope
+      # A release must be a week old before Dependabot proposes it (a hijacked or yanked version is
+      # usually caught inside that window; `.npmrc` refuses a younger one anyway), a major a month.
+      # Security updates ignore the cooldown.
+      # https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference#cooldown-
+      cooldown:
+          default-days: 7
+          semver-major-days: 30
+      # Three weekly PRs at most. Storybook's packages only work with one version, so they come in one
+      # of their own, whatever the step: docs/library/storybook.md. Every package here is a dev tool:
+      # the library ships no dependency.
+      # https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/grouping-pull-requests
+      groups:
+          storybook:
+              applies-to: version-updates
+              patterns: ['storybook', '@storybook/*']
+          minor-patch:
+              applies-to: version-updates
+              exclude-patterns: ['storybook', '@storybook/*']
+              update-types:
+                  - minor
+                  - patch
+          majors:
+              applies-to: version-updates
+              exclude-patterns: ['storybook', '@storybook/*']
+              update-types:
+                  - major
+      # Held on purpose, each until its reason is gone. `check:expiry` reads the dates.
+      # https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference#ignore-
+      ignore:
+          # known-until: 2027-03-31 TypeScript 7 drops the JS API that vue-tsc and typescript-eslint read
+          - dependency-name: typescript
+            update-types:
+                - version-update:semver-major
+          # known-until: 2027-06-30 pixelmatch 8 counts differing pixels in another way, so every stored count would change
+          - dependency-name: pixelmatch
+            update-types:
+                - version-update:semver-major
+
+    - package-ecosystem: github-actions
+      # The workflows live under /.github/workflows; `directories` adds each composite action.
+      directories:
+          - /
+          - /.github/actions/*
+      schedule:
+          interval: weekly
+          day: tuesday
+          time: '07:35'
+          timezone: Etc/UTC
+      commit-message:
+          prefix: build
+          include: scope
+      cooldown:
+          default-days: 7
+      groups:
+          actions:
+              patterns: ['*']

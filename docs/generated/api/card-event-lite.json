@@ -1,0 +1,572 @@
+{
+    "folder": "card-event-lite",
+    "level": "organism",
+    "components": [
+        {
+            "name": "UiCardEventLite",
+            "description": "css-ui's event in one row. A block, or one link with `href` or `to`.",
+            "props": [
+                {
+                    "name": "date",
+                    "type": "DateInput | null",
+                    "kind": "date",
+                    "required": true,
+                    "description": "The day of the event. Drawn as day, short month and year. A screen reader gets the whole date, with the time if it holds one. One that cannot be read is not drawn, and warns. `null` or `undefined`: it is still loading, no date and no warning."
+                },
+                {
+                    "name": "locale",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "en",
+                    "description": "Language of the date, such as `it`. Unset: `en`."
+                },
+                {
+                    "name": "timeZone",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "UTC",
+                    "description": "Time zone in which an instant is shown, such as `Europe/Rome`. It never moves a plain day. Unset: `UTC`."
+                },
+                {
+                    "name": "dateLabel",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "the whole date",
+                    "description": "The words read aloud in place of the whole date, for an event of several days or a date drawn by the slot `date`: `14 to 16 August 2030`. Unset: the whole date."
+                },
+                {
+                    "name": "hideYear",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Draws day and month only. The year is still read aloud. Writes no class."
+                },
+                {
+                    "name": "title",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The name of the event, drawn as a heading. The slot `title` wins. Give one of the two."
+                },
+                {
+                    "name": "headingLevel",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6",
+                    "kind": "choice",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6
+                    ],
+                    "required": false,
+                    "default": "3",
+                    "description": "Level of the heading, 1 to 6. The size stays the same."
+                },
+                {
+                    "name": "image",
+                    "type": "ImageSource",
+                    "kind": "other",
+                    "required": false,
+                    "description": "The picture, cropped to a square. `alt` is required: `''` when it only decorates. The slot `media` wins. Unset: no picture."
+                },
+                {
+                    "name": "outline",
+                    "type": "'always' | 'active' | 'hover'",
+                    "kind": "choice",
+                    "values": [
+                        "always",
+                        "active",
+                        "hover"
+                    ],
+                    "required": false,
+                    "description": "Takes the fill away and draws a line: always, only while `active`, or on hover and on keyboard focus of the card itself. Unset: a filled card without a line."
+                },
+                {
+                    "name": "stacked",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The phone layout at any width: the parts one above the other. Without it css-ui uses it by itself in a window of 600px or less."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the fill, or of the line with `outline`. Buttons inside take it too: on a filled card give them their own, such as `surface`. Unset: the page's surface and text."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "When the card takes the engaged colours and a deeper shadow: on hover and keyboard focus, while `active`, or always. Unset: never."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look. `outline=\"active\"` answers to it too."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The card does not react; it does not fade. A link card loses its link. On any other card, links and buttons inside still work."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Makes the whole card one link. Put no other link or button in it. Unset: no link."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The open page: writes `aria-current=\"page\"`, and `animate=\"active\"` answers to it. Unset: not marked."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiCardEventLiteProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "media",
+                    "type": "",
+                    "description": "One `<img>` or `<video>` of your own, in place of `image`. It gets css-ui's class by itself. Not a `<picture>`: css-ui sizes only the element with the class, and the picture inside spills out."
+                },
+                {
+                    "name": "date",
+                    "type": "DateParts",
+                    "description": "What stands inside the date, in place of day, month and year. Use css-ui's classes `event-date-day`, `event-date-month` and `event-date-year`: size and phone layout hang on them. The accessible name stays the whole date, or `dateLabel`."
+                },
+                {
+                    "name": "title",
+                    "type": "",
+                    "description": "What stands inside the heading, in place of `title`."
+                },
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The lines under the title: time, place. Give each a `<p>`."
+                },
+                {
+                    "name": "actions",
+                    "type": "",
+                    "description": "The buttons, at the far edge or on a row of their own. Not in a link card."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "outline",
+                    "value": "always",
+                    "classes": [
+                        "border-active"
+                    ]
+                },
+                {
+                    "option": "outline",
+                    "value": "active",
+                    "classes": [
+                        "border-on-active"
+                    ]
+                },
+                {
+                    "option": "outline",
+                    "value": "hover",
+                    "classes": [
+                        "border-on-hover"
+                    ]
+                },
+                {
+                    "option": "stacked",
+                    "value": "true",
+                    "classes": [
+                        "mobile-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "card-event-lite"
+                },
+                {
+                    "part": "image",
+                    "class": "event-image"
+                },
+                {
+                    "part": "date",
+                    "class": "event-date"
+                },
+                {
+                    "part": "day",
+                    "class": "event-date-day"
+                },
+                {
+                    "part": "month",
+                    "class": "event-date-month"
+                },
+                {
+                    "part": "year",
+                    "class": "event-date-year"
+                },
+                {
+                    "part": "place",
+                    "class": "event-place"
+                },
+                {
+                    "part": "title",
+                    "class": "event-title"
+                },
+                {
+                    "part": "actions",
+                    "class": "event-actions"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "height",
+                    "css": "--card-event-lite-height",
+                    "type": "css",
+                    "single": true,
+                    "start": "`160px`",
+                    "description": "Smallest height of the card, and so the size of the picture. In the phone layout: the height of the picture."
+                },
+                {
+                    "name": "padding",
+                    "css": "--card-event-lite-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`",
+                    "description": "Padding, and the gap between the parts; two thirds of it between two rows. Always with a unit: `0px`, not `0`."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--card-event-lite-border-radius",
+                    "type": "css",
+                    "start": "`6px`",
+                    "description": "Corner radius of the card."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--card-event-lite-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "Width of the line. Only with `outline`."
+                },
+                {
+                    "name": "duration",
+                    "css": "--card-event-lite-duration",
+                    "type": "css",
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of every change of colour and shadow."
+                },
+                {
+                    "name": "margin",
+                    "css": "--card-event-lite-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--card-event-lite-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--surface`",
+                    "description": "Fill, or the line with `outline`. Set `on-main-color` with it."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--card-event-lite-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--on-surface`",
+                    "description": "Text on the fill."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--card-event-lite-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color` and `--active-on-main-color`, then the resting ones",
+                    "description": "Fill or line while engaged. Unset: the resting one."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--card-event-lite-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color` and `--active-on-main-color`, then the resting ones",
+                    "description": "Text while engaged. Unset: the resting one."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--card-event-lite-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the fill and of the line, from 0 to 1."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--card-event-lite-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the text, from 0 to 1."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--card-event-lite-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the fill and of the line while engaged. Unset: the resting one."
+                },
+                {
+                    "name": "active-on-main-color-opacity",
+                    "css": "--card-event-lite-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the text while engaged. Unset: the resting one."
+                },
+                {
+                    "name": "border-color",
+                    "css": "--card-event-lite-border-color",
+                    "type": "triplet",
+                    "start": "the main colour, then `--border-color`, then `--on-surface`",
+                    "description": "The line of `outline`, at rest and engaged. It wins over the role."
+                },
+                {
+                    "name": "border-color-opacity",
+                    "css": "--card-event-lite-border-color-opacity",
+                    "type": "number",
+                    "start": "the main colour's, then `--border-color-opacity`, then `1`",
+                    "description": "Opacity of that line, from 0 to 1."
+                }
+            ]
+        }
+    ],
+    "types": [
+        {
+            "name": "DateInput",
+            "type": "string | number | Date",
+            "fields": [],
+            "description": "What every date prop takes. A number is milliseconds. A string is ISO:\n\n- `'2026-12-25'` is a calendar day: `timeZone` never moves it. Pass this text for a day, not `new Date('2026-12-25')`, which is midnight UTC and still the 24th in America;\n- with an offset or `Z` it is an instant, shown in `timeZone`;\n- with a time and no offset (`'2026-12-25T20:00'`) it is the clock time in `timeZone`."
+        },
+        {
+            "name": "ImageSource",
+            "fields": [
+                {
+                    "name": "src",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "alt",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "width",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "height",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "srcset",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "sizes",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "loading",
+                    "type": "'lazy' | 'eager'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "fetchpriority",
+                    "type": "'high' | 'low' | 'auto'",
+                    "required": false,
+                    "description": "`high`: the browser fetches it before the others, for the large picture a page opens with."
+                },
+                {
+                    "name": "decoding",
+                    "type": "'async' | 'sync' | 'auto'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "crossorigin",
+                    "type": "'anonymous' | 'use-credentials' | ''",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "referrerpolicy",
+                    "type": "| '' | 'no-referrer' | 'no-referrer-when-downgrade' | 'origin' | 'origin-when-cross-origin' | 'same-origin' | 'strict-origin' | 'strict-origin-when-cross-origin' | 'unsafe-url'",
+                    "required": false,
+                    "description": ""
+                }
+            ],
+            "description": "A picture. The keys are the native attributes: `<img {...props.image} />`. `alt` is required and may be `''`; a bare address is not accepted, because it would hide a missing `alt`."
+        },
+        {
+            "name": "DateParts",
+            "fields": [
+                {
+                    "name": "datetime",
+                    "type": "string",
+                    "required": true,
+                    "description": "For `<time datetime>`: a day or a clock time as it was given, an instant as `toISOString()`."
+                },
+                {
+                    "name": "full",
+                    "type": "string",
+                    "required": true,
+                    "description": "The whole date in words, with the time if there is one: the accessible text."
+                },
+                {
+                    "name": "day",
+                    "type": "string",
+                    "required": true,
+                    "description": "`'25'`, without a leading zero."
+                },
+                {
+                    "name": "month",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "monthShort",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "year",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "weekday",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "weekdayShort",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "weekdayNumber",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6 | 7",
+                    "required": true,
+                    "description": "Monday is 1."
+                },
+                {
+                    "name": "hour",
+                    "type": "string",
+                    "required": true,
+                    "description": "Two digits, 24 hours. `undefined` for a calendar day."
+                },
+                {
+                    "name": "minute",
+                    "type": "string",
+                    "required": true,
+                    "description": "Two digits. `undefined` for a calendar day."
+                }
+            ],
+            "description": "What date slots receive, as one object: `<template #date=\"{ day, month }\">`. All texts are in `locale`."
+        }
+    ]
+}

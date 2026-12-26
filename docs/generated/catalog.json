@@ -1,0 +1,1300 @@
+{
+    "items": [
+        {
+            "folder": "button",
+            "title": "Button",
+            "level": "atom",
+            "components": [
+                "UiButton",
+                "UiButtonGroup"
+            ],
+            "description": "The base button, for the everyday actions of a page.",
+            "category": "buttons",
+            "tags": [
+                "base",
+                "icon"
+            ],
+            "keywords": "press click submit toggle link group",
+            "bases": []
+        },
+        {
+            "folder": "card",
+            "title": "Card",
+            "level": "atom",
+            "components": [
+                "UiCard"
+            ],
+            "description": "A box of sections, header, media, content and footer, or one link.",
+            "category": "cards",
+            "tags": [
+                "base",
+                "image",
+                "icon"
+            ],
+            "keywords": "box tile article teaser media picture video alert",
+            "bases": []
+        },
+        {
+            "folder": "card-foil",
+            "title": "Card Foil",
+            "level": "organism",
+            "components": [
+                "UiCardFoil"
+            ],
+            "description": "A collectible card with foil on its frame, its picture and its emblem.",
+            "category": "cards",
+            "tags": [
+                "new",
+                "hover",
+                "image"
+            ],
+            "keywords": "collectible trading badge achievement hologram",
+            "bases": []
+        },
+        {
+            "folder": "panel-bento",
+            "title": "Panel Bento",
+            "level": "organism",
+            "components": [
+                "UiPanelBento",
+                "UiPanelBentoScene",
+                "UiPanelBentoTile"
+            ],
+            "description": "A grid of tiles of unequal size, one of them dominant, for a feature overview.",
+            "category": "panels",
+            "tags": [
+                "new",
+                "hover",
+                "image"
+            ],
+            "keywords": "features grid tiles benefits overview",
+            "bases": []
+        },
+        {
+            "folder": "input-select",
+            "title": "Input Select",
+            "level": "atom",
+            "components": [
+                "UiInputSelect",
+                "UiInputSelectChips",
+                "UiInputSelectList",
+                "UiInputSelectTags"
+            ],
+            "description": "One of a list, several of a list, tags one writes, or chips to press.",
+            "category": "forms",
+            "tags": [
+                "new",
+                "icon"
+            ],
+            "keywords": "select dropdown multiselect combobox tags chips filter form",
+            "bases": [
+                "input"
+            ]
+        },
+        {
+            "folder": "card-ticket",
+            "title": "Card Ticket",
+            "level": "organism",
+            "components": [
+                "UiCardTicket"
+            ],
+            "description": "A ticket with a cut outline, a perforation and a stub that tears off.",
+            "category": "cards",
+            "tags": [
+                "new",
+                "event",
+                "hover"
+            ],
+            "keywords": "coupon voucher boarding pass stub perforation barcode notch tear membership booking receipt",
+            "bases": []
+        },
+        {
+            "folder": "panel-aurora",
+            "title": "Panel Aurora",
+            "level": "organism",
+            "components": [
+                "UiPanelAurora"
+            ],
+            "description": "A hero panel lit by slow clouds of coloured light, with fine film grain, and a calm pocket under the text.",
+            "category": "panels",
+            "tags": [
+                "loop"
+            ],
+            "keywords": "hero banner northern light gradient",
+            "bases": [
+                "panel"
+            ]
+        },
+        {
+            "folder": "button-neon",
+            "title": "Button Neon",
+            "level": "atom",
+            "components": [
+                "UiButtonNeon"
+            ],
+            "description": "A button without a fill, and four lines of light that run round its edge.",
+            "category": "buttons",
+            "tags": [],
+            "keywords": "glow light border animated dark",
+            "bases": [
+                "button"
+            ]
+        },
+        {
+            "folder": "card-fan",
+            "title": "Card Fan",
+            "level": "organism",
+            "components": [
+                "UiCardFan",
+                "UiCardFanCard"
+            ],
+            "description": "A hand of cards: three to seven cards on one arc, each turned a few degrees from its neighbour.",
+            "category": "cards",
+            "tags": [
+                "new",
+                "hover",
+                "image"
+            ],
+            "keywords": "hand poker deck pile stack team portfolio testimonials carousel swipe row arc",
+            "bases": []
+        },
+        {
+            "folder": "input-choice",
+            "title": "Input Choice",
+            "level": "atom",
+            "components": [
+                "UiInputChoiceCard",
+                "UiInputChoiceCheckbox",
+                "UiInputChoiceRadio",
+                "UiInputChoiceRadioGroup",
+                "UiInputChoiceRating",
+                "UiInputChoiceSegmented",
+                "UiInputChoiceSwitch"
+            ],
+            "description": "Everything one ticks: checkbox, radio, switch, segmented control, choice card and rating.",
+            "category": "forms",
+            "tags": [
+                "new",
+                "base",
+                "icon"
+            ],
+            "keywords": "checkbox radio switch toggle segmented card rating stars form",
+            "bases": [
+                "input"
+            ]
+        },
+        {
+            "folder": "card-diorama",
+            "title": "Card Diorama",
+            "level": "organism",
+            "components": [
+                "UiCardDiorama"
+            ],
+            "description": "A small stage behind a frame, as a paper theatre: two to five pictures stand at different depths, with the title in front.",
+            "category": "cards",
+            "tags": [
+                "new",
+                "hover",
+                "loop",
+                "image"
+            ],
+            "keywords": "parallax depth layers scene stage paper theatre 3d destination game film",
+            "bases": []
+        },
+        {
+            "folder": "card-book",
+            "title": "Card Book",
+            "level": "organism",
+            "components": [
+                "UiCardBook"
+            ],
+            "description": "A card posed as a book: a cover and a spine, turned towards the reader.",
+            "category": "cards",
+            "tags": [
+                "image",
+                "hover"
+            ],
+            "keywords": "shelf cover spine film course album",
+            "bases": [
+                "card"
+            ]
+        },
+        {
+            "folder": "button-cyberpunk",
+            "title": "Button Cyberpunk",
+            "level": "atom",
+            "components": [
+                "UiButtonCyberpunk"
+            ],
+            "description": "A button with a cut corner and a second colour, which glitches while engaged.",
+            "category": "buttons",
+            "tags": [
+                "hover"
+            ],
+            "keywords": "glitch flicker neon game hero",
+            "bases": []
+        },
+        {
+            "folder": "button-expressive",
+            "title": "Button Expressive",
+            "level": "atom",
+            "components": [
+                "UiButtonExpressive"
+            ],
+            "description": "A button with a solid drop, a sweep, doors or a second fill.",
+            "category": "buttons",
+            "tags": [
+                "hover",
+                "icon"
+            ],
+            "keywords": "rollup popup doors mirror push solid effect call to action",
+            "bases": [
+                "button",
+                "highlight-popup",
+                "highlight-rollup"
+            ]
+        },
+        {
+            "folder": "button-icon-focus",
+            "title": "Button Icon Focus",
+            "level": "atom",
+            "components": [
+                "UiButtonIconFocus"
+            ],
+            "description": "A button whose label slides out while its icon grows to fill it.",
+            "category": "buttons",
+            "tags": [
+                "hover",
+                "icon"
+            ],
+            "keywords": "send download open next back slide",
+            "bases": [
+                "button"
+            ]
+        },
+        {
+            "folder": "button-parallelogram",
+            "title": "Button Parallelogram",
+            "level": "atom",
+            "components": [
+                "UiButtonParallelogram"
+            ],
+            "description": "A label on a skewed shape that tilts the other way while engaged.",
+            "category": "buttons",
+            "tags": [],
+            "keywords": "skew slanted tilt",
+            "bases": []
+        },
+        {
+            "folder": "field",
+            "title": "Field",
+            "level": "atom",
+            "components": [
+                "UiField"
+            ],
+            "description": "What stands around a form control, its label, a help line, an error line and a counter.",
+            "category": "forms",
+            "tags": [
+                "new",
+                "base"
+            ],
+            "keywords": "label hint help error required form",
+            "bases": []
+        },
+        {
+            "folder": "input",
+            "title": "Input",
+            "level": "atom",
+            "components": [
+                "UiInput",
+                "UiInputTextarea"
+            ],
+            "description": "The box of a text field, for words, numbers, dates and a colour, and its textarea.",
+            "category": "forms",
+            "tags": [
+                "base",
+                "icon"
+            ],
+            "keywords": "text textarea number date password search email form",
+            "bases": []
+        },
+        {
+            "folder": "input-upload",
+            "title": "Input Upload",
+            "level": "atom",
+            "components": [
+                "UiInputUpload",
+                "UiInputUploadAvatar",
+                "UiInputUploadList",
+                "UiInputUploadZone"
+            ],
+            "description": "A file field of one line, a zone to drop files on, a picture to change, and the list of files on their way.",
+            "category": "forms",
+            "tags": [
+                "new",
+                "image"
+            ],
+            "keywords": "file drop zone photo progress upload avatar picture attachment",
+            "bases": [
+                "input"
+            ]
+        },
+        {
+            "folder": "card-calendar",
+            "title": "Card Calendar",
+            "level": "organism",
+            "components": [
+                "UiCardCalendar"
+            ],
+            "description": "A date as a tear-off calendar leaf. Without the head it is a small date badge.",
+            "category": "cards",
+            "tags": [
+                "hover",
+                "event"
+            ],
+            "keywords": "date day month agenda badge",
+            "bases": []
+        },
+        {
+            "folder": "card-choose-option",
+            "title": "Card Choose Option",
+            "level": "organism",
+            "components": [
+                "UiCardChooseOption"
+            ],
+            "description": "A Card to choose one option from a list: a plan, an address, a delivery. Every row is one big button.",
+            "category": "cards",
+            "tags": [],
+            "keywords": "select option radio list delivery account address",
+            "bases": [
+                "button",
+                "card",
+                "list"
+            ]
+        },
+        {
+            "folder": "card-countdown",
+            "title": "Card Countdown",
+            "level": "molecule",
+            "components": [
+                "UiCardCountdown",
+                "UiCardCountdownUnit"
+            ],
+            "description": "The time left to a date: one card for each unit, a large number over its label.",
+            "category": "cards",
+            "tags": [
+                "event"
+            ],
+            "keywords": "timer clock",
+            "bases": [
+                "card"
+            ]
+        },
+        {
+            "folder": "card-credit",
+            "title": "Card Credit",
+            "level": "organism",
+            "components": [
+                "UiCardCredit"
+            ],
+            "description": "A credit card drawn in SVG, with a front and a back. It turns over to show the back.",
+            "category": "cards",
+            "tags": [
+                "hover"
+            ],
+            "keywords": "credit debit bank payment card number checkout flip",
+            "bases": []
+        },
+        {
+            "folder": "card-event-lite",
+            "title": "Card Event Lite",
+            "level": "organism",
+            "components": [
+                "UiCardEventLite"
+            ],
+            "description": "An event in one row: picture, date, place and actions.",
+            "category": "cards",
+            "tags": [
+                "image",
+                "event"
+            ],
+            "keywords": "agenda date concert programme row",
+            "bases": []
+        },
+        {
+            "folder": "card-event-long",
+            "title": "Card Event Long",
+            "level": "organism",
+            "components": [
+                "UiCardEventLong"
+            ],
+            "description": "The widest event card: date, picture, a text with its buttons, and icons at the far edge.",
+            "category": "cards",
+            "tags": [
+                "image",
+                "icon",
+                "event"
+            ],
+            "keywords": "agenda date concert season programme",
+            "bases": []
+        },
+        {
+            "folder": "card-event-minimal",
+            "title": "Card Event Minimal",
+            "level": "organism",
+            "components": [
+                "UiCardEventMinimal"
+            ],
+            "description": "The smallest event card: a date, a title and an action.",
+            "category": "cards",
+            "tags": [
+                "icon",
+                "event"
+            ],
+            "keywords": "agenda date programme row schedule",
+            "bases": []
+        },
+        {
+            "folder": "card-glow",
+            "title": "Card Glow",
+            "level": "organism",
+            "components": [
+                "UiCardGlow"
+            ],
+            "description": "A card with light on its edge: at rest a short light goes around it, and the edge opens into a ring of colour.",
+            "category": "cards",
+            "tags": [
+                "new",
+                "hover",
+                "loop",
+                "image",
+                "icon"
+            ],
+            "keywords": "light shine border ring plan feature",
+            "bases": [
+                "card"
+            ]
+        },
+        {
+            "folder": "card-image-hover",
+            "title": "Card Image Hover",
+            "level": "organism",
+            "components": [
+                "UiCardImageHover"
+            ],
+            "description": "A picture in the middle of a card. When the card opens, the picture grows and a panel comes up from the bottom.",
+            "category": "cards",
+            "tags": [
+                "hover",
+                "image"
+            ],
+            "keywords": "gallery reveal panel caption photo",
+            "bases": []
+        },
+        {
+            "folder": "card-image-slash",
+            "title": "Card Image Slash",
+            "level": "organism",
+            "components": [
+                "UiCardImageSlash"
+            ],
+            "description": "A picture cut by a diagonal, the text beside it, and up to three actions along the cut.",
+            "category": "cards",
+            "tags": [
+                "hover",
+                "image"
+            ],
+            "keywords": "diagonal split place product person",
+            "bases": [
+                "card"
+            ]
+        },
+        {
+            "folder": "card-info-hover",
+            "title": "Card Info Hover",
+            "level": "organism",
+            "components": [
+                "UiCardInfoHover"
+            ],
+            "description": "An icon and a title. When the card opens they move up and the text comes in.",
+            "category": "cards",
+            "tags": [
+                "hover",
+                "image",
+                "icon"
+            ],
+            "keywords": "service feature step reveal",
+            "bases": [
+                "card"
+            ]
+        },
+        {
+            "folder": "card-overflow",
+            "title": "Card Overflow",
+            "level": "organism",
+            "components": [
+                "UiCardOverflow"
+            ],
+            "description": "A card with a picture larger than itself.",
+            "category": "cards",
+            "tags": [
+                "image"
+            ],
+            "keywords": "hero cutout figure banner opening",
+            "bases": [
+                "card"
+            ]
+        },
+        {
+            "folder": "card-pricing",
+            "title": "Card Pricing",
+            "level": "organism",
+            "components": [
+                "UiCardPricing",
+                "UiCardPricingGroup"
+            ],
+            "description": "A card for the plans of a price page: a name, a price, what is included and a button at the foot.",
+            "category": "cards",
+            "tags": [
+                "hover"
+            ],
+            "keywords": "plan price tier subscription offer currency",
+            "bases": [
+                "card"
+            ]
+        },
+        {
+            "folder": "panel",
+            "title": "Panel",
+            "level": "atom",
+            "components": [
+                "UiPanel"
+            ],
+            "description": "Content on top of a picture, a video or an iframe, with a scrim that keeps the text readable.",
+            "category": "panels",
+            "tags": [
+                "base",
+                "image"
+            ],
+            "keywords": "hero banner scrim overlay background video iframe",
+            "bases": []
+        },
+        {
+            "folder": "panel-action",
+            "title": "Panel Action",
+            "level": "molecule",
+            "components": [
+                "UiPanelAction"
+            ],
+            "description": "A title, a text and buttons on a picture, for the hero of a page or a banner.",
+            "category": "panels",
+            "tags": [
+                "image"
+            ],
+            "keywords": "hero banner call to action buttons picture",
+            "bases": [
+                "panel"
+            ]
+        },
+        {
+            "folder": "panel-simple-typography",
+            "title": "Panel Simple Typography",
+            "level": "molecule",
+            "components": [
+                "UiPanelSimpleTypography"
+            ],
+            "description": "A small overline, a title and a few paragraphs, for the start of an article or an entry in a list of posts.",
+            "category": "panels",
+            "tags": [
+                "hover"
+            ],
+            "keywords": "blog post article entry category",
+            "bases": []
+        },
+        {
+            "folder": "panel-stack",
+            "title": "Panel Stack",
+            "level": "organism",
+            "components": [
+                "UiPanelStack",
+                "UiPanelStackSlab"
+            ],
+            "description": "A deck of coloured slabs that pile up while the page scrolls.",
+            "category": "panels",
+            "tags": [
+                "new",
+                "image"
+            ],
+            "keywords": "deck sticky steps process services pile slides scroll",
+            "bases": []
+        },
+        {
+            "folder": "panel-strips",
+            "title": "Panel Strips",
+            "level": "organism",
+            "components": [
+                "UiPanelStrips"
+            ],
+            "description": "A gallery of tall picture strips. One is open, in full colour, with its title and caption; the others wait narrow, muted, with the title upright.",
+            "category": "panels",
+            "tags": [
+                "hover",
+                "image"
+            ],
+            "keywords": "accordion gallery destinations rooms team portfolio radio choice",
+            "bases": []
+        },
+        {
+            "folder": "panel-timeline-tree",
+            "title": "Panel Timeline Tree",
+            "level": "organism",
+            "components": [
+                "UiPanelTimelineTree",
+                "UiPanelTimelineTreeSlot"
+            ],
+            "description": "A vertical timeline: a pillar, and on it an icon, an item and a date for each step.",
+            "category": "panels",
+            "tags": [
+                "hover",
+                "icon"
+            ],
+            "keywords": "history steps order changelog roadmap",
+            "bases": []
+        },
+        {
+            "folder": "panel-wall",
+            "title": "Panel Wall",
+            "level": "organism",
+            "components": [
+                "UiPanelWall",
+                "UiPanelWallQuote"
+            ],
+            "description": "A wall of small cards on a plane that leans back, for testimonials, press quotes, logos and pictures.",
+            "category": "panels",
+            "tags": [
+                "new",
+                "loop",
+                "image"
+            ],
+            "keywords": "testimonials quotes marquee logos reviews",
+            "bases": []
+        },
+        {
+            "folder": "dialog",
+            "title": "Dialog",
+            "level": "atom",
+            "components": [
+                "UiDialog"
+            ],
+            "description": "A box in the middle of the screen, a drawer at a side or a sheet from below, over everything else.",
+            "category": "overlays",
+            "tags": [
+                "new",
+                "base"
+            ],
+            "keywords": "modal popup drawer sheet confirm alert",
+            "bases": []
+        },
+        {
+            "folder": "dialog-envelope",
+            "title": "Dialog Envelope",
+            "level": "organism",
+            "components": [
+                "UiDialogEnvelope",
+                "UiDialogEnvelopeOpener"
+            ],
+            "description": "An envelope on the page that opens, and a letter with your message rises out of it.",
+            "category": "overlays",
+            "tags": [
+                "new",
+                "image",
+                "hover"
+            ],
+            "keywords": "letter invitation gift prize newsletter modal popup",
+            "bases": [
+                "dialog"
+            ]
+        },
+        {
+            "folder": "disclosure",
+            "title": "Disclosure",
+            "level": "atom",
+            "components": [
+                "UiDisclosure",
+                "UiDisclosureGroup"
+            ],
+            "description": "A title that opens the text under it, alone or in a group with one open at a time.",
+            "category": "overlays",
+            "tags": [
+                "new",
+                "base"
+            ],
+            "keywords": "accordion faq collapse expand details questions",
+            "bases": []
+        },
+        {
+            "folder": "disclosure-fold",
+            "title": "Disclosure Fold",
+            "level": "atom",
+            "components": [
+                "UiDisclosureFold"
+            ],
+            "description": "The answer is a sheet of coloured paper: it unfolds panel by panel.",
+            "category": "overlays",
+            "tags": [
+                "new"
+            ],
+            "keywords": "accordion collapse details faq paper fold unfold letter origami steps",
+            "bases": [
+                "disclosure"
+            ]
+        },
+        {
+            "folder": "dropdown",
+            "title": "Dropdown",
+            "level": "molecule",
+            "components": [
+                "UiDropdown",
+                "UiDropdownGroup",
+                "UiDropdownItem"
+            ],
+            "description": "A button and its list of links or actions, with icons, shortcuts, groups and a list inside the list.",
+            "category": "overlays",
+            "tags": [
+                "new",
+                "base"
+            ],
+            "keywords": "menu actions submenu context list navigation",
+            "bases": [
+                "popover"
+            ]
+        },
+        {
+            "folder": "dropdown-signs",
+            "title": "Dropdown Signs",
+            "level": "molecule",
+            "components": [
+                "UiDropdownSigns"
+            ],
+            "description": "A menu of sign boards: they fall out from under the button, hang on links and swing to rest.",
+            "category": "overlays",
+            "tags": [
+                "new",
+                "hover"
+            ],
+            "keywords": "menu links signpost sign board hanging chain arrow trail park navigation",
+            "bases": [
+                "dropdown"
+            ]
+        },
+        {
+            "folder": "popover",
+            "title": "Popover",
+            "level": "atom",
+            "components": [
+                "UiPopover"
+            ],
+            "description": "A small box beside its button, with an arrow: a detail, a hint, two actions.",
+            "category": "overlays",
+            "tags": [
+                "new",
+                "base"
+            ],
+            "keywords": "tooltip hint note bubble balloon",
+            "bases": []
+        },
+        {
+            "folder": "popover-comic",
+            "title": "Popover Comic",
+            "level": "atom",
+            "components": [
+                "UiPopoverComic"
+            ],
+            "description": "A popover drawn as a comic balloon: it speaks, thinks or shouts.",
+            "category": "overlays",
+            "tags": [
+                "new"
+            ],
+            "keywords": "tooltip hint note bubble balloon speech thought shout comic mascot",
+            "bases": [
+                "popover"
+            ]
+        },
+        {
+            "folder": "blockquote",
+            "title": "Blockquote",
+            "level": "atom",
+            "components": [
+                "UiBlockquote"
+            ],
+            "description": "A quotation with its source, for a native blockquote and its cite.",
+            "category": "text",
+            "tags": [],
+            "keywords": "quote citation testimonial",
+            "bases": []
+        },
+        {
+            "folder": "list",
+            "title": "List",
+            "level": "atom",
+            "components": [
+                "UiList",
+                "UiListItem"
+            ],
+            "description": "The base list, for menus, settings and simple rows.",
+            "category": "text",
+            "tags": [
+                "base"
+            ],
+            "keywords": "menu navigation settings rows",
+            "bases": []
+        },
+        {
+            "folder": "list-opening-hours",
+            "title": "List Opening Hours",
+            "level": "molecule",
+            "components": [
+                "UiListOpeningHours"
+            ],
+            "description": "A week of opening hours, with a stripe behind each row. Today is green and bold, a closed day is red.",
+            "category": "text",
+            "tags": [],
+            "keywords": "week shop time closed",
+            "bases": [
+                "list"
+            ]
+        },
+        {
+            "folder": "text",
+            "title": "Text",
+            "level": "atom",
+            "components": [
+                "UiText"
+            ],
+            "description": "An icon beside a short label, or above it. Engaged, the icon can turn, grow or slide.",
+            "category": "text",
+            "tags": [
+                "base",
+                "hover",
+                "icon"
+            ],
+            "keywords": "icon label link",
+            "bases": []
+        },
+        {
+            "folder": "typography-special-title",
+            "title": "Typography Special Title",
+            "level": "atom",
+            "components": [
+                "UiTypographySpecialTitle",
+                "UiTypographySpecialTitlePart"
+            ],
+            "description": "A heading with a treatment: a drawing or a picture behind it, painted letters, a line, a band, parts that stand out or appear.",
+            "category": "text",
+            "tags": [
+                "hover",
+                "icon",
+                "image"
+            ],
+            "keywords": "heading svg drawing gradient outline headline",
+            "bases": []
+        },
+        {
+            "folder": "highlight-belt",
+            "title": "Highlight Belt",
+            "level": "atom",
+            "components": [
+                "UiHighlightBelt"
+            ],
+            "description": "A band across a card or any other box, folded behind it.",
+            "category": "highlights",
+            "tags": [],
+            "keywords": "badge label band",
+            "bases": []
+        },
+        {
+            "folder": "highlight-border",
+            "title": "Highlight Border",
+            "level": "atom",
+            "components": [
+                "UiHighlightBorder"
+            ],
+            "description": "Lines drawn along the edges of any element or component when it is engaged.",
+            "category": "highlights",
+            "tags": [
+                "hover"
+            ],
+            "keywords": "frame edge outline link",
+            "bases": []
+        },
+        {
+            "folder": "highlight-corner-ribbon",
+            "title": "Highlight Corner Ribbon",
+            "level": "atom",
+            "components": [
+                "UiHighlightCornerRibbon"
+            ],
+            "description": "A band of text across one corner of a card or a picture, folded behind its edges.",
+            "category": "highlights",
+            "tags": [],
+            "keywords": "badge label sale",
+            "bases": []
+        },
+        {
+            "folder": "highlight-line",
+            "title": "Highlight Line",
+            "level": "atom",
+            "components": [
+                "UiHighlightLine"
+            ],
+            "description": "A line under, over, through or behind a text.",
+            "category": "highlights",
+            "tags": [
+                "hover"
+            ],
+            "keywords": "underline strikethrough",
+            "bases": []
+        },
+        {
+            "folder": "highlight-popup",
+            "title": "Highlight Popup",
+            "level": "atom",
+            "components": [
+                "UiHighlightPopup"
+            ],
+            "description": "A fill that arrives behind the content, in one of seven ways.",
+            "category": "highlights",
+            "tags": [
+                "hover",
+                "image"
+            ],
+            "keywords": "fill background hover effect",
+            "bases": []
+        },
+        {
+            "folder": "highlight-rollup",
+            "title": "Highlight Rollup",
+            "level": "atom",
+            "components": [
+                "UiHighlightRollup"
+            ],
+            "description": "A fill that rolls in behind the content, two doors, or a sweep like light on glass.",
+            "category": "highlights",
+            "tags": [
+                "hover",
+                "image"
+            ],
+            "keywords": "fill doors mirror glass gloss reflection hover effect",
+            "bases": []
+        },
+        {
+            "folder": "animation-map-pin-pulse",
+            "title": "Animation Map Pin Pulse",
+            "level": "atom",
+            "components": [
+                "UiAnimationMapPinPulse"
+            ],
+            "description": "A map pin on its shadow, with a ring that pulses around the place it marks.",
+            "category": "animations",
+            "tags": [
+                "loop"
+            ],
+            "keywords": "marker location place",
+            "bases": []
+        },
+        {
+            "folder": "animation-raindrop-concentric",
+            "title": "Animation Raindrop Concentric",
+            "level": "atom",
+            "components": [
+                "UiAnimationRaindropConcentric"
+            ],
+            "description": "Rings that spread from one point and fade, like a drop on water.",
+            "category": "animations",
+            "tags": [
+                "loop"
+            ],
+            "keywords": "ripple ping",
+            "bases": []
+        },
+        {
+            "folder": "animation-rotating-squares",
+            "title": "Animation Rotating Squares",
+            "level": "atom",
+            "components": [
+                "UiAnimationRotatingSquares"
+            ],
+            "description": "Two square frames that turn against each other.",
+            "category": "animations",
+            "tags": [
+                "loop"
+            ],
+            "keywords": "loader spinner loading wait",
+            "bases": []
+        },
+        {
+            "folder": "animation-scroll-down-arrow",
+            "title": "Animation Scroll Down Arrow",
+            "level": "atom",
+            "components": [
+                "UiAnimationScrollDownArrow"
+            ],
+            "description": "A short label, and under it three chevrons that fall and fade: a hint that the page goes on below.",
+            "category": "animations",
+            "tags": [
+                "loop"
+            ],
+            "keywords": "hint more below chevron",
+            "bases": []
+        },
+        {
+            "folder": "animation-scroll-down-mouse",
+            "title": "Animation Scroll Down Mouse",
+            "level": "atom",
+            "components": [
+                "UiAnimationScrollDownMouse"
+            ],
+            "description": "A mouse outline with a dot that falls inside it: a hint that the page goes on below.",
+            "category": "animations",
+            "tags": [
+                "loop"
+            ],
+            "keywords": "hint more below",
+            "bases": []
+        },
+        {
+            "folder": "animation-status-circle",
+            "title": "Animation Status Circle",
+            "level": "atom",
+            "components": [
+                "UiAnimationStatusCircle"
+            ],
+            "description": "A dot with a halo that pulses: something is live, new or busy.",
+            "category": "animations",
+            "tags": [
+                "loop"
+            ],
+            "keywords": "badge online dot live",
+            "bases": []
+        },
+        {
+            "folder": "animation-trapezoid",
+            "title": "Animation Trapezoid",
+            "level": "atom",
+            "components": [
+                "UiAnimationTrapezoid"
+            ],
+            "description": "A tilted shape behind the content of a button, a card or any box.",
+            "category": "animations",
+            "tags": [
+                "hover"
+            ],
+            "keywords": "tilt background shape button",
+            "bases": []
+        },
+        {
+            "folder": "reveal-advancing-moon",
+            "title": "Reveal Advancing Moon",
+            "level": "atom",
+            "components": [
+                "UiRevealAdvancingMoon"
+            ],
+            "description": "A picture, or any block, that waits far away and comes forward.",
+            "category": "animations",
+            "tags": [
+                "hover",
+                "image"
+            ],
+            "keywords": "reveal blur zoom swap",
+            "bases": []
+        },
+        {
+            "folder": "reveal-slash-container",
+            "title": "Reveal Slash Container",
+            "level": "atom",
+            "components": [
+                "UiRevealSlashContainer"
+            ],
+            "description": "A slanted slab over one side of a picture, for a few words or only a tint.",
+            "category": "animations",
+            "tags": [
+                "hover",
+                "image"
+            ],
+            "keywords": "slash diagonal overlay tint picture",
+            "bases": []
+        },
+        {
+            "folder": "progress-circular-css",
+            "title": "Progress Circular CSS",
+            "level": "atom",
+            "components": [
+                "UiProgressCircularCss"
+            ],
+            "description": "A ring that fills up to a value, or turns during a wait of unknown length.",
+            "category": "progress",
+            "tags": [],
+            "keywords": "percentage chart gauge",
+            "bases": []
+        },
+        {
+            "folder": "progress-circular-svg",
+            "title": "Progress Circular SVG",
+            "level": "atom",
+            "components": [
+                "UiProgressCircularSvg"
+            ],
+            "description": "A ring that shows a value, with a caption or an image.",
+            "category": "progress",
+            "tags": [
+                "icon"
+            ],
+            "keywords": "percentage chart gauge",
+            "bases": []
+        },
+        {
+            "folder": "progression-book-front",
+            "title": "Progression Book Front",
+            "level": "atom",
+            "components": [
+                "UiProgressionBookFront"
+            ],
+            "description": "An open book whose pages turn one after the other, for a wait or for work in progress.",
+            "category": "progress",
+            "tags": [
+                "loop"
+            ],
+            "keywords": "loading spinner",
+            "bases": []
+        },
+        {
+            "folder": "progression-book-side",
+            "title": "Progression Book Side",
+            "level": "atom",
+            "components": [
+                "UiProgressionBookSide"
+            ],
+            "description": "A book seen from the side, whose pages turn one way and then back, for a wait.",
+            "category": "progress",
+            "tags": [
+                "loop"
+            ],
+            "keywords": "loading spinner",
+            "bases": []
+        },
+        {
+            "folder": "progression-gear",
+            "title": "Progression Gear",
+            "level": "atom",
+            "components": [
+                "UiProgressionGear"
+            ],
+            "description": "Two gears that turn against each other, for a wait or for work in progress.",
+            "category": "progress",
+            "tags": [
+                "loop"
+            ],
+            "keywords": "loading spinner settings",
+            "bases": []
+        },
+        {
+            "folder": "progression-icon-showcase",
+            "title": "Progression Icon Showcase",
+            "level": "atom",
+            "components": [
+                "UiProgressionIconShowcase"
+            ],
+            "description": "A turning ring around three icons, pictures or letters that pop in one after the other.",
+            "category": "progress",
+            "tags": [
+                "loop",
+                "icon"
+            ],
+            "keywords": "loading spinner",
+            "bases": []
+        },
+        {
+            "folder": "progression-solar-system",
+            "title": "Progression Solar System",
+            "level": "atom",
+            "components": [
+                "UiProgressionSolarSystem"
+            ],
+            "description": "A sun with four planets in orbit, for a wait.",
+            "category": "progress",
+            "tags": [
+                "loop"
+            ],
+            "keywords": "loading spinner planets",
+            "bases": []
+        }
+    ],
+    "categories": [
+        {
+            "id": "buttons",
+            "label": "Buttons"
+        },
+        {
+            "id": "forms",
+            "label": "Form fields"
+        },
+        {
+            "id": "cards",
+            "label": "Cards"
+        },
+        {
+            "id": "panels",
+            "label": "Lists & panels"
+        },
+        {
+            "id": "overlays",
+            "label": "Overlays"
+        },
+        {
+            "id": "text",
+            "label": "Text & titles"
+        },
+        {
+            "id": "highlights",
+            "label": "Highlights"
+        },
+        {
+            "id": "animations",
+            "label": "Animations"
+        },
+        {
+            "id": "progress",
+            "label": "Loaders & progress"
+        }
+    ],
+    "tags": [
+        {
+            "id": "new",
+            "label": "New"
+        },
+        {
+            "id": "base",
+            "label": "Base for others"
+        },
+        {
+            "id": "hover",
+            "label": "Hover effect"
+        },
+        {
+            "id": "loop",
+            "label": "Always moving"
+        },
+        {
+            "id": "image",
+            "label": "With image"
+        },
+        {
+            "id": "icon",
+            "label": "With icon"
+        },
+        {
+            "id": "event",
+            "label": "Dates & events"
+        }
+    ]
+}

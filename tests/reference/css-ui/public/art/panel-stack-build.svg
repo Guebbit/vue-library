@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f4c5c"/><stop offset="1" stop-color="#12343b"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#f79d51"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef6f6c"/><stop offset="1" stop-color="#c8445a"/></linearGradient>
+<linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7bdff2"/><stop offset="1" stop-color="#3a9fbf"/></linearGradient>
+<linearGradient id="e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f3e3"/><stop offset="1" stop-color="#d9d2b6"/></linearGradient>
+</defs>
+<rect width="400" height="300" fill="url(#a)"/>
+<circle cx="322" cy="66" r="34" fill="#ffd166" opacity="0.18"/>
+<circle cx="322" cy="66" r="18" fill="#ffd166" opacity="0.5"/>
+<g>
+<rect x="40" y="212" width="78" height="88" rx="12" fill="url(#d)"/>
+<rect x="126" y="164" width="78" height="136" rx="12" fill="url(#c)"/>
+<rect x="212" y="112" width="78" height="188" rx="12" fill="url(#b)"/>
+<rect x="298" y="150" width="78" height="150" rx="12" fill="url(#e)"/>
+</g>
+<g fill="#12343b" opacity="0.28">
+<rect x="56" y="230" width="18" height="18" rx="4"/><rect x="84" y="230" width="18" height="18" rx="4"/><rect x="56" y="258" width="18" height="18" rx="4"/>
+<rect x="142" y="182" width="18" height="18" rx="4"/><rect x="170" y="182" width="18" height="18" rx="4"/><rect x="170" y="210" width="18" height="18" rx="4"/><rect x="142" y="238" width="18" height="18" rx="4"/>
+<rect x="228" y="130" width="18" height="18" rx="4"/><rect x="256" y="130" width="18" height="18" rx="4"/><rect x="228" y="158" width="18" height="18" rx="4"/><rect x="256" y="186" width="18" height="18" rx="4"/><rect x="228" y="214" width="18" height="18" rx="4"/>
+<rect x="314" y="168" width="18" height="18" rx="4"/><rect x="342" y="196" width="18" height="18" rx="4"/><rect x="314" y="224" width="18" height="18" rx="4"/>
+</g>
+<path d="M251 112V62M251 62h70" fill="none" stroke="#f7f3e3" stroke-width="4" stroke-linecap="round"/>
+<path d="M305 62v22" stroke="#f7f3e3" stroke-width="2"/>
+<rect x="295" y="84" width="20" height="14" rx="3" fill="#ef6f6c"/>
+</svg>

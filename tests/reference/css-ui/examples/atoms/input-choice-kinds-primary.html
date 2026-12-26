@@ -1,0 +1,50 @@
+<!-- #region checkbox -->
+<div role="group" aria-label="Send me" style="display: grid; gap: 4px">
+    <label class="input-choice use-brand animate-on-hover"><input type="checkbox" name="cb-send" value="offers" checked /> Offers</label>
+    <label class="input-choice use-brand animate-on-hover"><input type="checkbox" name="cb-send" value="tips" /> Travel tips</label>
+    <label class="input-choice use-brand animate-on-hover">
+        <input type="checkbox" name="cb-send" value="changes" checked />
+        Changes to my trips
+        <span class="input-choice-text">Gate, platform and time, as soon as we know.</span>
+    </label>
+</div>
+<!-- #endregion checkbox -->
+<!-- #region mixed -->
+<div role="group" aria-label="Luggage" style="display: grid; gap: 4px">
+    <label class="input-choice use-brand input-choice-mixed animate-on-hover"><input type="checkbox" name="cb-bags" value="all" /> All luggage</label>
+    <div style="display: grid; gap: 4px; padding-inline-start: 28px">
+        <label class="input-choice use-brand animate-on-hover"><input type="checkbox" name="cb-bags" value="cabin" checked /> Cabin bag</label>
+        <label class="input-choice use-brand animate-on-hover"><input type="checkbox" name="cb-bags" value="hold" /> Hold bag, 23 kg</label>
+    </div>
+</div>
+<!-- #endregion mixed -->
+<!-- #region radio -->
+<div role="radiogroup" aria-label="Seat" style="display: grid; gap: 4px">
+    <label class="input-choice use-brand animate-on-hover"><input type="radio" name="cb-seat" value="window" checked /> Window</label>
+    <label class="input-choice use-brand animate-on-hover"><input type="radio" name="cb-seat" value="aisle" /> Aisle</label>
+    <label class="input-choice use-brand animate-on-hover"><input type="radio" name="cb-seat" value="any" /> No wish</label>
+</div>
+<!-- #endregion radio -->
+<!-- #region switch -->
+<div style="display: grid; gap: 4px">
+    <label class="input-choice use-brand input-choice-switch animate-on-hover"><input type="checkbox" role="switch" name="cb-quiet" checked /> Quiet coach</label>
+    <label class="input-choice use-brand input-choice-switch animate-on-hover"><input type="checkbox" role="switch" name="cb-bike" /> Bring a bicycle</label>
+</div>
+<!-- #endregion switch -->
+<!-- #region reverse -->
+<div style="display: grid; gap: 12px; width: 20em; max-width: 100%">
+    <label class="input-choice use-brand input-choice-switch input-choice-reverse animate-on-hover">
+        <input type="checkbox" role="switch" name="cb-sync" checked />
+        Offline maps
+        <span class="input-choice-text">Keeps the maps of your next three trips on this phone.</span>
+    </label>
+    <label class="input-choice use-brand input-choice-switch input-choice-reverse animate-on-hover">
+        <input type="checkbox" role="switch" name="cb-roam" />
+        Use mobile data
+    </label>
+    <label class="input-choice use-brand input-choice-reverse animate-on-hover">
+        <input type="checkbox" name="cb-terms" />
+        Remember this device
+    </label>
+</div>
+<!-- #endregion reverse -->

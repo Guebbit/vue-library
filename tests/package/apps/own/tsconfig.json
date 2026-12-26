@@ -1,0 +1,17 @@
+{
+    // For ESLint and editors only, which must work before the library is packed: here its name means
+    // our source. The specs check the app with the other files of this folder, against the tarball.
+    "extends": "./tsconfig.app.json",
+    "compilerOptions": {
+        "skipLibCheck": true,
+        "types": ["vite/client"],
+        "paths": {
+            "@guebbit/vue-ui": ["../../../../src/index.ts"],
+            "@guebbit/vue-ui/*": [
+                "../../../../src/components/*/index.ts",
+                "../../../../src/*.ts"
+            ]
+        }
+    },
+    "include": ["src", "vite.config.ts"]
+}

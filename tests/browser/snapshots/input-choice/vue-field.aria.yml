@@ -1,0 +1,22 @@
+- text: Meal
+- radiogroup "Meal":
+  - radio "Vegetarian" [checked]
+  - text: Vegetarian
+  - radio "Fish"
+  - text: Fish
+  - radio "No meal"
+  - text: No meal
+- paragraph: Served after take-off.
+- text: Meal on the way back
+- radiogroup "Meal on the way back" [invalid]:
+  - radio "Vegetarian"
+  - text: Vegetarian
+  - radio "Fish"
+  - text: Fish
+  - radio "No meal"
+  - text: No meal
+- paragraph: Choose one of the three.
+- text: Conditions
+- checkbox "Conditions I accept them" [required]
+- text: I accept them
+- paragraph: You can read them at the counter.

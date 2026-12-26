@@ -1,0 +1,33 @@
+- radiogroup "Times of day at the lake":
+  - radio "First light"
+  - text: First light
+  - radio "Midday"
+  - text: Midday
+  - radio "Golden hour 18:45 · The best light for the walk around the island. Bring a jacket." [checked]
+  - text: Golden hour 18:45 · The best light for the walk around the island. Bring a jacket.
+  - radio "Dusk"
+  - text: Dusk
+  - radio "Night"
+  - text: Night
+- radiogroup "Times of day at the lake":
+  - radio "First light 06:10 · The water is flat and the ridge turns pink. Coffee waits on the pier." [checked]
+  - text: First light 06:10 · The water is flat and the ridge turns pink. Coffee waits on the pier.
+  - radio "Midday"
+  - text: Midday
+  - radio "Golden hour"
+  - text: Golden hour
+  - radio "Dusk"
+  - text: Dusk
+  - radio "Night"
+  - text: Night
+- navigation "The day at the lake":
+  - link "First light":
+    - /url: "#dawn"
+  - link "Midday":
+    - /url: "#noon"
+  - link "Golden hour":
+    - /url: "#golden"
+  - link "Dusk 20:20 · The sun sets in the gap between the two peaks. Dinner is at the boathouse.":
+    - /url: "#dusk"
+  - link "Night":
+    - /url: "#night"

@@ -1,0 +1,9 @@
+- list:
+  - listitem:
+    - button "Rename F2"
+  - listitem:
+    - button "Pinned" [pressed]
+  - listitem:
+    - button "Share" [disabled]
+  - listitem:
+    - button "Delete"

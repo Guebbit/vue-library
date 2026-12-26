@@ -1,0 +1,2560 @@
+# vue-ui
+
+> Vue 3 components for css-ui: typed props, state and script over css-ui's markup and classes.
+
+## Start
+
+Both packages, in one command:
+
+```sh
+npm install "@guebbit/vue-ui@^2.0.0-beta.1" "@guebbit/css-ui@^2.0.0-beta.1"
+```
+
+Not on npm yet: until then both are packed from a copy of the repository, see [Getting started](https://guebbit.github.io/vue-library/guide/getting-started).
+
+`src/main.ts`: css-ui, its colour roles, then the app's own theme.
+
+```ts
+import { createApp } from 'vue';
+import '@guebbit/css-ui/dist/css-ui.css';
+import '@guebbit/css-ui/dist/roles.css';
+import './theme.css';
+import App from './App.vue';
+
+createApp(App).mount('#app');
+```
+
+`src/theme.css`: each role is three numbers, and `--on-…` is the text on it.
+
+```css
+/* Your colours: red, green and blue, each from 0 to 255.
+   Each `--on-…` is the text on that colour. */
+:root {
+    color-scheme: light;
+    --primary: 79 70 229;
+    --on-primary: 255 255 255;
+    --secondary: 15 118 110;
+    --on-secondary: 255 255 255;
+    --success: 22 101 52;
+    --on-success: 255 255 255;
+    --error: 185 28 28;
+    --on-error: 255 255 255;
+    --surface: 255 255 255;
+    --on-surface: 24 24 27;
+}
+
+body {
+    background: rgb(var(--surface));
+    color: rgb(var(--on-surface));
+    font-family: system-ui, sans-serif;
+}
+```
+
+`vite.config.ts` needs `build: { cssMinify: false }` with Vite 8: it cannot minify the whole of css-ui yet.
+
+A component:
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+import { UiButton } from '@guebbit/vue-ui';
+
+const count = ref(0);
+</script>
+
+<template>
+    <UiButton color="primary" animate="hover" @click="count++">
+        Clicked {{ count }} times
+    </UiButton>
+</template>
+```
+
+## Rules
+
+- The look is css-ui's. Choose it with props, `variant="tonal"`, not with classes. The components import no css.
+- `color` takes a role: `primary`, `secondary`, `success`, `error`, `surface`, or one of the app's own. Never a colour.
+- Most components stand still until `animate` says what they answer to.
+- Attributes a component does not list, `class`, `style`, `id`, `aria-*` and listeners go to its root element, or to the native control of a form field.
+- With `href` or `to` a component that takes them is an `<a>`. `to` needs vue-router in the app.
+- A button in a form is `type="button"` unless it says `type="submit"`.
+- Slots are listed with what they give. An event `update:open` belongs to `v-model:open`, `update:modelValue` to `v-model`.
+- Import from `@guebbit/vue-ui`, or from the address under the component. The types named here are exported from `@guebbit/vue-ui`.
+
+## Shared props
+
+Below, a prop without a description is one of these. The others have the first sentence of their comment; all of it is in the types of the package and on the page of the component.
+
+- `vars`: css-ui's variables of this component, without their prefix. Unset: css-ui's values.
+- `active`: Selected: writes the class `active`, which `animate="active"` answers to. Only a look.
+- `to`: Router address: makes it a link. Wins over `href`.
+- `current`: The open page: writes `aria-current="page"`, and `animate="active"` answers to it. Unset: not marked.
+- `headingLevel`: Level of the heading, 1 to 6. The size stays the same.
+- `disabled`: Cannot be used and is not sent with a form.
+- `color`: Colour role. Unset takes the colours of the surface.
+
+## Components
+
+### UiButton
+
+Import: `@guebbit/vue-ui/button`. css-ui's button. A native `<button>`, or a link with `href` or `to`.
+
+Props:
+- `variant`: `'filled' | 'tonal' | 'outlined' | 'plain' | 'transparent'`. Fill and border. Default: `filled`.
+- `size`: `'xs' | 'sm' | 'md' | 'lg' | 'xl'`. Size. Default: `md`.
+- `shape`: `'rounded' | 'circular' | 'pill'`. Corners.
+- `elevation`: `'flat' | 'elevated'`. Shadow: none or stronger.
+- `animate`: `'hover' | 'active' | 'always'`. What makes it react: hover and keyboard focus, being active, or always.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`.
+- `iconOnly`: `boolean`. As wide as it is tall, for one icon. Needs `label`.
+- `chip`: `boolean`. A small button in the page's own case, for a tag or a filter.
+- `column`: `boolean`. Icon above the text.
+- `block`: `boolean`. The whole width of its container.
+- `active`: `boolean`. Selected: writes the class `active`, which `animate="active"` answers to.
+- `pressed`: `boolean`. Makes it a toggle and writes `aria-pressed`.
+- `current`: `boolean`.
+- `disabled`: `boolean`. Cannot be used.
+- `loading`: `boolean`. Working: a ring in place of the content, `aria-busy="true"`, and it cannot be used.
+- `label`: `string`. The accessible name, for a button without words.
+- `href`: `string`. Makes it a link.
+- `to`: `string | RouteLocationRaw`.
+- `type`: `'button' | 'submit' | 'reset'`. Unset is `button`, so in a form write `submit`. Default: `button`.
+- `value`: `ChoiceValue`. What the button is worth in a `UiButtonGroup`; elsewhere the native `value`.
+- `vars`: `UiButtonProps['vars']`.
+
+Slots:
+- `default`. The label.
+- `icon`. An svg, a picture or an icon component, before the label. It gets css-ui's class by itself. With `chip` it stands in the icon box.
+
+### UiButtonGroup
+
+Import: `@guebbit/vue-ui/button`. css-ui's button group, with one value, or a list with `multiple`.
+
+Props:
+- `label`: `string`. The accessible name of the group.
+- `modelValue`: `T | null, or T[] with multiple`. The `value` of the pressed button, a list with `multiple`.
+- `multiple`: `boolean`. Several buttons can be pressed; the value is a list.
+- `variant`: `'filled' | 'tonal' | 'outlined' | 'plain' | 'transparent'`. Fill and border of its buttons.
+- `size`: `'xs' | 'sm' | 'md' | 'lg' | 'xl'`. Size of its buttons.
+- `animate`: `'hover' | 'active' | 'always'`. What makes its buttons react.
+- `disabled`: `boolean`. Disables every button.
+- `vars`: `UiButtonGroupProps['vars']`. css-ui's variables of this component, without their prefix.
+
+Slots:
+- `default`. Two to four `UiButton`s of one size and look.
+
+Events:
+- `update:modelValue`: `[value: T], or [value: T[]] with multiple`. The new value after a press; with `multiple` a new list.
+
+### UiCard
+
+Import: `@guebbit/vue-ui/card`. css-ui's card. A block, or one link with `href` or `to`.
+
+Props:
+- `variant`: `'filled' | 'outlined' | 'plain' | 'transparent' | 'tonal'`. Fill and border. Default: `filled`.
+- `elevation`: `'flat' | 'elevated'`. Depth.
+- `shape`: `'rounded'`. Large corners, on the pictures too.
+- `blurred`: `boolean`. Blurs what is behind the card.
+- `border`: `CardBorder | readonly CardBorder[]`. A line on one side or on all, always, while `active`, or on hover and keyboard focus.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role.
+- `animate`: `'hover' | 'active' | 'always'`. When the card answers: on hover and keyboard focus, while `active`, or always.
+- `pushDown`: `boolean`. The engaged card moves down instead of rising. Needs `animate`.
+- `active`: `boolean`. Selected: writes the class `active`, which `animate="active"` answers to.
+- `disabled`: `boolean`. The card does not react.
+- `as`: `'div' | 'article' | 'section' | 'li'`. Tag of the card. Default: `'div'`.
+- `href`: `string`. Makes the whole card one link.
+- `to`: `string | RouteLocationRaw`.
+- `current`: `boolean`.
+- `title`: `string`. The heading.
+- `subtitle`: `string`. A quiet line under the title, never a heading.
+- `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Default: `3`.
+- `titlePlacement`: `'content' | 'header'`. Where the title stands. Default: `content`.
+- `image`: `ImageSource`. A picture above or beside the text; `alt` is required.
+- `background`: `ImageSource`. A picture behind the text: add `overlay`, or the text may not be readable.
+- `activeImage`: `ImageSource`. A second picture, shown over `image` or `background` while the card is engaged. Needs `animate`.
+- `mediaZoom`: `boolean`. The picture grows a little while the card is engaged. Needs `animate`.
+- `overlay`: `boolean`. A dark layer over `background`, with white text on it.
+- `direction`: `'column' | 'row' | 'row-reverse' | 'media-left' | 'media-right'`. How the sections lie. Default: `column`.
+- `alert`: `'top' | 'bottom' | 'left' | 'right'`. Where the slot `alert` stands.
+- `alertCentered`: `boolean`. Centres the alert in its column.
+- `actionsPlacement`: `'content' | 'header' | 'footer'`. Where the slot `actions` stands. Default: `footer`.
+- `actionsAlign`: `'start' | 'center' | 'end'`. Where the actions stand in their row. Default: `start`.
+- `cornerColumn`: `boolean`. Stacks what is in the slot `corner`.
+- `contentAttrs`: `HTMLAttributes`. Attributes for the content section, `class` and `style` included.
+- `vars`: `UiCardProps['vars']`.
+
+Slots:
+- `default`. The text of the card, after title and subtitle.
+- `title`. What stands inside the heading.
+- `subtitle`. What stands inside the subtitle.
+- `header`. First in the top row; an `<svg>` or `<img>` becomes an icon.
+- `footer`. First in the bottom row, before the actions.
+- `actions`. Buttons and icons, placed by `actionsPlacement`. An `<svg>` or `<img>` becomes an icon.
+- `corner`. Icons or buttons pinned to the upper end corner; they take no room, so keep the text beside them short. An `<svg>` or `<img>` becomes an icon.
+- `alert`. An icon in a column of its own. Needs the prop `alert`.
+- `media`. A video, or a `<div>` around pictures, after `image`.
+- `background`. A video or picture behind the text, after `background`.
+- `root`. Free content directly under the card, after the pictures and before the text: belts, ribbons, shapes, sections of your own.
+
+### UiCardFoil
+
+Import: `@guebbit/vue-ui/card-foil`. css-ui's collectible card with foil. A block, or one link with `href` or `to`.
+
+Props:
+- `number`: `string`. The number, at the start of the top plate.
+- `rarity`: `string`. The rarity, at the end of the top plate.
+- `image`: `ImageSource`. The picture, cropped to fit; `alt` is required.
+- `title`: `string`. The title, drawn as a heading.
+- `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Default: `3`.
+- `text`: `string`. A short text under the title.
+- `details`: `readonly { label: string; value: string }[]`. A few facts in a row, each a label and its value.
+- `pattern`: `'bands' | 'lines' | 'cracked'`. The foil: soft `bands`, fine upright `lines`, or `cracked` like broken glass. Default: `bands`.
+- `metal`: `boolean`. One metal in place of the rainbow, with any pattern: the role's colour, silver without a role, or your own with the variable `metal-color`.
+- `frameOnly`: `boolean`. Foil on the frame and the emblem only: the picture stays as it is.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the card and its plates.
+- `animate`: `'hover' | 'active' | 'always'`. When the card tilts and shines: on hover and keyboard focus, while `active`, or always.
+- `active`: `boolean`.
+- `disabled`: `boolean`. The card does not react; at rest it looks the same.
+- `as`: `'div' | 'article'`. Tag of the card. Default: `'div'`.
+- `href`: `string`. Makes the whole card one link.
+- `to`: `string | RouteLocationRaw`.
+- `current`: `boolean`.
+- `vars`: `UiCardFoilProps['vars']`.
+
+Slots:
+- `media`. One `<svg>`, `<video>` or `<img>` in place of `image`.
+- `emblem`. A sign or two letters in the round seal on the picture's lower corner. Needs a picture. Give an `<svg>` that only decorates `aria-hidden="true"`.
+- `title`. What stands inside the heading, in place of `title`.
+- `default`. Last in the text plate, for a link or a button. It brings its own space above and its own colour.
+
+### UiPanelBento
+
+Import: `@guebbit/vue-ui/panel-bento`. css-ui's grid of feature tiles. It holds `UiPanelBentoTile`s and nothing else.
+
+Props:
+- `variant`: `'surface' | 'tonal' | 'outlined'`. Fill of the tiles: `tonal` tints them with the colour role, `outlined` leaves only a line. Default: `surface`.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of scenes, tint, light and filled tile.
+- `animate`: `'hover' | 'active' | 'always'`. Which tile is engaged, lights up and plays its scene once: the one under the pointer or with the keyboard focus, the one that is `active` or `current`, or all of them.
+- `as`: `'div' | 'ul'`. Tag of the grid. Default: `'div'`.
+- `vars`: `UiPanelBentoProps['vars']`.
+
+Slots:
+- `default`. The tiles, `UiPanelBentoTile`, as direct children: css-ui counts them.
+
+### UiPanelBentoScene
+
+Import: `@guebbit/vue-ui/panel-bento`. One of css-ui's drawings for a tile.
+
+Props:
+- `kind` (required): `'bars' | 'orbit' | 'chat' | 'line' | 'toggles'`. Which of css-ui's five drawings.
+- `bars`: `5 | 6 | 7`. How many bars, only with `kind="bars"`. Default: `6`.
+
+### UiPanelBentoTile
+
+Import: `@guebbit/vue-ui/panel-bento`. A tile of css-ui's bento grid. A block, or one link with `href` or `to`.
+
+Props:
+- `overline`: `string`. Small line above the title.
+- `title`: `string`. The title.
+- `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Default: `3`.
+- `text`: `string`. The text under the title.
+- `image`: `ImageSource`. A picture that fills the media, cropped.
+- `mediaPlacement`: `'top' | 'bottom'`. Where the media stands: before or after the texts. Default: `bottom`.
+- `span`: `'wide' | 'tall' | 'large'`. Size in the grid: two columns, two rows, or both.
+- `filled`: `boolean`. Painted in the colour role: for the one tile to point out.
+- `animate`: `'always'`. `always` engages this tile whatever the grid's `animate` is: its scene plays once and its edge stays lit until you take it away.
+- `active`: `boolean`. Selected: writes the class `active`, which `animate="active"` answers to.
+- `disabled`: `boolean`. The tile does not react and stays readable.
+- `as`: `'div' | 'article' | 'li'`. Tag of the tile; `li` in a grid with `as="ul"`. Default: `'div'`.
+- `href`: `string`. Makes the whole tile one link.
+- `to`: `string | RouteLocationRaw`.
+- `current`: `boolean`. The open page: writes `aria-current="page"`, and `animate="active"` answers to it.
+
+Slots:
+- `overline`. The small line above the title, in place of `overline`.
+- `title`. What stands inside the heading. In a list, put the link here.
+- `default`. More content after the text, for example a button. css-ui gives it no look of its own.
+- `media`. What stands in the media: a `UiPanelBentoScene`, a picture or a video. With only scenes in it, screen readers skip it.
+
+### UiInputSelect
+
+Import: `@guebbit/vue-ui/input-select`. css-ui's select: one of many, in the browser's own list.
+
+Props:
+- `modelValue`: `T | null`. The value of the chosen option.
+- `options` (required): `readonly (ChoiceOption<T> | ChoiceOptionGroup<T>)[]`. The entries, or groups of entries.
+- `placeholder`: `string`. Text of a first, empty entry, such as "Choose a country".
+- `label`: `string`. The accessible name, written as `aria-label`.
+- `variant`: `'filled' | 'tonal' | 'outlined' | 'underlined' | 'plain'`. Fill and line. Default: `filled`.
+- `size`: `'xs' | 'sm' | 'md' | 'lg' | 'xl'`. As tall as a button of the same size. Default: `md`.
+- `shape`: `'rounded' | 'pill'`. Corners of the box.
+- `elevation`: `'flat' | 'elevated'`. Shadow of a filled box: none or stronger.
+- `animate`: `'hover' | 'active' | 'always'`. What makes it react: hover and keyboard focus, being active, or always.
+- `active`: `boolean`.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`.
+- `status`: `'error' | 'success'`. `error` draws the state and says it to screen readers; `success` is only a look.
+- `loading`: `boolean`. A turning ring and `aria-busy`.
+- `readonly`: `boolean`. The value can be read, focused and sent, not changed.
+- `disabled`: `boolean`.
+- `vars`: `UiInputSelectProps['vars']`.
+
+Slots:
+- `icon`: `{ option: ChoiceOption<Offered<T>>; }`. An svg or an image before the words of an entry. It gets css-ui's class by itself. An entry for which it draws nothing has no icon.
+
+Events:
+- `update:modelValue`: `[value: T], or [value: T | null] with a placeholder`. The value of the chosen option; `null` when the empty entry of `placeholder` is chosen. A form's reset sends the first value again: `null` where there was none, which the type leaves out so that `v-model` takes a plain `ref`.
+
+### UiInputSelectChips
+
+Import: `@guebbit/vue-ui/input-select`. css-ui's chips: several values, or one with `:multiple="false"`.
+
+Props:
+- `modelValue`: `T[], or T | null with :multiple="false"`. The chosen values, or one with `:multiple="false"`.
+- `options` (required): `readonly ChoiceOption<T>[]`. The chips.
+- `multiple`: `boolean`. Several values, with checkboxes. Default: `true`.
+- `label`: `string`. The accessible name of the group.
+- `name`: `string`. Name in a form.
+- `form`: `string`. Id of the form it belongs to.
+- `required`: `boolean`. One must be chosen.
+- `size`: `'xs' | 'sm' | 'md' | 'lg' | 'xl'`. As tall as a button of the same size. Default: `md`.
+- `shape`: `'rounded' | 'pill'`. Corners of each chip.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`.
+- `status`: `'error' | 'success'`. `error` draws the state and says it to screen readers; `success` is only a look.
+- `disabled`: `boolean`.
+- `vars`: `UiInputSelectChipsProps['vars']`.
+
+Events:
+- `update:modelValue`: `[value: T[]], or [value: T] with :multiple="false"`. The chosen values, a new list with the newest last; with `:multiple="false"` the chosen one. A form's reset sends the first value again: `null` where there was none, which the type leaves out so that `v-model` takes a plain `ref`.
+
+### UiInputSelectList
+
+Import: `@guebbit/vue-ui/input-select`. css-ui's select with checkboxes or radios in a list that opens.
+
+Props:
+- `modelValue`: `T | null, or T[] with multiple`. The chosen value, or a list with `multiple`.
+- `options` (required): `readonly (ChoiceOption<T> | ChoiceOptionGroup<T>)[]`. The rows, or groups of rows under a heading.
+- `multiple`: `boolean`. Several values, with checkboxes.
+- `label`: `string`. The accessible name of the list.
+- `placeholder`: `string`. The words in the empty box; they stay the name of the control that opens the list.
+- `open`: `boolean`. Whether the list is open: `v-model:open`.
+- `popover`: `boolean`. The list lies over everything, also outside a box that cuts its content.
+- `removable`: `boolean`. A cross on each tag, for the pointer; the keyboard takes a tag away in the list.
+- `compact`: `boolean`. One line: the chosen ones are counted, not shown.
+- `countText`: `string`. With `compact`: the words after the number, "3 days chosen". Default: `'chosen'`.
+- `filterable`: `boolean`. A search box in the list that hides the rows without its text.
+- `filterPlaceholder`: `string`. The words in the empty search box. Default: `'Filter'`.
+- `filterLabel`: `string`. The accessible name of the search box.
+- `emptyText`: `string`. Shown when no row is left. Default: `'Nothing found'`.
+- `name`: `string`. Name in a form.
+- `form`: `string`. Id of the form it belongs to.
+- `required`: `boolean`. One must be chosen.
+- `variant`: `'filled' | 'tonal' | 'outlined' | 'underlined' | 'plain'`. Fill and line. Default: `filled`.
+- `size`: `'xs' | 'sm' | 'md' | 'lg' | 'xl'`. As tall as a button of the same size. Default: `md`.
+- `shape`: `'rounded' | 'pill'`. Corners of the box.
+- `elevation`: `'flat' | 'elevated'`. Shadow of a filled box: none or stronger.
+- `animate`: `'hover' | 'active' | 'always'`. What makes it react: hover and keyboard focus, being active, or always.
+- `active`: `boolean`.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`.
+- `status`: `'error' | 'success'`. `error` draws the state and says it to screen readers; `success` is only a look.
+- `loading`: `boolean`. A turning ring and `aria-busy`.
+- `readonly`: `boolean`. The value can be read, focused and sent, not changed.
+- `disabled`: `boolean`.
+- `vars`: `UiInputSelectListProps['vars']`.
+
+Slots:
+- `icon`: `{ option: ChoiceOption<Offered<T>>; }`. An svg or an image before the words of a row. It gets css-ui's class by itself. A row for which it draws nothing has no icon.
+- `tag`: `{ option: ChoiceOption<Offered<T>>; }`. The words of a chosen option's tag. Unset, or drawing nothing: its label.
+
+Events:
+- `filter`: `[string]`. The text of the filter, at each change; empty when the list closes.
+- `update:modelValue`: `[value: T], or [value: T[]] with multiple`. The chosen value; with `multiple` a new list, the newest last. A form's reset sends the first value again: `null` where there was none, which the type leaves out so that `v-model` takes a plain `ref`.
+- `update:open`: `[boolean]`. The list opened or closed.
+
+### UiInputSelectTags
+
+Import: `@guebbit/vue-ui/input-select`. css-ui's select box for tags the user writes.
+
+Props:
+- `modelValue`: `readonly string[]`. The tags.
+- `label`: `string`. The accessible name of the text box, such as "Add a guest".
+- `name`: `string`. Name in a form: each tag is sent under it.
+- `form`: `string`. Id of the form it belongs to.
+- `tagError`: `((tag: string) => string | undefined)`. Says why a tag is wrong, in a few words: "not an address".
+- `removeLabel`: `string`. First word of the name of each cross; the tag follows. Default: `'Remove'`.
+- `fixed`: `readonly string[]`. Tags that cannot be removed: they have no cross.
+- `variant`: `'filled' | 'tonal' | 'outlined' | 'underlined' | 'plain'`. Fill and line. Default: `filled`.
+- `size`: `'xs' | 'sm' | 'md' | 'lg' | 'xl'`. As tall as a button of the same size. Default: `md`.
+- `shape`: `'rounded' | 'pill'`. Corners of the box.
+- `elevation`: `'flat' | 'elevated'`. Shadow of a filled box: none or stronger.
+- `animate`: `'hover' | 'active' | 'always'`. What makes it react: hover and keyboard focus, being active, or always.
+- `active`: `boolean`.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`.
+- `status`: `'error' | 'success'`. `error` draws the state and says it to screen readers; `success` is only a look.
+- `loading`: `boolean`. A turning ring and `aria-busy`.
+- `readonly`: `boolean`. The value can be read, focused and sent, not changed.
+- `disabled`: `boolean`.
+- `vars`: `UiInputSelectTagsProps['vars']`.
+
+Events:
+- `update:modelValue`: `[value: string[]]`. A new list, the new tag last.
+
+### UiCardTicket
+
+Import: `@guebbit/vue-ui/card-ticket`. css-ui's ticket. A block, one link with `href` or `to`, or one button with `as="button"`.
+
+Props:
+- `overline`: `string`. A small line in capitals above the title.
+- `title`: `string`. The heading.
+- `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Level of the heading, 1 to 6. Default: `3`.
+- `subtitle`: `string`. A quiet line under the title.
+- `route`: `{ from: { code: string; name?: string }; to: { code: string; name?: string } }`. From a place to a place, a dotted line between them.
+- `details`: `readonly { label: string; value: string; large?: boolean }[]`. Pairs at the foot of the main part, each a label over its value.
+- `stubDetails`: `readonly { label: string; value: string; large?: boolean }[]`. The same pairs in the stub.
+- `figure`: `string`. The one thing read first, large: a seat, a price, a place.
+- `figureLabel`: `string`. The small name above the figure.
+- `figurePart`: `'main' | 'stub'`. Where the figure stands, with its label. Default: `stub`.
+- `stamp`: `string`. An inked stamp, a little askew.
+- `stampPart`: `'main' | 'stub'`. Where the stamp stands. Default: `main`.
+- `barcode`: `boolean | { label: string; }`. A drawn barcode in the stub, the same on every ticket: no scanner reads it.
+- `serial`: `string`. The number under the barcode.
+- `variant`: `'filled' | 'outlined'`. `outlined`: the page's paper with a line in the role colour, no shadow. Default: `filled`.
+- `edge`: `'round' | 'scooped' | 'coupon'`. The outer edge: round corners, corners bitten out, or teeth at the two far ends. Default: `round`.
+- `stacked`: `boolean`. The stub below the main part, at any width.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the paper; of the line with `outlined`.
+- `animate`: `'hover' | 'active' | 'always'`. When the stub comes away: on hover and keyboard focus, while `active`, or always.
+- `active`: `boolean`. Selected: writes the class `active`, which `animate="active"` answers to.
+- `disabled`: `boolean`. The ticket does not react and stays readable.
+- `as`: `'div' | 'article' | 'button'`. Tag of the ticket. Default: `'article'`.
+- `href`: `string`. Makes the whole ticket one link.
+- `to`: `string | RouteLocationRaw`.
+- `current`: `boolean`.
+- `type`: `'button' | 'submit' | 'reset'`. Only with `as="button"`. Default: `button`.
+- `vars`: `UiCardTicketProps['vars']`.
+
+Slots:
+- `overline`. The small line above the title, in place of `overline`.
+- `title`. What stands inside the title, in place of `title`: here goes the link of a ticket that is no link.
+- `subtitle`. The quiet line under the title, in place of `subtitle`.
+- `default`. The end of the main part: a link, a button. In a link or button ticket only text and `<span>`.
+- `barcode`. Your own code, on white, in place of the drawn one. Drawn as given.
+- `stub`. The end of the stub.
+
+### UiPanelAurora
+
+Import: `@guebbit/vue-ui/panel-aurora`. css-ui's panel with slow light behind the text. A loop always comes with its pause control.
+
+Props:
+- `sky`: `'clouds' | 'horizon' | 'curtain'`. The scene. Default: `clouds`.
+- `placement`: `'center' | 'bottom'`. Where the text stands: in the middle and centred, or at the foot.
+- `shape`: `'rounded'`. Round corners, for a panel inside a page.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the light, and of the buttons inside.
+- `overline`: `string`. Short line above the title, with a point of light.
+- `title`: `string`. The heading.
+- `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Default: `3`.
+- `text`: `string`. One paragraph under the title.
+- `animate`: `'hover' | 'active' | 'always' | 'once'`. What moves the light.
+- `active`: `boolean`.
+- `paused`: `boolean`. The light is held where it is: `v-model:paused`.
+- `pauseLabel`: `string`. Accessible name of the pause control, in the language of the page. Default: `'Pause animation'`.
+- `disabled`: `boolean`. The light rests and the pause control is hidden.
+- `as`: `'section' | 'header' | 'div'`. Tag of the panel. Default: `'section'`.
+- `vars`: `UiPanelAuroraProps['vars']`.
+
+Slots:
+- `overline`. Content of the line above the title. Wins over the prop.
+- `title`. Content of the heading, inside its tag. Wins over the prop.
+- `default`. More text, after `text`. Each `<p>` at the top gets css-ui's paragraph class; anything else is left as it is.
+- `actions`. Buttons or links, in one row that wraps.
+
+Events:
+- `update:paused`: `[value: boolean]`. The user held the light (`true`) or let it move again (`false`).
+
+### UiButtonNeon
+
+Import: `@guebbit/vue-ui/button-neon`. css-ui's neon button. A native `<button>`, or a link with `href` or `to`.
+
+Props:
+- `variant`: `'outlined' | 'plain' | 'transparent'`. Border and text.
+- `size`: `'xs' | 'sm' | 'md' | 'lg' | 'xl'`. Size. Default: `md`.
+- `shape`: `'rounded' | 'circular' | 'pill'`. Corners.
+- `elevation`: `'flat' | 'elevated'`. Shadow.
+- `glow`: `boolean`. While engaged it lights the page around it. Needs `animate`.
+- `calm`: `boolean`. The lines rest as a frame and run only while the button is engaged.
+- `animate`: `'hover' | 'active' | 'always'`. When it is engaged: on hover and keyboard focus, while it is active, or always. Default: `runs`.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the text and the lines, for a dark page only.
+- `iconOnly`: `boolean`. As wide as it is tall, for one icon. Needs `label`.
+- `column`: `boolean`. Icon above the text.
+- `active`: `boolean`. Selected: writes the class `active`, which `animate="active"` answers to.
+- `pressed`: `boolean`. Makes it a toggle and writes `aria-pressed`.
+- `current`: `boolean`.
+- `disabled`: `boolean`. Cannot be used, and the lines rest.
+- `label`: `string`. The accessible name, for a button without words.
+- `href`: `string`. Makes it a link.
+- `to`: `string | RouteLocationRaw`.
+- `type`: `'button' | 'submit' | 'reset'`. Unset is `button`, so in a form write `submit`. Default: `button`.
+- `vars`: `UiButtonNeonProps['vars']`.
+
+Slots:
+- `default`. The label. No `<span>` directly in it: css-ui takes that for a line.
+- `icon`. An svg, a picture or an icon component, before the label. It gets css-ui's class by itself. Its own root must not be a `<span>`.
+
+### UiCardFan
+
+Import: `@guebbit/vue-ui/card-fan`. css-ui's hand of cards, on a `<ul>`.
+
+Props:
+- `items` (required): `readonly T[], each a UiCardFanItem`. The cards, first to last: three to seven look best.
+- `label`: `string`. Name of the list for screen readers.
+- `closed`: `boolean`. A pile that opens when the pointer or the keyboard is in it.
+- `disabled`: `boolean`. No card rises and the links of the cards are off; a closed deck lies open.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the built-in faces.
+- `itemKey`: `(item: T, index: number) => string | number`. The key of an item, for lists that change their order.
+- `vars`: `UiCardFanProps['vars']`.
+
+Slots:
+- `item`: `FanItemScope<T>`. Another card for each item: one element, without `<li>`. `active`: this card is up. `current`: its page is open. `disabled`: the fan is. Give the last two to your card. Empty for one item: the built-in face.
+
+### UiCardFanCard
+
+Import: `@guebbit/vue-ui/card-fan`. css-ui's own face of a card in the fan. It has a look only inside `UiCardFan`.
+
+Props:
+- `title`: `string`. The title.
+- `text`: `string`. Smaller text under the title.
+- `image`: `ImageSource`. Picture at the top, from edge to edge; `alt` is required.
+- `as`: `'div' | 'article'`. Tag of the card. Default: `'div'`.
+- `href`: `string`. Makes the whole card one link.
+- `to`: `string | RouteLocationRaw`.
+- `current`: `boolean`. This card is the open page: writes `aria-current="page"`.
+- `disabled`: `boolean`. Turns the link off.
+
+Slots:
+- `media`. A picture, svg or video in place of `image`. It gets css-ui's class by itself.
+- `default`. After the text: a badge, a price. In a card that is no link also a link or a button.
+
+### UiInputChoiceCard
+
+Import: `@guebbit/vue-ui/input-choice`. css-ui's choice card. Several checkbox cards may share a list, radio cards stand in a group.
+
+Props:
+- `modelValue`: `boolean or T[], or T | null with type="radio"`. `type="checkbox"`: ticked or not, or a list.
+- `type`: `'checkbox' | 'radio'`. `radio`: one of many. Default: `checkbox`.
+- `value`: `T`. What it is worth in the list, or as the choice; also the text a form sends.
+- `label`: `string`. The visible title.
+- `note`: `string`. A second, quieter line.
+- `meta`: `string`. A line that stands out, such as a price.
+- `size`: `'xs' | 'sm' | 'md' | 'lg' | 'xl'`. Size. Default: `md`.
+- `variant`: `'tonal'`. `tonal`: a pale fill before the choice.
+- `status`: `'error' | 'success'`. `error` also writes `aria-invalid="true"`; `success` is only a look.
+- `animate`: `'hover'`. Answers to the pointer and to keyboard focus.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role: the theme's, or your own.
+- `disabled`: `boolean`.
+- `readonly`: `boolean`. Cannot be changed.
+- `vars`: `UiInputChoiceCardProps['vars']`.
+
+Slots:
+- `icon`. An svg or an icon component. It gets css-ui's class by itself.
+- `meta`. Replaces the text of `meta`.
+- `default`. The text. Wins over `label`.
+- `note`. Replaces the text of `note`.
+
+Events:
+- `update:modelValue`: `[value: boolean], or [value: T[]] with a list, or [value: T] with type="radio"`. The new tick, or a new list with the newest value last; with `type="radio"` the chosen value. With `type="radio"` a form's reset sends the first value again: `null` where there was none, which the type leaves out so that `v-model` takes a plain `ref`.
+
+### UiInputChoiceCheckbox
+
+Import: `@guebbit/vue-ui/input-choice`. css-ui's checkbox in its label. Several that share a list hold the values that are ticked.
+
+Props:
+- `modelValue`: `boolean, or T[]`. Ticked or not; or a list, in which the box puts its `value`.
+- `value`: `T`. What it is worth in the list, or as the choice; also the text a form sends.
+- `label`: `string`. The visible text.
+- `note`: `string`. A second, quieter line.
+- `size`: `'xs' | 'sm' | 'md' | 'lg' | 'xl'`. Size. Default: `md`.
+- `variant`: `'tonal'`. `tonal`: a pale fill before the choice.
+- `status`: `'error' | 'success'`. `error` also writes `aria-invalid="true"`; `success` is only a look.
+- `animate`: `'hover'`. Answers to the pointer and to keyboard focus.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role: the theme's, or your own.
+- `reverse`: `boolean`. The text first and the mark at the end of the row, at full width.
+- `indeterminate`: `boolean`. Some of what it stands for is ticked.
+- `disabled`: `boolean`.
+- `readonly`: `boolean`. Cannot be changed.
+- `vars`: `UiInputChoiceCheckboxProps['vars']`.
+
+Slots:
+- `default`. The text. Wins over `label`.
+- `note`. Replaces the text of `note`.
+
+Events:
+- `update:modelValue`: `[value: boolean], or [value: T[]] with a list`. The new tick, or a new list with the newest value last.
+
+### UiInputChoiceRadio
+
+Import: `@guebbit/vue-ui/input-choice`. css-ui's radio in its label.
+
+Props:
+- `modelValue`: `T | null`. The chosen value; `null` for none.
+- `value`: `T`. What it is worth as the choice; also the text a form sends.
+- `label`: `string`. The visible text.
+- `note`: `string`. A second, quieter line.
+- `size`: `'xs' | 'sm' | 'md' | 'lg' | 'xl'`. Size. Default: `md`.
+- `variant`: `'tonal'`. `tonal`: a pale fill before the choice.
+- `status`: `'error' | 'success'`. `error` also writes `aria-invalid="true"`; `success` is only a look.
+- `animate`: `'hover'`. Answers to the pointer and to keyboard focus.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role: the theme's, or your own.
+- `reverse`: `boolean`. The text first and the mark at the end of the row, at full width.
+- `disabled`: `boolean`.
+- `readonly`: `boolean`. Cannot be changed.
+- `vars`: `UiInputChoiceRadioProps['vars']`.
+
+Slots:
+- `default`. The text. Wins over `label`.
+- `note`. Replaces the text of `note`.
+
+Events:
+- `update:modelValue`: `[value: T]`. The chosen value. A form's reset sends the first value again: `null` where there was none, which the type leaves out so that `v-model` takes a plain `ref`.
+
+### UiInputChoiceRadioGroup
+
+Import: `@guebbit/vue-ui/input-choice`. A group of css-ui's radios or radio cards, with one value.
+
+Props:
+- `modelValue`: `T | null`. The chosen value; `null` for none.
+- `options`: `readonly ChoiceOption<T>[]`. Drawn as Radios, with their `note` and `disabled`.
+- `label`: `string`. The name for screen readers, not drawn.
+- `name`: `string`. Name in the form data.
+- `form`: `string`. Id of a form elsewhere on the page.
+- `required`: `boolean`. An answer is needed.
+- `size`: `'xs' | 'sm' | 'md' | 'lg' | 'xl'`. Size of its radios. Default: `md`.
+- `variant`: `'tonal'`. `tonal`: a pale fill before the choice.
+- `status`: `'success' | 'error'`. `error` also writes `aria-invalid="true"` on the group; `success` is only a look.
+- `animate`: `'hover'`. Answers to the pointer and to keyboard focus.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role: the theme's, or your own.
+- `reverse`: `boolean`. The text first and the mark at the end of the row, at full width.
+- `disabled`: `boolean`. None can be used, and nothing is sent with a form.
+- `readonly`: `boolean`. The choice cannot be changed.
+
+Slots:
+- `default`. Radios and radio Cards, at any depth. Wins over `options`.
+
+Events:
+- `update:modelValue`: `[value: T]`. The chosen value. A form's reset sends the first value again: `null` where there was none, which the type leaves out so that `v-model` takes a plain `ref`.
+
+### UiInputChoiceRating
+
+Import: `@guebbit/vue-ui/input-choice`. css-ui's rating, with a whole number of stars.
+
+Props:
+- `modelValue`: `number | null`. How many stars, a whole number; `null` or `0` for none.
+- `label`: `string`. The name for screen readers, not drawn.
+- `max`: `number`. How many stars there are, a whole number. Default: `5`.
+- `itemLabel`: `(value: number) => string`. The name of a star for screen readers. Default: `1 star, 2 stars, …`.
+- `name`: `string`. Name in the form data.
+- `form`: `string`. Id of a form elsewhere on the page.
+- `required`: `boolean`. An answer is needed.
+- `size`: `'xs' | 'sm' | 'md' | 'lg' | 'xl'`. Size. Default: `md`.
+- `status`: `'error' | 'success'`. `error` also writes `aria-invalid="true"` on the group; `success` is only a look.
+- `animate`: `'hover'`. Answers to the pointer and to keyboard focus.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role: the theme's, or your own.
+- `disabled`: `boolean`. None can be used, and nothing is sent with a form.
+- `readonly`: `boolean`. The choice cannot be changed.
+- `vars`: `UiInputChoiceRatingProps['vars']`.
+
+Events:
+- `update:modelValue`: `[value: number]`. The chosen number of stars. A form's reset sends the first value again: `null` where there was none, which the type leaves out so that `v-model` takes a plain `ref`.
+
+### UiInputChoiceSegmented
+
+Import: `@guebbit/vue-ui/input-choice`. css-ui's segmented control, with one value, or a list with `multiple`.
+
+Props:
+- `modelValue`: `T | null, or T[] with multiple`. The chosen value, `null` for none; with `multiple` a list.
+- `options` (required): `readonly Omit<ChoiceOption<T>, 'note'>[]`. The segments, each value once.
+- `multiple`: `boolean`. Several can be chosen: `modelValue` is a list.
+- `label`: `string`. The name for screen readers, not drawn.
+- `name`: `string`. Name in the form data.
+- `form`: `string`. Id of a form elsewhere on the page.
+- `required`: `boolean`. An answer is needed.
+- `size`: `'xs' | 'sm' | 'md' | 'lg' | 'xl'`. Size. Default: `md`.
+- `variant`: `'outlined'`. `outlined`: a line in place of the fill.
+- `status`: `'error' | 'success'`. `error` also writes `aria-invalid="true"` on the group; `success` is only a look.
+- `animate`: `'hover'`. Answers to the pointer and to keyboard focus.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role: the theme's, or your own.
+- `disabled`: `boolean`. None can be used, and nothing is sent with a form.
+- `readonly`: `boolean`. The choice cannot be changed.
+- `vars`: `UiInputChoiceSegmentedProps['vars']`.
+
+Slots:
+- `icon`: `{ option: ChoiceSegment<Offered<T>>; }`. An icon before the text of a segment. It gets css-ui's class by itself.
+
+Events:
+- `update:modelValue`: `[value: T], or [value: T[]] with multiple`. The chosen value. With `multiple` a new list, the newest last. A form's reset sends the first value again: `null` where there was none, which the type leaves out so that `v-model` takes a plain `ref`.
+
+### UiInputChoiceSwitch
+
+Import: `@guebbit/vue-ui/input-choice`. css-ui's switch in its label.
+
+Props:
+- `modelValue`: `boolean`. On or off.
+- `value`: `string`. The text a form sends while it is on. Default: `on`.
+- `label`: `string`. The visible text.
+- `note`: `string`. A second, quieter line.
+- `size`: `'xs' | 'sm' | 'md' | 'lg' | 'xl'`. Size. Default: `md`.
+- `variant`: `'tonal'`. `tonal`: a pale fill before the choice.
+- `status`: `'error' | 'success'`. `error` also writes `aria-invalid="true"`; `success` is only a look.
+- `animate`: `'hover'`. Answers to the pointer and to keyboard focus.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role: the theme's, or your own.
+- `reverse`: `boolean`. The text first and the mark at the end of the row, at full width.
+- `disabled`: `boolean`.
+- `readonly`: `boolean`. Cannot be changed.
+- `vars`: `UiInputChoiceSwitchProps['vars']`.
+
+Slots:
+- `default`. The text. Wins over `label`.
+- `note`. Replaces the text of `note`.
+
+Events:
+- `update:modelValue`: `[value: boolean]`. The new state.
+
+### UiCardDiorama
+
+Import: `@guebbit/vue-ui/card-diorama`. css-ui's paper theatre. A block, or one link with `href` or `to`.
+
+Props:
+- `layers`: `two to five of ImageSource & { depth?: number | undefined }`. The pictures of the scene, two to five, the farthest first.
+- `overline`: `string`. Small text above the title: the place, the date, the kind.
+- `title`: `string`. The title.
+- `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Level of the heading, 1 to 6. Default: `3`.
+- `reverse`: `boolean`. Turned to the other side.
+- `portrait`: `boolean`. An upright window, 3 to 4.
+- `drift`: `boolean`. Engaged, the card sways from side to side and does not turn to face you.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the frame.
+- `animate`: `'hover' | 'active' | 'always' | 'once'`. When the card is engaged: on hover and keyboard focus, while `active`, always, or `once` for one sway there and back, only with `drift`.
+- `active`: `boolean`.
+- `disabled`: `boolean`. The card does not react.
+- `as`: `'article' | 'div'`. Tag of the card. Default: `'article'`.
+- `href`: `string`. Makes the whole card one link.
+- `to`: `string | RouteLocationRaw`.
+- `current`: `boolean`.
+- `vars`: `UiCardDioramaProps['vars']`.
+
+Slots:
+- `layers`. Your own scene in place of the pictures: `<svg>`, `<video>`, `<img>` or a `<div>` with a background, the farthest first. Each gets css-ui's class by itself.
+- `overline`. The small line above the title, in place of `overline`.
+- `title`. What stands inside the title, in place of `title`.
+- `default`. Text after the title. Put it in elements, `<p>`, or `<span>` in a link card: bare words have no space above and do not move with the scene.
+
+### UiCardBook
+
+Import: `@guebbit/vue-ui/card-book`. css-ui's card posed as a book. A block, or one link with `href` or `to`.
+
+Props:
+- `title` (required): `string`. The title: a heading on the cover, and the text down the spine.
+- `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Default: `3`.
+- `spineTitle`: `string`. A shorter title for the spine. Default: `title`.
+- `overline`: `string`. Small text at the top of the cover: the author, the volume.
+- `image`: `ImageSource`. The picture of the cover.
+- `spineImage`: `ImageSource`. The picture of the spine, cropped to fill it. Default: `image`.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role.
+- `animate`: `'hover' | 'active' | 'always'`. When the book turns further: on hover and keyboard focus, while `active`, or always.
+- `active`: `boolean`.
+- `disabled`: `boolean`. The book does not turn.
+- `as`: `'div' | 'article'`. Tag of the book. Default: `'div'`.
+- `href`: `string`. Makes the whole book one link.
+- `to`: `string | RouteLocationRaw`.
+- `current`: `boolean`.
+- `vars`: `UiCardBookProps['vars']`.
+
+Slots:
+- `overline`. What stands at the top of the cover, in place of `overline`.
+- `title`. What stands inside the heading on the cover, in place of `title`. The spine keeps the text.
+- `default`. A short text in the middle of the cover, under the title.
+- `media`. The cover's picture with a style of its own, or a video, in place of `image`.
+- `footer`. Bottom right of the cover: a publisher's mark, a price.
+- `icon`. An icon at the foot of the spine, as wide as the spine. It gets css-ui's class by itself.
+
+### UiButtonCyberpunk
+
+Import: `@guebbit/vue-ui/button-cyberpunk`. css-ui's cyberpunk button. A native `<button>`, or a link with `href` or `to`.
+
+Props:
+- `flickerText`: `string`. The second word, about as long as the label: the glitch turns the label into it. Needs `animate`.
+- `size`: `'sm' | 'md'`. `sm` is as tall as a `UiButton`, for use inside a page. Default: `md`.
+- `animate`: `'hover' | 'active' | 'always'`. When it glitches: `hover`, once, under the pointer and on keyboard focus; `active`, once, when it becomes active; `always`, in a loop.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role.
+- `active`: `boolean`. Selected: writes the class `active`, which `animate="active"` answers to.
+- `pressed`: `boolean`. Makes it a toggle and writes `aria-pressed`.
+- `current`: `boolean`.
+- `disabled`: `boolean`. Cannot be used.
+- `label`: `string`. The accessible name.
+- `href`: `string`. Makes it a link.
+- `to`: `string | RouteLocationRaw`.
+- `type`: `'button' | 'submit' | 'reset'`. Unset is `button`, so in a form write `submit`. Default: `button`.
+- `vars`: `UiButtonCyberpunkProps['vars']`.
+
+Slots:
+- `default`. The label.
+
+### UiButtonExpressive
+
+Import: `@guebbit/vue-ui/button-expressive`. css-ui's button with an effect. A native `<button>`, or a link with `href` or `to`.
+
+Props:
+- `variant`: `'filled' | 'outlined' | 'plain' | 'transparent'`. Fill and border. Default: `filled`.
+- `size`: `'xs' | 'sm' | 'md' | 'lg' | 'xl'`. Size. Default: `md`.
+- `shape`: `'rounded' | 'circular' | 'pill'`. Corners.
+- `elevation`: `'flat' | 'elevated'`. Shadow: none or stronger.
+- `solid`: `boolean`. A solid drop below the button, in its own colour made darker: give the button a `color`.
+- `pushDown`: `boolean`. While engaged the button moves down. Needs `animate`; not together with `effect`.
+- `effect`: `'rollup' | 'rollup-top' | 'rollup-right' | 'rollup-left' | 'rollup-top-left' | 'rollup-bottom-right' | 'doors' | 'doors-vertical' | 'mirror' | 'popup-horizontal' | 'popup-vertical' | 'popup-explosion' | 'popup-fill' | 'popup-drop' | 'popup-bounce' | 'popup-slide'`. What crosses the button while it is engaged. Needs `animate`, or `openOn` for the doors.
+- `openOn`: `'hover' | 'active' | 'always'`. Doors only: when they open.
+- `invert`: `boolean`. The two colours of the effect swapped, so that it is seen on a filled button.
+- `animate`: `'hover' | 'active' | 'always'`. What makes it react: hover and keyboard focus, being active, or always.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`.
+- `iconOnly`: `boolean`. As wide as it is tall, for one icon. Needs `label`.
+- `chip`: `boolean`. A small button in the page's own case, for a tag or a filter.
+- `column`: `boolean`. Icon above the text.
+- `active`: `boolean`. Selected: writes the class `active`, which `animate="active"` answers to.
+- `pressed`: `boolean`. Makes it a toggle and writes `aria-pressed`.
+- `current`: `boolean`.
+- `disabled`: `boolean`. Cannot be used.
+- `label`: `string`. The accessible name, for a button without words.
+- `href`: `string`. Makes it a link.
+- `to`: `string | RouteLocationRaw`.
+- `type`: `'button' | 'submit' | 'reset'`. Unset is `button`, so in a form write `submit`. Default: `button`.
+- `vars`: `UiButtonExpressiveProps['vars']`.
+
+Slots:
+- `default`. The label.
+- `icon`. An svg, a picture or an icon component, before the label. It gets css-ui's class by itself. With `chip` it stands in the icon box.
+
+### UiButtonIconFocus
+
+Import: `@guebbit/vue-ui/button-icon-focus`. css-ui's button with a growing icon. A native `<button>`, or a link with `href` or `to`.
+
+Props:
+- `variant`: `'filled' | 'outlined' | 'plain' | 'transparent'`. Fill and border. Default: `filled`.
+- `size`: `'xs' | 'sm' | 'md' | 'lg' | 'xl'`. Size of text, icon and padding. Default: `md`.
+- `shape`: `'rounded' | 'circular' | 'pill'`. Corners.
+- `elevation`: `'flat' | 'elevated'`. Shadow: none or stronger.
+- `iconPlacement`: `'start' | 'end'`. The icon before or after the label: `start` for a "back" beside a "next". Default: `end`.
+- `chip`: `boolean`. A small button in the page's own case and weight.
+- `animate`: `'hover' | 'active' | 'always'`. When the label slides out and the icon grows: on hover and keyboard focus, while the button is active, or always.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`.
+- `active`: `boolean`. Selected: writes the class `active`, which `animate="active"` answers to.
+- `pressed`: `boolean`. Makes it a toggle and writes `aria-pressed`.
+- `current`: `boolean`.
+- `disabled`: `boolean`. Cannot be used.
+- `label`: `string`. The accessible name, in place of the label's text.
+- `href`: `string`. Makes it a link.
+- `to`: `string | RouteLocationRaw`.
+- `type`: `'button' | 'submit' | 'reset'`. Unset is `button`, so in a form write `submit`. Default: `button`.
+- `vars`: `UiButtonIconFocusProps['vars']`.
+
+Slots:
+- `default`. The label. It slides out while engaged, and a screen reader still reads it: always give one.
+- `icon`. The svg, picture or icon component that grows. Needed. It gets css-ui's class by itself; a picture keeps its size. Hide it from screen readers (`aria-hidden="true"`, `alt=""`) unless it says more than the label.
+
+### UiButtonParallelogram
+
+Import: `@guebbit/vue-ui/button-parallelogram`. css-ui's parallelogram button. A native `<button>`, or a link with `href` or `to`.
+
+Props:
+- `animate`: `'hover' | 'active' | 'always'`. When the shape tilts to the other side and takes the second colour: on hover and keyboard focus, while it is active, or always.
+- `ends`: `'hover' | 'active' | 'always'`. When the two ends of the shape differ in colour from its middle: the same three words, on their own or beside `animate`.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the shape.
+- `active`: `boolean`. Selected: writes the class `active`, which `animate="active"` answers to.
+- `pressed`: `boolean`. Makes it a toggle and writes `aria-pressed`.
+- `current`: `boolean`.
+- `disabled`: `boolean`. Cannot be used.
+- `label`: `string`. The accessible name, for a button without words.
+- `href`: `string`. Makes it a link.
+- `to`: `string | RouteLocationRaw`.
+- `type`: `'button' | 'submit' | 'reset'`. Unset is `button`, so in a form write `submit`. Default: `button`.
+- `vars`: `UiButtonParallelogramProps['vars']`.
+
+Slots:
+- `default`. The label.
+
+### UiField
+
+Import: `@guebbit/vue-ui/field`. css-ui's field around a form control: a `<div>`, or a `<fieldset>` with `group`.
+
+Props:
+- `label` (required): `string`. The visible label.
+- `hint`: `string`. A line of help under the control, read after its name.
+- `error`: `string`. What is wrong.
+- `invalid`: `boolean`. Unset follows `error`.
+- `counter`: `string`. A short text at the end of the line, such as `46 / 140`.
+- `required`: `boolean`. Draws the star and makes the control inside required.
+- `layout`: `'stacked' | 'horizontal' | 'floating'`. Where the label stands. Default: `stacked`.
+- `group`: `boolean`. Several controls under one label.
+- `id`: `string`. Id of the control; with `group`, of the field itself.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role: the label while the field is in use, and the line of a plain native control.
+- `vars`: `UiFieldProps['vars']`.
+
+Slots:
+- `default`: `{ control: FieldControlAttrs; }`. One control, or several with `group`. Our own controls need nothing. On a native one write `v-bind="control"`: id, description and state. With `group` it holds only the state; leave it off checkboxes, `required` would ask for every one.
+- `label`. Replaces the text of the label.
+- `hint`. Replaces the text of the hint.
+- `error`. Replaces the text of the error. The slot alone does not make the field invalid: set `invalid`.
+- `counter`. Replaces the text of the counter.
+
+### UiInput
+
+Import: `@guebbit/vue-ui/input`. css-ui's input box around an `<input>`. A number is held as a number, `null` when empty.
+
+Props:
+- `modelValue`: `string, or number | null with type="number"`. The text, or for `type="number"` a number, `null` when empty.
+- `modelModifiers`: `{ trim?: boolean | undefined; lazy?: boolean | undefined; }`. Set by `v-model.trim` and `v-model.lazy`.
+- `type`: `'text' | 'email' | 'password' | 'search' | 'tel' | 'url' | 'number' | 'date' | 'datetime-local' | 'month' | 'week' | 'time' | 'color'`. The native type. Default: `'text'`.
+- `label`: `string`. The accessible name, written as `aria-label`.
+- `variant`: `'filled' | 'tonal' | 'outlined' | 'underlined' | 'plain'`. Fill and line. Default: `filled`.
+- `size`: `'xs' | 'sm' | 'md' | 'lg' | 'xl'`. As tall as a button of the same size. Default: `md`.
+- `shape`: `'rounded' | 'pill'`. Corners.
+- `elevation`: `'flat' | 'elevated'`. Shadow of a filled box: none or stronger.
+- `animate`: `'hover' | 'active' | 'always'`. What makes it react: hover and keyboard focus, being active, or always.
+- `active`: `boolean`.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`.
+- `status`: `'error' | 'success'`. `error` draws the mark and writes `aria-invalid="true"`; `success` is only a look.
+- `loading`: `boolean`. A turning ring and `aria-busy="true"` on the box.
+- `disabled`: `boolean`.
+- `readonly`: `boolean`. Can be read, focused and copied, not changed.
+- `prefix`: `string`. A short text before the value: `€`.
+- `suffix`: `string`. A short text after the value: `kg`.
+- `htmlSize`: `number`. The native `size`: width in characters.
+- `vars`: `UiInputProps['vars']`.
+
+Slots:
+- `icon`. An svg or an icon component before the value. It gets css-ui's class by itself.
+- `start`. Buttons before the value. A native `<button>` gets css-ui's class; an icon inside it needs `class="input-icon"`.
+- `prefix`. Replaces the text of `prefix`.
+- `suffix`. Replaces the text of `suffix`.
+- `end`. Buttons after the value. As `start`.
+
+Events:
+- `update:modelValue`: `[value: string], or [value: number | null] with type="number"`. The new value, at each key, or on leaving the box with `.lazy`.
+
+### UiInputTextarea
+
+Import: `@guebbit/vue-ui/input`. css-ui's input box around a `<textarea>`. Its height is set by `vars`, so `rows` and `cols` are not offered.
+
+Props:
+- `modelValue`: `string`. The text.
+- `modelModifiers`: `{ trim?: boolean | undefined; lazy?: boolean | undefined; }`. Set by `v-model.trim` and `v-model.lazy`.
+- `label`: `string`. The accessible name, written as `aria-label`.
+- `variant`: `'filled' | 'tonal' | 'outlined' | 'underlined' | 'plain'`. Fill and line. Default: `filled`.
+- `size`: `'xs' | 'sm' | 'md' | 'lg' | 'xl'`. As tall as a button of the same size. Default: `md`.
+- `shape`: `'rounded' | 'pill'`. Corners.
+- `elevation`: `'flat' | 'elevated'`. Shadow of a filled box: none or stronger.
+- `animate`: `'hover' | 'active' | 'always'`. What makes it react: hover and keyboard focus, being active, or always.
+- `active`: `boolean`.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`.
+- `status`: `'error' | 'success'`. `error` draws the mark and writes `aria-invalid="true"`; `success` is only a look.
+- `loading`: `boolean`. A turning ring and `aria-busy="true"` on the box.
+- `disabled`: `boolean`.
+- `readonly`: `boolean`. Can be read, focused and copied, not changed.
+- `prefix`: `string`. A short text before the value: `€`.
+- `suffix`: `string`. A short text after the value: `kg`.
+- `vars`: `UiInputTextareaProps['vars']`.
+
+Slots:
+- `icon`. An svg or an icon component before the value. It gets css-ui's class by itself.
+- `start`. Buttons before the value. A native `<button>` gets css-ui's class; an icon inside it needs `class="input-icon"`.
+- `prefix`. Replaces the text of `prefix`.
+- `suffix`. Replaces the text of `suffix`.
+- `end`. Buttons after the value. As `start`.
+
+Events:
+- `update:modelValue`: `[value: string]`. The new value, at each key, or on leaving the box with `.lazy`.
+
+### UiInputUpload
+
+Import: `@guebbit/vue-ui/input-upload`. css-ui's file field of one line. Nothing is sent: your app does that, or the form around it.
+
+Props:
+- `modelValue`: `File | null, or File[] with multiple`. The held file, or a list with `multiple`; `null` or `[]` when empty.
+- `multiple`: `boolean`. Several files.
+- `accept`: `string`. What may be chosen: endings and types with commas, `.pdf,image/*`.
+- `maxSize`: `number`. The largest size of one file, in bytes: `4_000_000` is 4 MB.
+- `label`: `string`. The accessible name, written as `aria-label`.
+- `over`: `boolean`. The look of a file held over the box.
+- `variant`: `'filled' | 'tonal' | 'outlined' | 'underlined' | 'plain'`. Fill and line. Default: `filled`.
+- `size`: `'xs' | 'sm' | 'md' | 'lg' | 'xl'`. As tall as a button of the same size. Default: `md`.
+- `shape`: `'rounded' | 'pill'`. Corners.
+- `elevation`: `'flat' | 'elevated'`. Shadow of a filled box: none or stronger.
+- `animate`: `'hover' | 'active' | 'always'`. What makes it react: hover and keyboard focus, being active, or always.
+- `active`: `boolean`.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`.
+- `status`: `'error' | 'success'`. `error` draws the mark and writes `aria-invalid="true"`; `success` is only a look.
+- `loading`: `boolean`. A turning ring and `aria-busy="true"`.
+- `disabled`: `boolean`.
+- `vars`: `UiInputUploadProps['vars']`.
+
+Events:
+- `update:modelValue`: `[value: File | null], or [value: File[]] with multiple`. The held files, after a choice, a drop, a paste or a form reset. Files that were refused are not in it.
+- `refuse`: `[readonly RefusedFile[]]`. Files that were not taken, each with its reason: `type`, `size` or `count`. Sent after `update:modelValue`.
+
+### UiInputUploadAvatar
+
+Import: `@guebbit/vue-ui/input-upload`. css-ui's avatar with a file field over it. Nothing is sent: your app does that, or the form around it.
+
+Props:
+- `modelValue`: `File | null`. The chosen picture, `null` when empty.
+- `accept`: `string`. What may be chosen: endings and types with commas, `.pdf,image/*`. Default: `image/*`.
+- `maxSize`: `number`. The largest size of one file, in bytes: `4_000_000` is 4 MB.
+- `label`: `string`. The accessible name, written as `aria-label`.
+- `src`: `string`. Address of the present picture, shown until a file is chosen.
+- `initials`: `string`. Shown when there is no picture.
+- `over`: `boolean`. The look of a file held over the box.
+- `variant`: `'filled' | 'tonal' | 'outlined' | 'underlined' | 'plain'`. Fill and line. Default: `filled`.
+- `size`: `'xs' | 'sm' | 'md' | 'lg' | 'xl'`. Size of the text, and of what derives from it. Default: `md`.
+- `shape`: `'rounded'`. Corners.
+- `elevation`: `'flat' | 'elevated'`. Shadow of a filled box: none or stronger.
+- `animate`: `'hover' | 'active' | 'always'`. What makes it react: hover and keyboard focus, being active, or always.
+- `active`: `boolean`.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`.
+- `status`: `'error' | 'success'`. `error` draws the mark and writes `aria-invalid="true"`; `success` is only a look.
+- `loading`: `boolean`. A turning ring and `aria-busy="true"`.
+- `disabled`: `boolean`.
+- `vars`: `UiInputUploadAvatarProps['vars']`.
+
+Events:
+- `update:modelValue`: `[value: File | null]`. The held picture, after a choice, a drop, a paste or a form reset. A refused file is not sent.
+- `refuse`: `[files: readonly RefusedFile[]]`. Files that were not taken, each with its reason: `type`, `size` or `count`. Sent after `update:modelValue`.
+
+### UiInputUploadList
+
+Import: `@guebbit/vue-ui/input-upload`. css-ui's list of files on their way. It sends nothing: your app does, and says how far it is.
+
+Props:
+- `items` (required): `readonly UploadItem[]`. The rows.
+- `label`: `string`. The accessible name of the list. Default: `'Files'`.
+- `stopLabel`: `string`. Name of the button of a waiting or running row. Default: `'Stop'`.
+- `removeLabel`: `string`. Name of the button that takes a finished or failed row away. Default: `'Remove'`.
+- `retryLabel`: `string`. The button that tries again. Default: `'Retry'`.
+- `waitingLabel`: `string`. Beside the bar of a waiting row. Default: `'Wait'`.
+- `doneLabel`: `string`. After the size of a sent row. Default: `'sent'`.
+- `errorLabel`: `string`. Before the message of a failed row. Default: `'Not sent'`.
+- `locale`: `string`. Language of the sizes and the percent, such as `it` or `en-GB`. Default: `en`.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of bar and badge.
+- `vars`: `UiInputUploadListProps['vars']`.
+
+Slots:
+- `meta`: `{ item: TItem; }`. Replaces the small line of a row, and draws one where there is none.
+
+Events:
+- `remove`: `[item: UploadItem]`. Stop or Remove was pressed: `item.status` tells which. The row goes when your app takes it out of `items`. The button is drawn only when you listen.
+- `retry`: `[item: UploadItem]`. Try again was pressed. The button is drawn only when you listen.
+
+### UiInputUploadZone
+
+Import: `@guebbit/vue-ui/input-upload`. css-ui's drop zone for files. Nothing is sent: your app does that, or the form around it.
+
+Props:
+- `modelValue`: `File | null, or File[] with multiple`. The held file, or a list with `multiple`; `null` or `[]` when empty.
+- `multiple`: `boolean`. Several files.
+- `accept`: `string`. What may be chosen: endings and types with commas, `.pdf,image/*`.
+- `maxSize`: `number`. The largest size of one file, in bytes: `4_000_000` is 4 MB.
+- `label`: `string`. The accessible name, written as `aria-label`.
+- `text`: `string`. The line of text. Default: `Drop a file here, or`.
+- `browse`: `string`. The word after `text`, with the look of a link.
+- `hint`: `string`. A small line under the text: formats, size.
+- `over`: `boolean`. The look of a file held over the box.
+- `variant`: `'filled' | 'tonal' | 'outlined' | 'underlined' | 'plain'`. Fill and line. Default: `filled`.
+- `size`: `'xs' | 'sm' | 'md' | 'lg' | 'xl'`. Size of the text, and of what derives from it. Default: `md`.
+- `shape`: `'rounded'`. Corners.
+- `elevation`: `'flat' | 'elevated'`. Shadow of a filled box: none or stronger.
+- `animate`: `'hover' | 'active' | 'always'`. What makes it react: hover and keyboard focus, being active, or always.
+- `active`: `boolean`.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`.
+- `status`: `'error' | 'success'`. `error` draws the mark and writes `aria-invalid="true"`; `success` is only a look.
+- `loading`: `boolean`. A turning ring and `aria-busy="true"`.
+- `disabled`: `boolean`.
+- `vars`: `UiInputUploadZoneProps['vars']`.
+
+Slots:
+- `default`: `{ over: boolean; }`. Replaces the line of text. `over` is true while a file is held over the zone. No link or button: it lies under the input.
+- `hint`. Replaces the text of `hint`. No link or button here either.
+
+Events:
+- `update:modelValue`: `[value: File | null], or [value: File[]] with multiple`. The held files, after a choice, a drop, a paste or a form reset. Files that were refused are not in it.
+- `refuse`: `[readonly RefusedFile[]]`. Files that were not taken, each with its reason: `type`, `size` or `count`. Sent after `update:modelValue`.
+
+### UiCardCalendar
+
+Import: `@guebbit/vue-ui/card-calendar`. css-ui's calendar leaf. A block, or one link with `href` or `to`.
+
+Props:
+- `date` (required): `DateInput | null`. The date.
+- `locale`: `string`. Language of the names, such as `it`. Default: `en`.
+- `timeZone`: `string`. Time zone in which an instant is shown, such as `Europe/Rome`. Default: `UTC`.
+- `hideHead`: `boolean`. Leaves out the head with month and year: a small date badge.
+- `short`: `boolean`. Short names of month and weekday: `Aug`, `Thu`.
+- `showTime`: `boolean`. Draws hours and minutes, 24 hours, under the day. Needs a `date` with a time.
+- `mutedTime`: `boolean`. Draws the time small and dimmed.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the head; body and clips are tints of it.
+- `animate`: `'hover' | 'active' | 'always'`. When it rises and takes the engaged colours: on hover and keyboard focus, while `active`, or always.
+- `active`: `boolean`.
+- `disabled`: `boolean`. No reaction.
+- `href`: `string`. Makes the whole card one link.
+- `to`: `string | RouteLocationRaw`.
+- `current`: `boolean`.
+- `vars`: `UiCardCalendarProps['vars']`.
+
+Slots:
+- `head`: `DateParts`. What stands in the head, in place of month and year. Put the year in a `<small>`.
+- `date`: `DateParts`. What stands in the body, in place of weekday, day and time. The accessible name stays the whole date.
+
+### UiCardChooseOption
+
+Import: `@guebbit/vue-ui/card-choose-option`. css-ui's card to choose from, with one value, or a list with `multiple`.
+
+Props:
+- `modelValue`: `T | null, or readonly T[] with multiple`. The `value` of the chosen option, a list with `multiple`.
+- `options` (required): `readonly ChoiceOption<T>[] | readonly ChoiceOptionGroup<T>[]`. The options, or groups of them: each group is a list with its `label` above.
+- `multiple`: `boolean`. Several options can be chosen; the value is a list.
+- `title`: `string`. The heading.
+- `subtitle`: `string`. A quiet line under the title, never a heading.
+- `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Level of the title, 1 to 6. Default: `3`.
+- `itemLabel`: `(option: ChoiceOption<T>) => string`. The name of an option's button for a screen reader. Default: `Choose, and the label`.
+- `layout`: `'list' | 'grid'`. How the options lie. Default: `list`.
+- `disabled`: `boolean`. No option can be chosen, and all are dimmed.
+- `variant`: `'outlined' | 'plain'`. `outlined`: a line and no shadow.
+- `elevation`: `'flat' | 'elevated'`. Depth.
+- `shape`: `'rounded'`. Large corners.
+- `blurred`: `boolean`. Blurs what is behind the card.
+- `border`: `CardBorder | readonly CardBorder[]`. A line on one side or on all, always, while `active`, or on hover.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the title and of chosen options.
+- `animate`: `'hover' | 'active' | 'always'`. When the title takes the engaged colour and the shadow grows: on hover and keyboard focus, while `active`, or always.
+- `active`: `boolean`. Selected: writes the class `active`, which `animate="active"` answers to.
+- `vars`: `UiCardChooseOptionProps['vars']`.
+
+Slots:
+- `title`. What stands inside the heading.
+- `subtitle`. What stands inside the line under it.
+- `icon`: `{ option: ChoiceOption<Offered<T>>; selected: boolean; }`. What stands in the icon box of a row: an `<svg>`, an `<img>` or an icon component. Hide a drawing with `aria-hidden="true"`. Unset: no box.
+- `label`: `{ option: ChoiceOption<Offered<T>>; selected: boolean; }`. What stands in the name of an option. A link in it is pressed for itself and does not choose the option.
+- `note`: `{ option: ChoiceOption<Offered<T>>; selected: boolean; }`. What stands in its second line. A link in it is pressed for itself, too.
+- `mark`: `{ option: ChoiceOption<Offered<T>>; selected: boolean; }`. The drawing in the round button. Unset: a ring, and a check when chosen.
+
+Events:
+- `update:modelValue`: `[value: T], or [value: T[]] with multiple`. The value after a press; with `multiple` a new list, the newest last. A form's reset sends the first value again: `null` where there was none, which the type leaves out so that `v-model` takes a plain `ref`.
+
+### UiCardCountdown
+
+Import: `@guebbit/vue-ui/card-countdown`. css-ui's countdown: the time left to a date, one card for each unit.
+
+Props:
+- `label`: `string`. What the time runs to: `Sale ends in`.
+- `until`: `DateInput | null`. The end.
+- `units`: `readonly ('days' | 'hours' | 'minutes' | 'seconds')[]`. The units shown, always from large to small. Default: `all four`.
+- `labels`: `Partial<Record<'days' | 'hours' | 'minutes' | 'seconds', string>>`. The words under the numbers. Default: `Days, Hours, Minutes, Seconds`.
+- `locale`: `string`. Language of the digits, never of the words. Default: `en`.
+- `timeZone`: `string`. Zone of an `until` without an offset. Default: `UTC`.
+- `variant`: `'filled' | 'outlined' | 'plain' | 'transparent'`. Fill and border. Default: `filled`.
+- `blurred`: `boolean`. Blurs what is behind each unit it draws, not units in the slot.
+- `elevation`: `'flat' | 'elevated'`. Depth of each unit it draws, not of units in the slot.
+- `shape`: `'rounded'`. Large corners on each unit it draws, not on units in the slot.
+- `border`: `CardBorder | readonly CardBorder[]`. A line on one side or on all, always, while `active`, or on hover.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of each unit it draws, not of units in the slot.
+- `animate`: `'active' | 'hover' | 'always'`. When each unit it draws reacts, not units in the slot: on hover, while `active`, or always.
+- `active`: `boolean`. Selected: writes the class `active`, which `animate="active"` answers to.
+- `disabled`: `boolean`. The units it draws do not react.
+- `vars`: `UiCardCountdownProps['vars']`. css-ui's variables of this component, without their prefix.
+
+Slots:
+- `default`: `{ time?: Partial<Record<'days' | 'hours' | 'minutes' | 'seconds', number>> | undefined; }`. Your own units, in place of all the built-in ones. `time` holds the shown units and their numbers; it is missing on the server, before mount and without `until`.
+
+Events:
+- `tick`: `[time: Partial<Record<'days' | 'hours' | 'minutes' | 'seconds', number>>]`. A shown number changed. Also sent for the first numbers after mount.
+- `finish`: `[]`. The end is reached: once for each `until`, after the last `tick`. Also sent when `until` is already past at mount.
+
+### UiCardCountdownUnit
+
+Import: `@guebbit/vue-ui/card-countdown`. One unit of css-ui's countdown, for units drawn by hand.
+
+Props:
+- `unit` (required): `'days' | 'hours' | 'minutes' | 'seconds'`. Which unit it is.
+- `value`: `number`. The number: whole, 0 or more. Default: `––`.
+- `label`: `string`. The word under the number. Default: `Days, Hours, Minutes, Seconds`.
+- `locale`: `string`. Language of the digits. Default: `en`.
+- `variant`: `'filled' | 'outlined' | 'plain' | 'transparent'`. Fill and border. Default: `filled`.
+- `blurred`: `boolean`. Blurs what is behind.
+- `elevation`: `'flat' | 'elevated'`. Depth.
+- `shape`: `'rounded'`. Large corners.
+- `border`: `CardBorder | readonly CardBorder[]`. A line on one side or on all, always, while `active`, or on hover.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role.
+- `animate`: `'hover' | 'active' | 'always'`. When it reacts: on hover, while `active`, or always.
+- `active`: `boolean`. Selected: writes the class `active`, which `animate="active"` answers to.
+- `disabled`: `boolean`. It does not react.
+- `vars`: `UiCardCountdownUnitProps['vars']`.
+
+### UiCardCredit
+
+Import: `@guebbit/vue-ui/card-credit`. css-ui's credit card: a picture, a button that turns it, or a link.
+
+Props:
+- `mode`: `'card' | 'email'`. `email` draws an address in place of number and date, and no security code. Default: `card`.
+- `holder` (required): `string`. The holder's name, on the front in capitals and on the back as the signature.
+- `number`: `string`. Card number.
+- `expiration`: `string`. Expiry date, drawn as given: `10/25`.
+- `email`: `string`. Address, only with `mode="email"` and required there.
+- `showNumber`: `boolean`. Draws the whole number.
+- `flipped`: `boolean`. Shows the back; `v-model:flipped`.
+- `animate`: `'hover' | 'always'`. When the card turns by itself: on hover and keyboard focus, or `always` turned.
+- `label`: `string`. Accessible name, all a screen reader hears of the card. Default: `Credit card ending in …`.
+- `labels`: `{ number?: string; email?: string; holder?: string; expiration?: string; securityCode?: string; valid?: string; thru?: string }`. The small words printed on the card, each on its own. Default: `English`.
+- `elevation`: `'elevated'`. A shadow under both sides.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the card and its texts.
+- `as`: `'div' | 'button'`. Tag of the card. Default: `'div'`.
+- `href`: `string`. Makes the card a link.
+- `to`: `string | RouteLocationRaw`.
+- `current`: `boolean`. The open page: writes `aria-current="page"`.
+- `disabled`: `boolean`. The card does not turn, and a link or button does nothing.
+- `vars`: `UiCardCreditProps['vars']`.
+
+Slots:
+- `logo`. An `<svg>` or `<img>`, top right of the front. It gets css-ui's class by itself. Unset: no logo.
+
+Events:
+- `update:flipped`: `[flipped: boolean]`. The other side was asked for: a press on `as="button"` while `flipped` is set.
+
+### UiCardEventLite
+
+Import: `@guebbit/vue-ui/card-event-lite`. css-ui's event in one row. A block, or one link with `href` or `to`.
+
+Props:
+- `date` (required): `DateInput | null`. The day of the event.
+- `locale`: `string`. Language of the date, such as `it`. Default: `en`.
+- `timeZone`: `string`. Time zone in which an instant is shown, such as `Europe/Rome`. Default: `UTC`.
+- `dateLabel`: `string`. The words read aloud in place of the whole date, for an event of several days or a date drawn by the slot `date`: `14 to 16 August 2030`. Default: `the whole date`.
+- `hideYear`: `boolean`. Draws day and month only.
+- `title`: `string`. The name of the event, drawn as a heading.
+- `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Default: `3`.
+- `image`: `ImageSource`. The picture, cropped to a square.
+- `outline`: `'always' | 'active' | 'hover'`. Takes the fill away and draws a line: always, only while `active`, or on hover and on keyboard focus of the card itself.
+- `stacked`: `boolean`. The phone layout at any width: the parts one above the other.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the fill, or of the line with `outline`.
+- `animate`: `'hover' | 'active' | 'always'`. When the card takes the engaged colours and a deeper shadow: on hover and keyboard focus, while `active`, or always.
+- `active`: `boolean`. Selected: writes the class `active`, which `animate="active"` answers to.
+- `disabled`: `boolean`. The card does not react; it does not fade.
+- `href`: `string`. Makes the whole card one link.
+- `to`: `string | RouteLocationRaw`.
+- `current`: `boolean`.
+- `vars`: `UiCardEventLiteProps['vars']`.
+
+Slots:
+- `media`. One `<img>` or `<video>` of your own, in place of `image`. It gets css-ui's class by itself. Not a `<picture>`: css-ui sizes only the element with the class, and the picture inside spills out.
+- `date`: `DateParts`. What stands inside the date, in place of day, month and year. Use css-ui's classes `event-date-day`, `event-date-month` and `event-date-year`: size and phone layout hang on them. The accessible name stays the whole date, or `dateLabel`.
+- `title`. What stands inside the heading, in place of `title`.
+- `default`. The lines under the title: time, place. Give each a `<p>`.
+- `actions`. The buttons, at the far edge or on a row of their own. Not in a link card.
+
+### UiCardEventLong
+
+Import: `@guebbit/vue-ui/card-event-long`. css-ui's widest event card. A block, or one link with `href` or `to`.
+
+Props:
+- `date` (required): `DateInput | null`. The day of the event.
+- `locale`: `string`. Language of the date, such as `it`. Default: `en`.
+- `timeZone`: `string`. Time zone in which an instant is shown, such as `Europe/Rome`. Default: `UTC`.
+- `dateLabel`: `string`. The words read aloud in place of the whole date, for an event of several days or a date drawn by the slot `date`: `14 to 16 August 2030`. Default: `the whole date`.
+- `title`: `string`. The name of the event, drawn as a heading.
+- `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Default: `3`.
+- `subtitle`: `string`. A quiet line under the title, never a heading.
+- `image`: `ImageSource`. The picture beside the date; it covers its square.
+- `variant`: `'filled' | 'tonal'`. `tonal`: the card on the page's surface, the date on a tint of the role. Default: `filled`.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role.
+- `stacked`: `boolean`. Date and picture on top, the text under them, at any width.
+- `actionsAlign`: `'start' | 'end'`. Where the buttons stand in their row. Default: `start`.
+- `animate`: `'hover' | 'active' | 'always'`. When the card takes the engaged colours: on hover and keyboard focus, while `active`, or always.
+- `active`: `boolean`.
+- `disabled`: `boolean`. The card does not react.
+- `href`: `string`. Makes the whole card one link.
+- `to`: `string | RouteLocationRaw`.
+- `current`: `boolean`.
+- `vars`: `UiCardEventLongProps['vars']`.
+
+Slots:
+- `date`: `DateParts`. What is drawn in the date, in place of the four texts: four `<span>`, sized by their order (largest, bold, small, smallest). The accessible name stays the whole date, or `dateLabel`.
+- `media`. In place of `image`: an `<img>` or a `<picture>`. Only an `<img>` is stretched over the square; give anything else its own size.
+- `title`. What stands inside the heading, in place of `title`.
+- `subtitle`. The quiet line under the title, in place of `subtitle`.
+- `default`. The text, after title and subtitle. Write `<p>` around it.
+- `actions`. Buttons, at the bottom of the text. Not in a link card.
+- `icons`. A column of icons at the far edge. Each is `<a href="…" aria-label="…"><svg class="card- icon" aria-hidden="true">`. Give the `<a>` no class: css-ui styles only a link without one. Not in a link card.
+
+### UiCardEventMinimal
+
+Import: `@guebbit/vue-ui/card-event-minimal`. css-ui's smallest event card. A block, or one link with `href` or `to`.
+
+Props:
+- `date` (required): `DateInput | null`. The day of the event.
+- `locale`: `string`. Language of the date, such as `it`. Default: `en`.
+- `timeZone`: `string`. Time zone in which an instant is shown, such as `Europe/Rome`. Default: `UTC`.
+- `dateLabel`: `string`. The words read aloud in place of the whole date, for an event of several days or a date drawn by the slot `date`: `14 to 16 August 2030`. Default: `the whole date`.
+- `title`: `string`. The name of the event, drawn as a heading.
+- `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Default: `3`.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role: fill and text.
+- `line`: `'always' | 'active' | 'hover'`. When the line below the card shows: always, while `active`, or on hover and keyboard focus.
+- `stacked`: `boolean`. Date, title and actions one above the other, centred, at any width.
+- `animate`: `'hover' | 'active' | 'always'`. When the card answers, with the role's active colour and the line below: on hover and keyboard focus, while `active`, or always.
+- `active`: `boolean`. Selected: writes the class `active`, which `animate="active"` answers to.
+- `disabled`: `boolean`. The card does not react; it is not dimmed.
+- `href`: `string`. Makes the whole card one link.
+- `to`: `string | RouteLocationRaw`.
+- `current`: `boolean`.
+- `vars`: `UiCardEventMinimalProps['vars']`.
+
+Slots:
+- `date`: `DateParts`. What is drawn in the date, in place of the three texts: three elements, placed by their order (large at the start, then two small ones, one above the other). The accessible name stays the whole date, or `dateLabel`.
+- `title`. What stands inside the heading, in place of `title`.
+- `actions`. The button, at the far edge. No box is put around it: each element is a part of the row. Not in a link card.
+
+### UiCardGlow
+
+Import: `@guebbit/vue-ui/card-glow`. css-ui's card with light on its edge. A block, or one link with `href` or `to`.
+
+Props:
+- `glow`: `'edge' | 'spectrum' | 'backlit'`. Where the light is. Default: `edge`.
+- `paused`: `boolean`. Holds the light where it is; the ring still opens.
+- `overline`: `string`. A short label with a point of light: over the title, or beside the icon when the slot `icon` is used.
+- `title`: `string`. The heading.
+- `subtitle`: `string`. A quiet line under the title, never a heading.
+- `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Default: `3`.
+- `image`: `ImageSource`. The picture at the top; `alt` is required.
+- `shape`: `'rounded'`. Round corners, which the light follows.
+- `elevation`: `'flat'`. `flat`: no shadow and no light on the page, so `glow="backlit"` shows no light at rest.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the light; the body keeps the page's surface.
+- `animate`: `'hover' | 'active' | 'always' | 'once'`. Any word makes the light travel; it says when the ring opens: on hover and keyboard focus, while `active`, always, or `once`: open, one turn, then still.
+- `active`: `boolean`.
+- `disabled`: `boolean`. No light and no reaction.
+- `as`: `'div' | 'article'`. Tag of the card. Default: `'div'`.
+- `href`: `string`. Makes the whole card one link.
+- `to`: `string | RouteLocationRaw`.
+- `current`: `boolean`.
+- `vars`: `UiCardGlowProps['vars']`.
+
+Slots:
+- `media`. A video or a box of pictures, in place of `image`. It gets css-ui's class by itself.
+- `header`. The whole header row. With it the slot `icon` is not drawn, and the overline stands over the title.
+- `icon`. An svg, a picture or an icon component, in the header row beside the overline. It gets css-ui's class by itself.
+- `overline`. What stands inside the label, in place of `overline`.
+- `title`. What stands inside the heading, in place of `title`.
+- `subtitle`. What stands inside the quiet line, in place of `subtitle`. Text and inline elements only.
+- `default`. The text, after title and subtitle.
+- `footer`. The bottom row, for buttons.
+
+### UiCardImageHover
+
+Import: `@guebbit/vue-ui/card-image-hover`. css-ui's card whose picture grows while a panel comes up.
+
+Props:
+- `height` (required): `string`. Height of the card, such as `380px`: css-ui gives it none, and without one it cannot be seen.
+- `image`: `ImageSource`. The picture; `alt` is required.
+- `contained`: `boolean`. Open, only a band of the picture shows.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role for the cards placed inside; this card paints nothing.
+- `animate`: `'hover' | 'active' | 'always'`. When the card opens: on hover and keyboard focus, while `active`, or always. Default: `only on keyboard focus`.
+- `active`: `boolean`. Selected: writes the class `active`, which `animate="active"` answers to.
+- `open`: `boolean`. `true` keeps the card open, whatever the other props say.
+- `disabled`: `boolean`. The card does not react to the pointer or to `active`, and is no tab stop.
+- `scrollable`: `boolean`. For a text longer than the panel: the panel becomes the tab stop, so the arrow keys scroll it.
+- `focusable`: `boolean`. `false`: no tab stop, for a panel that holds a link or a button. Default: `where focus opens the card`.
+- `label`: `string`. Accessible name, for a group around the picture and the text, or around the panel with `scrollable`.
+- `as`: `'div' | 'article'`. Tag of the card. Default: `'div'`.
+- `vars`: `UiCardImageHoverProps['vars']`.
+
+Slots:
+- `media`. One element in place of `image`: an icon, a picture, a `UiCard`. What it draws past the card is cut.
+- `default`. The panel, best one `UiCard`. A text put straight into it has no padding.
+
+### UiCardImageSlash
+
+Import: `@guebbit/vue-ui/card-image-slash`. css-ui's card with a picture cut by a diagonal.
+
+Props:
+- `title`: `string`. The heading.
+- `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Default: `3`.
+- `subtitle`: `string`. A quiet line under the title, never a heading.
+- `image`: `ImageSource`. The picture, cut by the diagonal.
+- `direction`: `'media-left' | 'media-right'`. Side of the picture, the same on right-to-left pages. Default: `media-left`.
+- `variant`: `'filled' | 'outlined' | 'plain' | 'transparent'`. Fill and border. Default: `filled`.
+- `elevation`: `'flat' | 'elevated'`. Depth.
+- `shape`: `'rounded'`. Large corners.
+- `blurred`: `boolean`. Blurs what is behind the card.
+- `border`: `CardBorder | readonly CardBorder[]`. A line on one side or on all, always, while `active`, or on hover and keyboard focus.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the card; the actions inside take it too.
+- `animate`: `'hover' | 'active' | 'always'`. When the card answers: on hover and on keyboard focus of an action inside, while `active`, or always.
+- `active`: `boolean`. Selected: writes the class `active`, which `animate="active"` answers to.
+- `disabled`: `boolean`. The card does not react.
+- `as`: `'div' | 'article'`. Tag of the card. Default: `'div'`.
+- `vars`: `UiCardImageSlashProps['vars']`.
+
+Slots:
+- `media`. A video, or a `<div>` with a CSS picture, in place of `image`. Each top element is cut by the diagonal.
+- `actions`. Up to three icon buttons, which step along the cut. Each must be a top element of the slot. A fourth is hidden, with a warning.
+- `title`. What stands inside the heading, in place of `title`.
+- `subtitle`. What stands inside the quiet line, in place of `subtitle`. Text and inline elements only.
+- `default`. The text, after title and subtitle. Give elements such as `<p>`: css-ui spaces those, not bare text.
+
+### UiCardInfoHover
+
+Import: `@guebbit/vue-ui/card-info-hover`. css-ui's card whose text waits until it opens.
+
+Props:
+- `title`: `string`. The heading.
+- `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Default: `3`.
+- `image`: `ImageSource`. A picture in the icon's place, cut to a square; `alt` is required.
+- `variant`: `'filled' | 'outlined' | 'plain' | 'transparent'`. Fill and border. Default: `filled`.
+- `elevation`: `'flat' | 'elevated'`. Depth.
+- `shape`: `'rounded'`. Large corners.
+- `blurred`: `boolean`. Blurs what is behind the card.
+- `border`: `CardBorder | readonly CardBorder[]`. A line on one side or on all, always, while `active`, or on hover and keyboard focus.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role.
+- `animate`: `'hover' | 'active' | 'always'`. When the card opens: on hover and keyboard focus, while `active`, or always. Default: `only on focus`.
+- `active`: `boolean`. Selected: writes the class `active`, which `animate="active"` answers to.
+- `disabled`: `boolean`. The card does not react to the pointer or to `active`, and is no tab stop.
+- `scrollable`: `boolean`. For a text longer than its room: the text becomes the tab stop, so the arrow keys scroll it.
+- `focusable`: `boolean`. `false`: no tab stop, for a text that holds a link or a button. Default: `where focus opens the card`.
+- `label`: `string`. Accessible name, for a group around the whole card, or around the text with `scrollable`.
+- `as`: `'div' | 'article'`. Tag of the card. Default: `'div'`.
+- `vars`: `UiCardInfoHoverProps['vars']`.
+
+Slots:
+- `icon`. One svg or icon component, in place of `image`. It gets css-ui's icon class by itself; an `<img>` gets none.
+- `title`. What stands inside the heading, in place of `title`.
+- `default`. The hidden text. Give elements such as `<p>`.
+
+### UiCardOverflow
+
+Import: `@guebbit/vue-ui/card-overflow`. css-ui's card with a picture larger than itself.
+
+Props:
+- `title`: `string`. The heading, in large letters.
+- `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Default: `3`.
+- `image`: `ImageSource`. The picture that leaves the card, shown whole and in its own size, never taller than twice the card.
+- `background`: `ImageSource`. A picture that fills the card, behind everything.
+- `overlay`: `boolean`. A dark layer over `background`, with white text on it.
+- `variant`: `'filled' | 'outlined' | 'plain' | 'transparent'`. Fill and border. Default: `filled`.
+- `elevation`: `'flat' | 'elevated'`. Depth.
+- `shape`: `'rounded'`. Large corners.
+- `blurred`: `boolean`. Blurs what is behind the card.
+- `border`: `CardBorder | readonly CardBorder[]`. A line on one side or on all, always, while `active`, or on hover and keyboard focus.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role.
+- `animate`: `'hover' | 'active' | 'always'`. When the card answers: on hover and keyboard focus, while `active`, or always.
+- `active`: `boolean`. Selected: writes the class `active`, which `animate="active"` answers to.
+- `disabled`: `boolean`. The card does not react.
+- `as`: `'div' | 'article'`. Tag of the card. Default: `'div'`.
+- `vars`: `UiCardOverflowProps['vars']`.
+
+Slots:
+- `title`. What stands inside the heading, in place of `title`.
+- `default`. The text and the action, after the title.
+- `media`. The large picture, in place of `image`: an `<img>` with a CSS width, an `<svg>`, or a video. Give a video a CSS width too, or it is as wide as the card.
+- `background`. A video or a picture behind the text, in place of `background`.
+- `header`. The top row, beside the picture like the text.
+- `footer`. The bottom row, beside the picture like the text.
+
+### UiCardPricing
+
+Import: `@guebbit/vue-ui/card-pricing`. css-ui's card for one plan. Never a link or a button: its buttons are.
+
+Props:
+- `title`: `string`. Name of the plan, its heading.
+- `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Default: `3`.
+- `titlePlacement`: `'content' | 'header'`. `header`: the title is a coloured band on top. Default: `content`.
+- `subtitle`: `string`. A quiet line under the title; with a band, first under the band.
+- `badge`: `string`. A word on the upper edge, such as "Most popular".
+- `price`: `string | number`. A number is written the way `locale` writes it; a text, such as "Ask us", is drawn as it is.
+- `currency`: `string`. A code of three capital letters (`EUR`) becomes the sign of the language beside a number.
+- `currencyPlacement`: `'start' | 'end'`. Side of the currency: `start` is before the figure. Default: `the language's side`.
+- `locale`: `string`. Language of the price, such as `it`. Default: `en`.
+- `period`: `string`. A small text beside the figure, such as "/ month".
+- `text`: `string`. One line about the plan.
+- `features`: `readonly string[]`. What is included, each with a tick.
+- `note`: `string`. A quiet line under the buttons, such as "No card needed".
+- `featured`: `boolean`. The plan to point out: filled with the role and raised.
+- `layout`: `'column' | 'wide'`. `wide`: one offer lying down, its price in a tinted box. Default: `column`.
+- `variant`: `'filled' | 'outlined' | 'plain' | 'transparent'`. `outlined`: a line in the role. Default: `filled`.
+- `elevation`: `'elevated'`. A shadow for a quiet plan; a `featured` one has its own.
+- `shape`: `'rounded'`. Large corners.
+- `blurred`: `boolean`. Blurs what is behind the plan.
+- `border`: `CardBorder | readonly CardBorder[]`. A thicker line on one side or on all, always, while `active`, or on hover.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role: the accent of a quiet plan, the fill of a `featured` one.
+- `animate`: `'hover' | 'active' | 'always'`. When the plan answers: on hover and while a button in it has keyboard focus, while `active`, or always.
+- `active`: `boolean`. Selected: writes the class `active`, which `animate="active"` answers to.
+- `disabled`: `boolean`. The plan does not react.
+- `as`: `'div' | 'article'`. Tag of the plan. Default: `'div'`.
+- `vars`: `UiCardPricingProps['vars']`.
+
+Slots:
+- `title`. What stands inside the heading. Wins over the prop.
+- `subtitle`. The quiet line under the title, in place of `subtitle`.
+- `price`: `{ figure: string | undefined; }`. In place of the figure; currency and period stay. `figure` is the written price, `undefined` without one.
+- `default`. After `text`, in the same block.
+- `feature`: `{ feature: string; index: number; }`. What stands in one line of the list. Drawing nothing gives the plain text back.
+- `actions`. The buttons, as wide as the plan. One without `color` takes the plan's accent.
+- `footer`. A small section at the bottom. In a wide plan it comes after the price box, beside it where there is room.
+
+### UiCardPricingGroup
+
+Import: `@guebbit/vue-ui/card-pricing`. css-ui's row of plans.
+
+Props:
+- `vars`: `UiCardPricingGroupProps['vars']`.
+
+Slots:
+- `default`. The plans, as direct children, by hand or with `v-for`.
+
+### UiPanel
+
+Import: `@guebbit/vue-ui/panel`. css-ui's panel: content on top of a picture, a video or a page.
+
+Props:
+- `image`: `ImageSource`. The picture behind the content, cropped to cover.
+- `iframe`: `PanelIframe`. A page behind the content: the attributes of an `<iframe>`.
+- `overlay`: `'gradient' | false | true`. Dark layer between media and content.
+- `placement`: `'top' | 'center' | 'bottom'`. Where the content stands in the panel. Default: `top`.
+- `sizeFromMedia`: `boolean`. The media sets the height of the panel.
+- `textShadow`: `boolean`. A shadow on the text, also over a plain scrim.
+- `as`: `'div' | 'section' | 'header' | 'article'`. Tag of the panel. Default: `'div'`.
+- `vars`: `UiPanelProps['vars']`.
+
+Slots:
+- `default`. The content, above media and scrim.
+- `media`. Videos, pictures, or `<div>`s with a CSS picture. Each top element becomes a layer behind the content, after `image` and `iframe`; the last one lies in front.
+
+### UiPanelAction
+
+Import: `@guebbit/vue-ui/panel-action`. css-ui's panel with a title, a text and buttons.
+
+Props:
+- `title`: `string`. The title, drawn as a heading.
+- `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Level of the heading, 1 to 6. Default: `3`.
+- `text`: `string`. The text under the title, as one paragraph.
+- `image`: `ImageSource`. The picture behind the text.
+- `overlay`: `'gradient' | false | true`. Dark layer between picture and text.
+- `placement`: `'top' | 'center' | 'bottom'`. Where title, text and actions stand in a panel taller than they are. Default: `top`.
+- `actionsPlacement`: `'below' | 'left' | 'right'`. Where the actions stand. Default: `below`.
+- `sizeFromMedia`: `boolean`. The picture sets the height of the panel.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the buttons inside.
+- `as`: `'div' | 'section' | 'header' | 'article'`. Tag of the panel. Default: `'div'`.
+- `vars`: `UiPanelActionProps['vars']`.
+
+Slots:
+- `title`. What stands inside the heading, in place of `title`.
+- `default`. More content after `text`. Give elements, not bare text: spacing and line length are set on elements.
+- `actions`. The buttons. The panel lays out their row; their look is the button's own.
+- `media`. A video, a `<div>` with a CSS picture, or an iframe inside a `<div>`. Each top element becomes a layer behind the text, after `image`; the last one lies in front.
+
+### UiPanelSimpleTypography
+
+Import: `@guebbit/vue-ui/panel-simple-typography`. css-ui's overline, title and paragraphs. A block, or one link with `href` or `to`.
+
+Props:
+- `overline`: `string`. Small text above the title, with a short line before it.
+- `title`: `string`. The heading.
+- `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Default: `3`.
+- `text`: `string | readonly string[]`. One paragraph, or a list with one paragraph for each text.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of overline and title; the panel paints no background.
+- `animate`: `'hover' | 'active' | 'always'`. What engages the panel: its colours change and the title gets a line.
+- `active`: `boolean`.
+- `as`: `'div' | 'article'`. Tag of the root. Default: `'div'`.
+- `href`: `string`. Makes the whole panel one link.
+- `to`: `string | RouteLocationRaw`.
+- `current`: `boolean`.
+- `vars`: `UiPanelSimpleTypographyProps['vars']`.
+
+Slots:
+- `overline`. Content of the small text above the title. Wins over the prop.
+- `title`. Content of the heading, inside its tag. Wins over the prop.
+- `default`. More text, after `text`. Each `<p>` at the top gets css-ui's paragraph class; anything else is left as it is.
+
+### UiPanelStack
+
+Import: `@guebbit/vue-ui/panel-stack`. css-ui's deck of slabs. It holds `UiPanelStackSlab`s and nothing else.
+
+Props:
+- `as`: `'ol' | 'ul' | 'div'`. Tag of the deck. Default: `'ol'`.
+- `numbered`: `boolean`. Each slab starts with its number: 01, 02, … A slab with a `number` shows that instead.
+- `loose`: `boolean`. A plain list: nothing sticks.
+- `boxed`: `{ label: string; height?: string }`. The deck scrolls in a box of its own, not with the page.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role: four tones made from it, in turn.
+- `vars`: `UiPanelStackProps['vars']`.
+
+Slots:
+- `default`. The slabs, and nothing else: css-ui counts them. `v-for` and `v-if` are fine.
+
+### UiPanelStackSlab
+
+Import: `@guebbit/vue-ui/panel-stack`. One slab of `UiPanelStack`. Its tag follows the deck: `li` in a list, else `div`.
+
+Props:
+- `number`: `string`. A big figure or short word at the head: `24/7`.
+- `overline`: `string`. Small line in capitals above the title.
+- `title`: `string`. The heading.
+- `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Default: `3`.
+- `text`: `string`. The running text.
+- `image`: `ImageSource`. The picture: under the text, beside it on a wide deck.
+- `loose`: `boolean`. This slab does not stick.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Fills the slab with the role.
+- `vars`: `UiPanelStackSlabProps['vars']`. css-ui's variables of this component, without their prefix.
+
+Slots:
+- `overline`. Content of the small line above the title. Wins over the prop.
+- `title`. Content of the heading, inside its tag. Wins over the prop.
+- `default`. More content, after `text`. Each `<p>` at the top gets css-ui's paragraph class; anything else is left as it is.
+- `actions`. Links and buttons in a row. A plain `<a>` gets css-ui's link look by itself. Only words, links and buttons: the row is a `<p>`.
+- `media`. Your own picture, drawing or video in place of `image`. One element; it gets css-ui's class by itself.
+
+### UiPanelStrips
+
+Import: `@guebbit/vue-ui/panel-strips`. css-ui's gallery of strips: text, links, or one choice.
+
+Props:
+- `mode`: `'plain' | 'links' | 'choice'`. What a strip is: text, a link, or one choice of several. Default: `plain`.
+- `items` (required): `readonly UiPanelStripsItem<T>[], all of one mode`. The strips, two to eight.
+- `label`: `string`. The accessible name of the gallery.
+- `shape`: `'straight' | 'slanted' | 'rounded'`. `slanted`: leaning strips. Default: `straight`.
+- `animate`: `'hover'`. `hover`: a strip also opens under the pointer and with keyboard focus.
+- `disabled`: `boolean`. No strip opens under the pointer, and no link or choice can be used.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role: the tint of the closed strips and the line over a caption.
+- `modelValue`: `T | null`. With `choice`: the `value` of the chosen strip; `null` for none.
+- `name`: `string`. With `choice`: the name the value is sent with in a form.
+- `form`: `string`. With `choice`: the id of the form it belongs to.
+- `required`: `boolean`. With `choice`: the form is not sent while nothing is chosen.
+- `itemKey`: `(item: TItem, index: number) => string | number`. The key of an item, for lists that change their order.
+- `vars`: `UiPanelStripsProps['vars']`.
+
+Slots:
+- `media`: `{ item: TItem & UiPanelStripsItem<Offered<T>>; index: number; active: boolean; }`. One `<img>` or `<video>` in place of `image`. It gets css-ui's class by itself. `active`: the strip is chosen, current or active; hover is not known here.
+- `mark`: `{ item: TItem & UiPanelStripsItem<Offered<T>>; index: number; active: boolean; }`. In place of the item's `mark`: a number or an icon. Hidden from screen readers.
+- `text`: `{ item: TItem & UiPanelStripsItem<Offered<T>>; index: number; active: boolean; }`. In place of the item's `text`. With `links` and `choice` only text and inline elements, no link or control.
+
+Events:
+- `update:modelValue`: `[value: T]`. The `value` of the strip the user chose, with its own type. A form's reset sends the first value again: `null` where there was none, which the type leaves out so that `v-model` takes a plain `ref`.
+
+### UiPanelTimelineTree
+
+Import: `@guebbit/vue-ui/panel-timeline-tree`. css-ui's timeline. It holds `UiPanelTimelineTreeSlot`s and nothing else.
+
+Props:
+- `alternate`: `boolean`. The pillar in the middle and the items on both sides in turn, where the timeline is at least 600px wide.
+- `size`: `'sm' | 'md'`. `sm` draws a dot, a thin pillar and closer steps, for short lines of text. Default: `md`.
+- `decoration`: `'balloon' | 'line' | 'border'`. What ties an item to the pillar: `balloon`, an arrow in the item's fill (set `slot-color` in `vars`); `line`, a short line from the icon (give the item an edge or a fill); `border`, the steps touch and a line closes each one.
+- `animate`: `'hover' | 'active'`. Which steps are engaged: the one under the pointer or holding the keyboard focus, or those with `active` or `current`.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of pillar, icons and lines.
+- `locale`: `string`. Language of the dates, such as `it`. Default: `en`.
+- `timeZone`: `string`. Time zone in which an instant is shown, such as `Europe/Rome`. Default: `UTC`.
+- `vars`: `UiPanelTimelineTreeProps['vars']`.
+
+Slots:
+- `default`. The `UiPanelTimelineTreeSlot`s, as direct children.
+
+### UiPanelTimelineTreeSlot
+
+Import: `@guebbit/vue-ui/panel-timeline-tree`. One step of css-ui's timeline.
+
+Props:
+- `date`: `DateInput | null`. Date of the step: a day, a moment, or a month alone, `'2026-12'`.
+- `dateLabel`: `string`. What a screen reader hears in place of the date. Default: `the whole date`.
+- `datePlacement`: `'start' | 'end'`. Where the date stands: before or after the item. Default: `end`.
+- `current`: `boolean`. The step the user is at: writes `aria-current="step"`, and `animate="active"` answers to it.
+- `active`: `boolean`. Selected: writes the class `active`, which `animate="active"` answers to.
+- `animate`: `'always'`. `always`: this step is engaged, whatever the timeline does.
+- `locale`: `string`. Language of this date. Default: `the timeline's`.
+- `timeZone`: `string`. Time zone of this date. Default: `the timeline's`.
+
+Slots:
+- `default`. The content of the step, inside css-ui's item box.
+- `item`. One element or component that is the item itself, such as a `UiCard`; no box around it. Wins over the default slot. A bare text gets no style here: use the default slot.
+- `icon`. A letter, a number or an svg in the disc on the pillar. Not drawn in a small timeline.
+- `date`: `MonthParts & Partial<Omit<DateParts, 'month' | 'year' | 'full' | 'datetime' | 'monthShort'>>`. What is drawn in the date, in place of our text. Needs `date`. A month alone has no day, no weekday and no time. If it says more than the date, set `dateLabel`.
+
+### UiPanelWall
+
+Import: `@guebbit/vue-ui/panel-wall`. css-ui's moving wall of cards. A loop always comes with its pause control.
+
+Props:
+- `items` (required): `readonly T[]`. The cards, in reading order.
+- `label`: `string`. The accessible name of the wall.
+- `tracks`: `1 | 2 | 3 | 4 | 5 | 6`. How many columns, or rows with `layout="rows"`. Default: `3`.
+- `layout`: `'columns' | 'steep' | 'rows'`. `columns`: a plane that leans back. Default: `columns`.
+- `animate`: `'active' | 'always'`. When the tracks slide: `always`, or `active` while `active` is set.
+- `active`: `boolean`. Selected: writes the class `active`, which `animate="active"` answers to.
+- `disabled`: `boolean`. The wall stands still, as the whole grid.
+- `paused`: `boolean`. The tracks are held where they are: `v-model:paused`.
+- `pauseLabel`: `string`. Text of the pause control, in the language of the page. Default: `Pause animation`.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the quote marks, the highlights and the drawn avatars.
+- `itemKey`: `(item: T, index: number) => string | number`. The key of an item, for lists that change their order.
+- `vars`: `UiPanelWallProps['vars']`.
+
+Slots:
+- `item`: `{ item: T; index: number; copy: boolean; }`. One card, one element. `index` is the place in `items`. It is called twice per item while `animate` is set: `copy` is true for the second, hidden set. Leave out ids, form fields and alternative texts there. If it draws nothing, the item is drawn as a `UiPanelWallQuote`.
+
+Events:
+- `update:paused`: `[boolean]`. The user held the tracks (`true`) or let them move again (`false`).
+
+### UiPanelWallQuote
+
+Import: `@guebbit/vue-ui/panel-wall`. css-ui's quote card. It has its look only inside a `UiPanelWall`.
+
+Props:
+- `quote`: `string`. The words.
+- `author`: `string`. Who said it.
+- `job`: `string`. A role or a place, after the author.
+- `initials`: `string`. Two letters drawn as an avatar, not read aloud.
+- `avatar`: `ImageSource`. A small round picture beside the author.
+- `image`: `ImageSource`. A picture at the head of the card, up to its edges.
+- `as`: `'figure' | 'blockquote'`. `blockquote`: a short press quote, the words directly in it. Default: `'figure'`.
+
+Slots:
+- `default`. The words, with `<mark>` for a highlight.
+- `caption`. In place of `author` and `job`, such as a link. The avatar stays.
+
+### UiDialog
+
+Import: `@guebbit/vue-ui/dialog`. css-ui's dialog. The button that opens it is yours: `@click`, or `commandfor` with its `id`.
+
+Props:
+- `open`: `boolean`. Whether it is open, for `v-model:open`. Default: `closed`.
+- `id`: `string`. The id of the dialog, for a button's `commandfor`.
+- `title`: `string`. The heading, which also names the dialog.
+- `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Level of the heading, 1 to 6. Default: `3`.
+- `label`: `string`. The accessible name of a dialog without a title.
+- `nonModal`: `boolean`. The page behind stays in use, and there is no dark layer.
+- `closedby`: `'any' | 'closerequest' | 'none'`. What closes it besides its buttons: `closerequest` is Escape or the phone's back gesture, `any` also a click outside, `none` nothing. Default: `closerequest, and none with nonModal`.
+- `noClose`: `boolean`. Leaves the close button out.
+- `closeLabel`: `string`. The accessible name of the close button. Default: `'Close'`.
+- `placement`: `'center' | 'start' | 'end' | 'bottom'`. Where it stands. Default: `center`.
+- `size`: `'sm' | 'md' | 'lg'`. Width: `sm` is 22em, `lg` 48em. Default: `md`.
+- `formScope`: `'actions' | 'all'`. Which part is a form that closes the dialog.
+- `contentAs`: `'div' | 'nav'`. The element of the content. Default: `'div'`.
+- `contentAttrs`: `HTMLAttributes`. Attributes, `class` and `style` for the element of the content.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the line; the buttons inside take it too.
+- `vars`: `UiDialogProps['vars']`. css-ui's variables of this component, without their prefix.
+
+Slots:
+- `title`. The heading, in place of the prop `title`. Text only.
+- `default`. The content. Only this part scrolls.
+- `actions`. The buttons, in the last row. They wrap on a narrow screen.
+
+Events:
+- `close`: `[value: string]`. It has closed. `value` is that of the button that did it, else an empty text. Comes after `update:open`, also for a change of your own.
+- `update:open`: `[open: boolean]`. It was opened or closed by the user or by a native command. Not sent for a change of your own.
+
+### UiDialogEnvelope
+
+Import: `@guebbit/vue-ui/dialog-envelope`. css-ui's envelope with a letter in it. Its `UiDialogEnvelopeOpener` stands right before it.
+
+Props:
+- `open`: `boolean`. Whether it is open, for `v-model:open`. Default: `closed`.
+- `id`: `string`. The id of the dialog, for a button's `commandfor`.
+- `title`: `string`. The heading, which also names the dialog.
+- `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Level of the heading, 1 to 6. Default: `3`.
+- `label`: `string`. The accessible name of a dialog without a title.
+- `nonModal`: `boolean`. The page behind stays in use, and there is no dark layer.
+- `closedby`: `'any' | 'closerequest' | 'none'`. What closes it besides its buttons: `closerequest` is Escape or the phone's back gesture, `any` also a click outside, `none` nothing. Default: `closerequest, and none with nonModal`.
+- `noClose`: `boolean`. Leaves the close button out.
+- `closeLabel`: `string`. The accessible name of the close button. Default: `'Close'`.
+- `size`: `'sm' | 'md' | 'lg'`. Width of the envelope: `sm` is 22em, `lg` 48em. Default: `md`.
+- `airmail`: `boolean`. Pale paper with a striped border.
+- `confetti`: `boolean`. Bits of paper fly out with the letter.
+- `seal`: `string`. One to three letters on the seal, a drawing nobody hears.
+- `image`: `ImageSource`. A picture along the top of the letter; `alt` is required.
+- `formScope`: `'actions' | 'all'`. Which part is a form that closes the dialog.
+- `contentAttrs`: `HTMLAttributes`. Attributes, `class` and `style` for the element of the content.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the paper, the seal and the line; the buttons inside take it too.
+- `vars`: `UiDialogEnvelopeProps['vars']`. css-ui's variables of this component, without their prefix.
+
+Slots:
+- `media`. A picture of your own along the top of the letter, such as an `<svg>`. It gets css-ui's class by itself.
+- `title`. The heading, in place of the prop `title`. Text only.
+- `default`. The text of the letter. Only this part scrolls.
+- `actions`. The buttons, in the last row.
+
+Events:
+- `close`: `[value: string]`. It has closed. `value` is that of the button that did it, else an empty text. Comes after `update:open`, also for a change of your own.
+- `update:open`: `[open: boolean]`. It was opened or closed by the user or by a native command. Not sent for a change of your own.
+
+### UiDialogEnvelopeOpener
+
+Import: `@guebbit/vue-ui/dialog-envelope`. css-ui's closed envelope. Name its dialog with `commandfor`, or open it with `@click`.
+
+Props:
+- `seal`: `string`. One to three letters on the seal, a drawing nobody hears.
+- `airmail`: `boolean`. Pale paper with a striped border.
+- `animate`: `'hover'`. `hover`: the flap lifts under the pointer and on keyboard focus.
+- `disabled`: `boolean`. Cannot be used: it fades and the flap stays down.
+- `label`: `string`. The accessible name, for an envelope without words.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the paper and the seal.
+- `vars`: `UiDialogEnvelopeOpenerProps['vars']`. css-ui's variables of this component, without their prefix.
+
+Slots:
+- `default`. The address: `<strong>` for the first line, then plain text.
+
+### UiDisclosure
+
+Import: `@guebbit/vue-ui/disclosure`. css-ui's disclosure. A native `name` joins it to others that stand elsewhere.
+
+Props:
+- `open`: `boolean`. Whether the content shows, for `v-model:open`. Default: `closed`.
+- `label`: `string`. The words of the title row.
+- `variant`: `'filled' | 'tonal' | 'outlined' | 'plain' | 'transparent'`. Fill and border. Default: `filled`.
+- `sign`: `'chevron' | 'plus'`. The sign at the end of the title row. Default: `chevron`.
+- `animate`: `'hover' | 'active' | ('hover' | 'active')[]`. What the title row answers to: `hover` is the pointer and the keyboard focus, `active` keeps the active colour while the content is open.
+- `disabled`: `boolean`. The user cannot open or close it, and Tab goes past it.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the title row.
+- `vars`: `UiDisclosureProps['vars']`. css-ui's variables of this component, without their prefix.
+
+Slots:
+- `label`. The title row, in place of the prop `label`: an icon and words, or a heading. No button or link in it.
+- `default`. What opens. It stands in one element of css-ui's.
+
+Events:
+- `update:open`: `[open: boolean]`. It was opened or closed by the user, the page search, or another row of its group. Not sent for a change of your own.
+
+### UiDisclosureGroup
+
+Import: `@guebbit/vue-ui/disclosure`. css-ui's disclosure group: one row open at a time, or several with `multiple`.
+
+Props:
+- `multiple`: `boolean`. Several rows can be open.
+- `name`: `string`. The native `name` the rows share.
+- `variant`: `'filled' | 'tonal' | 'outlined' | 'plain' | 'transparent'`. Fill and border of its rows.
+- `sign`: `'chevron' | 'plus'`. The sign of its rows.
+- `animate`: `'hover' | 'active' | ('hover' | 'active')[]`. What its title rows answer to, one word or a list.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of its rows.
+- `vars`: `UiDisclosureGroupProps['vars']`. css-ui's variables of this component, without their prefix.
+
+Slots:
+- `default`. The `UiDisclosure` rows, directly.
+
+### UiDisclosureFold
+
+Import: `@guebbit/vue-ui/disclosure-fold`. css-ui's sheet of paper under a title. A native `name` lets one of several be open at a time.
+
+Props:
+- `open`: `boolean`. Whether the sheet is unfolded, for `v-model:open`. Default: `folded`.
+- `label`: `string`. The words of the title.
+- `variant`: `'filled' | 'tonal' | 'outlined' | 'plain' | 'transparent'`. The paper. Default: `filled`.
+- `sign`: `'chevron' | 'plus'`. The sign at the end of the title. Default: `chevron`.
+- `animate`: `'hover' | 'active' | ('hover' | 'active')[]`. What the title answers to: `hover` is the pointer and the keyboard focus, and the folded edges loosen; `active` keeps the active colour while the sheet is open.
+- `disabled`: `boolean`. The user cannot open or close it, and Tab goes past it.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the paper; the panels take their colours from it.
+- `vars`: `UiDisclosureFoldProps['vars']`. css-ui's variables of this component, without their prefix.
+
+Slots:
+- `label`. The title, in place of the prop `label`: an icon and words, or a heading. No button or link in it.
+- `panels`. The sheet in parts: each top element is one panel, and gets css-ui's class. Elements only, no loose text between them. Two to six of about the same height unfold best. Wins over the default slot.
+- `default`. The sheet in one piece, without folds. It glides down.
+
+Events:
+- `update:open`: `[open: boolean]`. It was opened or closed by the user, the page search, or another one with the same `name`. Not sent for a change of your own.
+
+### UiDropdown
+
+Import: `@guebbit/vue-ui/dropdown`. css-ui's dropdown. The button that opens it is yours, and names its `id`.
+
+Props:
+- `id`: `string`. The id its button names: `popovertarget="…"`.
+- `open`: `boolean`. Whether it is open, for `v-model:open`. Default: `closed`.
+- `inPage`: `boolean`. Always there, in its place in the page, as a menu at its side.
+- `as`: `'ul' | 'div' | 'nav'`. The element. Default: `'ul'`.
+- `label`: `string`. The accessible name of the list.
+- `placement`: `'bottom' | 'top' | 'start' | 'end'`. Where it stands: under its button, over it (`top`), or beside it, where the text starts or ends. Default: `bottom`.
+- `align`: `'start' | 'center' | 'end'`. Along its button: in the middle, or up to its end. Default: `start`.
+- `variant`: `'outlined' | 'tonal'`. A line in the role colour, or a pale tint of it.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the icons, the chosen entry and the one that reacts.
+- `vars`: `UiDropdownProps['vars']`. css-ui's variables of this component, without their prefix.
+
+Slots:
+- `default`. The `UiDropdownItem`s, or with `as="div"` or `"nav"` the `UiDropdownGroup`s.
+
+Events:
+- `update:open`: `[open: boolean]`. It was opened or closed by the user, by its button or by an entry. Not sent for a change of your own.
+
+### UiDropdownGroup
+
+Import: `@guebbit/vue-ui/dropdown`. A group of entries. Every attribute, `class` and `style` too, goes on its `<ul>`.
+
+Props:
+- `title`: `string`. A small title over the group, which also names it.
+- `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Level of the title, 1 to 6. Default: `3`.
+- `label`: `string`. The accessible name of a group without a title.
+
+Slots:
+- `title`. The title, in place of the prop.
+- `default`. The `UiDropdownItem`s.
+
+### UiDropdownItem
+
+Import: `@guebbit/vue-ui/dropdown`. An entry of a dropdown: a button, or a link with `href` or `to`. Every attribute, `class` and `style` too, goes on that link or button.
+
+Props:
+- `href`: `string`. Makes the entry a link.
+- `to`: `string | RouteLocationRaw`. Router address: makes it a link.
+- `current`: `boolean`. The open page: writes `aria-current="page"` and looks chosen.
+- `pressed`: `boolean`. Makes a button one that is on or off: chosen look and `aria-pressed`.
+- `active`: `boolean`. Selected: writes the class `active`.
+- `danger`: `boolean`. Something that cannot be taken back: red, or the theme's `error`.
+- `disabled`: `boolean`. Cannot be used, and Tab goes past it.
+- `keepOpen`: `boolean`. Whether the list stays open when the entry is used.
+- `note`: `string`. A few words at the end of the entry.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of this entry alone.
+
+Slots:
+- `default`. The words.
+- `icon`. An svg, a picture or an icon component, before the words. It gets css-ui's class by itself.
+- `note`. One element at the end in place of the prop `note`, such as a `<kbd>` with the shortcut.
+- `nested`. A second `UiDropdown`, which this entry opens. Give the entry `popovertarget` with its `id`.
+
+### UiDropdownSigns
+
+Import: `@guebbit/vue-ui/dropdown-signs`. css-ui's sign boards. The button that opens it is yours, and names its `id`.
+
+Props:
+- `id`: `string`. The id its button names: `popovertarget="…"`.
+- `open`: `boolean`. Whether it is open, for `v-model:open`. Default: `closed`.
+- `inPage`: `boolean`. Always there, in its place in the page, as a menu.
+- `as`: `'ul' | 'div' | 'nav'`. The element. Default: `'ul'`.
+- `label`: `string`. The accessible name of the list.
+- `placement`: `'bottom' | 'top' | 'start' | 'end'`. Where it stands: under its button, over it (`top`), or beside it, where the text starts or ends. Default: `bottom`.
+- `align`: `'start' | 'center' | 'end'`. Along its button: in the middle, or up to its end. Default: `start`.
+- `variant`: `'outlined' | 'tonal'`. Boards in the page's colour with a line in their own, or in a pale tint of it.
+- `arrows`: `boolean`. Every board points to the end of the line.
+- `crooked`: `boolean`. Hung by hand: no two boards are level.
+- `animate`: `'once'`. `once`: with `inPage`, the boards fall one time when they come into the page.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the first board; each one below turns its hue a little further.
+- `vars`: `UiDropdownSignsProps['vars']`. css-ui's variables of this component, without their prefix.
+
+Slots:
+- `default`. The `UiDropdownItem`s, or with `as="div"` or `"nav"` the `UiDropdownGroup`s. Four to eight boards look best.
+
+Events:
+- `update:open`: `[open: boolean]`. It was opened or closed by the user, by its button or by an entry. Not sent for a change of your own.
+
+### UiPopover
+
+Import: `@guebbit/vue-ui/popover`. css-ui's popover. The button that opens it is yours, and names its `id`.
+
+Props:
+- `id`: `string`. The id its button names: `popovertarget="…"`.
+- `open`: `boolean`. Whether it is open, for `v-model:open`. Default: `closed`.
+- `inPage`: `boolean`. No popover but a note: always there, in its place in the page.
+- `title`: `string`. A short heading.
+- `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Level of the heading, 1 to 6. Default: `3`.
+- `placement`: `'bottom' | 'top' | 'start' | 'end'`. Where it stands: under its button, over it (`top`), or beside it, where the text starts or ends. Default: `bottom`.
+- `align`: `'center' | 'start' | 'end'`. Along its button: the two start, or end, on one line. Default: `center`.
+- `variant`: `'filled' | 'outlined' | 'tonal'`. Fill and border: a line in the role colour, or a pale tint of it. Default: `filled`.
+- `tooltip`: `boolean`. Small, for a few words, in the page's colours reversed or in the role.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role.
+- `vars`: `UiPopoverProps['vars']`. css-ui's variables of this component, without their prefix.
+
+Slots:
+- `title`. The heading, in place of the prop `title`.
+- `default`. The text. It scrolls when the box is as tall as it may be.
+- `actions`. The buttons, at the end of the last row.
+
+Events:
+- `update:open`: `[open: boolean]`. It was opened or closed by the user, by its button or by another popover. Not sent for a change of your own.
+
+### UiPopoverComic
+
+Import: `@guebbit/vue-ui/popover-comic`. css-ui's comic balloon. The button that opens it is yours, and names its `id`.
+
+Props:
+- `id`: `string`. The id its button names: `popovertarget="…"`.
+- `open`: `boolean`. Whether it is open, for `v-model:open`. Default: `closed`.
+- `inPage`: `boolean`. No popover but a note: always there, in its place in the page.
+- `title`: `string`. A short heading.
+- `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Level of the heading, 1 to 6. Default: `3`.
+- `placement`: `'bottom' | 'top' | 'start' | 'end'`. Where it stands: under its button, over it (`top`), or beside it, where the text starts or ends. Default: `bottom`.
+- `align`: `'center' | 'start' | 'end'`. Along its button: the two start, or end, on one line. Default: `center`.
+- `voice`: `'speech' | 'thought' | 'shout'`. `thought` is a cloud with bubbles for a tail, `shout` a burst with spikes and a large title. Default: `speech`.
+- `variant`: `'filled' | 'outlined' | 'tonal'`. Paper in the page's colour with the outline in the role, or in a pale tint of it. Default: `filled`.
+- `tooltip`: `boolean`. A small balloon for a few words, in the page's colours reversed or in the role.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role.
+- `vars`: `UiPopoverComicProps['vars']`. css-ui's variables of this component, without their prefix.
+
+Slots:
+- `title`. The heading, in place of the prop `title`.
+- `default`. The text. It scrolls when the box is as tall as it may be.
+- `actions`. The buttons, at the end of the last row.
+
+Events:
+- `update:open`: `[open: boolean]`. It was opened or closed by the user, by its button or by another popover. Not sent for a change of your own.
+
+### UiBlockquote
+
+Import: `@guebbit/vue-ui/blockquote`. css-ui's quotation, on a `<blockquote>`.
+
+Props:
+- `border`: `'left' | 'right' | 'top' | 'bottom' | ('left' | 'right' | 'top' | 'bottom')[]`. A border on one side, or on a list of sides.
+- `quotes`: `'left' | 'right' | 'both'`. Which quote marks are drawn: the opening one at the left, the closing one at the right, or both.
+- `quotePlacement`: `'sides' | 'center'`. `sides` puts the marks at mid-height, `center` above and below the text, which it centres. Default: `first and last line`.
+- `cite`: `string`. Who said it, in a `<cite>` under the text.
+- `citeAlign`: `'right' | 'center'`. Where the cite stands. Default: `start of the line`.
+- `citeTag`: `boolean`. Draws the cite as a badge, without the dash.
+- `citeUrl`: `string`. Address of the source, written as the native `cite` attribute.
+- `animate`: `'hover' | 'active' | 'always'`. When the block fills with its colour: on hover and keyboard focus, while `active`, or always.
+- `active`: `boolean`.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of cite, marks, badge, borders and fill.
+- `vars`: `UiBlockquoteProps['vars']`.
+
+Slots:
+- `default`. The quotation: text, or `<p>` elements. Write no `<cite>` in it: css-ui draws each one as a signature.
+- `cite`. Who said it, when it is more than text, such as a link. It stands inside the `<cite>`, so write none yourself.
+
+### UiList
+
+Import: `@guebbit/vue-ui/list`. css-ui's list, on a `<ul>`.
+
+Props:
+- `animate`: `'hover' | 'active' | ('hover' | 'active')[]`. Which rows react: `hover` the one under the pointer or the keyboard, `active` the chosen one.
+- `divided`: `boolean`. A thin line between two rows.
+- `horizontal`: `boolean`. Rows side by side.
+- `elevation`: `'elevated'`. `elevated`: a shadow under each row.
+- `spring`: `boolean`. Rows as wide as their content, 55% at least; the row that reacts stretches.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of icons and tints.
+- `vars`: `UiListProps['vars']`.
+
+Slots:
+- `default`. The rows, each a `UiListItem`.
+
+### UiListItem
+
+Import: `@guebbit/vue-ui/list`. A row of a list. `class` and `style` go on the `<li>`, every other attribute and listener on its link or button, or on the `<li>` of a plain row.
+
+Props:
+- `href`: `string`. Makes the row a link.
+- `to`: `string | RouteLocationRaw`. Router address: makes it a link.
+- `button`: `boolean`. Makes the row a button.
+- `current`: `boolean`. The open page: writes `aria-current="page"`, and `animate="active"` answers to it.
+- `active`: `boolean`. Selected: writes the class `active`, which `animate="active"` answers to.
+- `animate`: `'always'`. `always`: the row always looks chosen, whatever the list's `animate`.
+- `disabled`: `boolean`. Dimmed; it does not react and cannot be followed or pressed.
+- `iconPlacement`: `'end' | 'start'`. The icon before or after the label. Default: `start`.
+- `label`: `string`. The accessible name of a link or a button without words.
+
+Slots:
+- `default`. The label. Each element in it stands apart from the text beside it: wrap text mixed with elements in one `<span>`.
+- `icon`. An svg, an `<img>`, or a short text in a `<span>`. Its css-ui class is added for you; an `<img>` needs none.
+- `nested`. An inner `UiList`. Give it a row of its own, under the row it belongs to.
+
+### UiListOpeningHours
+
+Import: `@guebbit/vue-ui/list-opening-hours`. css-ui's opening hours, on a `<ul>`.
+
+Props:
+- `items` (required): `readonly OpeningHoursItem[]`. The rows, drawn in the order given.
+- `today`: `'auto' | 1 | 2 | 3 | 4 | 5 | 6 | 7`. Which day is today: `'auto'` finds it in `timeZone` once the page has loaded, a number (1 is Monday, 7 is Sunday) marks that day in the server's HTML too.
+- `locale`: `string`. Language of the day names. Default: `en`.
+- `timeZone`: `string`. Time zone of the shop, not of the visitor, for `today="auto"`. Default: `UTC`.
+- `closedLabel`: `string`. What a closed row says when its item has no `hours`. Default: `'Closed'`.
+- `animate`: `'hover' | 'active' | 'always' | ('hover' | 'active' | 'always')[]`. Which rows get a deeper stripe: under the pointer or the keyboard, those with `active`, or all.
+- `infinite`: `boolean`. The stripes run to both edges of the window.
+- `horizontal`: `boolean`. Rows side by side.
+- `elevation`: `'elevated'`. `elevated`: a shadow under each row.
+- `spring`: `boolean`. Rows as wide as their content; the engaged row stretches.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the ordinary stripes.
+- `vars`: `UiListOpeningHoursProps['vars']`.
+
+Slots:
+- `day`: `{ item: OpeningHoursItem; text: string; short: string; today: boolean; }`. What stands in the day's place. `short` is the short name; for a text day it equals `text`.
+- `hours`: `{ item: OpeningHoursItem; text: string; today: boolean; }`. What stands in the place of the hours. `text` is empty on a note.
+
+### UiText
+
+Import: `@guebbit/vue-ui/text`. css-ui's icon with a label. A `<span>`, a link with `href` or `to`, or a `<button>`.
+
+Props:
+- `as`: `'span' | 'button'`. The root element when there is no link. Default: `'span'`.
+- `href`: `string`. Makes it a link.
+- `to`: `string | RouteLocationRaw`.
+- `current`: `boolean`.
+- `animate`: `'hover' | 'active' | 'always'`. What engages the icon: `hover` (keyboard focus too), `active` (while `active` or `current`) or `always`.
+- `active`: `boolean`.
+- `disabled`: `boolean`. Faded, no reaction.
+- `label`: `string`. The accessible name of a link or a button without words.
+- `iconPlacement`: `'end' | 'start'`. The icon before or after the label. Default: `start`.
+- `column`: `boolean`. Icon above the label, both centred.
+- `squeeze`: `boolean`. Engaged, the icon flattens instead of turning.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the icon; the label keeps the colour of its place.
+- `vars`: `UiTextProps['vars']`.
+
+Slots:
+- `default`. The label. Put text mixed with elements in one `<span>`, or the spaces between them are lost.
+- `icon`. An svg, an `<img>` with `width` and `height`, or a character. Its box is written for you, so give it no css-ui class. Hide it from screen readers when it is decoration.
+
+### UiTypographySpecialTitle
+
+Import: `@guebbit/vue-ui/typography-special-title`. css-ui's heading with a treatment.
+
+Props:
+- `headingLevel` (required): `1 | 2 | 3 | 4 | 5 | 6`. The heading tag, `h1` to `h6`.
+- `src`: `string`. Address of a picture for the title.
+- `picture`: `'behind' | 'overlay' | 'clipped'`. Where the picture of `src` goes: `behind` the text, `overlay` under a dark veil with white text, `clipped` seen through the letters only. Needs `src`. Default: `behind`.
+- `letters`: `'gradient' | 'depth' | 'outlined' | 'shadow'`. How the letters are drawn.
+- `line`: `boolean`. A line on each side of the text; with a drawing or a picture, one line behind both.
+- `band`: `boolean`. A band behind the title, taller than the text.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the drawing, line, band, painted letters and coloured parts.
+- `animate`: `'hover' | 'active' | 'always'`. When the title is engaged: its parts with `when` change and outlined letters fill.
+- `active`: `boolean`.
+- `vars`: `UiTypographySpecialTitleProps['vars']`.
+
+Slots:
+- `default`. The words and the parts. Spaces between pieces are dropped: keep words that belong together in one `<span>`.
+- `drawing`. One `<svg aria-hidden="true">` or `<img alt="">`, centred behind the text. It is `1em` wide and tall until you give it a size in `em`.
+
+### UiTypographySpecialTitlePart
+
+Import: `@guebbit/vue-ui/typography-special-title`. One piece of a special title.
+
+Props:
+- `enlarge`: `boolean`. Twice the size, never broken into lines.
+- `colored`: `boolean`. Text in the role's colour.
+- `highlight`: `boolean`. On a fill of the role's colour, with the role's text colour.
+- `when`: `'appear' | 'disappear'`. Shown, or hidden, only while the title is engaged.
+- `as`: `'span' | 'b' | 'strong' | 'em'`. The tag. Default: `'span'`.
+
+Slots:
+- `default`. The text of the part.
+
+### UiHighlightBelt
+
+Import: `@guebbit/vue-ui/highlight-belt`. css-ui's band across a card or a picture, folded behind it.
+
+Props:
+- `bend`: `'top' | 'bottom' | 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | ('top' | 'bottom' | 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right')[]`. Where the belt folds behind its card: one end, both ends, or a list.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the belt.
+- `vars`: `UiHighlightBeltProps['vars']`.
+
+Slots:
+- `default`. The label: a few words. It is drawn bold, inside a `<b>`, so give it text or inline elements, not headings or paragraphs.
+
+### UiHighlightBorder
+
+Import: `@guebbit/vue-ui/highlight-border`. css-ui's lines along the edges of a link, a button, or one of our components.
+
+Props:
+- `as`: `tag name | component`. The element or component that gets the lines. Default: `'div'`.
+- `lines`: `'top' | 'bottom' | 'left' | 'right' | ('top' | 'bottom' | 'left' | 'right')[]`. The edges that get a line. Default: `all four`.
+- `reverse`: `'top' | 'bottom' | 'left' | 'right' | ('top' | 'bottom' | 'left' | 'right')[]`. The lines that grow from the other end: top and bottom from the left, left and right from the bottom.
+- `reveal`: `boolean`. The lines are at full length and grow in thickness.
+- `invert`: `boolean`. For an element filled in its colour role: the lines take the colour of its text.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the lines, and of a component that has one.
+- `animate`: `'hover' | 'active' | 'always'`. What draws the lines.
+- `active`: `boolean`.
+- `disabled`: `boolean`. No lines, and faded.
+- `href`: `string`. Address: the element becomes a link.
+- `to`: `string | RouteLocationRaw`.
+- `current`: `boolean`.
+- `vars`: `UiHighlightBorderProps['vars']`. css-ui's variables of this component, without their prefix.
+
+Slots:
+- `default`. The content. A component in `as` keeps all its own slots; its `label` is not drawn.
+
+### UiHighlightCornerRibbon
+
+Import: `@guebbit/vue-ui/highlight-corner-ribbon`. css-ui's band across one corner of a card or a picture.
+
+Props:
+- `corner` (required): `'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'`. The corner of the card the ribbon lies across.
+- `size`: `'sm' | 'md'`. `sm` is for a card of ordinary size. Default: `md`.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the band.
+- `vars`: `UiHighlightCornerRibbonProps['vars']`.
+
+Slots:
+- `default`. The text of the band, about 15 letters. Put a text mixed with elements in one element of your own, or a top ribbon loses the spaces.
+
+### UiHighlightLine
+
+Import: `@guebbit/vue-ui/highlight-line`. css-ui's line on a text, a link, or one of our components.
+
+Props:
+- `as`: `tag name | component`. The tag or component that gets the effect. Default: `'span'`.
+- `position` (required): `'bottom' | 'top' | 'middle' | 'left' | 'right' | 'full' | 'marker'`. Where the line is drawn.
+- `from`: `'center' | 'start' | 'afar' | 'afar-start'`. Where the line grows from. Default: `center`.
+- `animate`: `'hover' | 'active' | 'always'`. When the line shows; `hover` also answers to keyboard focus, `active` needs `active`.
+- `active`: `boolean`.
+- `disabled`: `boolean`. No reaction.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role.
+- `href`: `string`. Address: the element becomes a link.
+- `to`: `string | RouteLocationRaw`.
+- `current`: `boolean`.
+- `vars`: `UiHighlightLineProps['vars']`. css-ui's variables of this component, without their prefix.
+
+Slots:
+- `default`. The content. A component in `as` keeps all its own slots.
+
+### UiHighlightPopup
+
+Import: `@guebbit/vue-ui/highlight-popup`. css-ui's fill behind a link, a button, or one of our components.
+
+Props:
+- `as`: `tag name | component`. The element or component that gets the effect. Default: `'div'`.
+- `motion` (required): `'horizontal' | 'vertical' | 'explosion' | 'fill' | 'drop' | 'bounce' | 'slide'`. How the fill arrives.
+- `outlined`: `boolean`. A border in the fill's colour, until the fill arrives.
+- `invert`: `boolean`. Swaps fill and text colour, for an element already filled in its colour role.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role.
+- `animate`: `'hover' | 'active' | 'always'`. What brings the fill; `hover` also answers to keyboard focus, `active` needs `active`.
+- `active`: `boolean`.
+- `disabled`: `boolean`. No reaction, faded.
+- `href`: `string`. Address: the element becomes a link.
+- `to`: `string | RouteLocationRaw`.
+- `current`: `boolean`.
+- `vars`: `UiHighlightPopupProps['vars']`. css-ui's variables of this component, without their prefix.
+
+Slots:
+- `default`. The content. A component in `as` keeps all its own slots. With `motion="bounce"` a text alone is put in one `<span>`.
+
+### UiHighlightRollup
+
+Import: `@guebbit/vue-ui/highlight-rollup`. css-ui's rolling fill, doors or mirror on a link, a button, or one of our components.
+
+Props:
+- `as`: `tag name | component`. The element or component that gets the effect. Default: `'div'`.
+- `kind`: `'fill' | 'doors' | 'mirror'`. What moves: a fill behind the content, two doors behind it, or a mirror's sweep over it. Default: `fill`.
+- `from`: `'bottom' | 'top' | 'left' | 'right' | 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'`. Where the fill comes from; the four corners come slanted. Default: `bottom`.
+- `invert`: `boolean`. Swaps the fill's two colours, for an element already filled in its role.
+- `vertical`: `boolean`. The doors open sideways and nothing of them stays.
+- `openOn`: `'hover' | 'active' | 'always'`. Opens the doors, in place of `animate`, which tilts them.
+- `animate`: `'hover' | 'active' | 'always'`. What sets it off; `hover` also answers to keyboard focus, `active` needs `active`.
+- `active`: `boolean`. Selected: writes the class `active`, which `animate="active"` answers to.
+- `disabled`: `boolean`. No reaction.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role.
+- `href`: `string`. Address: the element becomes a link.
+- `to`: `string | RouteLocationRaw`.
+- `current`: `boolean`.
+- `vars`: `UiHighlightRollupProps['vars']`. css-ui's variables of this component, without their prefix.
+
+Slots:
+- `default`. The content. A component in `as` keeps all its own slots.
+
+### UiAnimationMapPinPulse
+
+Import: `@guebbit/vue-ui/animation-map-pin-pulse`. css-ui's map pin.
+
+Props:
+- `entrance`: `'drop' | 'bounce'`. How the pin arrives, from the top of the window: `drop` falls, `bounce` falls and bounces once.
+- `animate`: `'hover' | 'active' | 'once'`. Unset: the ring pulses without end. Default: `runs`.
+- `active`: `boolean`.
+- `disabled`: `boolean`. Faded and still, whatever `animate` says.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the pin and its dot; ring and shadow keep their own colours.
+- `vars`: `UiAnimationMapPinPulseProps['vars']`.
+
+### UiAnimationRaindropConcentric
+
+Import: `@guebbit/vue-ui/animation-raindrop-concentric`. css-ui's rings on water.
+
+Props:
+- `pattern`: `'even' | 'irregular' | 'drift'`. How the rings follow each other. Default: `even`.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the rings.
+- `animate`: `'hover' | 'active' | 'always' | 'once'`. Unset: stands still. Default: `still`.
+- `active`: `boolean`.
+- `disabled`: `boolean`. The rings stand still and fade.
+- `vars`: `UiAnimationRaindropConcentricProps['vars']`.
+
+### UiAnimationRotatingSquares
+
+Import: `@guebbit/vue-ui/animation-rotating-squares`. css-ui's two turning frames.
+
+Props:
+- `label`: `string`. What is loading, for screen readers: the drawing becomes a progress indicator with this name.
+- `animate`: `'hover' | 'active' | 'once'`. Unset: turns without end. Default: `runs`.
+- `active`: `boolean`.
+- `disabled`: `boolean`. Faded and still, whatever `animate` says.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the frames.
+- `vars`: `UiAnimationRotatingSquaresProps['vars']`.
+
+### UiAnimationScrollDownArrow
+
+Import: `@guebbit/vue-ui/animation-scroll-down-arrow`. css-ui's falling chevrons. A link with `href` or `to`, else a plain box.
+
+Props:
+- `href`: `string`. Address of the next section, such as `#content`.
+- `to`: `string | RouteLocationRaw`.
+- `label`: `string`. Accessible name of the link, written as `aria-label`.
+- `animate`: `'hover' | 'active' | 'always' | 'once'`. Unset: falls without end, in the resting colour. Default: `runs`.
+- `active`: `boolean`.
+- `disabled`: `boolean`. Faded and still; a link cannot be reached or followed.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the chevrons; the words keep the page's text colour.
+- `vars`: `UiAnimationScrollDownArrowProps['vars']`.
+
+Slots:
+- `default`. The visible words above the chevrons, drawn in capitals. Empty: no element for them, and a link needs `label`.
+
+### UiAnimationScrollDownMouse
+
+Import: `@guebbit/vue-ui/animation-scroll-down-mouse`. css-ui's mouse. A link with `href` or `to`, else a plain box.
+
+Props:
+- `href`: `string`. Address of the next section, such as `#content`.
+- `to`: `string | RouteLocationRaw`.
+- `label`: `string`. Accessible name of the link, written as `aria-label`.
+- `animate`: `'hover' | 'active' | 'always' | 'once'`. Unset: stands still. Default: `still`.
+- `active`: `boolean`.
+- `chevron`: `boolean`. An arrow under the mouse.
+- `glyph`: `string`. One character that falls in place of the dot, such as `↓`.
+- `disabled`: `boolean`. Faded and still; a link cannot be reached or followed.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role.
+- `vars`: `UiAnimationScrollDownMouseProps['vars']`.
+
+### UiAnimationStatusCircle
+
+Import: `@guebbit/vue-ui/animation-status-circle`. css-ui's status dot.
+
+Props:
+- `variant`: `'filled' | 'outlined'`. `outlined` is a hollow dot without a halo, for "offline" or "nobody": a sign that does not need colour. Default: `filled`.
+- `animate`: `'hover' | 'active' | 'always' | 'once'`. Unset: stands still. Default: `still`.
+- `active`: `boolean`.
+- `disabled`: `boolean`. Faded and still, whatever `animate` says.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the dot and its halo.
+- `vars`: `UiAnimationStatusCircleProps['vars']`.
+
+### UiAnimationTrapezoid
+
+Import: `@guebbit/vue-ui/animation-trapezoid`. css-ui's tilted shape, for the inside of a button, a card or any other element.
+
+Props:
+- `variant`: `'filled' | 'outlined'`. A fill, or only a line. Default: `filled`.
+- `animate`: `'hover' | 'active' | 'always'`. The shape reacts by itself, also in a disabled element.
+- `active`: `boolean`.
+- `disabled`: `boolean`. Stays at rest, also when the element that holds it moves the other shapes.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of this shape alone.
+- `vars`: `UiAnimationTrapezoidProps['vars']`.
+
+### UiRevealAdvancingMoon
+
+Import: `@guebbit/vue-ui/reveal-advancing-moon`. css-ui's moon: a picture or a block that comes forward.
+
+Props:
+- `image`: `ImageSource`. The picture.
+- `href`: `string`. Address: the moon is a link around its picture or its slot.
+- `to`: `string | RouteLocationRaw`.
+- `current`: `boolean`.
+- `as`: `'div' | 'span'`. The box around slot content: `span` inside a button or a paragraph. Default: `'div'`.
+- `start`: `MoonPose`. The far pose, with the keys `slide-x`, `slide-y`, `scale`, `blur` and `opacity`.
+- `end`: `MoonPose`. The near pose, with the same keys: where the moon arrives; with `leaving` it waits here.
+- `leaving`: `boolean`. The moon goes away instead of coming.
+- `swap`: `boolean`. The slot holds two elements, and the second covers the first on the way.
+- `animate`: `'hover' | 'active' | 'always'`. The moon reacts by itself.
+- `active`: `boolean`.
+- `disabled`: `boolean`. The moon stays where it waits, also when an element around it moves the others.
+- `vars`: `UiRevealAdvancingMoonProps['vars']`. css-ui's variables of this component, without their prefix.
+
+Slots:
+- `default`. The moon when it is not one picture, or the two elements of `swap`.
+
+### UiRevealSlashContainer
+
+Import: `@guebbit/vue-ui/reveal-slash-container`. css-ui's slanted slab over one side of a container, not the container. Put it inside an element of your own.
+
+Props:
+- `side`: `'left' | 'right'`. The side of the container the slab covers. Default: `left`.
+- `animate`: `'hover' | 'active' | 'always'`. The slab reacts by itself, also in a disabled container.
+- `active`: `boolean`.
+- `disabled`: `boolean`. Stops the slab's own `animate`.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of this slab alone; a text over it does not follow.
+- `vars`: `UiRevealSlashContainerProps['vars']`.
+
+### UiProgressCircularCss
+
+Import: `@guebbit/vue-ui/progress-circular-css`. css-ui's progress ring of one element.
+
+Props:
+- `value`: `number | null`. How much is done, from 0 to 100. Default: `unknown`.
+- `label`: `string`. What is measured, for screen readers: `Upload`.
+- `display`: `'number' | 'numberless' | 'simplified'`. The middle of the ring. Default: `number`.
+- `animate`: `'hover' | 'active' | 'always' | 'once'`. When the active colours show: `hover` while the pointer is over the ring, never on a touch screen; `active` while `active` is set; `always` and `once` at all times.
+- `active`: `boolean`.
+- `disabled`: `boolean`. Faded; a turning ring stands still.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the part done.
+- `vars`: `UiProgressCircularCssProps['vars']`.
+
+### UiProgressCircularSvg
+
+Import: `@guebbit/vue-ui/progress-circular-svg`. css-ui's progress ring with a picture and a caption.
+
+Props:
+- `value` (required): `number`. How much is done, from 0 to 100.
+- `label`: `string`. The accessible name, what is measured: `Upload`.
+- `caption`: `string`. One short word under the number; leave it out in a ring under `7rem`.
+- `image`: `ImageSource`. Picture behind the number.
+- `animate`: `'hover' | 'active' | 'always'`. When the active colours show: `hover` on hover and keyboard focus, `active` while `active` is set, `always`.
+- `active`: `boolean`.
+- `disabled`: `boolean`. Faded, in its normal colours.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the filled line.
+- `vars`: `UiProgressCircularSvgProps['vars']`.
+
+Slots:
+- `caption`. The word under the number, in place of `caption`. Text only: css-ui takes every `<img>` in it for the picture, and puts each `<span>` on a line of its own.
+- `media`. One `<img>`, or a component that draws one, in place of `image`. A `<picture>` needs `style="display: contents"`.
+
+### UiProgressionBookFront
+
+Import: `@guebbit/vue-ui/progression-book-front`. css-ui's open book.
+
+Props:
+- `label`: `string`. The accessible name: a screen reader hears a progress indicator with this name.
+- `animate`: `'hover' | 'active' | 'always' | 'once'`. Unset: the pages turn without end, in the resting colours. Default: `runs`.
+- `active`: `boolean`.
+- `disabled`: `boolean`. Faded and at rest, whatever `animate` says.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role that fills cover and pages.
+- `vars`: `UiProgressionBookFrontProps['vars']`.
+
+### UiProgressionBookSide
+
+Import: `@guebbit/vue-ui/progression-book-side`. css-ui's book seen from the side.
+
+Props:
+- `label`: `string`. The accessible name: a screen reader hears a progress indicator with this name.
+- `animate`: `'hover' | 'active' | 'always' | 'once'`. Unset: stands still, closed. Default: `still`.
+- `active`: `boolean`.
+- `disabled`: `boolean`. Faded and closed, whatever `animate` says.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the book.
+- `vars`: `UiProgressionBookSideProps['vars']`.
+
+### UiProgressionGear
+
+Import: `@guebbit/vue-ui/progression-gear`. css-ui's two gears.
+
+Props:
+- `label`: `string`. The accessible name: a screen reader hears a progress indicator with this name.
+- `animate`: `'hover' | 'active' | 'always' | 'once'`. Unset: stands still. Default: `still`.
+- `active`: `boolean`.
+- `disabled`: `boolean`. Faded and at rest, whatever `animate` says.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the gears.
+- `vars`: `UiProgressionGearProps['vars']`.
+
+### UiProgressionIconShowcase
+
+Import: `@guebbit/vue-ui/progression-icon-showcase`. css-ui's ring around three items.
+
+Props:
+- `items` (required): `readonly [ShowcaseItem, ShowcaseItem, ShowcaseItem]`. Exactly three, shown one after the other.
+- `label`: `string`. What is loading, for screen readers: the drawing becomes a progress indicator with this name, and its items are not read.
+- `animate`: `'hover' | 'active' | 'always' | 'once'`. Unset: turns without end, in the resting colour. Default: `runs`.
+- `active`: `boolean`.
+- `disabled`: `boolean`. Faded and still around the first item, whatever `animate` says.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the ring and its notch; the items keep the page's text colour.
+- `vars`: `UiProgressionIconShowcaseProps['vars']`.
+
+Slots:
+- `item`: `{ item: ShowcaseItem; index: number; }`. Draws an entry in place of the text or picture, called once for each: one element, such as an `<svg>`. An entry it draws nothing for keeps its text or picture.
+
+### UiProgressionSolarSystem
+
+Import: `@guebbit/vue-ui/progression-solar-system`. css-ui's sun and four planets.
+
+Props:
+- `orbits`: `boolean`. Draws each orbit as a thin circle.
+- `animate`: `'hover' | 'active' | 'always' | 'once'`. Unset: turns without end, as `always` does. Default: `runs`.
+- `active`: `boolean`.
+- `disabled`: `boolean`. Faded and still, whatever `animate` says.
+- `label`: `string`. The name a screen reader reads, such as "Loading": makes it a progress indicator.
+- `color`: `'primary' | 'secondary' | 'success' | 'error' | 'surface'`. Colour role of the sun and the planets.
+- `vars`: `UiProgressionSolarSystemProps['vars']`.
+
+## Pages
+
+- [Getting started](https://guebbit.github.io/vue-library/guide/getting-started)
+- [All components](https://guebbit.github.io/vue-library/#components)
+- [Theming](https://guebbit.github.io/vue-library/guide/theming)
+- [Make your theme](https://guebbit.github.io/vue-library/guide/theme-editor)
+- [Add your own colour](https://guebbit.github.io/vue-library/guide/add-your-own-colour)
+- [Forms](https://guebbit.github.io/vue-library/guide/forms)
+- [Links and the router](https://guebbit.github.io/vue-library/guide/links)
+- [Overlays](https://guebbit.github.io/vue-library/guide/overlays)
+- [Loading components](https://guebbit.github.io/vue-library/guide/resolver)
+- [TypeScript and TSX](https://guebbit.github.io/vue-library/guide/typescript)
+- [Your own components](https://guebbit.github.io/vue-library/guide/your-own)
+- [Server rendering](https://guebbit.github.io/vue-library/guide/server)
+- [Storybook](https://guebbit.github.io/vue-library/guide/storybook)
+- [Loaders and moving marks](https://guebbit.github.io/vue-library/guide/loaders)
+- [Buttons](https://guebbit.github.io/vue-library/guide/buttons)
+- [Effect wrappers](https://guebbit.github.io/vue-library/guide/effects)
+- [Button](https://guebbit.github.io/vue-library/components/button)
+- [Card](https://guebbit.github.io/vue-library/components/card)
+- [Dialog](https://guebbit.github.io/vue-library/components/dialog)
+- [Disclosure](https://guebbit.github.io/vue-library/components/disclosure)
+- [Dropdown](https://guebbit.github.io/vue-library/components/dropdown)
+- [Field](https://guebbit.github.io/vue-library/components/field)
+- [Input](https://guebbit.github.io/vue-library/components/input)
+- [Input Choice](https://guebbit.github.io/vue-library/components/input-choice)
+- [List](https://guebbit.github.io/vue-library/components/list)
+- [Panel](https://guebbit.github.io/vue-library/components/panel)
+- [Popover](https://guebbit.github.io/vue-library/components/popover)
+- [Text](https://guebbit.github.io/vue-library/components/text)
+- [Animation Map Pin Pulse](https://guebbit.github.io/vue-library/components/animation-map-pin-pulse)
+- [Animation Raindrop Concentric](https://guebbit.github.io/vue-library/components/animation-raindrop-concentric)
+- [Animation Rotating Squares](https://guebbit.github.io/vue-library/components/animation-rotating-squares)
+- [Animation Scroll Down Arrow](https://guebbit.github.io/vue-library/components/animation-scroll-down-arrow)
+- [Animation Scroll Down Mouse](https://guebbit.github.io/vue-library/components/animation-scroll-down-mouse)
+- [Animation Status Circle](https://guebbit.github.io/vue-library/components/animation-status-circle)
+- [Animation Trapezoid](https://guebbit.github.io/vue-library/components/animation-trapezoid)
+- [Blockquote](https://guebbit.github.io/vue-library/components/blockquote)
+- [Button Cyberpunk](https://guebbit.github.io/vue-library/components/button-cyberpunk)
+- [Button Expressive](https://guebbit.github.io/vue-library/components/button-expressive)
+- [Button Icon Focus](https://guebbit.github.io/vue-library/components/button-icon-focus)
+- [Button Neon](https://guebbit.github.io/vue-library/components/button-neon)
+- [Button Parallelogram](https://guebbit.github.io/vue-library/components/button-parallelogram)
+- [Disclosure Fold](https://guebbit.github.io/vue-library/components/disclosure-fold)
+- [Highlight Belt](https://guebbit.github.io/vue-library/components/highlight-belt)
+- [Highlight Border](https://guebbit.github.io/vue-library/components/highlight-border)
+- [Highlight Corner Ribbon](https://guebbit.github.io/vue-library/components/highlight-corner-ribbon)
+- [Highlight Line](https://guebbit.github.io/vue-library/components/highlight-line)
+- [Highlight Popup](https://guebbit.github.io/vue-library/components/highlight-popup)
+- [Highlight Rollup](https://guebbit.github.io/vue-library/components/highlight-rollup)
+- [Input Select](https://guebbit.github.io/vue-library/components/input-select)
+- [Input Upload](https://guebbit.github.io/vue-library/components/input-upload)
+- [Popover Comic](https://guebbit.github.io/vue-library/components/popover-comic)
+- [Progress Circular CSS](https://guebbit.github.io/vue-library/components/progress-circular-css)
+- [Progress Circular SVG](https://guebbit.github.io/vue-library/components/progress-circular-svg)
+- [Progression Book Front](https://guebbit.github.io/vue-library/components/progression-book-front)
+- [Progression Book Side](https://guebbit.github.io/vue-library/components/progression-book-side)
+- [Progression Gear](https://guebbit.github.io/vue-library/components/progression-gear)
+- [Progression Icon Showcase](https://guebbit.github.io/vue-library/components/progression-icon-showcase)
+- [Progression Solar System](https://guebbit.github.io/vue-library/components/progression-solar-system)
+- [Reveal Advancing Moon](https://guebbit.github.io/vue-library/components/reveal-advancing-moon)
+- [Reveal Slash Container](https://guebbit.github.io/vue-library/components/reveal-slash-container)
+- [Typography Special Title](https://guebbit.github.io/vue-library/components/typography-special-title)
+- [Card Countdown](https://guebbit.github.io/vue-library/components/card-countdown)
+- [Dropdown Signs](https://guebbit.github.io/vue-library/components/dropdown-signs)
+- [List Opening Hours](https://guebbit.github.io/vue-library/components/list-opening-hours)
+- [Panel Action](https://guebbit.github.io/vue-library/components/panel-action)
+- [Panel Simple Typography](https://guebbit.github.io/vue-library/components/panel-simple-typography)
+- [Card Book](https://guebbit.github.io/vue-library/components/card-book)
+- [Card Calendar](https://guebbit.github.io/vue-library/components/card-calendar)
+- [Card Choose Option](https://guebbit.github.io/vue-library/components/card-choose-option)
+- [Card Credit](https://guebbit.github.io/vue-library/components/card-credit)
+- [Card Diorama](https://guebbit.github.io/vue-library/components/card-diorama)
+- [Card Event Lite](https://guebbit.github.io/vue-library/components/card-event-lite)
+- [Card Event Long](https://guebbit.github.io/vue-library/components/card-event-long)
+- [Card Event Minimal](https://guebbit.github.io/vue-library/components/card-event-minimal)
+- [Card Fan](https://guebbit.github.io/vue-library/components/card-fan)
+- [Card Foil](https://guebbit.github.io/vue-library/components/card-foil)
+- [Card Glow](https://guebbit.github.io/vue-library/components/card-glow)
+- [Card Image Hover](https://guebbit.github.io/vue-library/components/card-image-hover)
+- [Card Image Slash](https://guebbit.github.io/vue-library/components/card-image-slash)
+- [Card Info Hover](https://guebbit.github.io/vue-library/components/card-info-hover)
+- [Card Overflow](https://guebbit.github.io/vue-library/components/card-overflow)
+- [Card Pricing](https://guebbit.github.io/vue-library/components/card-pricing)
+- [Card Ticket](https://guebbit.github.io/vue-library/components/card-ticket)
+- [Dialog Envelope](https://guebbit.github.io/vue-library/components/dialog-envelope)
+- [Panel Aurora](https://guebbit.github.io/vue-library/components/panel-aurora)
+- [Panel Bento](https://guebbit.github.io/vue-library/components/panel-bento)
+- [Panel Stack](https://guebbit.github.io/vue-library/components/panel-stack)
+- [Panel Strips](https://guebbit.github.io/vue-library/components/panel-strips)
+- [Panel Timeline Tree](https://guebbit.github.io/vue-library/components/panel-timeline-tree)
+- [Panel Wall](https://guebbit.github.io/vue-library/components/panel-wall)
+- [Social button](https://guebbit.github.io/vue-library/recipes/button-social)
+- [Team stats card](https://guebbit.github.io/vue-library/recipes/card-stats-team)
+- [Form in a dialog](https://guebbit.github.io/vue-library/recipes/trip-form)
+- [Account settings](https://guebbit.github.io/vue-library/recipes/account-settings)
+- [Ticket shop](https://guebbit.github.io/vue-library/recipes/ticket-shop)
+- [What is supported](https://guebbit.github.io/vue-library/library/support)
+- [A new component](https://guebbit.github.io/vue-library/library/new-component)
+- [Storybook](https://guebbit.github.io/vue-library/library/storybook)
+- [Findings for css-ui](https://guebbit.github.io/vue-library/library/css-ui-findings)

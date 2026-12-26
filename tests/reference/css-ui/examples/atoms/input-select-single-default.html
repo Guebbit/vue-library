@@ -1,0 +1,76 @@
+<!-- #region rich -->
+<div class="input-select input-outlined animate-on-hover" style="width: 19em">
+    <select aria-label="Delivery">
+        <button><selectedcontent></selectedcontent></button>
+        <option value="standard">
+            <svg class="input-select-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6.5v11L12 22l9-4.5v-11L12 2Zm0 2.2 6 3-6 3-6-3 6-3ZM5 9.1l6 3v7.2l-6-3V9.1Zm8 10.2v-7.2l6-3v7.2l-6 3Z" /></svg>
+            <span class="input-select-text">Standard <span class="input-select-note">3 to 5 working days, free</span></span>
+        </option>
+        <option value="express" selected>
+            <svg class="input-select-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" /></svg>
+            <span class="input-select-text">Express <span class="input-select-note">Tomorrow before noon, 6 €</span></span>
+        </option>
+        <option value="point">
+            <svg class="input-select-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" /></svg>
+            <span class="input-select-text">Pick-up point <span class="input-select-note">From Thursday, 400 m from you</span></span>
+        </option>
+        <option value="slot" disabled>
+            <svg class="input-select-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14Zm-1 2v5.4l3.8 2.3 1-1.7-2.8-1.7V7h-2Z" /></svg>
+            <span class="input-select-text">Chosen hour <span class="input-select-note">Not in your town yet</span></span>
+        </option>
+    </select>
+</div>
+<!-- #endregion rich -->
+<!-- #region groups -->
+<div class="input-select input-tonal input-rounded animate-on-hover" style="width: 15em">
+    <select aria-label="Meeting room">
+        <optgroup label="First floor">
+            <option>Atlas, 6 seats</option>
+            <option selected>Birch, 10 seats</option>
+        </optgroup>
+        <optgroup label="Second floor">
+            <option>Cedar, 4 seats</option>
+            <option>Dune, 16 seats and a screen</option>
+            <option disabled>Ember, closed for works</option>
+        </optgroup>
+    </select>
+</div>
+<!-- #endregion groups -->
+<!-- #region filled -->
+<div class="input-select animate-on-hover" style="width: 12em">
+    <select aria-label="Language">
+        <option>English</option>
+        <option>Italiano</option>
+        <option selected>Português</option>
+        <option>Norsk</option>
+        <option>日本語</option>
+    </select>
+</div>
+<!-- #endregion filled -->
+<!-- #region underlined -->
+<div class="input-select input-underlined input-sm animate-on-hover" style="width: 10em">
+    <select aria-label="Sort by">
+        <option>Newest first</option>
+        <option>Price, low to high</option>
+        <option>Best rated</option>
+    </select>
+</div>
+<!-- #endregion underlined -->
+<!-- #region error -->
+<div class="input-select input-outlined animate-on-hover" style="width: 15em">
+    <select aria-label="Country" aria-invalid="true" required>
+        <option value="">Choose a country</option>
+        <option>Italy</option>
+        <option>Portugal</option>
+        <option>Norway</option>
+        <option>New Zealand</option>
+    </select>
+</div>
+<!-- #endregion error -->
+<!-- #region disabled -->
+<div class="input-select input-outlined disabled" style="width: 12em">
+    <select aria-label="Plan" disabled>
+        <option>Team, 12 seats</option>
+    </select>
+</div>
+<!-- #endregion disabled -->

@@ -1,17 +1,11 @@
 {
-  "files": [],
-  "references": [
-    {
-      "path": "./tsconfig.node.json"
-    },
-    {
-      "path": "./tsconfig.app.json"
-    },
-    {
-      "path": "./tsconfig.vitest.json"
-    },
-    {
-      "path": "./nightwatch/tsconfig.json"
-    }
-  ]
+    "files": [],
+    "references": [
+        { "path": "./tsconfig.src.json" },
+        { "path": "./tsconfig.node.json" },
+        { "path": "./tsconfig.vitest.json" },
+        { "path": "./tsconfig.examples.json" },
+        { "path": "./docs/.vitepress/tsconfig.json" },
+        { "path": "./.storybook/tsconfig.json" }
+    ]
 }

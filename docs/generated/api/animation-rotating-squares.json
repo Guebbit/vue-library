@@ -1,0 +1,185 @@
+{
+    "folder": "animation-rotating-squares",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiAnimationRotatingSquares",
+            "description": "css-ui's two turning frames.",
+            "props": [
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "What is loading, for screen readers: the drawing becomes a progress indicator with this name. Unset or blank: hidden from them, right when a visible text beside it says the same."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'once'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "once"
+                    ],
+                    "required": false,
+                    "unset": "runs",
+                    "description": "Unset: turns without end. `hover`: only under the pointer, never on a touch screen. `active`: only while `active` is set. `once`: one full turn, then still."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Faded and still, whatever `animate` says. Unset: normal."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the frames. Unset: the role of an element around it, else the page's text colour."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiAnimationRotatingSquaresProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [],
+            "events": [],
+            "classes": [
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "once",
+                    "classes": [
+                        "animate-once"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "animation-rotating-squares"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "size",
+                    "css": "--animation-rotating-squares-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`200px`",
+                    "description": "Side of a square. The turning corners reach 21 % further out on every side. Unset: 200px; beside a text 24px to 48px."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--animation-rotating-squares-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "2.5 % of the size, at least `2px`",
+                    "description": "Thickness of the frame. Unset: 2.5 % of the size, at least 2px."
+                },
+                {
+                    "name": "border-gap",
+                    "css": "--animation-rotating-squares-border-gap",
+                    "type": "css",
+                    "single": true,
+                    "start": "`0px`",
+                    "description": "Added to the thickness of the frame, inside it. Always with a unit, `0px` too."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--animation-rotating-squares-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`0px`",
+                    "description": "Corner radius of a square. Always with a unit, `0px` too."
+                },
+                {
+                    "name": "duration",
+                    "css": "--animation-rotating-squares-duration",
+                    "type": "css",
+                    "start": "`2s`",
+                    "description": "Time of one full turn. The next turn goes back. Unset: 2s."
+                },
+                {
+                    "name": "margin",
+                    "css": "--animation-rotating-squares-margin",
+                    "type": "css",
+                    "start": "21 % of the size",
+                    "description": "Outer margin: the room for the turning corners. Unset: 21 % of the size. With `0` they cross what stands beside."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--animation-rotating-squares-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`, then the text colour",
+                    "description": "Colour of the frames."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--animation-rotating-squares-main-color-opacity",
+                    "type": "number",
+                    "start": "`--main-color-opacity`, then `1`",
+                    "description": "Opacity of the frames, from 0 to 1."
+                },
+                {
+                    "name": "main-background",
+                    "css": "--animation-rotating-squares-main-background",
+                    "type": "color",
+                    "start": "`--main-background`, then `--background`, then `--surface`, then the reverse of the text colour",
+                    "description": "Inside of a frame, a whole colour: the one of the ground behind it. `transparent` gives solid squares. A variable that holds three numbers goes in `rgb()`: `rgb(var(--surface))`. Unset: the page's surface colour."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

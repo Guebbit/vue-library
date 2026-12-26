@@ -1,0 +1,5 @@
+{
+    // The same app with the types of every component beside the resolver's own file.
+    "extends": "./tsconfig.app.json",
+    "compilerOptions": { "types": ["vite/client", "@guebbit/vue-ui/global"] }
+}

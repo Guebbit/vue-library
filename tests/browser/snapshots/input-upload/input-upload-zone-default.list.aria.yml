@@ -1,0 +1,18 @@
+- list "Files":
+  - listitem:
+    - text: harbour-at-dusk-long-exposure- 03.jpg
+    - progressbar "harbour-at-dusk-long-exposure-03.jpg"
+    - text: 64%
+    - button "Stop harbour-at-dusk-long-exposure-03.jpg"
+  - listitem:
+    - text: PDF rental-contract.pdf 840 kB · sent
+    - button "Remove rental-contract.pdf"
+  - listitem:
+    - text: "ZIP all-raw-photos-of-the- week.zip Not sent: 48 MB is over the limit of 10 MB."
+    - button "Retry all-raw-photos-of-the-week.zip": Retry
+    - button "Remove all-raw-photos-of-the-week.zip"
+  - listitem:
+    - text: poster.png
+    - progressbar "poster.png"
+    - text: Wait
+    - button "Stop poster.png"

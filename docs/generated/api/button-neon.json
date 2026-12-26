@@ -1,0 +1,494 @@
+{
+    "folder": "button-neon",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiButtonNeon",
+            "description": "css-ui's neon button. A native `<button>`, or a link with `href` or `to`.",
+            "props": [
+                {
+                    "name": "variant",
+                    "type": "'outlined' | 'plain' | 'transparent'",
+                    "kind": "choice",
+                    "values": [
+                        "outlined",
+                        "plain",
+                        "transparent"
+                    ],
+                    "required": false,
+                    "description": "Border and text. Unset is the neon button: text and lines in the colour, no fill. `outlined` adds a border, `plain` looks as unset, `transparent` keeps the text in the colour of its surroundings."
+                },
+                {
+                    "name": "size",
+                    "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+                    "kind": "choice",
+                    "values": [
+                        "xs",
+                        "sm",
+                        "md",
+                        "lg",
+                        "xl"
+                    ],
+                    "required": false,
+                    "unset": "md",
+                    "description": "Size. Unset is the medium size, `md`."
+                },
+                {
+                    "name": "shape",
+                    "type": "'rounded' | 'circular' | 'pill'",
+                    "kind": "choice",
+                    "values": [
+                        "rounded",
+                        "circular",
+                        "pill"
+                    ],
+                    "required": false,
+                    "description": "Corners. With any of the three no line runs: a still frame is the whole drawing. Unset keeps css-ui's small corner, with the lines."
+                },
+                {
+                    "name": "elevation",
+                    "type": "'flat' | 'elevated'",
+                    "kind": "choice",
+                    "values": [
+                        "flat",
+                        "elevated"
+                    ],
+                    "required": false,
+                    "description": "Shadow. Unset casts none, `elevated` casts one. `flat` only takes away the shadow of an engaged `outlined` button."
+                },
+                {
+                    "name": "glow",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "While engaged it lights the page around it. Needs `animate`. Made for a dark page."
+                },
+                {
+                    "name": "calm",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The lines rest as a frame and run only while the button is engaged. Unset: they never stop."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "unset": "runs",
+                    "description": "When it is engaged: on hover and keyboard focus, while it is active, or always. Unset: it never reacts, but the lines run all the same, unless `calm`."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the text and the lines, for a dark page only. Unset takes the text colour of the page."
+                },
+                {
+                    "name": "iconOnly",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "As wide as it is tall, for one icon. Needs `label`."
+                },
+                {
+                    "name": "column",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Icon above the text."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look. For a toggle use `pressed`."
+                },
+                {
+                    "name": "pressed",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "Makes it a toggle and writes `aria-pressed`. Seen only with `animate=\"active\"`. Unset: a plain button. Not for links."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The open page: writes `aria-current=\"page\"`, and `animate=\"active\"` answers to it. Unset: not marked."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Cannot be used, and the lines rest. A link loses its address and is announced as disabled."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name, for a button without words. Unset: the text is the name."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Makes it a link."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "type",
+                    "type": "'button' | 'submit' | 'reset'",
+                    "kind": "choice",
+                    "values": [
+                        "button",
+                        "submit",
+                        "reset"
+                    ],
+                    "required": false,
+                    "unset": "button",
+                    "description": "Unset is `button`, so in a form write `submit`. Not used on a link."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiButtonNeonProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The label. No `<span>` directly in it: css-ui takes that for a line."
+                },
+                {
+                    "name": "icon",
+                    "type": "",
+                    "description": "An svg, a picture or an icon component, before the label. It gets css-ui's class by itself. Its own root must not be a `<span>`."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "button-outlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "plain",
+                    "classes": [
+                        "button-plain"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "transparent",
+                    "classes": [
+                        "button-transparent"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xs",
+                    "classes": [
+                        "button-xs"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "sm",
+                    "classes": [
+                        "button-sm"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "md",
+                    "classes": []
+                },
+                {
+                    "option": "size",
+                    "value": "lg",
+                    "classes": [
+                        "button-lg"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xl",
+                    "classes": [
+                        "button-xl"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "rounded",
+                    "classes": [
+                        "button-rounded"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "circular",
+                    "classes": [
+                        "button-circular"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "pill",
+                    "classes": [
+                        "button-pill"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "flat",
+                    "classes": [
+                        "button-flat"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "elevated",
+                    "classes": [
+                        "button-elevated"
+                    ]
+                },
+                {
+                    "option": "iconOnly",
+                    "value": "true",
+                    "classes": [
+                        "button-icon-only"
+                    ]
+                },
+                {
+                    "option": "column",
+                    "value": "true",
+                    "classes": [
+                        "button-column"
+                    ]
+                },
+                {
+                    "option": "glow",
+                    "value": "true",
+                    "classes": [
+                        "button-neon-glow"
+                    ]
+                },
+                {
+                    "option": "calm",
+                    "value": "true",
+                    "classes": [
+                        "button-neon-calm"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "button-neon"
+                },
+                {
+                    "part": "icon",
+                    "class": "button-icon"
+                },
+                {
+                    "part": "image",
+                    "class": "button-image"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "animation-duration",
+                    "css": "--button-neon-animation-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`1.2s`",
+                    "description": "Time the four lines take to go once round the button. Unset: `1.2s`."
+                },
+                {
+                    "name": "active-animation-duration",
+                    "css": "--button-neon-active-animation-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`0.6s`, half of `animation-duration`",
+                    "description": "The same time while the button is engaged. Unset: `0.6s`."
+                },
+                {
+                    "name": "padding",
+                    "css": "--button-neon-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`8px`",
+                    "description": "Padding. The gap and every size derive from it."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--button-neon-border-radius",
+                    "type": "css",
+                    "start": "`2px`",
+                    "description": "Corner radius. Wins over `shape`. A radius set here does not stop the lines, only `shape` does."
+                },
+                {
+                    "name": "margin",
+                    "css": "--button-neon-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "duration",
+                    "css": "--button-neon-duration",
+                    "type": "css",
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of the change of colour."
+                },
+                {
+                    "name": "scale-y",
+                    "css": "--button-neon-scale-y",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "How many times the padding stands above and below the label. Wins over `size`."
+                },
+                {
+                    "name": "scale-x",
+                    "css": "--button-neon-scale-x",
+                    "type": "number",
+                    "start": "`2.5`",
+                    "description": "How many times the padding stands at the sides. Wins over `size`."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--button-neon-border-width",
+                    "type": "css",
+                    "start": "`--border-width`, then `0`",
+                    "description": "Border width of a button that is not outlined: it draws a solid line."
+                },
+                {
+                    "name": "edge",
+                    "css": "--button-neon-edge",
+                    "type": "css",
+                    "single": true,
+                    "start": "`0px`",
+                    "description": "Taken off the padding: give it the width of the border and the button stays as tall. With a unit: `0px`, not `0`."
+                },
+                {
+                    "name": "border-color",
+                    "css": "--button-neon-border-color",
+                    "type": "triplet",
+                    "start": "the main colour, then `--border-color`, then the text colour. Outlined: the text colour",
+                    "description": "Border colour, of an outlined button too."
+                },
+                {
+                    "name": "border-color-opacity",
+                    "css": "--button-neon-border-color-opacity",
+                    "type": "number",
+                    "start": "the opacity of the main colour, then `1`",
+                    "description": "Opacity of the border colour."
+                },
+                {
+                    "name": "outlined-border-width",
+                    "css": "--button-neon-outlined-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "Border width of `variant=\"outlined\"`."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--button-neon-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Colour of the text and the lines."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--button-neon-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting colour",
+                    "description": "Colour of the text, the lines and the tint while engaged."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--button-neon-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the text and the lines."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--button-neon-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the text and the lines while engaged."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

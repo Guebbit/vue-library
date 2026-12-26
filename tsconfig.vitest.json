@@ -1,10 +1,41 @@
 {
-  "extends": "./tsconfig.app.json",
-  "exclude": [],
-  "compilerOptions": {
-    "composite": true,
-    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.vitest.tsbuildinfo",
-    "lib": [],
-    "types": ["node", "jsdom"]
-  }
+    "extends": "@vue/tsconfig/tsconfig.dom.json",
+    // Every spec and its support files, with the sources and scripts they import: a composite
+    // project must list each file it reaches (TS6307). Type tests are compiled here and never run.
+    "include": [
+        "src/**/*",
+        "scripts/**/*.ts",
+        "vite.shared.ts",
+        "docs/examples/types.ts",
+        "docs/.vitepress/environment.d.ts",
+        "docs/.vitepress/theme/**/*",
+        ".storybook/playground-file.ts",
+        ".storybook/runtime/address.ts",
+        ".storybook/runtime/args.ts",
+        ".storybook/runtime/color.ts",
+        ".storybook/runtime/controls.ts",
+        "tests/unit/**/*",
+        "tests/contract/**/*",
+        "tests/support/**/*",
+        "tests/types/**/*",
+        "tests/browser/**/*",
+        "tests/package/**/*"
+    ],
+    // `apps` have a tsconfig of their own; `node_modules` holds the unpacked tarball.
+    // `strict` is compiled by tsconfig.examples.json.
+    "exclude": ["tests/package/apps/**", "tests/package/node_modules/**", "tests/types/strict/**"],
+    "compilerOptions": {
+        "composite": true,
+        "noEmit": true,
+        "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.vitest.tsbuildinfo",
+
+        "lib": ["ESNext", "DOM", "DOM.Iterable"],
+        "types": ["vite/client", "node"],
+
+        // The same map as `sourceAlias` in vite.shared.ts: the package name means our source.
+        "paths": {
+            "@guebbit/vue-ui": ["./src/index.ts"],
+            "@guebbit/vue-ui/*": ["./src/components/*/index.ts", "./src/*.ts"]
+        }
+    }
 }

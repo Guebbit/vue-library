@@ -1,0 +1,15 @@
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --primary: 165 180 252;
+        --on-primary: 0 0 0;
+        --secondary: 94 234 212;
+        --on-secondary: 0 0 0;
+        --success: 74 222 128;
+        --on-success: 0 0 0;
+        --error: 252 165 165;
+        --on-error: 0 0 0;
+        --surface: 24 24 27;
+        --on-surface: 244 244 245;
+    }
+}

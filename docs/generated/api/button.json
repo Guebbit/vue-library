@@ -1,0 +1,745 @@
+{
+    "folder": "button",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiButton",
+            "description": "css-ui's button. A native `<button>`, or a link with `href` or `to`.",
+            "props": [
+                {
+                    "name": "variant",
+                    "type": "'filled' | 'tonal' | 'outlined' | 'plain' | 'transparent'",
+                    "kind": "choice",
+                    "values": [
+                        "filled",
+                        "tonal",
+                        "outlined",
+                        "plain",
+                        "transparent"
+                    ],
+                    "required": false,
+                    "unset": "filled",
+                    "description": "Fill and border. Unset draws the filled button. `outlined` and `plain` write in the role colour: on a light page prefer `tonal`."
+                },
+                {
+                    "name": "size",
+                    "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+                    "kind": "choice",
+                    "values": [
+                        "xs",
+                        "sm",
+                        "md",
+                        "lg",
+                        "xl"
+                    ],
+                    "required": false,
+                    "unset": "md",
+                    "description": "Size. Unset is the medium size, `md`."
+                },
+                {
+                    "name": "shape",
+                    "type": "'rounded' | 'circular' | 'pill'",
+                    "kind": "choice",
+                    "values": [
+                        "rounded",
+                        "circular",
+                        "pill"
+                    ],
+                    "required": false,
+                    "description": "Corners. Unset keeps css-ui's small corner. In a group set the corner on the group."
+                },
+                {
+                    "name": "elevation",
+                    "type": "'flat' | 'elevated'",
+                    "kind": "choice",
+                    "values": [
+                        "flat",
+                        "elevated"
+                    ],
+                    "required": false,
+                    "description": "Shadow: none or stronger. Unset keeps the normal one."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "What makes it react: hover and keyboard focus, being active, or always. Unset: it never reacts."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role. Unset takes the colours of the surface."
+                },
+                {
+                    "name": "iconOnly",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "As wide as it is tall, for one icon. Needs `label`."
+                },
+                {
+                    "name": "chip",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "A small button in the page's own case, for a tag or a filter. The icon gets its own box."
+                },
+                {
+                    "name": "column",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Icon above the text."
+                },
+                {
+                    "name": "block",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The whole width of its container."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look. A tonal or a grouped button shows it at once. For a toggle use `pressed`."
+                },
+                {
+                    "name": "pressed",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "Makes it a toggle and writes `aria-pressed`. Seen on a tonal button and with `animate=\"active\"`. Unset: a plain button. Not for links."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The open page: writes `aria-current=\"page\"`, and `animate=\"active\"` answers to it. Unset: not marked."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Cannot be used. A link loses its address and is announced as disabled."
+                },
+                {
+                    "name": "loading",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Working: a ring in place of the content, `aria-busy=\"true\"`, and it cannot be used. The label stays its name."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name, for a button without words. Unset: the text is the name."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Makes it a link."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "type",
+                    "type": "'button' | 'submit' | 'reset'",
+                    "kind": "choice",
+                    "values": [
+                        "button",
+                        "submit",
+                        "reset"
+                    ],
+                    "required": false,
+                    "unset": "button",
+                    "description": "Unset is `button`, so in a form write `submit`. Not used on a link."
+                },
+                {
+                    "name": "value",
+                    "type": "ChoiceValue",
+                    "kind": "text",
+                    "required": false,
+                    "description": "What the button is worth in a `UiButtonGroup`; elsewhere the native `value`. Unset in a group: a plain action."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiButtonProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The label."
+                },
+                {
+                    "name": "icon",
+                    "type": "",
+                    "description": "An svg, a picture or an icon component, before the label. It gets css-ui's class by itself. With `chip` it stands in the icon box."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "variant",
+                    "value": "filled",
+                    "classes": []
+                },
+                {
+                    "option": "variant",
+                    "value": "tonal",
+                    "classes": [
+                        "button-tonal"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "button-outlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "plain",
+                    "classes": [
+                        "button-plain"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "transparent",
+                    "classes": [
+                        "button-transparent"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xs",
+                    "classes": [
+                        "button-xs"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "sm",
+                    "classes": [
+                        "button-sm"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "md",
+                    "classes": []
+                },
+                {
+                    "option": "size",
+                    "value": "lg",
+                    "classes": [
+                        "button-lg"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xl",
+                    "classes": [
+                        "button-xl"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "rounded",
+                    "classes": [
+                        "button-rounded"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "circular",
+                    "classes": [
+                        "button-circular"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "pill",
+                    "classes": [
+                        "button-pill"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "flat",
+                    "classes": [
+                        "button-flat"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "elevated",
+                    "classes": [
+                        "button-elevated"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "iconOnly",
+                    "value": "true",
+                    "classes": [
+                        "button-icon-only"
+                    ]
+                },
+                {
+                    "option": "chip",
+                    "value": "true",
+                    "classes": [
+                        "button-chip"
+                    ]
+                },
+                {
+                    "option": "column",
+                    "value": "true",
+                    "classes": [
+                        "button-column"
+                    ]
+                },
+                {
+                    "option": "block",
+                    "value": "true",
+                    "classes": [
+                        "button-block"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "button"
+                },
+                {
+                    "part": "icon",
+                    "class": "button-icon"
+                },
+                {
+                    "part": "image",
+                    "class": "button-image"
+                },
+                {
+                    "part": "chipIcon",
+                    "class": "text-icon"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "padding",
+                    "css": "--button-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`8px`",
+                    "description": "Padding. The gap and every size derive from it."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--button-border-radius",
+                    "type": "css",
+                    "start": "`2px`",
+                    "description": "Corner radius. Wins over `shape`. For buttons in a group set it on the group."
+                },
+                {
+                    "name": "margin",
+                    "css": "--button-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "duration",
+                    "css": "--button-duration",
+                    "type": "css",
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of every change."
+                },
+                {
+                    "name": "scale-y",
+                    "css": "--button-scale-y",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "How many times the padding stands above and below the label. Wins over `size`."
+                },
+                {
+                    "name": "scale-x",
+                    "css": "--button-scale-x",
+                    "type": "number",
+                    "start": "`2.5`",
+                    "description": "How many times the padding stands at the sides. Wins over `size`."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--button-border-width",
+                    "type": "css",
+                    "start": "`--border-width`, then `0`",
+                    "description": "Border width of a button that is not outlined."
+                },
+                {
+                    "name": "edge",
+                    "css": "--button-edge",
+                    "type": "css",
+                    "single": true,
+                    "start": "`0px`",
+                    "description": "Taken off the padding: give it the width of the border and the button stays as tall. With a unit: `0px`, not `0`."
+                },
+                {
+                    "name": "border-color",
+                    "css": "--button-border-color",
+                    "type": "triplet",
+                    "start": "the main colour, then `--border-color`, then the text colour. Outlined: the text colour",
+                    "description": "Border colour, of an outlined button too."
+                },
+                {
+                    "name": "border-color-opacity",
+                    "css": "--button-border-color-opacity",
+                    "type": "number",
+                    "start": "the opacity of the fill, then `1`",
+                    "description": "Opacity of the border colour."
+                },
+                {
+                    "name": "outlined-border-width",
+                    "css": "--button-outlined-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "Border width of `variant=\"outlined\"`."
+                },
+                {
+                    "name": "tonal-opacity",
+                    "css": "--button-tonal-opacity",
+                    "type": "css",
+                    "start": "`12%`",
+                    "description": "Share of the role colour in the fill of `variant=\"tonal\"`, a percentage: `'12%'`."
+                },
+                {
+                    "name": "active-tonal-opacity",
+                    "css": "--button-active-tonal-opacity",
+                    "type": "css",
+                    "start": "`24%`",
+                    "description": "Share of the role colour in the fill of a tonal button while engaged or selected: `'24%'`."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--button-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--surface`",
+                    "description": "Fill; the text colour of outlined and plain."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--button-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--on-surface`",
+                    "description": "Text and icon on the fill."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--button-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting fill with 8 % of its text colour",
+                    "description": "Fill while engaged."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--button-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-on-main-color`, then the resting colour",
+                    "description": "Text and icon while engaged."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--button-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the fill."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--button-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the text."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--button-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the fill while engaged."
+                },
+                {
+                    "name": "active-on-main-color-opacity",
+                    "css": "--button-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the text while engaged."
+                },
+                {
+                    "name": "chip-padding",
+                    "css": "--button-chip-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`4px`",
+                    "description": "The padding of a chip: its sizes derive from it."
+                },
+                {
+                    "name": "chip-rounded-border-radius",
+                    "css": "--button-chip-rounded-border-radius",
+                    "type": "css",
+                    "start": "`9999px`",
+                    "description": "Corner radius of a chip with `shape=\"pill\"`."
+                },
+                {
+                    "name": "chip-icon-rotate",
+                    "css": "--button-chip-icon-rotate",
+                    "type": "css",
+                    "start": "`0deg`",
+                    "description": "Turn of a chip's icon: `'10deg'`."
+                },
+                {
+                    "name": "chip-icon-scale",
+                    "css": "--button-chip-icon-scale",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Scale of a chip's icon."
+                },
+                {
+                    "name": "chip-icon-slide-x",
+                    "css": "--button-chip-icon-slide-x",
+                    "type": "css",
+                    "start": "`0`",
+                    "description": "Shift of a chip's icon on x: `'2px'`."
+                },
+                {
+                    "name": "chip-icon-slide-y",
+                    "css": "--button-chip-icon-slide-y",
+                    "type": "css",
+                    "start": "`0`",
+                    "description": "Shift of a chip's icon on y."
+                },
+                {
+                    "name": "chip-icon-active-rotate",
+                    "css": "--button-chip-icon-active-rotate",
+                    "type": "css",
+                    "start": "`chip-icon-rotate`",
+                    "description": "Turn of a chip's icon while engaged."
+                },
+                {
+                    "name": "chip-icon-active-scale",
+                    "css": "--button-chip-icon-active-scale",
+                    "type": "number",
+                    "start": "`chip-icon-scale`",
+                    "description": "Scale of a chip's icon while engaged."
+                },
+                {
+                    "name": "chip-icon-active-slide-x",
+                    "css": "--button-chip-icon-active-slide-x",
+                    "type": "css",
+                    "start": "`chip-icon-slide-x`",
+                    "description": "Shift of a chip's icon on x while engaged."
+                },
+                {
+                    "name": "chip-icon-active-slide-y",
+                    "css": "--button-chip-icon-active-slide-y",
+                    "type": "css",
+                    "start": "`chip-icon-slide-y`",
+                    "description": "Shift of a chip's icon on y while engaged."
+                }
+            ]
+        },
+        {
+            "name": "UiButtonGroup",
+            "description": "css-ui's button group, with one value, or a list with `multiple`.",
+            "props": [
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name of the group. Leave it out only where `aria-labelledby` gives the name."
+                },
+                {
+                    "name": "modelValue",
+                    "type": "T | null, or T[] with multiple",
+                    "kind": "other",
+                    "required": false,
+                    "description": "The `value` of the pressed button, a list with `multiple`. `null`: none. Unset: the group keeps it itself."
+                },
+                {
+                    "name": "multiple",
+                    "type": "boolean",
+                    "kind": "other",
+                    "required": false,
+                    "default": "false",
+                    "description": "Several buttons can be pressed; the value is a list."
+                },
+                {
+                    "name": "variant",
+                    "type": "'filled' | 'tonal' | 'outlined' | 'plain' | 'transparent'",
+                    "kind": "choice",
+                    "values": [
+                        "filled",
+                        "tonal",
+                        "outlined",
+                        "plain",
+                        "transparent"
+                    ],
+                    "required": false,
+                    "description": "Fill and border of its buttons. A button's own wins. Unset: each button's own."
+                },
+                {
+                    "name": "size",
+                    "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+                    "kind": "choice",
+                    "values": [
+                        "xs",
+                        "sm",
+                        "md",
+                        "lg",
+                        "xl"
+                    ],
+                    "required": false,
+                    "description": "Size of its buttons. A button's own wins. Unset: each button's own."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "What makes its buttons react. A button's own wins. Unset: each button's own."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Disables every button."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiButtonGroupProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values. Here only the corner of the whole group."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "Two to four `UiButton`s of one size and look."
+                }
+            ],
+            "events": [
+                {
+                    "name": "update:modelValue",
+                    "type": "[value: T], or [value: T[]] with multiple",
+                    "description": "The new value after a press; with `multiple` a new list."
+                }
+            ],
+            "classes": [],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "button-group"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "border-radius",
+                    "css": "--button-border-radius",
+                    "type": "css",
+                    "start": "`2px`",
+                    "description": "Corner of the whole group."
+                }
+            ]
+        }
+    ],
+    "types": [
+        {
+            "name": "ChoiceValue",
+            "type": "string | number",
+            "fields": [],
+            "description": "What an option may be worth: a native control sends text in a form, and an object has none."
+        }
+    ]
+}

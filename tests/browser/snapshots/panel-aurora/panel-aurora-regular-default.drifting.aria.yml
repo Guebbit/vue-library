@@ -1,0 +1,8 @@
+- paragraph: New in version 4
+- heading "Plan the week in one calm place" [level=2]
+- paragraph: "Tasks, notes and the calendar share one page. Nothing to set up: open it and start writing."
+- link "Start free":
+  - /url: "#start"
+- link "Watch the tour":
+  - /url: "#tour"
+- checkbox "Pause the moving light"

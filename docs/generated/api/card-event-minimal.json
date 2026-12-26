@@ -1,0 +1,442 @@
+{
+    "folder": "card-event-minimal",
+    "level": "organism",
+    "components": [
+        {
+            "name": "UiCardEventMinimal",
+            "description": "css-ui's smallest event card. A block, or one link with `href` or `to`.",
+            "props": [
+                {
+                    "name": "date",
+                    "type": "DateInput | null",
+                    "kind": "date",
+                    "required": true,
+                    "description": "The day of the event. Drawn as day, short weekday and short month. A screen reader gets the whole date, with the time if it holds one. One that cannot be read is not drawn, and warns. `null` or `undefined`: it is still loading, no date and no warning."
+                },
+                {
+                    "name": "locale",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "en",
+                    "description": "Language of the date, such as `it`. Unset: `en`."
+                },
+                {
+                    "name": "timeZone",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "UTC",
+                    "description": "Time zone in which an instant is shown, such as `Europe/Rome`. It never moves a plain day. Unset: `UTC`."
+                },
+                {
+                    "name": "dateLabel",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "the whole date",
+                    "description": "The words read aloud in place of the whole date, for an event of several days or a date drawn by the slot `date`: `14 to 16 August 2030`. Unset: the whole date."
+                },
+                {
+                    "name": "title",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The name of the event, drawn as a heading. The slot `title` wins. Give one of the two."
+                },
+                {
+                    "name": "headingLevel",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6",
+                    "kind": "choice",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6
+                    ],
+                    "required": false,
+                    "default": "3",
+                    "description": "Level of the heading, 1 to 6. The size stays the same."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role: fill and text. It also reaches a button inside, which is then lost on the card: give the button its own, such as `surface`. Unset: no fill, the page's text colour."
+                },
+                {
+                    "name": "line",
+                    "type": "'always' | 'active' | 'hover'",
+                    "kind": "choice",
+                    "values": [
+                        "always",
+                        "active",
+                        "hover"
+                    ],
+                    "required": false,
+                    "description": "When the line below the card shows: always, while `active`, or on hover and keyboard focus. The fill stays. An engaged card (see `animate`) always shows it, so `active` and `hover` are for a card without `animate`. Unset: only while engaged."
+                },
+                {
+                    "name": "stacked",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Date, title and actions one above the other, centred, at any width. Without it one row, which wraps when the card has no room."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "When the card answers, with the role's active colour and the line below: on hover and keyboard focus, while `active`, or always. Unset: it does not react."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look. `line=\"active\"` answers to it too."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The card does not react; it is not dimmed. A link card loses its link; on any other card, a button inside still works."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Makes the whole card one link. Put no other link or button in it. Unset: no link."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The open page: writes `aria-current=\"page\"`, and `animate=\"active\"` answers to it. Unset: not marked."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiCardEventMinimalProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "date",
+                    "type": "DateParts",
+                    "description": "What is drawn in the date, in place of the three texts: three elements, placed by their order (large at the start, then two small ones, one above the other). The accessible name stays the whole date, or `dateLabel`."
+                },
+                {
+                    "name": "title",
+                    "type": "",
+                    "description": "What stands inside the heading, in place of `title`."
+                },
+                {
+                    "name": "actions",
+                    "type": "",
+                    "description": "The button, at the far edge. No box is put around it: each element is a part of the row. Not in a link card."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "line",
+                    "value": "always",
+                    "classes": [
+                        "border-active"
+                    ]
+                },
+                {
+                    "option": "line",
+                    "value": "active",
+                    "classes": [
+                        "border-on-active"
+                    ]
+                },
+                {
+                    "option": "line",
+                    "value": "hover",
+                    "classes": [
+                        "border-on-hover"
+                    ]
+                },
+                {
+                    "option": "stacked",
+                    "value": "true",
+                    "classes": [
+                        "mobile-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "card-event-minimal"
+                },
+                {
+                    "part": "date",
+                    "class": "event-date"
+                },
+                {
+                    "part": "title",
+                    "class": "event-title"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "padding",
+                    "css": "--card-event-minimal-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`8px`",
+                    "description": "Padding above and below. Twice it at the sides and between the parts. Unset: `8px`."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--card-event-minimal-border-width",
+                    "type": "css",
+                    "start": "`2px`",
+                    "description": "Width of the line below the card. The room for it is always there. Unset: `2px`."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--card-event-minimal-border-radius",
+                    "type": "css",
+                    "start": "`--border-radius`, then none",
+                    "description": "Corner of the card. Unset: the page's `--border-radius`, then none."
+                },
+                {
+                    "name": "margin",
+                    "css": "--card-event-minimal-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin. Unset: the page's `--margin`, then none."
+                },
+                {
+                    "name": "duration",
+                    "css": "--card-event-minimal-duration",
+                    "type": "css",
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of the colour change. Unset: the page's `--duration`, then `0.3s`."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--card-event-minimal-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then no fill",
+                    "description": "Fill. Set `on-main-color` with it. Unset: the role, then no fill."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--card-event-minimal-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--on-surface`",
+                    "description": "Text on the fill. Unset: the role's, then the page's text colour."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--card-event-minimal-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color` and `--active-on-main-color`, then the resting ones",
+                    "description": "Fill while engaged. Unset: the role's active colour, then the resting fill."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--card-event-minimal-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color` and `--active-on-main-color`, then the resting ones",
+                    "description": "Text while engaged. Unset: the role's active one, then the resting one."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--card-event-minimal-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the fill, from 0 to 1."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--card-event-minimal-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the text, from 0 to 1."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--card-event-minimal-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the fill while engaged. Unset: the resting one."
+                },
+                {
+                    "name": "active-on-main-color-opacity",
+                    "css": "--card-event-minimal-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the text while engaged. Unset: the resting one."
+                },
+                {
+                    "name": "border-color",
+                    "css": "--card-event-minimal-border-color",
+                    "type": "triplet",
+                    "start": "the card's text colour",
+                    "description": "Colour of the line. It does not make the line show: see `line`. Unset: the card's text colour."
+                },
+                {
+                    "name": "border-color-opacity",
+                    "css": "--card-event-minimal-border-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the line, from 0 to 1. Only together with `border-color`."
+                }
+            ]
+        }
+    ],
+    "types": [
+        {
+            "name": "DateInput",
+            "type": "string | number | Date",
+            "fields": [],
+            "description": "What every date prop takes. A number is milliseconds. A string is ISO:\n\n- `'2026-12-25'` is a calendar day: `timeZone` never moves it. Pass this text for a day, not `new Date('2026-12-25')`, which is midnight UTC and still the 24th in America;\n- with an offset or `Z` it is an instant, shown in `timeZone`;\n- with a time and no offset (`'2026-12-25T20:00'`) it is the clock time in `timeZone`."
+        },
+        {
+            "name": "DateParts",
+            "fields": [
+                {
+                    "name": "datetime",
+                    "type": "string",
+                    "required": true,
+                    "description": "For `<time datetime>`: a day or a clock time as it was given, an instant as `toISOString()`."
+                },
+                {
+                    "name": "full",
+                    "type": "string",
+                    "required": true,
+                    "description": "The whole date in words, with the time if there is one: the accessible text."
+                },
+                {
+                    "name": "day",
+                    "type": "string",
+                    "required": true,
+                    "description": "`'25'`, without a leading zero."
+                },
+                {
+                    "name": "month",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "monthShort",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "year",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "weekday",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "weekdayShort",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "weekdayNumber",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6 | 7",
+                    "required": true,
+                    "description": "Monday is 1."
+                },
+                {
+                    "name": "hour",
+                    "type": "string",
+                    "required": true,
+                    "description": "Two digits, 24 hours. `undefined` for a calendar day."
+                },
+                {
+                    "name": "minute",
+                    "type": "string",
+                    "required": true,
+                    "description": "Two digits. `undefined` for a calendar day."
+                }
+            ],
+            "description": "What date slots receive, as one object: `<template #date=\"{ day, month }\">`. All texts are in `locale`."
+        }
+    ]
+}

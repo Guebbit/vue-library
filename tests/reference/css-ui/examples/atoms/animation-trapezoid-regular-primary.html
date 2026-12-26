@@ -1,0 +1,42 @@
+<!-- #region default -->
+<div class="use-brand" style="position: relative; isolation: isolate; width: 200px; height: 50px;">
+    <span class="animation-trapezoid"></span>
+</div>
+<!-- #endregion default -->
+<!-- #region tall -->
+<div class="animation-trapezoid-animate-on-hover use-brand" style="position: relative; isolation: isolate; width: 50px; height: 200px;">
+    <span class="animation-trapezoid" style="--animation-trapezoid-active-transform-scale: 1.2;"></span>
+</div>
+<!-- #endregion tall -->
+<!-- #region tilt -->
+<div class="animation-trapezoid-animate-on-hover use-brand" style="position: relative; isolation: isolate; width: 200px; height: 50px;">
+    <span
+        class="animation-trapezoid"
+        style="--animation-trapezoid-active-transform-rotate: -2deg;"
+    ></span>
+    <span
+        class="animation-trapezoid animation-trapezoid-outlined"
+        style="
+            --animation-trapezoid-transform-rotate: -2deg;
+            --animation-trapezoid-active-transform-rotate: 2deg;
+            --animation-trapezoid-active-border-size: 4px;
+        "
+    ></span>
+</div>
+<!-- #endregion tilt -->
+<!-- #region frame -->
+<div class="animation-trapezoid-animate-on-hover use-brand" style="position: relative; isolation: isolate; width: 100px; height: 100px;">
+    <span
+        class="animation-trapezoid"
+        style="--animation-trapezoid-active-transform-scale: 0.8;"
+    ></span>
+    <span
+        class="animation-trapezoid animation-trapezoid-outlined"
+        style="
+            --animation-trapezoid-transform-scale: 1.2;
+            --animation-trapezoid-active-transform-scale: 1.2;
+            --animation-trapezoid-active-border-size: 8px;
+        "
+    ></span>
+</div>
+<!-- #endregion frame -->

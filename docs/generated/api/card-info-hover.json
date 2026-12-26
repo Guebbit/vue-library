@@ -1,0 +1,756 @@
+{
+    "folder": "card-info-hover",
+    "level": "organism",
+    "components": [
+        {
+            "name": "UiCardInfoHover",
+            "description": "css-ui's card whose text waits until it opens.",
+            "props": [
+                {
+                    "name": "title",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The heading. The slot `title` wins. Unset: no heading; then give an icon, or the text stands too high."
+                },
+                {
+                    "name": "headingLevel",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6",
+                    "kind": "choice",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6
+                    ],
+                    "required": false,
+                    "default": "3",
+                    "description": "Level of the heading, 1 to 6. The size stays the same."
+                },
+                {
+                    "name": "image",
+                    "type": "ImageSource",
+                    "kind": "other",
+                    "required": false,
+                    "description": "A picture in the icon's place, cut to a square; `alt` is required. The slot `icon` wins. Unset: none."
+                },
+                {
+                    "name": "variant",
+                    "type": "'filled' | 'outlined' | 'plain' | 'transparent'",
+                    "kind": "choice",
+                    "values": [
+                        "filled",
+                        "outlined",
+                        "plain",
+                        "transparent"
+                    ],
+                    "required": false,
+                    "unset": "filled",
+                    "description": "Fill and border. Unset: filled with the role, or with the page's surface."
+                },
+                {
+                    "name": "elevation",
+                    "type": "'flat' | 'elevated'",
+                    "kind": "choice",
+                    "values": [
+                        "flat",
+                        "elevated"
+                    ],
+                    "required": false,
+                    "description": "Depth. Unset: css-ui's shadow."
+                },
+                {
+                    "name": "shape",
+                    "type": "'rounded'",
+                    "kind": "choice",
+                    "values": [
+                        "rounded"
+                    ],
+                    "required": false,
+                    "description": "Large corners. Unset: css-ui's small ones."
+                },
+                {
+                    "name": "blurred",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Blurs what is behind the card. Only seen with `outlined`, `plain` or `transparent`."
+                },
+                {
+                    "name": "border",
+                    "type": "CardBorder | readonly CardBorder[]",
+                    "kind": "other",
+                    "required": false,
+                    "description": "A line on one side or on all, always, while `active`, or on hover and keyboard focus. Give a list for several sides. Unset: none."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role. Unset: the page's surface and text."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "unset": "only on focus",
+                    "description": "When the card opens: on hover and keyboard focus, while `active`, or always. On a touch screen `hover` is open from the start. Unset: only on focus."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look. Here it opens the card, and draws borders with `when: 'active'`."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The card does not react to the pointer or to `active`, and is no tab stop. A link inside still works, and focus on it opens the card. Do not hide needed text in it."
+                },
+                {
+                    "name": "scrollable",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "For a text longer than its room: the text becomes the tab stop, so the arrow keys scroll it. Without it the card is the tab stop."
+                },
+                {
+                    "name": "focusable",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "unset": "where focus opens the card",
+                    "description": "`false`: no tab stop, for a text that holds a link or a button. `true`: a tab stop also with `animate=\"always\"` or while `active`. Unset: a tab stop where focus is the way to open the card. Has no effect with `scrollable`."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Accessible name, for a group around the whole card, or around the text with `scrollable`. Unset: no name."
+                },
+                {
+                    "name": "as",
+                    "type": "'div' | 'article'",
+                    "kind": "choice",
+                    "values": [
+                        "div",
+                        "article"
+                    ],
+                    "required": false,
+                    "default": "'div'",
+                    "description": "Tag of the card."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiCardInfoHoverProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "icon",
+                    "type": "",
+                    "description": "One svg or icon component, in place of `image`. It gets css-ui's icon class by itself; an `<img>` gets none."
+                },
+                {
+                    "name": "title",
+                    "type": "",
+                    "description": "What stands inside the heading, in place of `title`."
+                },
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The hidden text. Give elements such as `<p>`."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "variant",
+                    "value": "filled",
+                    "classes": []
+                },
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "card-outlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "plain",
+                    "classes": [
+                        "card-plain"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "transparent",
+                    "classes": [
+                        "card-transparent"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "flat",
+                    "classes": [
+                        "card-flat"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "elevated",
+                    "classes": [
+                        "card-elevated"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "rounded",
+                    "classes": [
+                        "card-rounded"
+                    ]
+                },
+                {
+                    "option": "blurred",
+                    "value": "true",
+                    "classes": [
+                        "card-blurred"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "all-always",
+                    "classes": [
+                        "border-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "all-active",
+                    "classes": [
+                        "border-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "all-hover",
+                    "classes": [
+                        "border-on-hover"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "left-always",
+                    "classes": [
+                        "border-left-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "left-active",
+                    "classes": [
+                        "border-left-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "left-hover",
+                    "classes": [
+                        "border-left-on-hover"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "right-always",
+                    "classes": [
+                        "border-right-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "right-active",
+                    "classes": [
+                        "border-right-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "right-hover",
+                    "classes": [
+                        "border-right-on-hover"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "top-always",
+                    "classes": [
+                        "border-top-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "top-active",
+                    "classes": [
+                        "border-top-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "top-hover",
+                    "classes": [
+                        "border-top-on-hover"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "bottom-always",
+                    "classes": [
+                        "border-bottom-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "bottom-active",
+                    "classes": [
+                        "border-bottom-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "bottom-hover",
+                    "classes": [
+                        "border-bottom-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "card-info-hover"
+                },
+                {
+                    "part": "iconWrapper",
+                    "class": "icon-wrapper"
+                },
+                {
+                    "part": "icon",
+                    "class": "card-icon"
+                },
+                {
+                    "part": "header",
+                    "class": "card-header"
+                },
+                {
+                    "part": "title",
+                    "class": "card-title"
+                },
+                {
+                    "part": "content",
+                    "class": "card-content"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "icon-size",
+                    "css": "--card-info-hover-icon-size",
+                    "type": "css",
+                    "start": "`100px`",
+                    "description": "Width and height of the icon or picture."
+                },
+                {
+                    "name": "padding",
+                    "css": "--card-info-hover-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`",
+                    "description": "Padding at the card's edge. Half of it lies above the text."
+                },
+                {
+                    "name": "duration",
+                    "css": "--card-info-hover-duration",
+                    "type": "css",
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time the card takes to open and to close, and of every other change."
+                },
+                {
+                    "name": "margin",
+                    "css": "--card-info-hover-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin. The icon rises out of the card by a fifth of its height."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--card-info-hover-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "freedBy": "image-border-radius",
+                    "start": "`6px`",
+                    "description": "Corner radius."
+                },
+                {
+                    "name": "rounded-border-radius",
+                    "css": "--card-info-hover-rounded-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`30px`",
+                    "description": "Corner radius with `shape=\"rounded\"`."
+                },
+                {
+                    "name": "image-border-radius",
+                    "css": "--card-info-hover-image-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "the card's",
+                    "description": "Corner radius of the boxes inside the card. Unset: it follows the card's. Set it too when `border-radius` has several values."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--card-info-hover-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`6px`",
+                    "description": "Width of the `border` lines; `outlined` takes half of it. Always with a unit: `0px`, not `0`."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--card-info-hover-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--surface`",
+                    "description": "Fill and border; the title and icon of an outlined or plain card. Set `on-main-color` with it."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--card-info-hover-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--on-surface`",
+                    "description": "Text on the fill."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--card-info-hover-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color` and `--active-on-main-color`, then the resting ones, the fill with 8 % of its text colour",
+                    "description": "Fill while engaged."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--card-info-hover-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color` and `--active-on-main-color`, then the resting ones, the fill with 8 % of its text colour",
+                    "description": "Text while engaged."
+                },
+                {
+                    "name": "border-color",
+                    "css": "--card-info-hover-border-color",
+                    "type": "triplet",
+                    "start": "the role, then `--border-color`",
+                    "description": "Border, also of `outlined`, at rest and engaged. It wins over the role."
+                },
+                {
+                    "name": "title-color",
+                    "css": "--card-info-hover-title-color",
+                    "type": "triplet",
+                    "start": "the text colour",
+                    "description": "Title."
+                },
+                {
+                    "name": "active-title-color",
+                    "css": "--card-info-hover-active-title-color",
+                    "type": "triplet",
+                    "start": "the resting colour",
+                    "description": "Title while engaged. Unset: the resting colour."
+                },
+                {
+                    "name": "icon-color",
+                    "css": "--card-info-hover-icon-color",
+                    "type": "triplet",
+                    "start": "the text colour",
+                    "description": "Icon, not a picture."
+                },
+                {
+                    "name": "active-icon-color",
+                    "css": "--card-info-hover-active-icon-color",
+                    "type": "triplet",
+                    "start": "the resting colour",
+                    "description": "Icon while engaged. Unset: the resting colour."
+                },
+                {
+                    "name": "header-color",
+                    "css": "--card-info-hover-header-color",
+                    "type": "triplet",
+                    "start": "no fill, the text colour",
+                    "description": "Fill of the strip behind the title."
+                },
+                {
+                    "name": "on-header-color",
+                    "css": "--card-info-hover-on-header-color",
+                    "type": "triplet",
+                    "start": "no fill, the text colour",
+                    "description": "Text on that strip."
+                },
+                {
+                    "name": "active-header-color",
+                    "css": "--card-info-hover-active-header-color",
+                    "type": "triplet",
+                    "start": "the resting colour",
+                    "description": "Fill of the strip while engaged. Unset: the resting colour."
+                },
+                {
+                    "name": "active-on-header-color",
+                    "css": "--card-info-hover-active-on-header-color",
+                    "type": "triplet",
+                    "start": "the resting colour",
+                    "description": "Text on the strip while engaged. Unset: the resting colour."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--card-info-hover-main-color-opacity",
+                    "type": "number",
+                    "start": "the theme's variable of the same name, then `1`",
+                    "description": "Opacity of `main-color`, from 0 to 1."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--card-info-hover-on-main-color-opacity",
+                    "type": "number",
+                    "start": "the theme's variable of the same name, then `1`",
+                    "description": "Opacity of `on-main-color`, from 0 to 1."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--card-info-hover-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of `active-main-color`, from 0 to 1. Unset: the resting opacity."
+                },
+                {
+                    "name": "active-on-main-color-opacity",
+                    "css": "--card-info-hover-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of `active-on-main-color`, from 0 to 1. Unset: the resting opacity."
+                },
+                {
+                    "name": "border-color-opacity",
+                    "css": "--card-info-hover-border-color-opacity",
+                    "type": "number",
+                    "start": "the theme's variable of the same name, then `1`",
+                    "description": "Opacity of `border-color`, from 0 to 1."
+                },
+                {
+                    "name": "title-color-opacity",
+                    "css": "--card-info-hover-title-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of `title-color`, from 0 to 1."
+                },
+                {
+                    "name": "active-title-color-opacity",
+                    "css": "--card-info-hover-active-title-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of `active-title-color`, from 0 to 1. Unset: the resting opacity."
+                },
+                {
+                    "name": "icon-color-opacity",
+                    "css": "--card-info-hover-icon-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of `icon-color`, from 0 to 1."
+                },
+                {
+                    "name": "active-icon-color-opacity",
+                    "css": "--card-info-hover-active-icon-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of `active-icon-color`, from 0 to 1. Unset: the resting opacity."
+                },
+                {
+                    "name": "header-color-opacity",
+                    "css": "--card-info-hover-header-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of `header-color`, from 0 to 1."
+                },
+                {
+                    "name": "on-header-color-opacity",
+                    "css": "--card-info-hover-on-header-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of `on-header-color`, from 0 to 1."
+                },
+                {
+                    "name": "active-header-color-opacity",
+                    "css": "--card-info-hover-active-header-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of `active-header-color`, from 0 to 1. Unset: the resting opacity."
+                },
+                {
+                    "name": "active-on-header-color-opacity",
+                    "css": "--card-info-hover-active-on-header-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of `active-on-header-color`, from 0 to 1. Unset: the resting opacity."
+                }
+            ]
+        }
+    ],
+    "types": [
+        {
+            "name": "ImageSource",
+            "fields": [
+                {
+                    "name": "src",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "alt",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "width",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "height",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "srcset",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "sizes",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "loading",
+                    "type": "'lazy' | 'eager'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "fetchpriority",
+                    "type": "'high' | 'low' | 'auto'",
+                    "required": false,
+                    "description": "`high`: the browser fetches it before the others, for the large picture a page opens with."
+                },
+                {
+                    "name": "decoding",
+                    "type": "'async' | 'sync' | 'auto'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "crossorigin",
+                    "type": "'anonymous' | 'use-credentials' | ''",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "referrerpolicy",
+                    "type": "| '' | 'no-referrer' | 'no-referrer-when-downgrade' | 'origin' | 'origin-when-cross-origin' | 'same-origin' | 'strict-origin' | 'strict-origin-when-cross-origin' | 'unsafe-url'",
+                    "required": false,
+                    "description": ""
+                }
+            ],
+            "description": "A picture. The keys are the native attributes: `<img {...props.image} />`. `alt` is required and may be `''`; a bare address is not accepted, because it would hide a missing `alt`."
+        },
+        {
+            "name": "CardBorder",
+            "fields": [
+                {
+                    "name": "side",
+                    "type": "'all' | 'left' | 'right' | 'top' | 'bottom'",
+                    "required": false,
+                    "description": "The side. Unset means `all`."
+                },
+                {
+                    "name": "when",
+                    "type": "'hover' | 'active' | 'always'",
+                    "required": true,
+                    "description": "When the line is there."
+                }
+            ],
+            "description": "One `border` of the Card family. The prop takes one or a list."
+        }
+    ]
+}

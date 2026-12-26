@@ -1,0 +1,8 @@
+{
+    "path": ["src", "scripts"],
+    "format": ["typescript", "tsx"],
+    "ignore": ["**/generated/**"],
+    "minTokens": 50,
+    "reporters": ["json", "console"],
+    "output": "reports/jscpd"
+}

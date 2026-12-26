@@ -1,0 +1,379 @@
+{
+    "folder": "dropdown-signs",
+    "level": "molecule",
+    "components": [
+        {
+            "name": "UiDropdownSigns",
+            "description": "css-ui's sign boards. The button that opens it is yours, and names its `id`.",
+            "props": [
+                {
+                    "name": "id",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The id its button names: `popovertarget=\"…\"`. Needed, except with `inPage`."
+                },
+                {
+                    "name": "open",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "unset": "closed",
+                    "description": "Whether it is open, for `v-model:open`. Unset: closed at first, then it keeps its own state."
+                },
+                {
+                    "name": "inPage",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Always there, in its place in the page, as a menu. It needs no button."
+                },
+                {
+                    "name": "as",
+                    "type": "'ul' | 'div' | 'nav'",
+                    "kind": "choice",
+                    "values": [
+                        "ul",
+                        "div",
+                        "nav"
+                    ],
+                    "required": false,
+                    "default": "'ul'",
+                    "description": "The element. A `ul` holds entries; a `div` or a `nav` holds `UiDropdownGroup`s."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name of the list. Give a `nav` one. Unset: none."
+                },
+                {
+                    "name": "placement",
+                    "type": "'bottom' | 'top' | 'start' | 'end'",
+                    "kind": "choice",
+                    "values": [
+                        "bottom",
+                        "top",
+                        "start",
+                        "end"
+                    ],
+                    "required": false,
+                    "unset": "bottom",
+                    "description": "Where it stands: under its button, over it (`top`), or beside it, where the text starts or ends. It turns over where there is no room. Unset: `bottom`."
+                },
+                {
+                    "name": "align",
+                    "type": "'start' | 'center' | 'end'",
+                    "kind": "choice",
+                    "values": [
+                        "start",
+                        "center",
+                        "end"
+                    ],
+                    "required": false,
+                    "unset": "start",
+                    "description": "Along its button: in the middle, or up to its end. Unset: the two start on one line."
+                },
+                {
+                    "name": "variant",
+                    "type": "'outlined' | 'tonal'",
+                    "kind": "choice",
+                    "values": [
+                        "outlined",
+                        "tonal"
+                    ],
+                    "required": false,
+                    "description": "Boards in the page's colour with a line in their own, or in a pale tint of it. Unset: boards in full colour."
+                },
+                {
+                    "name": "arrows",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Every board points to the end of the line."
+                },
+                {
+                    "name": "crooked",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Hung by hand: no two boards are level."
+                },
+                {
+                    "name": "animate",
+                    "type": "'once'",
+                    "kind": "choice",
+                    "values": [
+                        "once"
+                    ],
+                    "required": false,
+                    "description": "`once`: with `inPage`, the boards fall one time when they come into the page. Unset: they are simply there. Behind a button they always fall, without this."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the first board; each one below turns its hue a little further. Unset takes the page's text colour."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiDropdownSignsProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values. They are written on the list itself."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The `UiDropdownItem`s, or with `as=\"div\"` or `\"nav\"` the `UiDropdownGroup`s. Four to eight boards look best."
+                }
+            ],
+            "events": [
+                {
+                    "name": "update:open",
+                    "type": "[open: boolean]",
+                    "description": "It was opened or closed by the user, by its button or by an entry. Not sent for a change of your own."
+                }
+            ],
+            "classes": [
+                {
+                    "option": "placement",
+                    "value": "bottom",
+                    "classes": []
+                },
+                {
+                    "option": "placement",
+                    "value": "top",
+                    "classes": [
+                        "popover-top"
+                    ]
+                },
+                {
+                    "option": "placement",
+                    "value": "start",
+                    "classes": [
+                        "popover-start"
+                    ]
+                },
+                {
+                    "option": "placement",
+                    "value": "end",
+                    "classes": [
+                        "popover-end"
+                    ]
+                },
+                {
+                    "option": "align",
+                    "value": "start",
+                    "classes": []
+                },
+                {
+                    "option": "align",
+                    "value": "center",
+                    "classes": [
+                        "popover-align-center"
+                    ]
+                },
+                {
+                    "option": "align",
+                    "value": "end",
+                    "classes": [
+                        "popover-align-end"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "popover-outlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "tonal",
+                    "classes": [
+                        "popover-tonal"
+                    ]
+                },
+                {
+                    "option": "arrows",
+                    "value": "true",
+                    "classes": [
+                        "dropdown-signs-arrows"
+                    ]
+                },
+                {
+                    "option": "crooked",
+                    "value": "true",
+                    "classes": [
+                        "dropdown-signs-crooked"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "once",
+                    "classes": [
+                        "animate-once"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "dropdown-signs"
+                },
+                {
+                    "part": "item",
+                    "class": "dropdown-item"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "swing",
+                    "css": "--dropdown-signs-swing",
+                    "type": "css",
+                    "single": true,
+                    "start": "`3deg`",
+                    "description": "How far the boards swing when they have fallen. With its unit: `'0deg'` for not at all, not `'0'`."
+                },
+                {
+                    "name": "link",
+                    "css": "--dropdown-signs-link",
+                    "type": "css",
+                    "single": true,
+                    "start": "`12px`",
+                    "description": "Length of the links: the distance between two boards."
+                },
+                {
+                    "name": "hue-step",
+                    "css": "--dropdown-signs-hue-step",
+                    "type": "number",
+                    "start": "`-30`",
+                    "description": "How far the hue of a board turns from the one above it, in degrees without a unit. `0`: all in one colour."
+                },
+                {
+                    "name": "item-padding",
+                    "css": "--dropdown-signs-item-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`10px`",
+                    "description": "Space above and below the text of a board. One and a half times it at its sides."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--dropdown-signs-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`3px`",
+                    "description": "Corners of a board."
+                },
+                {
+                    "name": "outlined-border-width",
+                    "css": "--dropdown-signs-outlined-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "Line of `variant=\"outlined\"`, and around the chosen board."
+                },
+                {
+                    "name": "padding",
+                    "css": "--dropdown-signs-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`12px`",
+                    "description": "Room around the boards, in which they swing."
+                },
+                {
+                    "name": "gap",
+                    "css": "--dropdown-signs-gap",
+                    "type": "css",
+                    "single": true,
+                    "start": "`0px`",
+                    "description": "Distance between the button and the rail. With its unit: `'0px'`."
+                },
+                {
+                    "name": "max-width",
+                    "css": "--dropdown-signs-max-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`20em`",
+                    "description": "Never wider than this, unless its button is, nor than the screen."
+                },
+                {
+                    "name": "max-height",
+                    "css": "--dropdown-signs-max-height",
+                    "type": "css",
+                    "single": true,
+                    "start": "`32em`",
+                    "description": "Taller than this it scrolls. Never more than the room there is."
+                },
+                {
+                    "name": "tonal-opacity",
+                    "css": "--dropdown-signs-tonal-opacity",
+                    "type": "css",
+                    "start": "`20%`",
+                    "description": "Share of the colour in `variant=\"tonal\"`: a percentage, `'20%'`."
+                },
+                {
+                    "name": "duration",
+                    "css": "--dropdown-signs-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "The first board falls in 0.6 of this time, the fourth in twice that. They are pulled up in 0.6 of it."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--dropdown-signs-main-color",
+                    "type": "triplet",
+                    "start": "the role, then `--on-surface` and `--surface`",
+                    "description": "Colour of the first board; the others turn away from it."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--dropdown-signs-on-main-color",
+                    "type": "triplet",
+                    "start": "the role, then `--on-surface` and `--surface`",
+                    "description": "Text on all of them."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--dropdown-signs-active-main-color",
+                    "type": "triplet",
+                    "start": "the role's active pair, then a step from its own colour",
+                    "description": "The board that reacts."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--dropdown-signs-active-on-main-color",
+                    "type": "triplet",
+                    "start": "the role's active pair, then a step from its own colour",
+                    "description": "Its text."
+                },
+                {
+                    "name": "danger-color",
+                    "css": "--dropdown-signs-danger-color",
+                    "type": "triplet",
+                    "start": "`--error`, then `211 47 47`",
+                    "description": "Colour of the boards with `danger`."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

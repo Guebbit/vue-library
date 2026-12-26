@@ -1,0 +1,185 @@
+{
+    "folder": "progression-solar-system",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiProgressionSolarSystem",
+            "description": "css-ui's sun and four planets.",
+            "props": [
+                {
+                    "name": "orbits",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Draws each orbit as a thin circle. Unset: only the sun and the planets."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always' | 'once'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always",
+                        "once"
+                    ],
+                    "required": false,
+                    "unset": "runs",
+                    "description": "Unset: turns without end, as `always` does. `hover`: only while the pointer is over the drawing, never on a touch screen. `active`: only while `active` is set. `once`: one turn of each planet, then still."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Faded and still, whatever `animate` says. Unset: normal. It does not change what is announced."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The name a screen reader reads, such as \"Loading\": makes it a progress indicator. Unset or blank: hidden from screen readers, right where a visible text stands beside it."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the sun and the planets. Unset: the role of an element around it, else the page's text colour."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiProgressionSolarSystemProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [],
+            "events": [],
+            "classes": [
+                {
+                    "option": "orbits",
+                    "value": "true",
+                    "classes": [
+                        "progression-solar-system-orbits"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "once",
+                    "classes": [
+                        "animate-once"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "progression-solar-system"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "size",
+                    "css": "--progression-solar-system-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`243px`",
+                    "description": "Width of the whole drawing, as a length: `'120px'`. A percentage does not follow the column."
+                },
+                {
+                    "name": "duration",
+                    "css": "--progression-solar-system-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`1s`",
+                    "description": "Time of one turn of the first planet. The second takes twice as long, the fourth four times."
+                },
+                {
+                    "name": "margin",
+                    "css": "--progression-solar-system-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--progression-solar-system-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Colour of the sun and of the planets."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--progression-solar-system-main-color-opacity",
+                    "type": "number",
+                    "start": "`--main-color-opacity`, then `1`",
+                    "description": "Opacity of the sun and of the planets, from 0 to 1. The orbit lines keep their own."
+                },
+                {
+                    "name": "satellite-color",
+                    "css": "--progression-solar-system-satellite-color",
+                    "type": "triplet",
+                    "start": "The sun's colour",
+                    "description": "Colour of the planets and of their orbits alone. Unset: the sun's colour."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

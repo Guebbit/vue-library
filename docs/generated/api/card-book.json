@@ -1,0 +1,639 @@
+{
+    "folder": "card-book",
+    "level": "organism",
+    "components": [
+        {
+            "name": "UiCardBook",
+            "description": "css-ui's card posed as a book. A block, or one link with `href` or `to`.",
+            "props": [
+                {
+                    "name": "title",
+                    "type": "string",
+                    "kind": "text",
+                    "required": true,
+                    "description": "The title: a heading on the cover, and the text down the spine. Keep it short: a long one runs over the other texts of the cover and is cut on the spine."
+                },
+                {
+                    "name": "headingLevel",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6",
+                    "kind": "choice",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6
+                    ],
+                    "required": false,
+                    "default": "3",
+                    "description": "Level of the heading, 1 to 6. The size stays the same."
+                },
+                {
+                    "name": "spineTitle",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "title",
+                    "description": "A shorter title for the spine. An empty text leaves the spine without one. Unset: `title`."
+                },
+                {
+                    "name": "overline",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Small text at the top of the cover: the author, the volume. The slot `overline` wins. Unset: none."
+                },
+                {
+                    "name": "image",
+                    "type": "ImageSource",
+                    "kind": "other",
+                    "required": false,
+                    "description": "The picture of the cover. It gives the book its size, unless the book has a width of its own. Give `alt: ''` when the title says enough. Unset: the slot `media` must hold a picture or a video."
+                },
+                {
+                    "name": "spineImage",
+                    "type": "ImageSource",
+                    "kind": "other",
+                    "required": false,
+                    "unset": "image",
+                    "description": "The picture of the spine, cropped to fill it. Its `alt` is never read out. Unset: `image`; without that either, the spine has no picture."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role. The book paints nothing with it by itself: tint it with `overlay-color` in `vars`. Unset: no role."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "When the book turns further: on hover and keyboard focus, while `active`, or always. Unset: it keeps its resting pose."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The book does not turn. As a link it also cannot be followed or reached with Tab."
+                },
+                {
+                    "name": "as",
+                    "type": "'div' | 'article'",
+                    "kind": "choice",
+                    "values": [
+                        "div",
+                        "article"
+                    ],
+                    "required": false,
+                    "default": "'div'",
+                    "description": "Tag of the book. Ignored when the book is a link."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Makes the whole book one link. Put no other link or button in it."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The open page: writes `aria-current=\"page\"`, and `animate=\"active\"` answers to it. Unset: not marked."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiCardBookProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "overline",
+                    "type": "",
+                    "description": "What stands at the top of the cover, in place of `overline`."
+                },
+                {
+                    "name": "title",
+                    "type": "",
+                    "description": "What stands inside the heading on the cover, in place of `title`. The spine keeps the text."
+                },
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "A short text in the middle of the cover, under the title."
+                },
+                {
+                    "name": "media",
+                    "type": "",
+                    "description": "The cover's picture with a style of its own, or a video, in place of `image`."
+                },
+                {
+                    "name": "footer",
+                    "type": "",
+                    "description": "Bottom right of the cover: a publisher's mark, a price."
+                },
+                {
+                    "name": "icon",
+                    "type": "",
+                    "description": "An icon at the foot of the spine, as wide as the spine. It gets css-ui's class by itself."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "card-book"
+                },
+                {
+                    "part": "cover",
+                    "class": "book-cover"
+                },
+                {
+                    "part": "spine",
+                    "class": "book-spine"
+                },
+                {
+                    "part": "header",
+                    "class": "card-header"
+                },
+                {
+                    "part": "content",
+                    "class": "card-content"
+                },
+                {
+                    "part": "title",
+                    "class": "card-title"
+                },
+                {
+                    "part": "footer",
+                    "class": "card-footer"
+                },
+                {
+                    "part": "media",
+                    "class": "card-media"
+                },
+                {
+                    "part": "background",
+                    "class": "card-background"
+                },
+                {
+                    "part": "icon",
+                    "class": "card-icon"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "tilt",
+                    "css": "--card-book-tilt",
+                    "type": "css",
+                    "start": "`25deg`",
+                    "description": "Angle the book is turned by at rest."
+                },
+                {
+                    "name": "active-tilt",
+                    "css": "--card-book-active-tilt",
+                    "type": "css",
+                    "start": "`50deg`",
+                    "description": "Angle while engaged. It does not follow `tilt`: set both."
+                },
+                {
+                    "name": "tilt-transform",
+                    "css": "--card-book-tilt-transform",
+                    "type": "css",
+                    "start": "`25px`",
+                    "description": "How far the book moves to the right and towards the reader. Keep it in step with `tilt`."
+                },
+                {
+                    "name": "active-tilt-transform",
+                    "css": "--card-book-active-tilt-transform",
+                    "type": "css",
+                    "start": "`50px`",
+                    "description": "The same while engaged. It is also the room kept above and below the book."
+                },
+                {
+                    "name": "spine-width",
+                    "css": "--card-book-spine-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`50px`",
+                    "description": "Width of the spine."
+                },
+                {
+                    "name": "image-aspect-ratio",
+                    "css": "--card-book-image-aspect-ratio",
+                    "type": "css",
+                    "start": "`--image-aspect-ratio`, then the picture's own",
+                    "description": "Shape of the cover, for example `2 / 3`. Only for an image. Unset: the picture's own."
+                },
+                {
+                    "name": "padding",
+                    "css": "--card-book-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`",
+                    "description": "Space around each text of cover and spine."
+                },
+                {
+                    "name": "duration",
+                    "css": "--card-book-duration",
+                    "type": "css",
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of every transition."
+                },
+                {
+                    "name": "margin",
+                    "css": "--card-book-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "overlay-opacity",
+                    "css": "--card-book-overlay-opacity",
+                    "type": "number",
+                    "start": "`0.75`",
+                    "description": "Opacity of the layer over both pictures, from 0 to 1."
+                },
+                {
+                    "name": "active-overlay-opacity",
+                    "css": "--card-book-active-overlay-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "The same while engaged. Unset: the resting one."
+                },
+                {
+                    "name": "overlay-color",
+                    "css": "--card-book-overlay-color",
+                    "type": "triplet",
+                    "start": "`--overlay-color`, then black; `--on-overlay-color`, then white",
+                    "description": "Colour of the layer over both pictures. `var(--main-color)` tints the book with the role in `color`. Unset: black."
+                },
+                {
+                    "name": "on-overlay-color",
+                    "css": "--card-book-on-overlay-color",
+                    "type": "triplet",
+                    "start": "`--overlay-color`, then black; `--on-overlay-color`, then white",
+                    "description": "Colour of texts and icons on that layer. With a tint of the role: `var(--on-main-color)`. Unset: white."
+                },
+                {
+                    "name": "title-color",
+                    "css": "--card-book-title-color",
+                    "type": "triplet",
+                    "start": "the text colour",
+                    "description": "Heading on the cover."
+                },
+                {
+                    "name": "active-title-color",
+                    "css": "--card-book-active-title-color",
+                    "type": "triplet",
+                    "start": "the resting colour",
+                    "description": "The same while engaged. Unset: the resting colour."
+                },
+                {
+                    "name": "icon-color",
+                    "css": "--card-book-icon-color",
+                    "type": "triplet",
+                    "start": "the text colour",
+                    "description": "Icon of the spine."
+                },
+                {
+                    "name": "active-icon-color",
+                    "css": "--card-book-active-icon-color",
+                    "type": "triplet",
+                    "start": "the resting colour",
+                    "description": "The same while engaged. Unset: the resting colour."
+                },
+                {
+                    "name": "header-color",
+                    "css": "--card-book-header-color",
+                    "type": "triplet",
+                    "start": "no fill, the text colour",
+                    "description": "Fill behind the overline and behind the spine's title."
+                },
+                {
+                    "name": "on-header-color",
+                    "css": "--card-book-on-header-color",
+                    "type": "triplet",
+                    "start": "no fill, the text colour",
+                    "description": "Overline and the spine's title."
+                },
+                {
+                    "name": "active-header-color",
+                    "css": "--card-book-active-header-color",
+                    "type": "triplet",
+                    "start": "the resting colour",
+                    "description": "The same fill while engaged. Unset: the resting colour."
+                },
+                {
+                    "name": "active-on-header-color",
+                    "css": "--card-book-active-on-header-color",
+                    "type": "triplet",
+                    "start": "the resting colour",
+                    "description": "The same texts while engaged. Unset: the resting colour."
+                },
+                {
+                    "name": "footer-color",
+                    "css": "--card-book-footer-color",
+                    "type": "triplet",
+                    "start": "no fill, the text colour",
+                    "description": "Fill behind the footer and behind the icon of the spine."
+                },
+                {
+                    "name": "on-footer-color",
+                    "css": "--card-book-on-footer-color",
+                    "type": "triplet",
+                    "start": "no fill, the text colour",
+                    "description": "Text of the footer."
+                },
+                {
+                    "name": "active-footer-color",
+                    "css": "--card-book-active-footer-color",
+                    "type": "triplet",
+                    "start": "the resting colour",
+                    "description": "Fill of the footer while engaged. Unset: the resting colour."
+                },
+                {
+                    "name": "active-on-footer-color",
+                    "css": "--card-book-active-on-footer-color",
+                    "type": "triplet",
+                    "start": "the resting colour",
+                    "description": "Text of the footer while engaged. Unset: the resting colour."
+                },
+                {
+                    "name": "active-overlay-color",
+                    "css": "--card-book-active-overlay-color",
+                    "type": "triplet",
+                    "start": "the resting colour",
+                    "description": "The dark layer while engaged. Unset: the resting colour."
+                },
+                {
+                    "name": "active-on-overlay-color",
+                    "css": "--card-book-active-on-overlay-color",
+                    "type": "triplet",
+                    "start": "the resting colour",
+                    "description": "Text on the dark layer while engaged. Unset: the resting colour."
+                },
+                {
+                    "name": "title-color-opacity",
+                    "css": "--card-book-title-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of `title-color`, from 0 to 1."
+                },
+                {
+                    "name": "active-title-color-opacity",
+                    "css": "--card-book-active-title-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of `active-title-color`, from 0 to 1. Unset: the resting opacity."
+                },
+                {
+                    "name": "icon-color-opacity",
+                    "css": "--card-book-icon-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of `icon-color`, from 0 to 1."
+                },
+                {
+                    "name": "active-icon-color-opacity",
+                    "css": "--card-book-active-icon-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of `active-icon-color`, from 0 to 1. Unset: the resting opacity."
+                },
+                {
+                    "name": "header-color-opacity",
+                    "css": "--card-book-header-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of `header-color`, from 0 to 1."
+                },
+                {
+                    "name": "on-header-color-opacity",
+                    "css": "--card-book-on-header-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of `on-header-color`, from 0 to 1."
+                },
+                {
+                    "name": "active-header-color-opacity",
+                    "css": "--card-book-active-header-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of `active-header-color`, from 0 to 1. Unset: the resting opacity."
+                },
+                {
+                    "name": "active-on-header-color-opacity",
+                    "css": "--card-book-active-on-header-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of `active-on-header-color`, from 0 to 1. Unset: the resting opacity."
+                },
+                {
+                    "name": "footer-color-opacity",
+                    "css": "--card-book-footer-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of `footer-color`, from 0 to 1."
+                },
+                {
+                    "name": "on-footer-color-opacity",
+                    "css": "--card-book-on-footer-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of `on-footer-color`, from 0 to 1."
+                },
+                {
+                    "name": "active-footer-color-opacity",
+                    "css": "--card-book-active-footer-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of `active-footer-color`, from 0 to 1. Unset: the resting opacity."
+                },
+                {
+                    "name": "active-on-footer-color-opacity",
+                    "css": "--card-book-active-on-footer-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of `active-on-footer-color`, from 0 to 1. Unset: the resting opacity."
+                },
+                {
+                    "name": "overlay-color-opacity",
+                    "css": "--card-book-overlay-color-opacity",
+                    "type": "number",
+                    "start": "the theme's variable of the same name, then `1`",
+                    "description": "Opacity of `overlay-color`, from 0 to 1."
+                },
+                {
+                    "name": "on-overlay-color-opacity",
+                    "css": "--card-book-on-overlay-color-opacity",
+                    "type": "number",
+                    "start": "the theme's variable of the same name, then `1`",
+                    "description": "Opacity of `on-overlay-color`, from 0 to 1."
+                },
+                {
+                    "name": "active-overlay-color-opacity",
+                    "css": "--card-book-active-overlay-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of `active-overlay-color`, from 0 to 1. Unset: the resting opacity."
+                },
+                {
+                    "name": "active-on-overlay-color-opacity",
+                    "css": "--card-book-active-on-overlay-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of `active-on-overlay-color`, from 0 to 1. Unset: the resting opacity."
+                }
+            ]
+        }
+    ],
+    "types": [
+        {
+            "name": "ImageSource",
+            "fields": [
+                {
+                    "name": "src",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "alt",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "width",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "height",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "srcset",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "sizes",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "loading",
+                    "type": "'lazy' | 'eager'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "fetchpriority",
+                    "type": "'high' | 'low' | 'auto'",
+                    "required": false,
+                    "description": "`high`: the browser fetches it before the others, for the large picture a page opens with."
+                },
+                {
+                    "name": "decoding",
+                    "type": "'async' | 'sync' | 'auto'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "crossorigin",
+                    "type": "'anonymous' | 'use-credentials' | ''",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "referrerpolicy",
+                    "type": "| '' | 'no-referrer' | 'no-referrer-when-downgrade' | 'origin' | 'origin-when-cross-origin' | 'same-origin' | 'strict-origin' | 'strict-origin-when-cross-origin' | 'unsafe-url'",
+                    "required": false,
+                    "description": ""
+                }
+            ],
+            "description": "A picture. The keys are the native attributes: `<img {...props.image} />`. `alt` is required and may be `''`; a bare address is not accepted, because it would hide a missing `alt`."
+        }
+    ]
+}

@@ -1,0 +1,49 @@
+// #region demo
+.breakpoint-demo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 80px;
+    border-radius: 8px;
+    background-color: var(--surface, #eee);
+    color: var(--on-surface, #111);
+    font-weight: 600;
+    padding: 12px;
+    text-align: center;
+}
+
+.bp-label {
+    display: none;
+}
+
+@include breakpoints.media-xs {
+    .bp-xs {
+        display: inline;
+    }
+}
+
+@include breakpoints.media-sm {
+    .bp-sm {
+        display: inline;
+    }
+}
+
+@include breakpoints.media-md {
+    .bp-md {
+        display: inline;
+    }
+}
+
+@include breakpoints.media-lg {
+    .bp-lg {
+        display: inline;
+    }
+}
+
+@include breakpoints.media-xl {
+    .bp-xl {
+        display: inline;
+    }
+}
+// #endregion demo

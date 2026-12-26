@@ -1,0 +1,517 @@
+{
+    "folder": "highlight-rollup",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiHighlightRollup",
+            "description": "css-ui's rolling fill, doors or mirror on a link, a button, or one of our components.",
+            "props": [
+                {
+                    "name": "as",
+                    "type": "tag name | component",
+                    "kind": "other",
+                    "required": false,
+                    "default": "'div'",
+                    "description": "The element or component that gets the effect. Unset: a `div`, or an `a` with `href` or `to`."
+                },
+                {
+                    "name": "kind",
+                    "type": "'fill' | 'doors' | 'mirror'",
+                    "kind": "choice",
+                    "values": [
+                        "fill",
+                        "doors",
+                        "mirror"
+                    ],
+                    "required": false,
+                    "unset": "fill",
+                    "description": "What moves: a fill behind the content, two doors behind it, or a mirror's sweep over it. Unset: `fill`."
+                },
+                {
+                    "name": "from",
+                    "type": "'bottom' | 'top' | 'left' | 'right' | 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'",
+                    "kind": "choice",
+                    "values": [
+                        "bottom",
+                        "top",
+                        "left",
+                        "right",
+                        "top-left",
+                        "top-right",
+                        "bottom-left",
+                        "bottom-right"
+                    ],
+                    "required": false,
+                    "unset": "bottom",
+                    "description": "Where the fill comes from; the four corners come slanted. `fill` only. Unset: `bottom`."
+                },
+                {
+                    "name": "invert",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Swaps the fill's two colours, for an element already filled in its role. `fill` only."
+                },
+                {
+                    "name": "vertical",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The doors open sideways and nothing of them stays. `doors` only; seen when they open."
+                },
+                {
+                    "name": "openOn",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "Opens the doors, in place of `animate`, which tilts them. `active` needs `active`. `doors` only. Unset: they never open."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "What sets it off; `hover` also answers to keyboard focus, `active` needs `active`. Unset: it never moves, unless an element around it has `highlightRollupHostClass`."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look. `openOn=\"active\"` answers to it too."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "No reaction. A button gets the native attribute, a link loses its address, any other tag is only faded."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role. Unset: the role around it, or the page's text colour."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Address: the element becomes a link. For `target` or `rel` write `as=\"a\"` too."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The open page: writes `aria-current=\"page\"`, and `animate=\"active\"` answers to it. Unset: not marked."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiHighlightRollupProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values. The element's own go in `style`."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The content. A component in `as` keeps all its own slots."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "kind",
+                    "value": "fill",
+                    "classes": []
+                },
+                {
+                    "option": "kind",
+                    "value": "doors",
+                    "classes": [
+                        "highlight-rollup-doors"
+                    ]
+                },
+                {
+                    "option": "kind",
+                    "value": "mirror",
+                    "classes": [
+                        "highlight-rollup-mirror"
+                    ]
+                },
+                {
+                    "option": "from",
+                    "value": "bottom",
+                    "classes": []
+                },
+                {
+                    "option": "from",
+                    "value": "top",
+                    "classes": [
+                        "highlight-rollup-reverse"
+                    ]
+                },
+                {
+                    "option": "from",
+                    "value": "left",
+                    "classes": [
+                        "highlight-rollup-horizontal",
+                        "highlight-rollup-reverse"
+                    ]
+                },
+                {
+                    "option": "from",
+                    "value": "right",
+                    "classes": [
+                        "highlight-rollup-horizontal"
+                    ]
+                },
+                {
+                    "option": "from",
+                    "value": "top-left",
+                    "classes": [
+                        "highlight-rollup-skew-top-left"
+                    ]
+                },
+                {
+                    "option": "from",
+                    "value": "top-right",
+                    "classes": [
+                        "highlight-rollup-skew-top-right"
+                    ]
+                },
+                {
+                    "option": "from",
+                    "value": "bottom-left",
+                    "classes": [
+                        "highlight-rollup-skew-bottom-left"
+                    ]
+                },
+                {
+                    "option": "from",
+                    "value": "bottom-right",
+                    "classes": [
+                        "highlight-rollup-skew-bottom-right"
+                    ]
+                },
+                {
+                    "option": "invert",
+                    "value": "true",
+                    "classes": [
+                        "highlight-invert"
+                    ]
+                },
+                {
+                    "option": "vertical",
+                    "value": "true",
+                    "classes": [
+                        "highlight-rollup-doors-vertical"
+                    ]
+                },
+                {
+                    "option": "openOn",
+                    "value": "hover",
+                    "classes": [
+                        "highlight-rollup-doors-open-on-hover",
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "openOn",
+                    "value": "active",
+                    "classes": [
+                        "highlight-rollup-doors-open-on-active",
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "openOn",
+                    "value": "always",
+                    "classes": [
+                        "highlight-rollup-doors-open-active",
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "highlight-rollup"
+                }
+            ],
+            "hostClasses": [
+                {
+                    "option": "doors",
+                    "value": "hover",
+                    "classes": [
+                        "highlight-rollup-doors-animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "doors",
+                    "value": "active",
+                    "classes": [
+                        "highlight-rollup-doors-animate-on-active"
+                    ]
+                },
+                {
+                    "option": "doors",
+                    "value": "always",
+                    "classes": [
+                        "highlight-rollup-doors-animate-active"
+                    ]
+                },
+                {
+                    "option": "doors-open",
+                    "value": "hover",
+                    "classes": [
+                        "highlight-rollup-doors-animate-open-on-hover"
+                    ]
+                },
+                {
+                    "option": "doors-open",
+                    "value": "active",
+                    "classes": [
+                        "highlight-rollup-doors-animate-open-on-active"
+                    ]
+                },
+                {
+                    "option": "doors-open",
+                    "value": "always",
+                    "classes": [
+                        "highlight-rollup-doors-animate-open-active"
+                    ]
+                },
+                {
+                    "option": "mirror",
+                    "value": "hover",
+                    "classes": [
+                        "highlight-rollup-mirror-animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "mirror",
+                    "value": "active",
+                    "classes": [
+                        "highlight-rollup-mirror-animate-on-active"
+                    ]
+                },
+                {
+                    "option": "mirror",
+                    "value": "always",
+                    "classes": [
+                        "highlight-rollup-mirror-animate-active"
+                    ]
+                }
+            ],
+            "variables": [
+                {
+                    "name": "padding",
+                    "css": "--highlight-rollup-padding",
+                    "type": "css",
+                    "start": "`1em 2em`",
+                    "description": "Padding, on an element that brings none. Fill only. Unset: `1em 2em`."
+                },
+                {
+                    "name": "duration",
+                    "css": "--highlight-rollup-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "the theme's `--duration`, then `0.3s`",
+                    "description": "Time the movement takes. Unset: the theme's `--duration`, then `0.3s`."
+                },
+                {
+                    "name": "skew",
+                    "css": "--highlight-rollup-skew",
+                    "type": "css",
+                    "single": true,
+                    "start": "`-45deg`",
+                    "description": "Slant of the four corner fills. Unset: `-45deg`."
+                },
+                {
+                    "name": "skew-distance",
+                    "css": "--highlight-rollup-skew-distance",
+                    "type": "css",
+                    "single": true,
+                    "start": "`-20px`",
+                    "description": "How far outside the element a corner fill waits. Unset: `-20px`."
+                },
+                {
+                    "name": "tilt",
+                    "css": "--highlight-rollup-tilt",
+                    "type": "css",
+                    "single": true,
+                    "start": "`15deg`",
+                    "description": "Tilt of the doors. Unset: `15deg`."
+                },
+                {
+                    "name": "opacity",
+                    "css": "--highlight-rollup-opacity",
+                    "type": "number",
+                    "start": "`0.2`",
+                    "description": "Opacity of the mirror's sweep at rest. Unset: `0.2`."
+                },
+                {
+                    "name": "active-opacity",
+                    "css": "--highlight-rollup-active-opacity",
+                    "type": "number",
+                    "start": "`0.2`",
+                    "description": "Opacity of the sweep while engaged. Unset: `0.2`."
+                },
+                {
+                    "name": "rotation",
+                    "css": "--highlight-rollup-rotation",
+                    "type": "css",
+                    "start": "`35deg`",
+                    "description": "Rotation of the sweep at rest. Unset: `35deg`."
+                },
+                {
+                    "name": "active-rotation",
+                    "css": "--highlight-rollup-active-rotation",
+                    "type": "css",
+                    "start": "`10deg`",
+                    "description": "Rotation of the sweep while engaged. Unset: `10deg`."
+                },
+                {
+                    "name": "position-top",
+                    "css": "--highlight-rollup-position-top",
+                    "type": "css",
+                    "start": "`-70%`",
+                    "description": "Top offset of the sweep at rest. Unset: `-70%`."
+                },
+                {
+                    "name": "active-position-top",
+                    "css": "--highlight-rollup-active-position-top",
+                    "type": "css",
+                    "start": "`-40%`",
+                    "description": "Top offset of the sweep while engaged. Unset: `-40%`."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--highlight-rollup-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Colour of fill, doors and sweep at rest. Unset: the role's, then the page's text colour."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--highlight-rollup-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting colour",
+                    "description": "The same while engaged. Unset: the role's, then the resting colour."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--highlight-rollup-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--surface`",
+                    "description": "Text on it at rest. Unset: the role's, then the page's surface colour."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--highlight-rollup-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-on-main-color`, then the resting colour",
+                    "description": "The same while engaged. Unset: the role's, then the resting colour."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--highlight-rollup-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of fill, doors and sweep at rest. Unset: `1`."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--highlight-rollup-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "The same while engaged. Unset: the resting opacity."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--highlight-rollup-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the text on it at rest. Unset: `1`."
+                },
+                {
+                    "name": "active-on-main-color-opacity",
+                    "css": "--highlight-rollup-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "The same while engaged. Unset: the resting opacity."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

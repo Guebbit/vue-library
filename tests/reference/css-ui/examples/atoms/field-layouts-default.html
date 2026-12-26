@@ -1,0 +1,45 @@
+<!-- #region horizontal -->
+<div class="field field-horizontal field-required" style="width: 34em; max-width: 100%">
+    <label class="field-label" for="f-company">Company</label>
+    <div class="input input-outlined animate-on-hover">
+        <input id="f-company" type="text" value="Harbour Studio" required aria-describedby="f-company-help" />
+    </div>
+    <p class="field-help" id="f-company-help">As it is written on the invoice.</p>
+</div>
+<!-- #endregion horizontal -->
+<!-- #region horizontal-error -->
+<div class="field field-horizontal" style="width: 34em; max-width: 100%">
+    <label class="field-label" for="f-vat">VAT number</label>
+    <div class="input input-outlined animate-on-hover">
+        <input id="f-vat" type="text" value="PT 5091" aria-invalid="true" aria-errormessage="f-vat-error" />
+    </div>
+    <p class="field-help">Two letters, then nine digits.</p>
+    <p class="field-error" aria-live="polite" id="f-vat-error">A Portuguese number has nine digits.</p>
+    <span class="field-counter">4 / 9</span>
+</div>
+<!-- #endregion horizontal-error -->
+<!-- #region floating -->
+<div class="field field-floating" style="width: 20em; max-width: 100%">
+    <label class="field-label" for="f-city">City</label>
+    <div class="input input-outlined animate-on-hover">
+        <input id="f-city" type="text" placeholder="Lisbon, Porto, Faro" />
+    </div>
+</div>
+<!-- #endregion floating -->
+<!-- #region floating-filled -->
+<div class="field field-floating" style="width: 20em; max-width: 100%">
+    <label class="field-label" for="f-street">Street</label>
+    <div class="input input-tonal animate-on-hover">
+        <input id="f-street" type="text" placeholder=" " value="Rua das Flores 28" aria-describedby="f-street-help" />
+    </div>
+    <p class="field-help" id="f-street-help">With the number of the house.</p>
+</div>
+<!-- #endregion floating-filled -->
+<!-- #region floating-textarea -->
+<div class="field field-floating" style="width: 20em; max-width: 100%">
+    <label class="field-label" for="f-about">About the trip</label>
+    <div class="input input-outlined animate-on-hover">
+        <textarea id="f-about" placeholder="Who travels, and what for"></textarea>
+    </div>
+</div>
+<!-- #endregion floating-textarea -->

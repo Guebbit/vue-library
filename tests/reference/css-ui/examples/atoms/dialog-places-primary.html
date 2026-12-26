@@ -1,0 +1,87 @@
+<!-- #region start -->
+<button type="button" class="button use-brand animate-on-hover" commandfor="dialog-start-brand" command="show-modal" onclick="this.command || document.getElementById('dialog-start-brand').showModal()">Menu</button>
+<dialog class="dialog dialog-start dialog-sm use-brand" id="dialog-start-brand" aria-labelledby="dialog-start-brand-title" closedby="any">
+    <header class="dialog-header">
+        <h3 class="dialog-title" id="dialog-start-brand-title">Menu</h3>
+        <form method="dialog"><button class="dialog-close" aria-label="Close"></button></form>
+    </header>
+    <nav class="dialog-content" aria-label="Main" style="display: grid; gap: 4px; align-content: start">
+        <a class="button button-tonal animate-on-hover" href="#" aria-current="page" style="justify-content: flex-start">Today</a>
+        <a class="button button-transparent animate-on-hover" href="#" style="justify-content: flex-start">Classes</a>
+        <a class="button button-transparent animate-on-hover" href="#" style="justify-content: flex-start">Teachers</a>
+        <a class="button button-transparent animate-on-hover" href="#" style="justify-content: flex-start">Prices</a>
+        <a class="button button-transparent animate-on-hover" href="#" style="justify-content: flex-start">Find us</a>
+    </nav>
+    <footer class="dialog-footer">
+        <a class="button button-tonal animate-on-hover" href="#" style="flex: 1">Sign in</a>
+    </footer>
+</dialog>
+<!-- #endregion start -->
+<!-- #region end -->
+<button type="button" class="button button-tonal use-brand animate-on-hover" commandfor="dialog-end-brand" command="show-modal" onclick="this.command || document.getElementById('dialog-end-brand').showModal()">Basket (2)</button>
+<dialog class="dialog dialog-end use-brand" id="dialog-end-brand" aria-labelledby="dialog-end-brand-title" closedby="any">
+    <header class="dialog-header">
+        <h3 class="dialog-title" id="dialog-end-brand-title">Your basket</h3>
+        <form method="dialog"><button class="dialog-close" aria-label="Close"></button></form>
+    </header>
+    <div class="dialog-content">
+        <p style="display: flex; gap: 16px; justify-content: space-between"><span><strong>Olive oil, 1 l</strong><br />Cold pressed, this year's</span> <span>18,00</span></p>
+        <p style="display: flex; gap: 16px; justify-content: space-between"><span><strong>Honey, 500 g</strong><br />Chestnut, from the hill</span> <span>9,50</span></p>
+        <p style="display: flex; gap: 16px; justify-content: space-between"><span>Delivery by Thursday</span> <span>4,00</span></p>
+    </div>
+    <footer class="dialog-footer">
+        <strong style="margin-inline-end: auto">Total 31,50</strong>
+        <button type="button" class="button animate-on-hover">Pay</button>
+    </footer>
+</dialog>
+<!-- #endregion end -->
+<!-- #region bottom -->
+<button type="button" class="button button-tonal use-brand animate-on-hover" commandfor="dialog-bottom-brand" command="show-modal" onclick="this.command || document.getElementById('dialog-bottom-brand').showModal()">Share</button>
+<dialog class="dialog dialog-bottom use-brand" id="dialog-bottom-brand" aria-labelledby="dialog-bottom-brand-title" closedby="any">
+    <header class="dialog-header">
+        <h3 class="dialog-title" id="dialog-bottom-brand-title">Share this recipe</h3>
+        <form method="dialog"><button class="dialog-close" aria-label="Close"></button></form>
+    </header>
+    <div class="dialog-content">
+        <p>Bread with walnuts and figs, for six.</p>
+    </div>
+    <form method="dialog" class="dialog-footer">
+        <button class="button button-tonal animate-on-hover">Copy the link</button>
+        <button class="button button-tonal animate-on-hover">Print</button>
+        <button class="button animate-on-hover">Send by mail</button>
+    </form>
+</dialog>
+<!-- #endregion bottom -->
+<!-- #region open-end -->
+<div inert style="position: relative; contain: layout; overflow: hidden; inline-size: 100%; block-size: 22em; background: rgb(0 0 0 / 0.5)">
+    <dialog open class="dialog dialog-end dialog-sm use-brand" aria-labelledby="dialog-open-end-brand-title">
+        <header class="dialog-header">
+            <h3 class="dialog-title" id="dialog-open-end-brand-title">Filters</h3>
+            <button type="button" class="dialog-close" aria-label="Close"></button>
+        </header>
+        <div class="dialog-content">
+            <p>Open now<br />Within 2 km<br />With a garden</p>
+        </div>
+        <footer class="dialog-footer">
+            <button type="button" class="button animate-on-hover" style="flex: 1">Show 14 places</button>
+        </footer>
+    </dialog>
+</div>
+<!-- #endregion open-end -->
+<!-- #region open-bottom -->
+<div inert style="position: relative; contain: layout; overflow: hidden; inline-size: 100%; block-size: 22em; background: rgb(0 0 0 / 0.5)">
+    <dialog open class="dialog dialog-bottom use-brand" aria-labelledby="dialog-open-bottom-brand-title">
+        <header class="dialog-header">
+            <h3 class="dialog-title" id="dialog-open-bottom-brand-title">Add to the home screen</h3>
+            <button type="button" class="dialog-close" aria-label="Close"></button>
+        </header>
+        <div class="dialog-content">
+            <p>The timetable opens in one tap, also without a network.</p>
+        </div>
+        <footer class="dialog-footer">
+            <button type="button" class="button button-tonal animate-on-hover">Later</button>
+            <button type="button" class="button animate-on-hover">Add</button>
+        </footer>
+    </dialog>
+</div>
+<!-- #endregion open-bottom -->

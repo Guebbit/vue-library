@@ -1,0 +1,189 @@
+{
+    "folder": "highlight-belt",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiHighlightBelt",
+            "description": "css-ui's band across a card or a picture, folded behind it.",
+            "props": [
+                {
+                    "name": "bend",
+                    "type": "'top' | 'bottom' | 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | ('top' | 'bottom' | 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right')[]",
+                    "kind": "choices",
+                    "values": [
+                        "top",
+                        "bottom",
+                        "top-left",
+                        "top-right",
+                        "bottom-left",
+                        "bottom-right"
+                    ],
+                    "required": false,
+                    "description": "Where the belt folds behind its card: one end, both ends, or a list. Left and right are those of the screen, in right-to-left pages too. An upper and a lower fold at the same end both hang below the belt, as a notched tail: `['top', 'bottom']`. Unset: a flat band."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the belt. Unset: the role of the element it lies on, else the page's text colour."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiHighlightBeltProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The label: a few words. It is drawn bold, inside a `<b>`, so give it text or inline elements, not headings or paragraphs."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "bend",
+                    "value": "top",
+                    "classes": [
+                        "bend-top"
+                    ]
+                },
+                {
+                    "option": "bend",
+                    "value": "bottom",
+                    "classes": [
+                        "bend-bottom"
+                    ]
+                },
+                {
+                    "option": "bend",
+                    "value": "top-left",
+                    "classes": [
+                        "bend-top-left"
+                    ]
+                },
+                {
+                    "option": "bend",
+                    "value": "top-right",
+                    "classes": [
+                        "bend-top-right"
+                    ]
+                },
+                {
+                    "option": "bend",
+                    "value": "bottom-left",
+                    "classes": [
+                        "bend-bottom-left"
+                    ]
+                },
+                {
+                    "option": "bend",
+                    "value": "bottom-right",
+                    "classes": [
+                        "bend-bottom-right"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "highlight-belt"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "size",
+                    "css": "--highlight-belt-size",
+                    "type": "css",
+                    "start": "`2em`",
+                    "description": "Least height of the belt. A label on two lines makes it higher."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--highlight-belt-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`25px`",
+                    "description": "Height of the folds, and part of how far the belt passes its card. It is not a border."
+                },
+                {
+                    "name": "angle",
+                    "css": "--highlight-belt-angle",
+                    "type": "css",
+                    "single": true,
+                    "start": "`30px`",
+                    "description": "The belt is wider than its card by this and `border-width` together, less 6px."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--highlight-belt-border-radius",
+                    "type": "css",
+                    "start": "`4px`",
+                    "description": "Radius of the corners without a fold."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--highlight-belt-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`, then black",
+                    "description": "Colour of the belt. Set `on-main-color` with it, so that the text can be read."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--highlight-belt-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--surface`, then white",
+                    "description": "Colour of the text."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--highlight-belt-main-color-opacity",
+                    "type": "number",
+                    "start": "`--main-color-opacity`, then `1`",
+                    "description": "Opacity of the belt, from 0 to 1."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--highlight-belt-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`--on-main-color-opacity`, then `1`",
+                    "description": "Opacity of the text, from 0 to 1."
+                },
+                {
+                    "name": "fold-color",
+                    "css": "--highlight-belt-fold-color",
+                    "type": "color",
+                    "start": "the belt's colour, 50% darker; with no role, half way to `--surface`",
+                    "description": "Colour of the folds: a whole colour, such as `#036`. Unset: the belt's colour, darker."
+                },
+                {
+                    "name": "shadow-color",
+                    "css": "--highlight-belt-shadow-color",
+                    "type": "triplet",
+                    "start": "`--shadow-color`, then black",
+                    "description": "Colour of the shadow."
+                },
+                {
+                    "name": "margin",
+                    "css": "--highlight-belt-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

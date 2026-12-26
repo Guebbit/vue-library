@@ -1,0 +1,70 @@
+/*
+ * The theme of the docs and of the browser tests, loaded after css-ui and its roles file.
+ * Colours are triplets. `.dark` on <html> is VitePress's own switch.
+ */
+
+:root {
+    --primary: 0 188 212;
+    --on-primary: 0 0 0;
+    --secondary: 255 152 0;
+    --on-secondary: 0 0 0;
+
+    /* css-ui names no value for these two: chosen to be readable. */
+    --success: 47 158 68;
+    --on-success: 0 0 0;
+    --error: 198 40 40;
+    --on-error: 255 255 255;
+
+    --surface: 255 255 255;
+    --on-surface: 0 0 0;
+
+    --brand: 0 188 212;
+    --on-brand: 0 0 0;
+    --active-brand: 255 152 0;
+    --active-on-brand: 0 0 0;
+
+    --duration: 0.3s;
+    --shadow-color: 0 0 0;
+    --shadow-opacity: 0.2;
+}
+
+.dark {
+    --surface: 17 17 17;
+    --on-surface: 255 255 255;
+}
+
+/* A role of the app's own: what css-ui's roles file does for its five. */
+.use-brand {
+    --main-color: var(--brand);
+    --on-main-color: var(--on-brand);
+    --active-main-color: var(--active-brand);
+    --active-on-main-color: var(--active-on-brand);
+}
+
+/* The five networks of the recipe "Social button", with css-ui's values. */
+/* #region networks */
+.use-facebook {
+    --main-color: 59 89 152;
+    --on-main-color: 255 255 255;
+}
+
+.use-youtube {
+    --main-color: 204 24 30;
+    --on-main-color: 255 255 255;
+}
+
+.use-twitch {
+    --main-color: 100 65 164;
+    --on-main-color: 255 255 255;
+}
+
+.use-instagram {
+    --main-color: 240 148 51;
+    --on-main-color: 0 0 0;
+}
+
+.use-tiktok {
+    --main-color: 37 244 238;
+    --on-main-color: 0 0 0;
+}
+/* #endregion networks */

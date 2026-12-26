@@ -1,0 +1,182 @@
+{
+    "folder": "highlight-corner-ribbon",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiHighlightCornerRibbon",
+            "description": "css-ui's band across one corner of a card or a picture.",
+            "props": [
+                {
+                    "name": "corner",
+                    "type": "'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'",
+                    "kind": "choice",
+                    "values": [
+                        "top-left",
+                        "top-right",
+                        "bottom-left",
+                        "bottom-right"
+                    ],
+                    "required": true,
+                    "description": "The corner of the card the ribbon lies across."
+                },
+                {
+                    "name": "size",
+                    "type": "'sm' | 'md'",
+                    "kind": "choice",
+                    "values": [
+                        "sm",
+                        "md"
+                    ],
+                    "required": false,
+                    "unset": "md",
+                    "description": "`sm` is for a card of ordinary size. Unset: the large ribbon, `md`."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the band. Unset: the role around it, or the page's text colour."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiHighlightCornerRibbonProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The text of the band, about 15 letters. Put a text mixed with elements in one element of your own, or a top ribbon loses the spaces."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "corner",
+                    "value": "top-left",
+                    "classes": [
+                        "ribbon-top-left"
+                    ]
+                },
+                {
+                    "option": "corner",
+                    "value": "top-right",
+                    "classes": [
+                        "ribbon-top-right"
+                    ]
+                },
+                {
+                    "option": "corner",
+                    "value": "bottom-left",
+                    "classes": [
+                        "ribbon-bottom-left"
+                    ]
+                },
+                {
+                    "option": "corner",
+                    "value": "bottom-right",
+                    "classes": [
+                        "ribbon-bottom-right"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "sm",
+                    "classes": [
+                        "highlight-corner-ribbon-sm"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "md",
+                    "classes": []
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "highlight-corner-ribbon"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "size",
+                    "css": "--highlight-corner-ribbon-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`150px`",
+                    "description": "Side of the square corner the ribbon covers. Band and text follow it, but not with `size=\"sm\"`: there they keep their own sizes."
+                },
+                {
+                    "name": "height",
+                    "css": "--highlight-corner-ribbon-height",
+                    "type": "css",
+                    "start": "`32% of {size}`",
+                    "description": "Least height of the band. For a thinner band lower the padding too."
+                },
+                {
+                    "name": "font-size",
+                    "css": "--highlight-corner-ribbon-font-size",
+                    "type": "css",
+                    "start": "`12% of {size}`",
+                    "description": "Text size."
+                },
+                {
+                    "name": "padding",
+                    "css": "--highlight-corner-ribbon-padding",
+                    "type": "css",
+                    "start": "`10% of {size}`",
+                    "description": "Space above and below the text."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--highlight-corner-ribbon-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Colour of the band."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--highlight-corner-ribbon-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--surface`",
+                    "description": "Colour of the text."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--highlight-corner-ribbon-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the band."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--highlight-corner-ribbon-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the text."
+                },
+                {
+                    "name": "fold-color",
+                    "css": "--highlight-corner-ribbon-fold-color",
+                    "type": "color",
+                    "start": "the band colour, 50% darker; with no role, half way to `--surface`",
+                    "description": "Colour of the two folds, a whole CSS colour. Unset: a darker shade of the band."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

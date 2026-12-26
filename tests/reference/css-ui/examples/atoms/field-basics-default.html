@@ -1,0 +1,44 @@
+<!-- #region help -->
+<div class="field" style="width: 20em; max-width: 100%">
+    <label class="field-label" for="f-email">Email</label>
+    <div class="input input-outlined animate-on-hover">
+        <input id="f-email" type="email" placeholder="name@example.com" aria-describedby="f-email-help" />
+    </div>
+    <p class="field-help" id="f-email-help">We send the tickets to this address.</p>
+</div>
+<!-- #endregion help -->
+<!-- #region required -->
+<div class="field field-required" style="width: 20em; max-width: 100%">
+    <label class="field-label" for="f-name">Name on the ticket</label>
+    <div class="input input-outlined animate-on-hover">
+        <input id="f-name" type="text" value="Inês Duarte" required />
+    </div>
+</div>
+<!-- #endregion required -->
+<!-- #region error -->
+<div class="field field-required" style="width: 20em; max-width: 100%">
+    <label class="field-label" for="f-card">Card number</label>
+    <div class="input input-outlined animate-on-hover">
+        <input id="f-card" type="text" inputmode="numeric" value="4242 4242 42" required aria-invalid="true" aria-describedby="f-card-help" aria-errormessage="f-card-error" />
+    </div>
+    <p class="field-help" id="f-card-help">The 16 digits on the front.</p>
+    <p class="field-error" aria-live="polite" id="f-card-error">Six digits are missing.</p>
+</div>
+<!-- #endregion error -->
+<!-- #region counter -->
+<div class="field" style="width: 20em; max-width: 100%">
+    <label class="field-label" for="f-note">Note for the host</label>
+    <div class="input input-tonal animate-on-hover">
+        <textarea id="f-note" maxlength="140" aria-describedby="f-note-help f-note-count">We land at 22:40 and reach the house by taxi.</textarea>
+    </div>
+    <p class="field-help" id="f-note-help">Arrival time, allergies, a cot.</p>
+    <span class="field-counter" id="f-note-count">46 / 140</span>
+</div>
+<!-- #endregion counter -->
+<!-- #region native -->
+<div class="field" style="width: 20em; max-width: 100%">
+    <label class="field-label" for="f-plain">A plain native control</label>
+    <input id="f-plain" type="text" value="No Input around it" aria-describedby="f-plain-help" />
+    <p class="field-help" id="f-plain-help">Field needs nothing of Input.</p>
+</div>
+<!-- #endregion native -->

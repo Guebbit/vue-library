@@ -1,0 +1,4 @@
+- link "Author name Title of the book":
+  - /url: "#"
+  - text: Author name
+  - heading "Title of the book" [level=2]

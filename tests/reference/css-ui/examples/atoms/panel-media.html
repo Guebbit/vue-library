@@ -1,0 +1,53 @@
+<!-- #region image -->
+<div class="panel" style="min-height: 240px; --panel-padding: 24px; --panel-overlay-opacity: 0.6">
+    <div class="panel-overlay"></div>
+    <img class="panel-background" src="/art/panel-wall-grove.svg" alt="">
+    <div class="panel-content">
+        <div>
+            <strong style="font-size: 1.5em">Image</strong><br>
+            Cropped to cover, whatever its shape.
+        </div>
+    </div>
+</div>
+<!-- #endregion image -->
+<!-- #region css-background -->
+<div class="panel" style="min-height: 240px; --panel-padding: 24px; --panel-overlay-opacity: 0.6; --panel-background-image: url('/art/panel-wall-moon.svg')">
+    <div class="panel-overlay"></div>
+    <div class="panel-background"></div>
+    <div class="panel-content">
+        <div>
+            <strong style="font-size: 1.5em">CSS background</strong><br>
+            Set on the panel.
+        </div>
+    </div>
+</div>
+<!-- #endregion css-background -->
+<!-- #region layers -->
+<div class="panel" style="min-height: 240px; --panel-padding: 24px; --panel-overlay-opacity: 0.6">
+    <div class="panel-overlay"></div>
+    <div class="panel-background" style="background-image: url('/art/card-diorama-lake-1-sky.svg')"></div>
+    <div class="panel-background" style="background-image: url('/art/card-diorama-lake-2-peaks.svg')"></div>
+    <div class="panel-background" style="background-image: url('/art/card-diorama-lake-3-water.svg')"></div>
+    <div class="panel-background" style="background-image: url('/art/card-diorama-lake-4-shore.svg')"></div>
+    <div class="panel-content">
+        <div>
+            <strong style="font-size: 1.5em">Four layers</strong><br>
+            The last one lies in front.
+        </div>
+    </div>
+</div>
+<!-- #endregion layers -->
+<!-- #region video -->
+<div class="panel" style="min-height: 240px; --panel-padding: 24px">
+    <div class="panel-overlay"></div>
+    <video class="panel-background" preload="metadata" playsinline loop autoplay muted>
+        <source src="https://assets.guebbit.com/guebbit/video/normal.mp4" type="video/mp4">
+    </video>
+    <div class="panel-content">
+        <div>
+            <strong style="font-size: 1.5em">Video</strong><br>
+            Muted, so that it may start by itself.
+        </div>
+    </div>
+</div>
+<!-- #endregion video -->

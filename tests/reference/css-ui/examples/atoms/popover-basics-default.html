@@ -1,0 +1,42 @@
+<!-- #region box -->
+<button type="button" class="button animate-on-hover" popovertarget="popover-box-plain">Your parcel</button>
+<div popover class="popover" id="popover-box-plain">
+    <h3 class="popover-header">Arrives Thursday</h3>
+    <div class="popover-content">
+        <p>Between nine and noon. Somebody must be home to sign for it.</p>
+    </div>
+    <div class="popover-footer">
+        <button type="button" class="button button-sm button-transparent" popovertarget="popover-box-plain" popovertargetaction="hide">Close</button>
+        <a class="button button-sm button-tonal animate-on-hover" href="#">Track it</a>
+    </div>
+</div>
+<!-- #endregion box -->
+<!-- #region words -->
+<button type="button" class="button button-tonal animate-on-hover" popovertarget="popover-words-plain">What is this?</button>
+<div popover class="popover" id="popover-words-plain">A few words need no parts at all.</div>
+<!-- #endregion words -->
+<!-- #region long -->
+<button type="button" class="button button-tonal animate-on-hover" popovertarget="popover-long-plain">What is new</button>
+<div popover class="popover" id="popover-long-plain" style="--popover-max-height: 16em">
+    <h3 class="popover-header">In version 4</h3>
+    <div class="popover-content">
+        <p><strong>Maps.</strong> They work without a network. Load a region at home and walk.</p>
+        <p><strong>Tides.</strong> High and low water for four hundred harbours, on the first page.</p>
+        <p><strong>Dark evenings.</strong> The colours follow the sun of the place you look at.</p>
+        <p><strong>Sharing.</strong> One link shows your route to a friend until you arrive.</p>
+        <p><strong>Battery.</strong> A day of tracking takes a third of what it took before.</p>
+    </div>
+    <div class="popover-footer">
+        <button type="button" class="button button-sm button-tonal animate-on-hover" popovertarget="popover-long-plain" popovertargetaction="hide">Good</button>
+    </div>
+</div>
+<!-- #endregion long -->
+<!-- #region note -->
+<div style="display: grid; justify-items: center">
+    <div class="popover popover-top">
+        <h3 class="popover-header">Always there</h3>
+        <div class="popover-content">With no <code>popover</code> attribute it is a note in the page.</div>
+    </div>
+    <button type="button" class="button button-tonal">Publish</button>
+</div>
+<!-- #endregion note -->

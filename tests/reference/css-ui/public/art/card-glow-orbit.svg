@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1026"/><stop offset=".55" stop-color="#1b1b4b"/><stop offset="1" stop-color="#3a1c5c"/></linearGradient>
+<radialGradient id="haze" cx=".72" cy=".9" r=".8"><stop offset="0" stop-color="#ff7a59" stop-opacity=".55"/><stop offset=".45" stop-color="#c2408f" stop-opacity=".25"/><stop offset="1" stop-color="#3a1c5c" stop-opacity="0"/></radialGradient>
+<radialGradient id="globe" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#b8f3ff"/><stop offset=".4" stop-color="#3fb6d8"/><stop offset="1" stop-color="#16245e"/></radialGradient>
+<linearGradient id="ring" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd27a" stop-opacity="0"/><stop offset=".3" stop-color="#ffd27a"/><stop offset=".7" stop-color="#ff8fb1"/><stop offset="1" stop-color="#ff8fb1" stop-opacity="0"/></linearGradient>
+<clipPath id="front"><rect x="0" y="182" width="640" height="178"/></clipPath>
+</defs>
+<rect width="640" height="360" fill="url(#sky)"/>
+<rect width="640" height="360" fill="url(#haze)"/>
+<g fill="#fff">
+<circle cx="52" cy="48" r="1.4" opacity=".9"/><circle cx="118" cy="132" r="1" opacity=".6"/><circle cx="176" cy="38" r="1.2" opacity=".7"/><circle cx="238" cy="92" r=".9" opacity=".5"/><circle cx="92" cy="232" r="1.1" opacity=".6"/><circle cx="150" cy="298" r="1.3" opacity=".7"/><circle cx="486" cy="44" r="1.5" opacity=".9"/><circle cx="548" cy="112" r="1" opacity=".6"/><circle cx="596" cy="58" r="1.2" opacity=".8"/><circle cx="604" cy="212" r="1" opacity=".5"/><circle cx="530" cy="300" r="1.3" opacity=".7"/><circle cx="34" cy="168" r=".9" opacity=".5"/><circle cx="420" cy="20" r=".9" opacity=".6"/><circle cx="250" cy="330" r="1" opacity=".5"/>
+</g>
+<g transform="rotate(-18 320 182)">
+<ellipse cx="320" cy="182" rx="210" ry="46" fill="none" stroke="url(#ring)" stroke-width="3"/>
+<ellipse cx="320" cy="182" rx="158" ry="30" fill="none" stroke="url(#ring)" stroke-width="9" opacity=".55"/>
+</g>
+<circle cx="320" cy="182" r="84" fill="url(#globe)"/>
+<path d="M243 150c40 18 112 20 156-4M238 196c50 22 118 24 164 0" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="6" stroke-linecap="round"/>
+<g transform="rotate(-18 320 182)" clip-path="url(#front)">
+<ellipse cx="320" cy="182" rx="210" ry="46" fill="none" stroke="url(#ring)" stroke-width="3"/>
+<ellipse cx="320" cy="182" rx="158" ry="30" fill="none" stroke="url(#ring)" stroke-width="9" opacity=".55"/>
+</g>
+<circle cx="508" cy="96" r="13" fill="#ffd27a"/><circle cx="504" cy="92" r="13" fill="#ffe9bd" opacity=".5"/>
+</svg>

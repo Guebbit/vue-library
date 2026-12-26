@@ -1,0 +1,407 @@
+{
+    "folder": "reveal-advancing-moon",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiRevealAdvancingMoon",
+            "description": "css-ui's moon: a picture or a block that comes forward.",
+            "props": [
+                {
+                    "name": "image",
+                    "type": "ImageSource",
+                    "kind": "other",
+                    "required": false,
+                    "description": "The picture. Without a link it is the moon itself; in a link its `alt` is the link's name. Slot content wins over it. Unset: fill the slot."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Address: the moon is a link around its picture or its slot. Unset: no link."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The open page: writes `aria-current=\"page\"`, and `animate=\"active\"` answers to it. Unset: not marked."
+                },
+                {
+                    "name": "as",
+                    "type": "'div' | 'span'",
+                    "kind": "choice",
+                    "values": [
+                        "div",
+                        "span"
+                    ],
+                    "required": false,
+                    "default": "'div'",
+                    "description": "The box around slot content: `span` inside a button or a paragraph. No effect with a link, or where `image` is the moon."
+                },
+                {
+                    "name": "start",
+                    "type": "MoonPose",
+                    "kind": "other",
+                    "required": false,
+                    "group": "look",
+                    "description": "The far pose, with the keys `slide-x`, `slide-y`, `scale`, `blur` and `opacity`. The moon waits here; with `leaving` it goes here. A key left out keeps css-ui's value. Unset: 60% of its width to the left, 0.6 of its size, dim and blurred."
+                },
+                {
+                    "name": "end",
+                    "type": "MoonPose",
+                    "kind": "other",
+                    "required": false,
+                    "group": "look",
+                    "description": "The near pose, with the same keys: where the moon arrives; with `leaving` it waits here. Unset: in its place, full size, sharp."
+                },
+                {
+                    "name": "leaving",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The moon goes away instead of coming. It stops half visible: give `start` an `opacity` of `0` for a full fade."
+                },
+                {
+                    "name": "swap",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The slot holds two elements, and the second covers the first on the way. The first gives the size."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "The moon reacts by itself. `hover`: also on keyboard focus; it slides away from the pointer, unless `start` has `'slide-x': '0'`. `active` needs `active`. Unset: it follows an element around it that has `revealAdvancingMoonHostClass`; without one it stays far, dim and blurred."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The moon stays where it waits, also when an element around it moves the others. A link loses its address."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiRevealAdvancingMoonProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values. The journey then takes ten seconds. The poses are `start` and `end`."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The moon when it is not one picture, or the two elements of `swap`."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "leaving",
+                    "value": "true",
+                    "classes": [
+                        "animation-inverted"
+                    ]
+                },
+                {
+                    "option": "swap",
+                    "value": "true",
+                    "classes": [
+                        "reveal-advancing-moon-swap"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "reveal-advancing-moon"
+                }
+            ],
+            "hostClasses": [
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "reveal-advancing-moon-animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "reveal-advancing-moon-animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "reveal-advancing-moon-animate-active"
+                    ]
+                }
+            ],
+            "variables": [
+                {
+                    "name": "duration",
+                    "css": "--reveal-advancing-moon-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`1s`",
+                    "description": "Time of the fade when the moon comes. The journey takes ten times as long, the blur two and a half times. Unset: `1s`."
+                },
+                {
+                    "name": "duration-return",
+                    "css": "--reveal-advancing-moon-duration-return",
+                    "type": "css",
+                    "single": true,
+                    "start": "`duration`",
+                    "description": "The same on the way back. Unset: `duration`."
+                },
+                {
+                    "name": "easing",
+                    "css": "--reveal-advancing-moon-easing",
+                    "type": "css",
+                    "start": "`ease`",
+                    "description": "Easing of fade, blur and journey. Unset: `ease`."
+                },
+                {
+                    "name": "margin",
+                    "css": "--reveal-advancing-moon-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "reveal-filter-factor",
+                    "css": "--reveal-advancing-moon-reveal-filter-factor",
+                    "type": "number",
+                    "start": "`2.5`",
+                    "description": "Time of the blur when the moon comes, in times `duration`. Unset: `2.5`."
+                },
+                {
+                    "name": "reveal-transform-factor",
+                    "css": "--reveal-advancing-moon-reveal-transform-factor",
+                    "type": "number",
+                    "start": "`10`",
+                    "description": "Time of the journey when the moon comes, in times `duration`. Unset: `10`."
+                },
+                {
+                    "name": "hide-filter-factor",
+                    "css": "--reveal-advancing-moon-hide-filter-factor",
+                    "type": "number",
+                    "start": "`2.5`",
+                    "description": "Time of the blur on the way back, in times `duration-return`. Unset: `2.5`."
+                },
+                {
+                    "name": "hide-transform-factor",
+                    "css": "--reveal-advancing-moon-hide-transform-factor",
+                    "type": "number",
+                    "start": "`10`",
+                    "description": "Time of the journey on the way back, in times `duration-return`. Unset: `10`."
+                }
+            ]
+        }
+    ],
+    "types": [
+        {
+            "name": "ImageSource",
+            "fields": [
+                {
+                    "name": "src",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "alt",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "width",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "height",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "srcset",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "sizes",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "loading",
+                    "type": "'lazy' | 'eager'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "fetchpriority",
+                    "type": "'high' | 'low' | 'auto'",
+                    "required": false,
+                    "description": "`high`: the browser fetches it before the others, for the large picture a page opens with."
+                },
+                {
+                    "name": "decoding",
+                    "type": "'async' | 'sync' | 'auto'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "crossorigin",
+                    "type": "'anonymous' | 'use-credentials' | ''",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "referrerpolicy",
+                    "type": "| '' | 'no-referrer' | 'no-referrer-when-downgrade' | 'origin' | 'origin-when-cross-origin' | 'same-origin' | 'strict-origin' | 'strict-origin-when-cross-origin' | 'unsafe-url'",
+                    "required": false,
+                    "description": ""
+                }
+            ],
+            "description": "A picture. The keys are the native attributes: `<img {...props.image} />`. `alt` is required and may be `''`; a bare address is not accepted, because it would hide a missing `alt`."
+        },
+        {
+            "name": "MoonPose",
+            "fields": [
+                {
+                    "name": "slide-x",
+                    "type": "VarValues['css']",
+                    "required": false,
+                    "description": "Shift to the side. A percentage counts the moon's own width; negative is left."
+                },
+                {
+                    "name": "slide-y",
+                    "type": "VarValues['css']",
+                    "required": false,
+                    "description": "Shift down. A percentage counts the moon's own height; negative is up."
+                },
+                {
+                    "name": "scale",
+                    "type": "VarValues['number']",
+                    "required": false,
+                    "description": "Size, `1` is its own."
+                },
+                {
+                    "name": "blur",
+                    "type": "VarValues['css']",
+                    "required": false,
+                    "description": "Blur, a length."
+                },
+                {
+                    "name": "opacity",
+                    "type": "VarValues['number']",
+                    "required": false,
+                    "description": "Opacity, from 0 to 1."
+                }
+            ],
+            "description": "One end of the moon's journey. A key left out keeps css-ui's value."
+        },
+        {
+            "name": "VarValues",
+            "fields": [
+                {
+                    "name": "css",
+                    "type": "string",
+                    "required": true,
+                    "description": "Any CSS value as text: `'8px'`, `'0.3s'`, `'10deg'`."
+                },
+                {
+                    "name": "number",
+                    "type": "number | `var(--${string})`",
+                    "required": true,
+                    "description": "A plain number, or a variable that holds one: scales, counts."
+                },
+                {
+                    "name": "triplet",
+                    "type": "`${number} ${number} ${number}` | `${number} ${number} ${number} / ${number}` | `var(--${string})`",
+                    "required": true,
+                    "description": "Three numbers without commas."
+                },
+                {
+                    "name": "color",
+                    "type": "'transparent' | `#${string}` | `${string}(${string})` | 'currentColor' | 'black' | 'white'",
+                    "required": true,
+                    "description": "A whole CSS colour."
+                }
+            ],
+            "description": "What a variable takes. A number is written as it is, never with `px`."
+        }
+    ]
+}

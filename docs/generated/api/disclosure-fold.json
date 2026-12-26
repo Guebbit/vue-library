@@ -1,0 +1,321 @@
+{
+    "folder": "disclosure-fold",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiDisclosureFold",
+            "description": "css-ui's sheet of paper under a title. A native `name` lets one of several be open at a time.",
+            "props": [
+                {
+                    "name": "open",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "unset": "folded",
+                    "description": "Whether the sheet is unfolded, for `v-model:open`. Unset: folded at first, then it keeps its own state."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The words of the title. The slot `label` wins. One of the two is needed: it is the name of the row."
+                },
+                {
+                    "name": "variant",
+                    "type": "'filled' | 'tonal' | 'outlined' | 'plain' | 'transparent'",
+                    "kind": "choice",
+                    "values": [
+                        "filled",
+                        "tonal",
+                        "outlined",
+                        "plain",
+                        "transparent"
+                    ],
+                    "required": false,
+                    "unset": "filled",
+                    "description": "The paper. `tonal` is pale, `outlined` has the page's colour and drawn edges, `plain` is only the lines of the folds, `transparent` too, in the text colour of the place it sits in. Unset is `filled`: paper in the colour of the role."
+                },
+                {
+                    "name": "sign",
+                    "type": "'chevron' | 'plus'",
+                    "kind": "choice",
+                    "values": [
+                        "chevron",
+                        "plus"
+                    ],
+                    "required": false,
+                    "unset": "chevron",
+                    "description": "The sign at the end of the title. `plus` turns into a cross. Unset draws the chevron."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | ('hover' | 'active')[]",
+                    "kind": "choices",
+                    "values": [
+                        "hover",
+                        "active"
+                    ],
+                    "required": false,
+                    "description": "What the title answers to: `hover` is the pointer and the keyboard focus, and the folded edges loosen; `active` keeps the active colour while the sheet is open. One or a list. Unset: it does not react. The unfolding is always there."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The user cannot open or close it, and Tab goes past it. `open` still does."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the paper; the panels take their colours from it. Unset takes the colours of the surface."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiDisclosureFoldProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values. They are written on the box itself."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "label",
+                    "type": "",
+                    "description": "The title, in place of the prop `label`: an icon and words, or a heading. No button or link in it."
+                },
+                {
+                    "name": "panels",
+                    "type": "",
+                    "description": "The sheet in parts: each top element is one panel, and gets css-ui's class. Elements only, no loose text between them. Two to six of about the same height unfold best. Wins over the default slot."
+                },
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The sheet in one piece, without folds. It glides down."
+                }
+            ],
+            "events": [
+                {
+                    "name": "update:open",
+                    "type": "[open: boolean]",
+                    "description": "It was opened or closed by the user, the page search, or another one with the same `name`. Not sent for a change of your own."
+                }
+            ],
+            "classes": [
+                {
+                    "option": "variant",
+                    "value": "filled",
+                    "classes": []
+                },
+                {
+                    "option": "variant",
+                    "value": "tonal",
+                    "classes": [
+                        "disclosure-tonal"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "disclosure-outlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "plain",
+                    "classes": [
+                        "disclosure-plain"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "transparent",
+                    "classes": [
+                        "disclosure-transparent"
+                    ]
+                },
+                {
+                    "option": "sign",
+                    "value": "chevron",
+                    "classes": []
+                },
+                {
+                    "option": "sign",
+                    "value": "plus",
+                    "classes": [
+                        "disclosure-plus"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "disclosure-fold"
+                },
+                {
+                    "part": "header",
+                    "class": "disclosure-header"
+                },
+                {
+                    "part": "content",
+                    "class": "disclosure-content"
+                },
+                {
+                    "part": "panel",
+                    "class": "disclosure-fold-panel"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "unfold",
+                    "css": "--disclosure-fold-unfold",
+                    "type": "css",
+                    "single": true,
+                    "start": "`0.6s`",
+                    "description": "Time the whole sheet takes to unfold. It folds back in two thirds of it."
+                },
+                {
+                    "name": "hue",
+                    "css": "--disclosure-fold-hue",
+                    "type": "number",
+                    "start": "`24`",
+                    "description": "How far the hue of the panels turns from the title's, in degrees without a unit: one panel forwards, one not, one back. `0`: one hue."
+                },
+                {
+                    "name": "shade",
+                    "css": "--disclosure-fold-shade",
+                    "type": "css",
+                    "single": true,
+                    "share": true,
+                    "start": "`20%`",
+                    "description": "How much lighter (under dark text) or darker (under light text) the panels are: a percentage."
+                },
+                {
+                    "name": "bend",
+                    "css": "--disclosure-fold-bend",
+                    "type": "css",
+                    "single": true,
+                    "start": "`8px`",
+                    "description": "How much narrower the paper gets at a fold that points away. Keep it under `padding`."
+                },
+                {
+                    "name": "thickness",
+                    "css": "--disclosure-fold-thickness",
+                    "type": "css",
+                    "single": true,
+                    "start": "`4px`",
+                    "description": "Thickness of the paper: its lower edge, and each folded edge under the title."
+                },
+                {
+                    "name": "padding",
+                    "css": "--disclosure-fold-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`16px`",
+                    "description": "Room at the sides of the title and around the text of a panel."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--disclosure-fold-border-radius",
+                    "type": "css",
+                    "start": "`2px`",
+                    "description": "Corner of the title. The panels have sharp ones."
+                },
+                {
+                    "name": "outlined-border-width",
+                    "css": "--disclosure-fold-outlined-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "Line of `variant=\"outlined\"`."
+                },
+                {
+                    "name": "sign",
+                    "css": "--disclosure-fold-sign",
+                    "type": "css",
+                    "start": "a chevron",
+                    "description": "The sign: any mask image, such as `'url(arrow.svg)'`. Wins over `sign`."
+                },
+                {
+                    "name": "sign-turn",
+                    "css": "--disclosure-fold-sign-turn",
+                    "type": "css",
+                    "start": "`180deg`",
+                    "description": "How far the sign turns when the sheet opens: `'90deg'`."
+                },
+                {
+                    "name": "duration",
+                    "css": "--disclosure-fold-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of the title: its sign and its folded edges. The sheet has `unfold`."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--disclosure-fold-main-color",
+                    "type": "triplet",
+                    "start": "the role",
+                    "description": "Colour of the paper, title and panels, in place of the role's."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--disclosure-fold-on-main-color",
+                    "type": "triplet",
+                    "start": "the role",
+                    "description": "Text on the paper."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--disclosure-fold-active-main-color",
+                    "type": "triplet",
+                    "start": "the role",
+                    "description": "Colour of the title while it reacts."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--disclosure-fold-active-on-main-color",
+                    "type": "triplet",
+                    "start": "the role",
+                    "description": "Text and sign of the title while it reacts."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

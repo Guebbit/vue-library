@@ -1,0 +1,91 @@
+/// The boxes of the previews in the catalogue of the home page.
+.overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15em), 1fr));
+    gap: 24px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+
+    & > li {
+        position: relative;
+        min-width: 0;
+        margin: 0;
+        border: 1px solid var(--vp-c-divider);
+        border-radius: 8px;
+        overflow: hidden;
+
+        &:hover,
+        &:focus-within {
+            border-color: var(--vp-c-text-2);
+        }
+
+        & > a {
+            display: block;
+            padding: 12px 16px 0;
+            font-weight: 600;
+
+            // The whole box is the link.
+            &::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+            }
+        }
+
+        & > p {
+            margin: 0;
+            padding: 4px 16px 16px;
+            line-height: 1.5;
+            color: var(--vp-c-text-2);
+            font-size: 14px;
+        }
+    }
+}
+
+.overview-preview {
+    display: grid;
+    place-items: center;
+    height: 200px;
+    padding: 16px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--vp-c-divider);
+
+    & > div {
+        display: grid;
+        justify-items: center;
+        width: 100%;
+    }
+
+    // Twenty loops at once are too many: each one runs while its box is pointed at.
+    // Not these four: their first frame is empty.
+    :not([class*='progress-circular-'], [class*='progress-circular-'] *, .button-neon, .button-neon *, .progression-icon-showcase, .progression-icon-showcase *) {
+        &,
+        &::before,
+        &::after {
+            animation-play-state: paused !important;
+        }
+    }
+
+    :is(li:hover, li:focus-within) > & {
+        *,
+        *::before,
+        *::after {
+            animation-play-state: running !important;
+        }
+    }
+}
+
+.overview-row {
+    display: flex;
+    gap: 12px;
+}
+
+.overview-host {
+    position: relative;
+    display: grid;
+    align-items: center;
+    width: 180px;
+    height: 110px;
+    border: 1px solid var(--vp-c-divider);
+}

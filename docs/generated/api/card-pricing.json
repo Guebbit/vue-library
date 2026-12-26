@@ -1,0 +1,914 @@
+{
+    "folder": "card-pricing",
+    "level": "organism",
+    "components": [
+        {
+            "name": "UiCardPricing",
+            "description": "css-ui's card for one plan. Never a link or a button: its buttons are.",
+            "props": [
+                {
+                    "name": "title",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Name of the plan, its heading. The slot `title` wins. Unset: no heading."
+                },
+                {
+                    "name": "headingLevel",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6",
+                    "kind": "choice",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6
+                    ],
+                    "required": false,
+                    "default": "3",
+                    "description": "Level of the heading, 1 to 6. The size stays the same."
+                },
+                {
+                    "name": "titlePlacement",
+                    "type": "'content' | 'header'",
+                    "kind": "choice",
+                    "values": [
+                        "content",
+                        "header"
+                    ],
+                    "required": false,
+                    "unset": "content",
+                    "description": "`header`: the title is a coloured band on top. Not with `layout=\"wide\"`. Unset: in the first block."
+                },
+                {
+                    "name": "subtitle",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A quiet line under the title; with a band, first under the band. Unset: not drawn."
+                },
+                {
+                    "name": "badge",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A word on the upper edge, such as \"Most popular\". It stands half out of the plan: leave room above. Unset: none."
+                },
+                {
+                    "name": "price",
+                    "type": "string | number",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A number is written the way `locale` writes it; a text, such as \"Ask us\", is drawn as it is. In a template write `:price=\"29\"` for a number. Unset: no price; `0` is a price."
+                },
+                {
+                    "name": "currency",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A code of three capital letters (`EUR`) becomes the sign of the language beside a number. Anything else (`€`, `Fr.`), and any currency beside a text, is drawn as given. Unset: the figure alone."
+                },
+                {
+                    "name": "currencyPlacement",
+                    "type": "'start' | 'end'",
+                    "kind": "choice",
+                    "values": [
+                        "start",
+                        "end"
+                    ],
+                    "required": false,
+                    "unset": "the language's side",
+                    "description": "Side of the currency: `start` is before the figure. Unset: the language decides for a number with a code, else `start`."
+                },
+                {
+                    "name": "locale",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "en",
+                    "description": "Language of the price, such as `it`. Unset: `en`."
+                },
+                {
+                    "name": "period",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A small text beside the figure, such as \"/ month\". Unset: none."
+                },
+                {
+                    "name": "text",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "One line about the plan. Unset: none."
+                },
+                {
+                    "name": "features",
+                    "type": "readonly string[]",
+                    "kind": "other",
+                    "required": false,
+                    "description": "What is included, each with a tick. Unset or empty: no list."
+                },
+                {
+                    "name": "note",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A quiet line under the buttons, such as \"No card needed\". Unset: none."
+                },
+                {
+                    "name": "featured",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The plan to point out: filled with the role and raised. Not with `outlined` or `plain`."
+                },
+                {
+                    "name": "layout",
+                    "type": "'column' | 'wide'",
+                    "kind": "choice",
+                    "values": [
+                        "column",
+                        "wide"
+                    ],
+                    "required": false,
+                    "unset": "column",
+                    "description": "`wide`: one offer lying down, its price in a tinted box. Unset: a column."
+                },
+                {
+                    "name": "variant",
+                    "type": "'filled' | 'outlined' | 'plain' | 'transparent'",
+                    "kind": "choice",
+                    "values": [
+                        "filled",
+                        "outlined",
+                        "plain",
+                        "transparent"
+                    ],
+                    "required": false,
+                    "unset": "filled",
+                    "description": "`outlined`: a line in the role. `plain`: no fill. `transparent`: a centred poster in large type, for a place with a picture. Unset: the page's surface inside a thin line."
+                },
+                {
+                    "name": "elevation",
+                    "type": "'elevated'",
+                    "kind": "choice",
+                    "values": [
+                        "elevated"
+                    ],
+                    "required": false,
+                    "description": "A shadow for a quiet plan; a `featured` one has its own. Unset: css-ui's own."
+                },
+                {
+                    "name": "shape",
+                    "type": "'rounded'",
+                    "kind": "choice",
+                    "values": [
+                        "rounded"
+                    ],
+                    "required": false,
+                    "description": "Large corners. Unset: css-ui's small ones."
+                },
+                {
+                    "name": "blurred",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Blurs what is behind the plan. Only seen with `outlined`, `plain` or `transparent`."
+                },
+                {
+                    "name": "border",
+                    "type": "CardBorder | readonly CardBorder[]",
+                    "kind": "other",
+                    "required": false,
+                    "description": "A thicker line on one side or on all, always, while `active`, or on hover. It has the colour of the plan's line, not the role; `vars` with `border-color` changes it. Not seen on a `featured` plan. Unset: none."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role: the accent of a quiet plan, the fill of a `featured` one. The buttons take it by themselves. Unset: the page's text colour."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "When the plan answers: on hover and while a button in it has keyboard focus, while `active`, or always. Unset: it does not react."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look. Borders with `when: 'active'` answer to it too."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The plan does not react. Its buttons still work: disable them too."
+                },
+                {
+                    "name": "as",
+                    "type": "'div' | 'article'",
+                    "kind": "choice",
+                    "values": [
+                        "div",
+                        "article"
+                    ],
+                    "required": false,
+                    "default": "'div'",
+                    "description": "Tag of the plan."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiCardPricingProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "title",
+                    "type": "",
+                    "description": "What stands inside the heading. Wins over the prop."
+                },
+                {
+                    "name": "subtitle",
+                    "type": "",
+                    "description": "The quiet line under the title, in place of `subtitle`."
+                },
+                {
+                    "name": "price",
+                    "type": "{ figure: string | undefined; }",
+                    "description": "In place of the figure; currency and period stay. `figure` is the written price, `undefined` without one."
+                },
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "After `text`, in the same block."
+                },
+                {
+                    "name": "feature",
+                    "type": "{ feature: string; index: number; }",
+                    "description": "What stands in one line of the list. Drawing nothing gives the plain text back."
+                },
+                {
+                    "name": "actions",
+                    "type": "",
+                    "description": "The buttons, as wide as the plan. One without `color` takes the plan's accent."
+                },
+                {
+                    "name": "footer",
+                    "type": "",
+                    "description": "A small section at the bottom. In a wide plan it comes after the price box, beside it where there is room."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "featured",
+                    "value": "true",
+                    "classes": [
+                        "card-pricing-featured"
+                    ]
+                },
+                {
+                    "option": "layout",
+                    "value": "column",
+                    "classes": []
+                },
+                {
+                    "option": "layout",
+                    "value": "wide",
+                    "classes": [
+                        "card-pricing-wide"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "filled",
+                    "classes": []
+                },
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "card-outlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "plain",
+                    "classes": [
+                        "card-plain"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "transparent",
+                    "classes": [
+                        "card-transparent"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "elevated",
+                    "classes": [
+                        "card-elevated"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "rounded",
+                    "classes": [
+                        "card-rounded"
+                    ]
+                },
+                {
+                    "option": "blurred",
+                    "value": "true",
+                    "classes": [
+                        "card-blurred"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "all-always",
+                    "classes": [
+                        "border-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "all-active",
+                    "classes": [
+                        "border-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "all-hover",
+                    "classes": [
+                        "border-on-hover"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "left-always",
+                    "classes": [
+                        "border-left-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "left-active",
+                    "classes": [
+                        "border-left-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "left-hover",
+                    "classes": [
+                        "border-left-on-hover"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "right-always",
+                    "classes": [
+                        "border-right-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "right-active",
+                    "classes": [
+                        "border-right-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "right-hover",
+                    "classes": [
+                        "border-right-on-hover"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "top-always",
+                    "classes": [
+                        "border-top-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "top-active",
+                    "classes": [
+                        "border-top-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "top-hover",
+                    "classes": [
+                        "border-top-on-hover"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "bottom-always",
+                    "classes": [
+                        "border-bottom-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "bottom-active",
+                    "classes": [
+                        "border-bottom-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "bottom-hover",
+                    "classes": [
+                        "border-bottom-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "card-pricing"
+                },
+                {
+                    "part": "header",
+                    "class": "card-header"
+                },
+                {
+                    "part": "content",
+                    "class": "card-content"
+                },
+                {
+                    "part": "badge",
+                    "class": "card-pricing-label"
+                },
+                {
+                    "part": "title",
+                    "class": "card-title"
+                },
+                {
+                    "part": "subtitle",
+                    "class": "card-subtitle"
+                },
+                {
+                    "part": "price",
+                    "class": "card-price"
+                },
+                {
+                    "part": "currency",
+                    "class": "card-currency"
+                },
+                {
+                    "part": "period",
+                    "class": "card-period"
+                },
+                {
+                    "part": "features",
+                    "class": "card-pricing-features"
+                },
+                {
+                    "part": "aside",
+                    "class": "card-pricing-aside"
+                },
+                {
+                    "part": "actions",
+                    "class": "card-actions"
+                },
+                {
+                    "part": "footer",
+                    "class": "card-footer"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "padding",
+                    "css": "--card-pricing-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`",
+                    "description": "Padding at the card's edge. Half of it lies between two sections."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--card-pricing-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`6px`",
+                    "description": "Corner radius. The pictures follow."
+                },
+                {
+                    "name": "rounded-border-radius",
+                    "css": "--card-pricing-rounded-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`30px`",
+                    "description": "Corner radius with `shape=\"rounded\"`."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--card-pricing-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`6px`",
+                    "description": "Width of the `border` lines; `outlined` takes half of it. Always with a unit: `0px`, not `0`."
+                },
+                {
+                    "name": "duration",
+                    "css": "--card-pricing-duration",
+                    "type": "css",
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of every transition."
+                },
+                {
+                    "name": "margin",
+                    "css": "--card-pricing-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "price-size",
+                    "css": "--card-pricing-price-size",
+                    "type": "css",
+                    "start": "`3em`; `5em` on the poster",
+                    "description": "Font size of the price. Unset: `3em`, and `5em` with `variant=\"transparent\"`."
+                },
+                {
+                    "name": "price-color",
+                    "css": "--card-pricing-price-color",
+                    "type": "triplet",
+                    "start": "the text colour",
+                    "description": "Colour of the price. Unset: the text colour of the plan."
+                },
+                {
+                    "name": "active-price-color",
+                    "css": "--card-pricing-active-price-color",
+                    "type": "triplet",
+                    "start": "the resting one",
+                    "description": "The same while engaged. Unset: the resting one."
+                },
+                {
+                    "name": "price-color-opacity",
+                    "css": "--card-pricing-price-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of `price-color`, from 0 to 1."
+                },
+                {
+                    "name": "active-price-color-opacity",
+                    "css": "--card-pricing-active-price-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "The same while engaged. Unset: the resting one."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--card-pricing-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Accent of a plan: ticks, badge, band, price box and the role of its buttons. On a `featured` plan, the fill. Set `on-main-color` with it. Unset: the role, then the page's text colour."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--card-pricing-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--surface`",
+                    "description": "What is written on the accent. On a `featured` plan, its text. Unset: the role's, then the page's surface."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--card-pricing-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting one; the featured fill then takes 8 % of its text colour",
+                    "description": "Accent and line of the engaged plan; the fill of an engaged `featured` one. Unset: the resting one."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--card-pricing-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-on-main-color`, then the resting one",
+                    "description": "What is written on the engaged accent. Unset: the resting one."
+                },
+                {
+                    "name": "border-color",
+                    "css": "--card-pricing-border-color",
+                    "type": "triplet",
+                    "start": "`--border-color`, then 16 % of the text colour",
+                    "description": "Line around a quiet plan at rest. Unset: the page's `--border-color`, then a faint share of the text colour."
+                },
+                {
+                    "name": "title-color",
+                    "css": "--card-pricing-title-color",
+                    "type": "triplet",
+                    "start": "as in Card",
+                    "description": "Title and subtitle."
+                },
+                {
+                    "name": "active-title-color",
+                    "css": "--card-pricing-active-title-color",
+                    "type": "triplet",
+                    "start": "as in Card",
+                    "description": "The same while engaged. Unset: the resting colour."
+                },
+                {
+                    "name": "header-color",
+                    "css": "--card-pricing-header-color",
+                    "type": "triplet",
+                    "start": "as in Card",
+                    "description": "Fill of the header."
+                },
+                {
+                    "name": "on-header-color",
+                    "css": "--card-pricing-on-header-color",
+                    "type": "triplet",
+                    "start": "as in Card",
+                    "description": "Text of the header."
+                },
+                {
+                    "name": "active-header-color",
+                    "css": "--card-pricing-active-header-color",
+                    "type": "triplet",
+                    "start": "as in Card",
+                    "description": "Fill of the header while engaged. Unset: the resting colour."
+                },
+                {
+                    "name": "active-on-header-color",
+                    "css": "--card-pricing-active-on-header-color",
+                    "type": "triplet",
+                    "start": "as in Card",
+                    "description": "Text of the header while engaged. Unset: the resting colour."
+                },
+                {
+                    "name": "footer-color",
+                    "css": "--card-pricing-footer-color",
+                    "type": "triplet",
+                    "start": "as in Card",
+                    "description": "Fill of the footer."
+                },
+                {
+                    "name": "on-footer-color",
+                    "css": "--card-pricing-on-footer-color",
+                    "type": "triplet",
+                    "start": "as in Card",
+                    "description": "Text of the footer."
+                },
+                {
+                    "name": "active-footer-color",
+                    "css": "--card-pricing-active-footer-color",
+                    "type": "triplet",
+                    "start": "as in Card",
+                    "description": "Fill of the footer while engaged. Unset: the resting colour."
+                },
+                {
+                    "name": "active-on-footer-color",
+                    "css": "--card-pricing-active-on-footer-color",
+                    "type": "triplet",
+                    "start": "as in Card",
+                    "description": "Text of the footer while engaged. Unset: the resting colour."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--card-pricing-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the fill of a `featured` plan, from 0 to 1."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--card-pricing-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the text of a `featured` plan, from 0 to 1."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--card-pricing-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "The same while engaged. Unset: the resting one."
+                },
+                {
+                    "name": "active-on-main-color-opacity",
+                    "css": "--card-pricing-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "The same while engaged. Unset: the resting one."
+                },
+                {
+                    "name": "border-color-opacity",
+                    "css": "--card-pricing-border-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the line of `outlined`, from 0 to 1."
+                },
+                {
+                    "name": "title-color-opacity",
+                    "css": "--card-pricing-title-color-opacity",
+                    "type": "number",
+                    "start": "as in Card",
+                    "description": "Opacity of `title-color`, from 0 to 1."
+                },
+                {
+                    "name": "active-title-color-opacity",
+                    "css": "--card-pricing-active-title-color-opacity",
+                    "type": "number",
+                    "start": "as in Card",
+                    "description": "Opacity of `active-title-color`, from 0 to 1. Unset: the resting opacity."
+                },
+                {
+                    "name": "header-color-opacity",
+                    "css": "--card-pricing-header-color-opacity",
+                    "type": "number",
+                    "start": "as in Card",
+                    "description": "Opacity of `header-color`, from 0 to 1."
+                },
+                {
+                    "name": "on-header-color-opacity",
+                    "css": "--card-pricing-on-header-color-opacity",
+                    "type": "number",
+                    "start": "as in Card",
+                    "description": "Opacity of `on-header-color`, from 0 to 1."
+                },
+                {
+                    "name": "active-header-color-opacity",
+                    "css": "--card-pricing-active-header-color-opacity",
+                    "type": "number",
+                    "start": "as in Card",
+                    "description": "Opacity of `active-header-color`, from 0 to 1. Unset: the resting opacity."
+                },
+                {
+                    "name": "active-on-header-color-opacity",
+                    "css": "--card-pricing-active-on-header-color-opacity",
+                    "type": "number",
+                    "start": "as in Card",
+                    "description": "Opacity of `active-on-header-color`, from 0 to 1. Unset: the resting opacity."
+                },
+                {
+                    "name": "footer-color-opacity",
+                    "css": "--card-pricing-footer-color-opacity",
+                    "type": "number",
+                    "start": "as in Card",
+                    "description": "Opacity of `footer-color`, from 0 to 1."
+                },
+                {
+                    "name": "on-footer-color-opacity",
+                    "css": "--card-pricing-on-footer-color-opacity",
+                    "type": "number",
+                    "start": "as in Card",
+                    "description": "Opacity of `on-footer-color`, from 0 to 1."
+                },
+                {
+                    "name": "active-footer-color-opacity",
+                    "css": "--card-pricing-active-footer-color-opacity",
+                    "type": "number",
+                    "start": "as in Card",
+                    "description": "Opacity of `active-footer-color`, from 0 to 1. Unset: the resting opacity."
+                },
+                {
+                    "name": "active-on-footer-color-opacity",
+                    "css": "--card-pricing-active-on-footer-color-opacity",
+                    "type": "number",
+                    "start": "as in Card",
+                    "description": "Opacity of `active-on-footer-color`, from 0 to 1. Unset: the resting opacity."
+                }
+            ]
+        },
+        {
+            "name": "UiCardPricingGroup",
+            "description": "css-ui's row of plans.",
+            "props": [
+                {
+                    "name": "vars",
+                    "type": "UiCardPricingGroupProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The plans, as direct children, by hand or with `v-for`."
+                }
+            ],
+            "events": [],
+            "classes": [],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "card-pricing-group"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "group-gap",
+                    "css": "--card-pricing-group-gap",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`",
+                    "description": "Space between two plans. Unset: `24px`."
+                },
+                {
+                    "name": "group-min",
+                    "css": "--card-pricing-group-min",
+                    "type": "css",
+                    "single": true,
+                    "start": "`15em`",
+                    "description": "The narrowest a plan gets before the row wraps. Unset: `15em`."
+                }
+            ]
+        }
+    ],
+    "types": [
+        {
+            "name": "CardBorder",
+            "fields": [
+                {
+                    "name": "side",
+                    "type": "'all' | 'left' | 'right' | 'top' | 'bottom'",
+                    "required": false,
+                    "description": "The side. Unset means `all`."
+                },
+                {
+                    "name": "when",
+                    "type": "'hover' | 'active' | 'always'",
+                    "required": true,
+                    "description": "When the line is there."
+                }
+            ],
+            "description": "One `border` of the Card family. The prop takes one or a list."
+        }
+    ]
+}

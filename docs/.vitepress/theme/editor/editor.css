@@ -1,0 +1,347 @@
+/*
+ * The theme editor. Drawn by the site, as the panel of a playground is, and with VitePress's colours:
+ * no theme a reader makes can hide the fields it is made with. Only `.theme-preview` wears it.
+ */
+
+.theme-editor {
+    margin-top: 24px;
+    color: var(--vp-c-text-2);
+    font: 13px/1.5 var(--vp-font-family-base);
+    container: theme-editor / inline-size;
+}
+
+.theme-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+/* The fields hold our colours until the page is awake: the reader's own come then. */
+:root[data-theme-worn] .theme-editor:not(.theme-awake) :is(.theme-roles, .theme-file) {
+    visibility: hidden;
+}
+
+.theme-top {
+    display: grid;
+    gap: 12px;
+}
+
+.theme-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    align-items: center;
+    min-width: 0;
+}
+
+.theme-line > b {
+    min-width: 76px;
+    color: var(--vp-c-text-1);
+    font-weight: 600;
+}
+
+/* "Copy it by hand: https://…" */
+.theme-line > [role='status'] {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+:is(.theme-line, .theme-weak) > button {
+    flex: none;
+    min-height: 28px;
+    padding: 0 12px;
+    border: 1px solid var(--vp-c-text-3);
+    border-radius: 6px;
+    background: var(--vp-c-bg);
+    color: var(--vp-c-text-1);
+    font: 500 13px/1.5 var(--vp-font-family-base);
+    cursor: pointer;
+}
+
+:is(.theme-line, .theme-weak) > button:hover {
+    border-color: var(--vp-c-text-1);
+}
+
+.theme-line > button:disabled {
+    border-color: var(--vp-c-divider);
+    color: var(--vp-c-text-3);
+    cursor: default;
+}
+
+.theme-editor :is(.theme-top, .theme-roles, .theme-file) :is(button, input, pre):focus-visible,
+.theme-role:focus-visible {
+    outline: 2px solid var(--vp-c-text-1);
+    outline-offset: 2px;
+}
+
+.theme-editor button.demo-word {
+    background: none;
+    color: inherit;
+}
+
+.theme-editor button.demo-word[aria-pressed='true'] {
+    border-color: var(--vp-c-text-1);
+    background: var(--vp-c-text-1);
+    color: var(--vp-c-bg);
+}
+
+.theme-dots {
+    display: inline-flex;
+}
+
+.theme-dots i {
+    box-sizing: border-box;
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--vp-c-bg);
+    border-radius: 50%;
+}
+
+.theme-dots i + i {
+    margin-inline-start: -5px;
+}
+
+.theme-count {
+    padding: 0 6px;
+    border-radius: 9px;
+    background: var(--vp-c-warning-soft);
+    color: var(--vp-c-text-1);
+    font-size: 12px;
+}
+
+.demo-word:has(input:checked) .theme-count {
+    background: none;
+    color: inherit;
+}
+
+/* The roles. */
+
+.theme-roles {
+    min-width: 0;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 12px;
+}
+
+.theme-role {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    padding: 10px 14px 12px;
+}
+
+.theme-role + .theme-role {
+    border-top: 1px solid var(--vp-c-divider);
+}
+
+.theme-role h3 {
+    margin: 0;
+    color: var(--vp-c-text-1);
+    font: 600 14px/1.5 var(--vp-font-family-base);
+}
+
+.theme-role small {
+    margin-inline-start: 4px;
+    color: var(--vp-c-text-2);
+    font-weight: 400;
+    font-size: 13px;
+}
+
+/* A field that gets the focus from below stops under the row that stays in view. */
+.theme-role :is(input, button) {
+    scroll-margin-block: calc(var(--demo-top) + 80px) 24px;
+}
+
+.theme-pair {
+    display: grid;
+    grid-template-columns: 58px 36px 82px minmax(0, 1fr);
+    gap: 4px 8px;
+    align-items: center;
+}
+
+.theme-pair input[type='color'] {
+    box-sizing: border-box;
+    width: 36px;
+    height: 28px;
+    margin: 0;
+    padding: 2px;
+    border: 1px solid var(--vp-c-text-3);
+    border-radius: 6px;
+    background: var(--vp-c-bg);
+    cursor: pointer;
+}
+
+.theme-pair .demo-field {
+    font-family: var(--vp-font-family-mono);
+}
+
+.theme-pair .demo-field[aria-invalid='true'] {
+    border-color: var(--vp-c-danger-1);
+}
+
+.theme-pair .demo-words {
+    flex-wrap: nowrap;
+}
+
+.theme-hint {
+    grid-column: 2 / -1;
+    margin: 0;
+    color: var(--vp-c-text-1);
+}
+
+.theme-hint code {
+    font-family: var(--vp-font-family-mono);
+}
+
+.theme-good,
+.theme-weak {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.theme-weak {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: var(--vp-c-warning-soft);
+    color: var(--vp-c-text-1);
+}
+
+/* The preview paints itself, as css-ui asks of a part of a page with a theme of its own. */
+
+.theme-preview {
+    min-width: 0;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 12px;
+    background: rgb(var(--surface));
+    color: rgb(var(--on-surface));
+    font: 16px/1.6 var(--vp-font-family-base);
+}
+
+.theme-strip {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 10px;
+}
+
+.theme-scene {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 20px;
+    align-items: start;
+    padding: 16px;
+}
+
+.theme-scene > div {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+}
+
+.theme-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* The file. */
+
+.theme-file {
+    min-width: 0;
+    margin-top: 48px;
+}
+
+.theme-file h2 {
+    margin: 0 0 12px;
+    color: var(--vp-c-text-1);
+    font: 600 24px/1.4 var(--vp-font-family-base);
+}
+
+.theme-file pre {
+    overflow: auto;
+    max-height: 420px;
+    margin: 12px 0;
+    padding: 16px;
+    border-radius: 8px;
+    background: var(--vp-code-block-bg);
+    color: var(--vp-c-text-1);
+    font: 13px/1.6 var(--vp-font-family-mono);
+}
+
+/* A phone: the four roles stay in view while the colours under them change. */
+@container theme-editor (max-width: 759px) {
+    .theme-strip {
+        position: sticky;
+        z-index: 2;
+        top: var(--demo-top);
+        border-radius: 0 0 12px 12px;
+    }
+}
+
+@container theme-editor (max-width: 479px) {
+    .theme-strip .button {
+        --button-padding: 6px;
+
+        flex: 1 1 auto;
+        font-size: 11px;
+        letter-spacing: 0;
+    }
+}
+
+/* Room for two columns: the whole preview stays beside the colours. */
+@container theme-editor (min-width: 760px) {
+    .theme-grid {
+        grid-template-areas: 'top top' 'roles strip' 'roles scene';
+        grid-template-rows: auto auto 1fr;
+        grid-template-columns: 380px minmax(0, 1fr);
+        row-gap: 0;
+        column-gap: 24px;
+    }
+
+    .theme-top {
+        grid-area: top;
+        margin-bottom: 20px;
+    }
+
+    .theme-roles {
+        grid-area: roles;
+    }
+
+    .theme-strip,
+    .theme-scene {
+        position: sticky;
+        top: var(--demo-top);
+    }
+
+    .theme-strip {
+        z-index: 1;
+        grid-area: strip;
+        box-sizing: border-box;
+        height: 64px;
+        padding: 0 16px;
+        border-bottom: 0;
+        border-radius: 12px 12px 0 0;
+    }
+
+    .theme-scene {
+        top: calc(var(--demo-top) + 64px);
+        grid-area: scene;
+        border-top: 0;
+        border-radius: 0 0 12px 12px;
+    }
+}
+
+/* The system's own colours take every background away: a chosen word needs another sign. */
+@media (forced-colors: active) {
+    .theme-editor button.demo-word[aria-pressed='true'] {
+        border: 2px solid Highlight;
+    }
+
+    .theme-editor :is(.theme-dots i, .theme-preview) {
+        forced-color-adjust: none;
+    }
+}

@@ -1,0 +1,37 @@
+<!-- #region checkboxes -->
+<fieldset class="field" style="width: 20em; max-width: 100%">
+    <legend class="field-label">Send me</legend>
+    <div class="field-group">
+        <label><input type="checkbox" name="f-news" checked /> Offers</label>
+        <label><input type="checkbox" name="f-news" /> Travel tips</label>
+        <label><input type="checkbox" name="f-news" /> Changes to my trips</label>
+    </div>
+    <p class="field-help">At most one letter a week.</p>
+</fieldset>
+<!-- #endregion checkboxes -->
+<!-- #region radios -->
+<fieldset class="field field-required" style="width: 20em; max-width: 100%; --field-group-direction: column" aria-describedby="f-seat-error">
+    <legend class="field-label">Seat</legend>
+    <div class="field-group">
+        <label><input type="radio" name="f-seat" aria-invalid="true" /> Window</label>
+        <label><input type="radio" name="f-seat" aria-invalid="true" /> Aisle</label>
+        <label><input type="radio" name="f-seat" aria-invalid="true" /> No wish</label>
+    </div>
+    <p class="field-help">You can change it until check-in.</p>
+    <p class="field-error" aria-live="polite" id="f-seat-error">Choose one of the three.</p>
+</fieldset>
+<!-- #endregion radios -->
+<!-- #region two-controls -->
+<div role="group" aria-labelledby="travel-dates-default" class="field field-horizontal" style="width: 34em; max-width: 100%">
+    <span id="travel-dates-default" class="field-label">Travel dates</span>
+    <div class="field-group">
+        <div class="input input-outlined animate-on-hover">
+            <input type="date" aria-label="From" value="2027-03-14" />
+        </div>
+        <div class="input input-outlined animate-on-hover">
+            <input type="date" aria-label="To" value="2027-03-21" />
+        </div>
+    </div>
+    <p class="field-help">Both days are counted.</p>
+</div>
+<!-- #endregion two-controls -->

@@ -1,0 +1,82 @@
+<!-- #region segmented -->
+<div class="input-choice use-brand input-choice-segmented animate-on-hover" role="radiogroup" aria-label="Calendar view">
+    <label class="input-choice-segment"><input type="radio" name="cb-view" value="day" /> Day</label>
+    <label class="input-choice-segment"><input type="radio" name="cb-view" value="week" checked /> Week</label>
+    <label class="input-choice-segment"><input type="radio" name="cb-view" value="month" /> Month</label>
+    <label class="input-choice-segment"><input type="radio" name="cb-view" value="year" /> Year</label>
+</div>
+<!-- #endregion segmented -->
+<!-- #region with-icons -->
+<div class="input-choice use-brand input-choice-segmented animate-on-hover" role="radiogroup" aria-label="Layout">
+    <label class="input-choice-segment">
+        <input type="radio" name="cb-layout" value="list" checked />
+        <svg class="input-choice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" /></svg>
+        List
+    </label>
+    <label class="input-choice-segment">
+        <input type="radio" name="cb-layout" value="grid" />
+        <svg class="input-choice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="5.5" height="5.5" rx="1" /><rect x="13.5" y="5" width="5.5" height="5.5" rx="1" /><rect x="5" y="13.5" width="5.5" height="5.5" rx="1" /><rect x="13.5" y="13.5" width="5.5" height="5.5" rx="1" /></svg>
+        Grid
+    </label>
+    <label class="input-choice-segment">
+        <input type="radio" name="cb-layout" value="map" />
+        <svg class="input-choice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l5-2 6 2 5-2v12l-5 2-6-2-5 2zM9 5v12M15 7v12" /></svg>
+        Map
+    </label>
+</div>
+<!-- #endregion with-icons -->
+<!-- #region several -->
+<div class="input-choice use-brand input-choice-segmented animate-on-hover" role="group" aria-label="Show on the map">
+    <label class="input-choice-segment"><input type="checkbox" name="cb-show" value="trains" checked /> Trains</label>
+    <label class="input-choice-segment"><input type="checkbox" name="cb-show" value="buses" /> Buses</label>
+    <label class="input-choice-segment"><input type="checkbox" name="cb-show" value="ferries" checked /> Ferries</label>
+</div>
+<!-- #endregion several -->
+<!-- #region cards -->
+<div role="radiogroup" aria-label="Delivery" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13em, 100%), 1fr)); gap: 12px; width: 44em; max-width: 100%">
+    <label class="input-choice use-brand input-choice-card animate-on-hover">
+        <input type="radio" name="cb-delivery" value="standard" checked />
+        <svg class="input-choice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z" /><path d="M4 8l8 4 8-4M12 12v8" /></svg>
+        <span class="input-choice-title">Standard</span>
+        <span class="input-choice-text">Three to five working days, to your door.</span>
+        <span class="input-choice-meta">Free</span>
+    </label>
+    <label class="input-choice use-brand input-choice-card animate-on-hover">
+        <input type="radio" name="cb-delivery" value="express" />
+        <svg class="input-choice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z" /></svg>
+        <span class="input-choice-title">Express</span>
+        <span class="input-choice-text">Tomorrow before noon, if you order by 6 pm.</span>
+        <span class="input-choice-meta">€ 9.00</span>
+    </label>
+    <label class="input-choice use-brand input-choice-card animate-on-hover">
+        <input type="radio" name="cb-delivery" value="pickup" />
+        <svg class="input-choice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
+        <span class="input-choice-title">Pick-up point</span>
+        <span class="input-choice-text">At a shop near you, kept for seven days.</span>
+        <span class="input-choice-meta">€ 2.50</span>
+    </label>
+</div>
+<!-- #endregion cards -->
+<!-- #region extras -->
+<div role="group" aria-label="Extras" style="display: grid; gap: 8px; width: 22em; max-width: 100%">
+    <label class="input-choice use-brand input-choice-card animate-on-hover">
+        <input type="checkbox" name="cb-extra" value="breakfast" checked />
+        <span class="input-choice-title">Breakfast</span>
+        <span class="input-choice-text">Served from 7 to 10 in the garden room.</span>
+    </label>
+    <label class="input-choice use-brand input-choice-card animate-on-hover">
+        <input type="checkbox" name="cb-extra" value="late" />
+        <span class="input-choice-title">Late check-out</span>
+        <span class="input-choice-text">Keep the room until 3 pm.</span>
+    </label>
+</div>
+<!-- #endregion extras -->
+<!-- #region rating -->
+<div class="input-choice use-brand input-choice-rating animate-on-hover" role="radiogroup" aria-label="Your rating">
+    <label class="input-choice-star"><input type="radio" name="cb-stars" value="1" /><span>1 star</span></label>
+    <label class="input-choice-star"><input type="radio" name="cb-stars" value="2" /><span>2 stars</span></label>
+    <label class="input-choice-star"><input type="radio" name="cb-stars" value="3" /><span>3 stars</span></label>
+    <label class="input-choice-star"><input type="radio" name="cb-stars" value="4" checked /><span>4 stars</span></label>
+    <label class="input-choice-star"><input type="radio" name="cb-stars" value="5" /><span>5 stars</span></label>
+</div>
+<!-- #endregion rating -->

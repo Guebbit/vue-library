@@ -1,0 +1,31 @@
+// #region chip
+.demo-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border-style: solid;
+    font-weight: 600;
+    cursor: pointer;
+
+    @include base.base-parameters-background('chip-', '');
+    @include base.base-parameters-on-background('chip-', '');
+    @include base.base-parameters-borders('chip-', '');
+}
+// #endregion chip
+
+// #region sizes
+.demo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    --padding: 8px;
+    border-radius: 6px;
+    background-color: #3b5bdb;
+    color: #fff;
+    font-weight: 600;
+
+    @include base_buttons.generate-button-sizes('', 'demo');
+}
+// #endregion sizes

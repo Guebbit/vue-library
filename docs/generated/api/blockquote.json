@@ -1,0 +1,353 @@
+{
+    "folder": "blockquote",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiBlockquote",
+            "description": "css-ui's quotation, on a `<blockquote>`.",
+            "props": [
+                {
+                    "name": "border",
+                    "type": "'left' | 'right' | 'top' | 'bottom' | ('left' | 'right' | 'top' | 'bottom')[]",
+                    "kind": "choices",
+                    "values": [
+                        "left",
+                        "right",
+                        "top",
+                        "bottom"
+                    ],
+                    "required": false,
+                    "description": "A border on one side, or on a list of sides. Left and right are those of the screen. Unset draws none."
+                },
+                {
+                    "name": "quotes",
+                    "type": "'left' | 'right' | 'both'",
+                    "kind": "choice",
+                    "values": [
+                        "left",
+                        "right",
+                        "both"
+                    ],
+                    "required": false,
+                    "description": "Which quote marks are drawn: the opening one at the left, the closing one at the right, or both. Unset draws none."
+                },
+                {
+                    "name": "quotePlacement",
+                    "type": "'sides' | 'center'",
+                    "kind": "choice",
+                    "values": [
+                        "sides",
+                        "center"
+                    ],
+                    "required": false,
+                    "unset": "first and last line",
+                    "description": "`sides` puts the marks at mid-height, `center` above and below the text, which it centres. Use it with `quotes`. Unset: at the first and the last line."
+                },
+                {
+                    "name": "cite",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Who said it, in a `<cite>` under the text. The slot `cite` wins. Unset draws no cite."
+                },
+                {
+                    "name": "citeAlign",
+                    "type": "'right' | 'center'",
+                    "kind": "choice",
+                    "values": [
+                        "right",
+                        "center"
+                    ],
+                    "required": false,
+                    "unset": "start of the line",
+                    "description": "Where the cite stands. Unset: at the start of the line."
+                },
+                {
+                    "name": "citeTag",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Draws the cite as a badge, without the dash."
+                },
+                {
+                    "name": "citeUrl",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Address of the source, written as the native `cite` attribute. Browsers do not show it: for a visible link use the slot `cite`. Unset writes none."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "When the block fills with its colour: on hover and keyboard focus, while `active`, or always. It needs a `color` to be seen. Unset: never."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of cite, marks, badge, borders and fill. Unset takes the role around it, else the page's text colour."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiBlockquoteProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The quotation: text, or `<p>` elements. Write no `<cite>` in it: css-ui draws each one as a signature."
+                },
+                {
+                    "name": "cite",
+                    "type": "",
+                    "description": "Who said it, when it is more than text, such as a link. It stands inside the `<cite>`, so write none yourself."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "border",
+                    "value": "left",
+                    "classes": [
+                        "border-left"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "right",
+                    "classes": [
+                        "border-right"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "top",
+                    "classes": [
+                        "border-top"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "bottom",
+                    "classes": [
+                        "border-bottom"
+                    ]
+                },
+                {
+                    "option": "quotes",
+                    "value": "left",
+                    "classes": [
+                        "quote-left"
+                    ]
+                },
+                {
+                    "option": "quotes",
+                    "value": "right",
+                    "classes": [
+                        "quote-right"
+                    ]
+                },
+                {
+                    "option": "quotes",
+                    "value": "both",
+                    "classes": [
+                        "quote-left",
+                        "quote-right"
+                    ]
+                },
+                {
+                    "option": "quotePlacement",
+                    "value": "sides",
+                    "classes": [
+                        "quote-sides"
+                    ]
+                },
+                {
+                    "option": "quotePlacement",
+                    "value": "center",
+                    "classes": [
+                        "center-quote"
+                    ]
+                },
+                {
+                    "option": "citeAlign",
+                    "value": "right",
+                    "classes": [
+                        "cite-right"
+                    ]
+                },
+                {
+                    "option": "citeAlign",
+                    "value": "center",
+                    "classes": [
+                        "cite-center"
+                    ]
+                },
+                {
+                    "option": "citeTag",
+                    "value": "true",
+                    "classes": [
+                        "cite-tag"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "blockquote"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "border-size",
+                    "css": "--blockquote-border-size",
+                    "type": "css",
+                    "start": "`6px`",
+                    "description": "Width of the borders drawn by `border`."
+                },
+                {
+                    "name": "padding",
+                    "css": "--blockquote-padding",
+                    "type": "css",
+                    "start": "`1.5em`",
+                    "description": "Padding. A quote mark widens its own side to 3em, `quotePlacement=\"center\"` the top and the bottom."
+                },
+                {
+                    "name": "margin",
+                    "css": "--blockquote-margin",
+                    "type": "css",
+                    "start": "`2em auto`",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "duration",
+                    "css": "--blockquote-duration",
+                    "type": "css",
+                    "start": "two thirds of the theme's `--duration`: `0.2s`",
+                    "description": "Duration of the colour change."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--blockquote-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Colour of cite, quote marks, badge and borders."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--blockquote-main-color-opacity",
+                    "type": "number",
+                    "start": "`--main-color-opacity`, then `1`",
+                    "description": "Opacity of that colour, from 0 to 1."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--blockquote-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--surface`",
+                    "description": "Text of the badge."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--blockquote-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting colour of the role; with no role, no fill",
+                    "description": "Fill when engaged. Unset: the main colour."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--blockquote-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-on-main-color`, then the resting colours",
+                    "description": "Text, cite and quote marks when engaged."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--blockquote-border-radius",
+                    "type": "css",
+                    "start": "`--border-radius`, then none",
+                    "description": "Corner radius."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--blockquote-border-width",
+                    "type": "css",
+                    "start": "`--border-width`, then `0`",
+                    "description": "Border width of the sides that `border` does not name."
+                },
+                {
+                    "name": "border-color",
+                    "css": "--blockquote-border-color",
+                    "type": "triplet",
+                    "start": "the main colour, then `--border-color`, then the text colour",
+                    "description": "Border colour. It wins over the colour role."
+                },
+                {
+                    "name": "border-color-opacity",
+                    "css": "--blockquote-border-color-opacity",
+                    "type": "number",
+                    "start": "`--border-color-opacity`, then `1`",
+                    "description": "Opacity of the border colour, from 0 to 1."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

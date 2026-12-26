@@ -1,0 +1,6 @@
+- combobox "Delivery":
+  - button "Express"
+  - option
+  - option [selected]
+  - option
+  - option [disabled]

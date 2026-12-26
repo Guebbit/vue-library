@@ -1,0 +1,586 @@
+{
+    "folder": "card-ticket",
+    "level": "organism",
+    "components": [
+        {
+            "name": "UiCardTicket",
+            "description": "css-ui's ticket. A block, one link with `href` or `to`, or one button with `as=\"button\"`.",
+            "props": [
+                {
+                    "name": "overline",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A small line in capitals above the title. Unset: none."
+                },
+                {
+                    "name": "title",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The heading. The slot `title` wins. Unset: no heading."
+                },
+                {
+                    "name": "headingLevel",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6",
+                    "kind": "choice",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6
+                    ],
+                    "required": false,
+                    "default": "3",
+                    "description": "Level of the heading, 1 to 6. The size stays the same. No effect on a ticket that is a link or a button: its title is plain text."
+                },
+                {
+                    "name": "subtitle",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A quiet line under the title. Unset: none."
+                },
+                {
+                    "name": "route",
+                    "type": "{ from: { code: string; name?: string }; to: { code: string; name?: string } }",
+                    "kind": "other",
+                    "required": false,
+                    "description": "From a place to a place, a dotted line between them. `code` is drawn large, `name` small under it. Unset: none."
+                },
+                {
+                    "name": "details",
+                    "type": "readonly { label: string; value: string; large?: boolean }[]",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Pairs at the foot of the main part, each a label over its value. `large` draws the value as the figure. Unset or empty: none."
+                },
+                {
+                    "name": "stubDetails",
+                    "type": "readonly { label: string; value: string; large?: boolean }[]",
+                    "kind": "other",
+                    "required": false,
+                    "description": "The same pairs in the stub. Unset or empty: none."
+                },
+                {
+                    "name": "figure",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The one thing read first, large: a seat, a price, a place. Unset: none."
+                },
+                {
+                    "name": "figureLabel",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "group": "content",
+                    "description": "The small name above the figure. Not drawn without `figure`. Unset: none."
+                },
+                {
+                    "name": "figurePart",
+                    "type": "'main' | 'stub'",
+                    "kind": "choice",
+                    "values": [
+                        "main",
+                        "stub"
+                    ],
+                    "required": false,
+                    "unset": "stub",
+                    "description": "Where the figure stands, with its label. Unset: in the stub."
+                },
+                {
+                    "name": "stamp",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "An inked stamp, a little askew. Unset: none."
+                },
+                {
+                    "name": "stampPart",
+                    "type": "'main' | 'stub'",
+                    "kind": "choice",
+                    "values": [
+                        "main",
+                        "stub"
+                    ],
+                    "required": false,
+                    "unset": "main",
+                    "description": "Where the stamp stands. Unset: in the main part."
+                },
+                {
+                    "name": "barcode",
+                    "type": "boolean | { label: string; }",
+                    "kind": "other",
+                    "required": false,
+                    "description": "A drawn barcode in the stub, the same on every ticket: no scanner reads it. `true` or a blank `label`: hidden from screen readers. With `label`: a picture with that name. The slot `barcode` wins. Unset: none."
+                },
+                {
+                    "name": "serial",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The number under the barcode. Unset: none."
+                },
+                {
+                    "name": "variant",
+                    "type": "'filled' | 'outlined'",
+                    "kind": "choice",
+                    "values": [
+                        "filled",
+                        "outlined"
+                    ],
+                    "required": false,
+                    "unset": "filled",
+                    "description": "`outlined`: the page's paper with a line in the role colour, no shadow. Unset: filled with the role, or with the page's surface."
+                },
+                {
+                    "name": "edge",
+                    "type": "'round' | 'scooped' | 'coupon'",
+                    "kind": "choice",
+                    "values": [
+                        "round",
+                        "scooped",
+                        "coupon"
+                    ],
+                    "required": false,
+                    "unset": "round",
+                    "description": "The outer edge: round corners, corners bitten out, or teeth at the two far ends. Unset: round."
+                },
+                {
+                    "name": "stacked",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The stub below the main part, at any width. Without it only on a narrow ticket."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the paper; of the line with `outlined`. Unset: the page's surface and text."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "When the stub comes away: on hover and keyboard focus, while `active`, or always. Unset: never."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look. On a button add `aria-pressed`: this says nothing to screen readers."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The ticket does not react and stays readable. A link loses its link, a button is disabled; in any other ticket links and buttons inside still work."
+                },
+                {
+                    "name": "as",
+                    "type": "'div' | 'article' | 'button'",
+                    "kind": "choice",
+                    "values": [
+                        "div",
+                        "article",
+                        "button"
+                    ],
+                    "required": false,
+                    "default": "'article'",
+                    "description": "Tag of the ticket. Ignored when it is a link."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Makes the whole ticket one link. Put no other link or button in it. Unset: no link."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The open page: writes `aria-current=\"page\"`, and `animate=\"active\"` answers to it. Unset: not marked."
+                },
+                {
+                    "name": "type",
+                    "type": "'button' | 'submit' | 'reset'",
+                    "kind": "choice",
+                    "values": [
+                        "button",
+                        "submit",
+                        "reset"
+                    ],
+                    "required": false,
+                    "unset": "button",
+                    "description": "Only with `as=\"button\"`. Unset: `button`."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiCardTicketProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "overline",
+                    "type": "",
+                    "description": "The small line above the title, in place of `overline`."
+                },
+                {
+                    "name": "title",
+                    "type": "",
+                    "description": "What stands inside the title, in place of `title`: here goes the link of a ticket that is no link."
+                },
+                {
+                    "name": "subtitle",
+                    "type": "",
+                    "description": "The quiet line under the title, in place of `subtitle`."
+                },
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The end of the main part: a link, a button. In a link or button ticket only text and `<span>`."
+                },
+                {
+                    "name": "barcode",
+                    "type": "",
+                    "description": "Your own code, on white, in place of the drawn one. Drawn as given."
+                },
+                {
+                    "name": "stub",
+                    "type": "",
+                    "description": "The end of the stub."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "variant",
+                    "value": "filled",
+                    "classes": []
+                },
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "card-ticket-outlined"
+                    ]
+                },
+                {
+                    "option": "edge",
+                    "value": "round",
+                    "classes": []
+                },
+                {
+                    "option": "edge",
+                    "value": "scooped",
+                    "classes": [
+                        "card-ticket-scooped"
+                    ]
+                },
+                {
+                    "option": "edge",
+                    "value": "coupon",
+                    "classes": [
+                        "card-ticket-coupon"
+                    ]
+                },
+                {
+                    "option": "stacked",
+                    "value": "true",
+                    "classes": [
+                        "card-ticket-vertical"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "card-ticket"
+                },
+                {
+                    "part": "main",
+                    "class": "card-ticket-main"
+                },
+                {
+                    "part": "stub",
+                    "class": "card-ticket-stub"
+                },
+                {
+                    "part": "overline",
+                    "class": "card-ticket-overline"
+                },
+                {
+                    "part": "title",
+                    "class": "card-ticket-title"
+                },
+                {
+                    "part": "subtitle",
+                    "class": "card-ticket-subtitle"
+                },
+                {
+                    "part": "route",
+                    "class": "card-ticket-route"
+                },
+                {
+                    "part": "stamp",
+                    "class": "card-ticket-stamp"
+                },
+                {
+                    "part": "details",
+                    "class": "card-ticket-details"
+                },
+                {
+                    "part": "label",
+                    "class": "card-ticket-label"
+                },
+                {
+                    "part": "value",
+                    "class": "card-ticket-value"
+                },
+                {
+                    "part": "figure",
+                    "class": "card-ticket-figure"
+                },
+                {
+                    "part": "barcode",
+                    "class": "card-ticket-barcode"
+                },
+                {
+                    "part": "serial",
+                    "class": "card-ticket-serial"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "max-width",
+                    "css": "--card-ticket-max-width",
+                    "type": "css",
+                    "start": "`35rem`",
+                    "description": "The widest the ticket gets."
+                },
+                {
+                    "name": "padding",
+                    "css": "--card-ticket-padding",
+                    "type": "css",
+                    "start": "`24px`",
+                    "description": "Padding of both parts."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--card-ticket-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`14px`",
+                    "description": "The outer corners, round or scooped. One length, not several."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--card-ticket-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`1px`",
+                    "description": "The rim, and the line of `outlined`. Always with a unit: `0px`, not `0`."
+                },
+                {
+                    "name": "rim-opacity",
+                    "css": "--card-ticket-rim-opacity",
+                    "type": "number",
+                    "start": "`0.2`",
+                    "description": "How much of the text colour the rim takes, from 0 to 1. Never a percentage."
+                },
+                {
+                    "name": "notch-size",
+                    "css": "--card-ticket-notch-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`11px`",
+                    "description": "Radius of the two bites at the ends of the perforation. Always with a unit."
+                },
+                {
+                    "name": "hole-size",
+                    "css": "--card-ticket-hole-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`3px`",
+                    "description": "Width of one hole of the perforation. `0px` here and on `notch-size`: no perforation."
+                },
+                {
+                    "name": "tooth-size",
+                    "css": "--card-ticket-tooth-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`6px`",
+                    "description": "Depth of one tooth with `edge=\"coupon\"`."
+                },
+                {
+                    "name": "stub-size",
+                    "css": "--card-ticket-stub-size",
+                    "type": "css",
+                    "start": "`10rem`",
+                    "description": "Width of the stub while it stands beside the main part."
+                },
+                {
+                    "name": "stub-tint",
+                    "css": "--card-ticket-stub-tint",
+                    "type": "css",
+                    "single": true,
+                    "share": true,
+                    "start": "`6%`",
+                    "description": "How much of the text colour the stub's paper takes, a percentage. `outlined` takes twice as much of its line."
+                },
+                {
+                    "name": "pattern-opacity",
+                    "css": "--card-ticket-pattern-opacity",
+                    "type": "number",
+                    "start": "`0.1`",
+                    "description": "Strength of the seal of fine lines and of the wavy rule. `0` takes both away."
+                },
+                {
+                    "name": "barcode-size",
+                    "css": "--card-ticket-barcode-size",
+                    "type": "css",
+                    "start": "`2.75em`",
+                    "description": "Height of the drawn barcode."
+                },
+                {
+                    "name": "tear-angle",
+                    "css": "--card-ticket-tear-angle",
+                    "type": "css",
+                    "single": true,
+                    "start": "`3deg`",
+                    "description": "How far the stub turns when it comes away. Half of it when the stub is below."
+                },
+                {
+                    "name": "tear-gap",
+                    "css": "--card-ticket-tear-gap",
+                    "type": "css",
+                    "single": true,
+                    "start": "`4px`",
+                    "description": "How far the stub moves off. Always with a unit."
+                },
+                {
+                    "name": "duration",
+                    "css": "--card-ticket-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`--duration`, then `0.3s`",
+                    "description": "Time of the tear. The colours take two thirds of it."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--card-ticket-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--surface`",
+                    "description": "The paper; the line of `outlined`."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--card-ticket-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--on-surface`",
+                    "description": "The text, the barcode and the fine lines."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--card-ticket-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the paper with 8 % of its text",
+                    "description": "The paper of the engaged ticket. Unset: the role's, else the paper with a little of its text."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--card-ticket-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-on-main-color`, then the text",
+                    "description": "The text of the engaged ticket. Unset: the role's, else the resting one."
+                },
+                {
+                    "name": "stub-color",
+                    "css": "--card-ticket-stub-color",
+                    "type": "triplet",
+                    "start": "the ticket's paper, tinted",
+                    "description": "A paper of its own for the stub. Unset: the ticket's, tinted."
+                },
+                {
+                    "name": "on-stub-color",
+                    "css": "--card-ticket-on-stub-color",
+                    "type": "triplet",
+                    "start": "the ticket's text",
+                    "description": "The text on such a stub. Unset: the ticket's."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

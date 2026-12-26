@@ -1,0 +1,303 @@
+{
+    "folder": "card-image-hover",
+    "level": "organism",
+    "components": [
+        {
+            "name": "UiCardImageHover",
+            "description": "css-ui's card whose picture grows while a panel comes up.",
+            "props": [
+                {
+                    "name": "height",
+                    "type": "string",
+                    "kind": "text",
+                    "required": true,
+                    "group": "look",
+                    "description": "Height of the card, such as `380px`: css-ui gives it none, and without one it cannot be seen. `100%` fills the parent; `auto` leaves it to an `aspect-ratio` in your `style`. A height in `style` wins."
+                },
+                {
+                    "name": "image",
+                    "type": "ImageSource",
+                    "kind": "other",
+                    "required": false,
+                    "description": "The picture; `alt` is required. The slot `media` wins. Unset: none."
+                },
+                {
+                    "name": "contained",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Open, only a band of the picture shows. Without it the picture fills the open card."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role for the cards placed inside; this card paints nothing. Unset: none."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "unset": "only on keyboard focus",
+                    "description": "When the card opens: on hover and keyboard focus, while `active`, or always. On a touch screen, and in a window up to 600px, it is open anyway. Unset: only on keyboard focus: with a mouse it stays closed."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look. Here it opens the card."
+                },
+                {
+                    "name": "open",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "`true` keeps the card open, whatever the other props say. Unset: that is up to `animate`, focus and the screen."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The card does not react to the pointer or to `active`, and is no tab stop. A link inside still works, and focus on it opens the card. Do not hide needed text in it."
+                },
+                {
+                    "name": "scrollable",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "For a text longer than the panel: the panel becomes the tab stop, so the arrow keys scroll it. Without it the card is the tab stop."
+                },
+                {
+                    "name": "focusable",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "unset": "where focus opens the card",
+                    "description": "`false`: no tab stop, for a panel that holds a link or a button. `true`: a tab stop also with `animate=\"always\"`, `open`, or while `active`. Unset: a tab stop where focus is the way to open the card. Has no effect with `scrollable`."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Accessible name, for a group around the picture and the text, or around the panel with `scrollable`. Unset: no name."
+                },
+                {
+                    "name": "as",
+                    "type": "'div' | 'article'",
+                    "kind": "choice",
+                    "values": [
+                        "div",
+                        "article"
+                    ],
+                    "required": false,
+                    "default": "'div'",
+                    "description": "Tag of the card."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiCardImageHoverProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "media",
+                    "type": "",
+                    "description": "One element in place of `image`: an icon, a picture, a `UiCard`. What it draws past the card is cut."
+                },
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The panel, best one `UiCard`. A text put straight into it has no padding."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "contained",
+                    "value": "true",
+                    "classes": [
+                        "card-image-hover-contained"
+                    ]
+                },
+                {
+                    "option": "open",
+                    "value": "true",
+                    "classes": [
+                        "mobile-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "card-image-hover"
+                },
+                {
+                    "part": "media",
+                    "class": "card-media"
+                },
+                {
+                    "part": "content",
+                    "class": "card-content"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "duration",
+                    "css": "--card-image-hover-duration",
+                    "type": "css",
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time the card takes to open and to close."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--card-image-hover-border-radius",
+                    "type": "css",
+                    "start": "`6px`",
+                    "description": "Corner radius of the card: of the picture, the panel and the focus ring."
+                },
+                {
+                    "name": "margin",
+                    "css": "--card-image-hover-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                }
+            ]
+        }
+    ],
+    "types": [
+        {
+            "name": "ImageSource",
+            "fields": [
+                {
+                    "name": "src",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "alt",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "width",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "height",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "srcset",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "sizes",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "loading",
+                    "type": "'lazy' | 'eager'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "fetchpriority",
+                    "type": "'high' | 'low' | 'auto'",
+                    "required": false,
+                    "description": "`high`: the browser fetches it before the others, for the large picture a page opens with."
+                },
+                {
+                    "name": "decoding",
+                    "type": "'async' | 'sync' | 'auto'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "crossorigin",
+                    "type": "'anonymous' | 'use-credentials' | ''",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "referrerpolicy",
+                    "type": "| '' | 'no-referrer' | 'no-referrer-when-downgrade' | 'origin' | 'origin-when-cross-origin' | 'same-origin' | 'strict-origin' | 'strict-origin-when-cross-origin' | 'unsafe-url'",
+                    "required": false,
+                    "description": ""
+                }
+            ],
+            "description": "A picture. The keys are the native attributes: `<img {...props.image} />`. `alt` is required and may be `''`; a bare address is not accepted, because it would hide a missing `alt`."
+        }
+    ]
+}

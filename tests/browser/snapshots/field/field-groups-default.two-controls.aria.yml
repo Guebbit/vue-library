@@ -1,0 +1,5 @@
+- group "Travel dates":
+  - text: Travel dates
+  - textbox "From": 2027-03-14
+  - textbox "To": 2027-03-21
+  - paragraph: Both days are counted.

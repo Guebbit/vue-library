@@ -1,0 +1,27 @@
+{
+    "extends": "@vue/tsconfig/tsconfig.dom.json",
+    // The example files, and the only project that knows their extra colour roles (`roles.d.ts`).
+    // Everything else reaches an example by glob or address, never by a typed import.
+    // The type tests in `strict` need `strictTemplates` too.
+    "include": ["docs/examples/**/*", "src/**/*", "tests/types/strict/**/*.vue"],
+    "compilerOptions": {
+        "composite": true,
+        "noEmit": true,
+        "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.examples.tsbuildinfo",
+
+        // No Node types on purpose: an example runs in a browser. The router's types give a template
+        // `$route`, as in an app that has a router.
+        "types": ["vue-router"],
+
+        // The same map as `sourceAlias` in vite.shared.ts: the package name means our source.
+        "paths": {
+            "@guebbit/vue-ui": ["./src/index.ts"],
+            "@guebbit/vue-ui/*": ["./src/components/*/index.ts", "./src/*.ts"]
+        }
+    },
+    "vueCompilerOptions": {
+        // An unknown prop or slot in an example is an error, not a fallthrough attribute.
+        "strictTemplates": true,
+        "dataAttributes": ["data-*"]
+    }
+}

@@ -1,0 +1,26 @@
+- list "Walks to pick":
+  - listitem:
+    - link "Amber Dunes Three days on foot between the ridges, with a guide.":
+      - /url: "#dune"
+      - strong: Amber Dunes
+      - text: Three days on foot between the ridges, with a guide.
+  - listitem:
+    - link "Violet Pass A night in the hut, the summit before sunrise.":
+      - /url: "#peak"
+      - strong: Violet Pass
+      - text: A night in the hut, the summit before sunrise.
+  - listitem:
+    - link "Still Lake Row out at dawn. Bring a coat.":
+      - /url: "#lake"
+      - strong: Still Lake
+      - text: Row out at dawn. Bring a coat.
+  - listitem:
+    - link "Old Grove An easy loop under the tallest firs of the valley.":
+      - /url: "#grove"
+      - strong: Old Grove
+      - text: An easy loop under the tallest firs of the valley.
+  - listitem:
+    - link "North Coast Cliffs, a lighthouse and a long empty beach.":
+      - /url: "#coast"
+      - strong: North Coast
+      - text: Cliffs, a lighthouse and a long empty beach.

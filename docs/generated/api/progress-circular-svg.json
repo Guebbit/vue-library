@@ -1,0 +1,317 @@
+{
+    "folder": "progress-circular-svg",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiProgressCircularSvg",
+            "description": "css-ui's progress ring with a picture and a caption.",
+            "props": [
+                {
+                    "name": "value",
+                    "type": "number",
+                    "kind": "number",
+                    "required": true,
+                    "group": "content",
+                    "description": "How much is done, from 0 to 100. Drawn, written in the middle and read by screen readers as the same whole number; 100 only when it is really reached. For a progress nobody knows use `UiProgressCircularCss`."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name, what is measured: `Upload`. Neither the drawn number nor the caption is read. Leave it out only where `aria-labelledby` gives the name."
+                },
+                {
+                    "name": "caption",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "One short word under the number; leave it out in a ring under `7rem`. The slot `caption` wins. Unset: only the number."
+                },
+                {
+                    "name": "image",
+                    "type": "ImageSource",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Picture behind the number. Give it `alt: ''`: nothing inside the ring is read. The slot `media` wins. Unset: no picture."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "When the active colours show: `hover` on hover and keyboard focus, `active` while `active` is set, `always`. Seen only if the role has active colours, or `vars` sets them. Unset: the normal colours."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Faded, in its normal colours. Only a look: add `aria-disabled=\"true\"` to say it too."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the filled line. Unset: the role of an element around it, else the page's text colour."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiProgressCircularSvgProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "caption",
+                    "type": "",
+                    "description": "The word under the number, in place of `caption`. Text only: css-ui takes every `<img>` in it for the picture, and puts each `<span>` on a line of its own."
+                },
+                {
+                    "name": "media",
+                    "type": "",
+                    "description": "One `<img>`, or a component that draws one, in place of `image`. A `<picture>` needs `style=\"display: contents\"`."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "progress-circular-svg"
+                },
+                {
+                    "part": "header",
+                    "class": "progress-bar-header"
+                },
+                {
+                    "part": "body",
+                    "class": "progress-bar-body"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "size",
+                    "css": "--progress-circular-svg-size",
+                    "type": "css",
+                    "start": "`auto`",
+                    "description": "Width of the ring. Unset: as wide as its container, and 300px in a flex row."
+                },
+                {
+                    "name": "thickness",
+                    "css": "--progress-circular-svg-thickness",
+                    "type": "css",
+                    "start": "`3%`",
+                    "description": "Width of the filled line, a percentage of the ring's width. Unset: `3%`."
+                },
+                {
+                    "name": "track-thickness",
+                    "css": "--progress-circular-svg-track-thickness",
+                    "type": "css",
+                    "single": true,
+                    "start": "`4%`",
+                    "description": "Width of the track under it, a percentage of the ring's width. Unset: `4%`."
+                },
+                {
+                    "name": "duration",
+                    "css": "--progress-circular-svg-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`0.5s`",
+                    "description": "Time the ring takes to reach a new value, and of the colour changes. Unset: `0.5s`."
+                },
+                {
+                    "name": "margin",
+                    "css": "--progress-circular-svg-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "overlay-opacity",
+                    "css": "--progress-circular-svg-overlay-opacity",
+                    "type": "number",
+                    "start": "`0`",
+                    "description": "Opacity of the veil over the picture, from 0 to 1. Unset: no veil."
+                },
+                {
+                    "name": "active-overlay-opacity",
+                    "css": "--progress-circular-svg-active-overlay-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the veil while `animate` shows the active colours. Unset: as at rest."
+                },
+                {
+                    "name": "overlay-color",
+                    "css": "--progress-circular-svg-overlay-color",
+                    "type": "triplet",
+                    "start": "`--surface`, then white",
+                    "description": "Colour of the veil: three numbers, no opacity. Unset: the page's surface."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--progress-circular-svg-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Colour of the filled line: three numbers. With an opacity the line is not drawn."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--progress-circular-svg-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-surface`; at 20% opacity with no role",
+                    "description": "Colour of the track: three numbers. With an opacity the track is not drawn. Unset: the page's text colour, at 20% opacity without a role."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--progress-circular-svg-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting colour",
+                    "description": "Colour of the filled line while `animate` shows it: three numbers, no opacity."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--progress-circular-svg-active-on-main-color",
+                    "type": "triplet",
+                    "start": "the resting colour",
+                    "description": "Colour of the track while `animate` shows it: three numbers, no opacity."
+                }
+            ]
+        }
+    ],
+    "types": [
+        {
+            "name": "ImageSource",
+            "fields": [
+                {
+                    "name": "src",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "alt",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "width",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "height",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "srcset",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "sizes",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "loading",
+                    "type": "'lazy' | 'eager'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "fetchpriority",
+                    "type": "'high' | 'low' | 'auto'",
+                    "required": false,
+                    "description": "`high`: the browser fetches it before the others, for the large picture a page opens with."
+                },
+                {
+                    "name": "decoding",
+                    "type": "'async' | 'sync' | 'auto'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "crossorigin",
+                    "type": "'anonymous' | 'use-credentials' | ''",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "referrerpolicy",
+                    "type": "| '' | 'no-referrer' | 'no-referrer-when-downgrade' | 'origin' | 'origin-when-cross-origin' | 'same-origin' | 'strict-origin' | 'strict-origin-when-cross-origin' | 'unsafe-url'",
+                    "required": false,
+                    "description": ""
+                }
+            ],
+            "description": "A picture. The keys are the native attributes: `<img {...props.image} />`. `alt` is required and may be `''`; a bare address is not accepted, because it would hide a missing `alt`."
+        }
+    ]
+}

@@ -1,0 +1,506 @@
+{
+    "folder": "button-icon-focus",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiButtonIconFocus",
+            "description": "css-ui's button with a growing icon. A native `<button>`, or a link with `href` or `to`.",
+            "props": [
+                {
+                    "name": "variant",
+                    "type": "'filled' | 'outlined' | 'plain' | 'transparent'",
+                    "kind": "choice",
+                    "values": [
+                        "filled",
+                        "outlined",
+                        "plain",
+                        "transparent"
+                    ],
+                    "required": false,
+                    "unset": "filled",
+                    "description": "Fill and border. Unset draws the filled button."
+                },
+                {
+                    "name": "size",
+                    "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+                    "kind": "choice",
+                    "values": [
+                        "xs",
+                        "sm",
+                        "md",
+                        "lg",
+                        "xl"
+                    ],
+                    "required": false,
+                    "unset": "md",
+                    "description": "Size of text, icon and padding. Unset is the medium size, `md`."
+                },
+                {
+                    "name": "shape",
+                    "type": "'rounded' | 'circular' | 'pill'",
+                    "kind": "choice",
+                    "values": [
+                        "rounded",
+                        "circular",
+                        "pill"
+                    ],
+                    "required": false,
+                    "description": "Corners. `circular` draws a pill here. Unset keeps css-ui's small corner."
+                },
+                {
+                    "name": "elevation",
+                    "type": "'flat' | 'elevated'",
+                    "kind": "choice",
+                    "values": [
+                        "flat",
+                        "elevated"
+                    ],
+                    "required": false,
+                    "description": "Shadow: none or stronger. Unset keeps the normal one."
+                },
+                {
+                    "name": "iconPlacement",
+                    "type": "'start' | 'end'",
+                    "kind": "choice",
+                    "values": [
+                        "start",
+                        "end"
+                    ],
+                    "required": false,
+                    "unset": "end",
+                    "description": "The icon before or after the label: `start` for a \"back\" beside a \"next\". Unset is `end`. Right-to-left pages mirror it."
+                },
+                {
+                    "name": "chip",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "A small button in the page's own case and weight."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "When the label slides out and the icon grows: on hover and keyboard focus, while the button is active, or always. Unset: never."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role. Unset takes the colours of the surface."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look. The label is then out of sight. For a toggle use `pressed`."
+                },
+                {
+                    "name": "pressed",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "Makes it a toggle and writes `aria-pressed`. Seen only with `animate=\"active\"`. Unset: a plain button. Not for links."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The open page: writes `aria-current=\"page\"`, and `animate=\"active\"` answers to it. Unset: not marked."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Cannot be used. A link loses its address and is announced as disabled."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name, in place of the label's text. Start it with that text."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Makes it a link."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "type",
+                    "type": "'button' | 'submit' | 'reset'",
+                    "kind": "choice",
+                    "values": [
+                        "button",
+                        "submit",
+                        "reset"
+                    ],
+                    "required": false,
+                    "unset": "button",
+                    "description": "Unset is `button`, so in a form write `submit`. Not used on a link."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiButtonIconFocusProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The label. It slides out while engaged, and a screen reader still reads it: always give one."
+                },
+                {
+                    "name": "icon",
+                    "type": "",
+                    "description": "The svg, picture or icon component that grows. Needed. It gets css-ui's class by itself; a picture keeps its size. Hide it from screen readers (`aria-hidden=\"true\"`, `alt=\"\"`) unless it says more than the label."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "variant",
+                    "value": "filled",
+                    "classes": []
+                },
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "button-outlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "plain",
+                    "classes": [
+                        "button-plain"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "transparent",
+                    "classes": [
+                        "button-transparent"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xs",
+                    "classes": [
+                        "button-xs"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "sm",
+                    "classes": [
+                        "button-sm"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "md",
+                    "classes": []
+                },
+                {
+                    "option": "size",
+                    "value": "lg",
+                    "classes": [
+                        "button-lg"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xl",
+                    "classes": [
+                        "button-xl"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "rounded",
+                    "classes": [
+                        "button-rounded"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "circular",
+                    "classes": [
+                        "button-circular"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "pill",
+                    "classes": [
+                        "button-pill"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "flat",
+                    "classes": [
+                        "button-flat"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "elevated",
+                    "classes": [
+                        "button-elevated"
+                    ]
+                },
+                {
+                    "option": "iconPlacement",
+                    "value": "start",
+                    "classes": [
+                        "button-icon-focus-reverse"
+                    ]
+                },
+                {
+                    "option": "iconPlacement",
+                    "value": "end",
+                    "classes": []
+                },
+                {
+                    "option": "chip",
+                    "value": "true",
+                    "classes": [
+                        "button-chip"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "button-icon-focus"
+                },
+                {
+                    "part": "icon",
+                    "class": "button-icon"
+                },
+                {
+                    "part": "image",
+                    "class": "button-image"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "padding",
+                    "css": "--button-icon-focus-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`8px`",
+                    "description": "Padding. Every size derives from it."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--button-icon-focus-border-radius",
+                    "type": "css",
+                    "start": "`2px`",
+                    "description": "Corner radius. Wins over `shape`."
+                },
+                {
+                    "name": "margin",
+                    "css": "--button-icon-focus-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "duration",
+                    "css": "--button-icon-focus-duration",
+                    "type": "css",
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of every change, the slide and the growth too."
+                },
+                {
+                    "name": "scale-y",
+                    "css": "--button-icon-focus-scale-y",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "How many times the padding stands above and below the label. Wins over `size`."
+                },
+                {
+                    "name": "scale-x",
+                    "css": "--button-icon-focus-scale-x",
+                    "type": "number",
+                    "start": "`2.5`",
+                    "description": "How many times the padding stands at the two sides of the label. Wins over `size`."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--button-icon-focus-border-width",
+                    "type": "css",
+                    "start": "`--border-width`, then `0`",
+                    "description": "Border width of a button that is not outlined."
+                },
+                {
+                    "name": "edge",
+                    "css": "--button-icon-focus-edge",
+                    "type": "css",
+                    "single": true,
+                    "start": "`0px`",
+                    "description": "Taken off the padding: give it the width of the border and the button stays as tall. With a unit: `0px`, not `0`."
+                },
+                {
+                    "name": "border-color",
+                    "css": "--button-icon-focus-border-color",
+                    "type": "triplet",
+                    "start": "the main colour, then `--border-color`, then the text colour. Outlined: the text colour",
+                    "description": "Border colour, of an outlined button too. Without a main colour, on a filled button also the line before the icon."
+                },
+                {
+                    "name": "border-color-opacity",
+                    "css": "--button-icon-focus-border-color-opacity",
+                    "type": "number",
+                    "start": "the opacity of the main colour, then `1`",
+                    "description": "Opacity of the border colour."
+                },
+                {
+                    "name": "outlined-border-width",
+                    "css": "--button-icon-focus-outlined-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "Width of the border of an outlined button, and of the line before the icon."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--button-icon-focus-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--surface`",
+                    "description": "Fill; the text colour of outlined and plain."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--button-icon-focus-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--on-surface`",
+                    "description": "Text and icon on the fill."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--button-icon-focus-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting fill with 8 % of its text colour",
+                    "description": "Fill while engaged."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--button-icon-focus-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-on-main-color`, then the resting colour",
+                    "description": "Text and icon while engaged."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--button-icon-focus-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the fill."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--button-icon-focus-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the text."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--button-icon-focus-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the fill while engaged."
+                },
+                {
+                    "name": "active-on-main-color-opacity",
+                    "css": "--button-icon-focus-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the text while engaged."
+                },
+                {
+                    "name": "chip-padding",
+                    "css": "--button-icon-focus-chip-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`4px`",
+                    "description": "The padding of a chip: its sizes derive from it."
+                },
+                {
+                    "name": "chip-rounded-border-radius",
+                    "css": "--button-icon-focus-chip-rounded-border-radius",
+                    "type": "css",
+                    "start": "`9999px`",
+                    "description": "Corner radius of a chip with `shape=\"pill\"`."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

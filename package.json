@@ -1,75 +1,494 @@
 {
-  "name": "@guebbit/vue-library",
-  "version": "1.0.0",
-  "license": "AGPLv3.0",
-  "main": "dist/index.js",
-  "types": "types/index.d.ts",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "dev": "npm run docs:dev",
-    "dev:wb": "vite --config vite.workbench.config.ts",
-    "build": "run-p type-check-only \"build-only {@}\" --",
-    "build-only": "vite build",
-    "type-check-only": "vue-tsc --build --force",
-    "preview": "vite preview",
-    "lint": "eslint",
-    "test": "npm run test:unit && npm run test:e2e",
-    "test:unit": "vitest run",
-    "test:unit:target": "vitest run tests/unit/SimpleButton.spec.ts",
-    "test:e2e": "nightwatch --env chrome",
-    "test:e2e:target": "nightwatch --continue-on-fail --test tests/e2e/SimpleButton.spec.ts --env chrome",
-    "test:kill": "cmd \"/C TASKKILL /IM node.exe /F\"",
-    "format": "prettier --write src/",
-    "docs:dev": "vitepress dev docs --debug --port 8080",
-    "docs:build": "vitepress build docs",
-    "docs:serve": "vitepress serve docs --port 8080",
-    "prepublish": "npm run lint && npm run test:unit && npm run build && npm run docs:build",
-    "publish:public": "npm publish --access public",
-    "clean_cache": "rm -rf node_modules/.vite && rm -rf docs/.vitepress/cache && rm -rf docs/.vitepress/dist"
-  },
-  "dependencies": {
-    "@guebbit/css-toolkit": "^1.1.3",
-    "@guebbit/css-ui": "file:../css-ui",
-    "color": "^4.2.3",
-    "dotenv": "^16.4.5",
-    "vue": "^3.4.29"
-  },
-  "devDependencies": {
-    "@emotion/is-prop-valid": "^1.3.1",
-    "@nightwatch/vue": "^3.1.2",
-    "@rushstack/eslint-patch": "^1.10.4",
-    "@tsconfig/node22": "^22.0.0",
-    "@types/jsdom": "^21.1.7",
-    "@types/node": "^22.7.4",
-    "@vitejs/plugin-vue": "^5.1.4",
-    "@vitejs/plugin-vue-jsx": "^4.0.1",
-    "@vue/eslint-config-prettier": "^9.0.0",
-    "@vue/eslint-config-typescript": "^13.0.0",
-    "@vue/test-utils": "^2.4.6",
-    "@vue/tsconfig": "^0.5.1",
-    "chromedriver": "^129.0.2",
-    "eslint": "^8.57.1",
-    "eslint-plugin-filenames": "^1.3.2",
-    "eslint-plugin-html": "^8.1.2",
-    "eslint-plugin-vue": "^9.28.0",
-    "geckodriver": "^4.5.0",
-    "jsdom": "^25.0.1",
-    "nightwatch": "^3.8.0",
-    "npm-run-all2": "^6.2.3",
-    "postcss": "^8.4.47",
-    "postcss-loader": "^8.1.1",
-    "postcss-prefix-selector": "^2.0.0",
-    "prettier": "^3.3.3",
-    "sass-embedded": "^1.79.4",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.6.2",
-    "vite": "^5.4.8",
-    "vite-plugin-nightwatch": "^0.4.6",
-    "vite-plugin-vue-devtools": "^7.4.6",
-    "vitepress": "^1.4.0",
-    "vitest": "^2.1.2",
-    "vue-eslint-parser": "^9.4.3",
-    "vue-tsc": "^2.1.6"
-  }
+    "name": "@guebbit/vue-ui",
+    "version": "2.0.0-beta.1",
+    "private": true,
+    "description": "Vue 3 components for css-ui: typed props, state and script over css-ui's markup and classes.",
+    "keywords": [
+        "vue",
+        "vue3",
+        "components",
+        "ui",
+        "css-ui",
+        "typescript",
+        "accessibility",
+        "ssr"
+    ],
+    "homepage": "https://guebbit.github.io/vue-library/",
+    "bugs": {
+        "url": "https://github.com/Guebbit/vue-library/issues"
+    },
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Guebbit/vue-library.git"
+    },
+    "type": "module",
+    "sideEffects": false,
+    "files": [
+        "dist",
+        "llms.txt"
+    ],
+    "publishConfig": {
+        "access": "public"
+    },
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./resolver": {
+            "types": "./dist/resolver.d.ts",
+            "default": "./dist/resolver.js"
+        },
+        "./plugin": {
+            "types": "./dist/plugin.d.ts",
+            "default": "./dist/plugin.js"
+        },
+        "./global": {
+            "types": "./dist/global.d.ts",
+            "default": "./dist/global.js"
+        },
+        "./jsx-slots": {
+            "types": "./dist/jsx-slots.d.ts",
+            "default": "./dist/jsx-slots.js"
+        },
+        "./animation-map-pin-pulse": {
+            "types": "./dist/components/animation-map-pin-pulse/index.d.ts",
+            "default": "./dist/components/animation-map-pin-pulse/index.js"
+        },
+        "./animation-raindrop-concentric": {
+            "types": "./dist/components/animation-raindrop-concentric/index.d.ts",
+            "default": "./dist/components/animation-raindrop-concentric/index.js"
+        },
+        "./animation-rotating-squares": {
+            "types": "./dist/components/animation-rotating-squares/index.d.ts",
+            "default": "./dist/components/animation-rotating-squares/index.js"
+        },
+        "./animation-scroll-down-arrow": {
+            "types": "./dist/components/animation-scroll-down-arrow/index.d.ts",
+            "default": "./dist/components/animation-scroll-down-arrow/index.js"
+        },
+        "./animation-scroll-down-mouse": {
+            "types": "./dist/components/animation-scroll-down-mouse/index.d.ts",
+            "default": "./dist/components/animation-scroll-down-mouse/index.js"
+        },
+        "./animation-status-circle": {
+            "types": "./dist/components/animation-status-circle/index.d.ts",
+            "default": "./dist/components/animation-status-circle/index.js"
+        },
+        "./animation-trapezoid": {
+            "types": "./dist/components/animation-trapezoid/index.d.ts",
+            "default": "./dist/components/animation-trapezoid/index.js"
+        },
+        "./blockquote": {
+            "types": "./dist/components/blockquote/index.d.ts",
+            "default": "./dist/components/blockquote/index.js"
+        },
+        "./button": {
+            "types": "./dist/components/button/index.d.ts",
+            "default": "./dist/components/button/index.js"
+        },
+        "./button-cyberpunk": {
+            "types": "./dist/components/button-cyberpunk/index.d.ts",
+            "default": "./dist/components/button-cyberpunk/index.js"
+        },
+        "./button-expressive": {
+            "types": "./dist/components/button-expressive/index.d.ts",
+            "default": "./dist/components/button-expressive/index.js"
+        },
+        "./button-icon-focus": {
+            "types": "./dist/components/button-icon-focus/index.d.ts",
+            "default": "./dist/components/button-icon-focus/index.js"
+        },
+        "./button-neon": {
+            "types": "./dist/components/button-neon/index.d.ts",
+            "default": "./dist/components/button-neon/index.js"
+        },
+        "./button-parallelogram": {
+            "types": "./dist/components/button-parallelogram/index.d.ts",
+            "default": "./dist/components/button-parallelogram/index.js"
+        },
+        "./card": {
+            "types": "./dist/components/card/index.d.ts",
+            "default": "./dist/components/card/index.js"
+        },
+        "./card-book": {
+            "types": "./dist/components/card-book/index.d.ts",
+            "default": "./dist/components/card-book/index.js"
+        },
+        "./card-calendar": {
+            "types": "./dist/components/card-calendar/index.d.ts",
+            "default": "./dist/components/card-calendar/index.js"
+        },
+        "./card-choose-option": {
+            "types": "./dist/components/card-choose-option/index.d.ts",
+            "default": "./dist/components/card-choose-option/index.js"
+        },
+        "./card-countdown": {
+            "types": "./dist/components/card-countdown/index.d.ts",
+            "default": "./dist/components/card-countdown/index.js"
+        },
+        "./card-credit": {
+            "types": "./dist/components/card-credit/index.d.ts",
+            "default": "./dist/components/card-credit/index.js"
+        },
+        "./card-diorama": {
+            "types": "./dist/components/card-diorama/index.d.ts",
+            "default": "./dist/components/card-diorama/index.js"
+        },
+        "./card-event-lite": {
+            "types": "./dist/components/card-event-lite/index.d.ts",
+            "default": "./dist/components/card-event-lite/index.js"
+        },
+        "./card-event-long": {
+            "types": "./dist/components/card-event-long/index.d.ts",
+            "default": "./dist/components/card-event-long/index.js"
+        },
+        "./card-event-minimal": {
+            "types": "./dist/components/card-event-minimal/index.d.ts",
+            "default": "./dist/components/card-event-minimal/index.js"
+        },
+        "./card-fan": {
+            "types": "./dist/components/card-fan/index.d.ts",
+            "default": "./dist/components/card-fan/index.js"
+        },
+        "./card-foil": {
+            "types": "./dist/components/card-foil/index.d.ts",
+            "default": "./dist/components/card-foil/index.js"
+        },
+        "./card-glow": {
+            "types": "./dist/components/card-glow/index.d.ts",
+            "default": "./dist/components/card-glow/index.js"
+        },
+        "./card-image-hover": {
+            "types": "./dist/components/card-image-hover/index.d.ts",
+            "default": "./dist/components/card-image-hover/index.js"
+        },
+        "./card-image-slash": {
+            "types": "./dist/components/card-image-slash/index.d.ts",
+            "default": "./dist/components/card-image-slash/index.js"
+        },
+        "./card-info-hover": {
+            "types": "./dist/components/card-info-hover/index.d.ts",
+            "default": "./dist/components/card-info-hover/index.js"
+        },
+        "./card-overflow": {
+            "types": "./dist/components/card-overflow/index.d.ts",
+            "default": "./dist/components/card-overflow/index.js"
+        },
+        "./card-pricing": {
+            "types": "./dist/components/card-pricing/index.d.ts",
+            "default": "./dist/components/card-pricing/index.js"
+        },
+        "./card-ticket": {
+            "types": "./dist/components/card-ticket/index.d.ts",
+            "default": "./dist/components/card-ticket/index.js"
+        },
+        "./dialog": {
+            "types": "./dist/components/dialog/index.d.ts",
+            "default": "./dist/components/dialog/index.js"
+        },
+        "./dialog-envelope": {
+            "types": "./dist/components/dialog-envelope/index.d.ts",
+            "default": "./dist/components/dialog-envelope/index.js"
+        },
+        "./disclosure": {
+            "types": "./dist/components/disclosure/index.d.ts",
+            "default": "./dist/components/disclosure/index.js"
+        },
+        "./disclosure-fold": {
+            "types": "./dist/components/disclosure-fold/index.d.ts",
+            "default": "./dist/components/disclosure-fold/index.js"
+        },
+        "./dropdown": {
+            "types": "./dist/components/dropdown/index.d.ts",
+            "default": "./dist/components/dropdown/index.js"
+        },
+        "./dropdown-signs": {
+            "types": "./dist/components/dropdown-signs/index.d.ts",
+            "default": "./dist/components/dropdown-signs/index.js"
+        },
+        "./field": {
+            "types": "./dist/components/field/index.d.ts",
+            "default": "./dist/components/field/index.js"
+        },
+        "./highlight-belt": {
+            "types": "./dist/components/highlight-belt/index.d.ts",
+            "default": "./dist/components/highlight-belt/index.js"
+        },
+        "./highlight-border": {
+            "types": "./dist/components/highlight-border/index.d.ts",
+            "default": "./dist/components/highlight-border/index.js"
+        },
+        "./highlight-corner-ribbon": {
+            "types": "./dist/components/highlight-corner-ribbon/index.d.ts",
+            "default": "./dist/components/highlight-corner-ribbon/index.js"
+        },
+        "./highlight-line": {
+            "types": "./dist/components/highlight-line/index.d.ts",
+            "default": "./dist/components/highlight-line/index.js"
+        },
+        "./highlight-popup": {
+            "types": "./dist/components/highlight-popup/index.d.ts",
+            "default": "./dist/components/highlight-popup/index.js"
+        },
+        "./highlight-rollup": {
+            "types": "./dist/components/highlight-rollup/index.d.ts",
+            "default": "./dist/components/highlight-rollup/index.js"
+        },
+        "./input": {
+            "types": "./dist/components/input/index.d.ts",
+            "default": "./dist/components/input/index.js"
+        },
+        "./input-choice": {
+            "types": "./dist/components/input-choice/index.d.ts",
+            "default": "./dist/components/input-choice/index.js"
+        },
+        "./input-select": {
+            "types": "./dist/components/input-select/index.d.ts",
+            "default": "./dist/components/input-select/index.js"
+        },
+        "./input-upload": {
+            "types": "./dist/components/input-upload/index.d.ts",
+            "default": "./dist/components/input-upload/index.js"
+        },
+        "./list": {
+            "types": "./dist/components/list/index.d.ts",
+            "default": "./dist/components/list/index.js"
+        },
+        "./list-opening-hours": {
+            "types": "./dist/components/list-opening-hours/index.d.ts",
+            "default": "./dist/components/list-opening-hours/index.js"
+        },
+        "./panel": {
+            "types": "./dist/components/panel/index.d.ts",
+            "default": "./dist/components/panel/index.js"
+        },
+        "./panel-action": {
+            "types": "./dist/components/panel-action/index.d.ts",
+            "default": "./dist/components/panel-action/index.js"
+        },
+        "./panel-aurora": {
+            "types": "./dist/components/panel-aurora/index.d.ts",
+            "default": "./dist/components/panel-aurora/index.js"
+        },
+        "./panel-bento": {
+            "types": "./dist/components/panel-bento/index.d.ts",
+            "default": "./dist/components/panel-bento/index.js"
+        },
+        "./panel-simple-typography": {
+            "types": "./dist/components/panel-simple-typography/index.d.ts",
+            "default": "./dist/components/panel-simple-typography/index.js"
+        },
+        "./panel-stack": {
+            "types": "./dist/components/panel-stack/index.d.ts",
+            "default": "./dist/components/panel-stack/index.js"
+        },
+        "./panel-strips": {
+            "types": "./dist/components/panel-strips/index.d.ts",
+            "default": "./dist/components/panel-strips/index.js"
+        },
+        "./panel-timeline-tree": {
+            "types": "./dist/components/panel-timeline-tree/index.d.ts",
+            "default": "./dist/components/panel-timeline-tree/index.js"
+        },
+        "./panel-wall": {
+            "types": "./dist/components/panel-wall/index.d.ts",
+            "default": "./dist/components/panel-wall/index.js"
+        },
+        "./popover": {
+            "types": "./dist/components/popover/index.d.ts",
+            "default": "./dist/components/popover/index.js"
+        },
+        "./popover-comic": {
+            "types": "./dist/components/popover-comic/index.d.ts",
+            "default": "./dist/components/popover-comic/index.js"
+        },
+        "./progress-circular-css": {
+            "types": "./dist/components/progress-circular-css/index.d.ts",
+            "default": "./dist/components/progress-circular-css/index.js"
+        },
+        "./progress-circular-svg": {
+            "types": "./dist/components/progress-circular-svg/index.d.ts",
+            "default": "./dist/components/progress-circular-svg/index.js"
+        },
+        "./progression-book-front": {
+            "types": "./dist/components/progression-book-front/index.d.ts",
+            "default": "./dist/components/progression-book-front/index.js"
+        },
+        "./progression-book-side": {
+            "types": "./dist/components/progression-book-side/index.d.ts",
+            "default": "./dist/components/progression-book-side/index.js"
+        },
+        "./progression-gear": {
+            "types": "./dist/components/progression-gear/index.d.ts",
+            "default": "./dist/components/progression-gear/index.js"
+        },
+        "./progression-icon-showcase": {
+            "types": "./dist/components/progression-icon-showcase/index.d.ts",
+            "default": "./dist/components/progression-icon-showcase/index.js"
+        },
+        "./progression-solar-system": {
+            "types": "./dist/components/progression-solar-system/index.d.ts",
+            "default": "./dist/components/progression-solar-system/index.js"
+        },
+        "./reveal-advancing-moon": {
+            "types": "./dist/components/reveal-advancing-moon/index.d.ts",
+            "default": "./dist/components/reveal-advancing-moon/index.js"
+        },
+        "./reveal-slash-container": {
+            "types": "./dist/components/reveal-slash-container/index.d.ts",
+            "default": "./dist/components/reveal-slash-container/index.js"
+        },
+        "./text": {
+            "types": "./dist/components/text/index.d.ts",
+            "default": "./dist/components/text/index.js"
+        },
+        "./typography-special-title": {
+            "types": "./dist/components/typography-special-title/index.d.ts",
+            "default": "./dist/components/typography-special-title/index.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "scripts": {
+        "dev": "npm run docs:dev",
+        "build": "tsdown",
+        "type-check": "vue-tsc --build --force",
+        "lint": "node --max-old-space-size=8192 node_modules/eslint/bin/eslint.js --max-warnings 0",
+        "lint:fix": "node --max-old-space-size=8192 node_modules/eslint/bin/eslint.js --max-warnings 0 --fix",
+        "prettier:check": "prettier --check .",
+        "prettier:fix": "prettier . --write",
+        "gen": "npm run gen:css-ui && npm run gen:components && npm run gen:api && npm run gen:props && npm run gen:api && npm run gen:catalog && npm run gen:llms",
+        "gen:css-ui": "tsx scripts/css-ui/generate.ts",
+        "gen:components": "tsx scripts/components/generate.ts",
+        "gen:api": "tsx scripts/docs/api.ts",
+        "gen:props": "tsx scripts/components/props.ts",
+        "gen:catalog": "tsx scripts/docs/catalog.ts",
+        "gen:llms": "tsx scripts/docs/llms.ts",
+        "check:generated": "tsx scripts/run-all.ts check:css-ui check:components check:api check:props check:catalog check:llms",
+        "check:css-ui": "tsx scripts/css-ui/generate.ts --check",
+        "check:components": "tsx scripts/components/generate.ts --check",
+        "check:api": "tsx scripts/docs/api.ts --check",
+        "check:props": "tsx scripts/components/props.ts --check",
+        "check:catalog": "tsx scripts/docs/catalog.ts --check",
+        "check:llms": "tsx scripts/docs/llms.ts --check",
+        "check:docs-links": "tsx scripts/docs/check-references.ts",
+        "check:architecture": "depcruise src --output-type err",
+        "check:workflows": "tsx scripts/ci/check-workflows.mts",
+        "check:expiry": "tsx scripts/ci/known-until.ts",
+        "verify:consistency": "npm run check:generated && npm run check:docs-links && npm run check:architecture && npm run check:workflows && npm run check:expiry",
+        "css-ui:refresh": "node --import tsx scripts/css-ui/refresh.ts",
+        "test:unit": "vitest run",
+        "test:oldest-vue": "tsx scripts/ci/oldest-vue.ts",
+        "test:markup": "vitest run tests/contract/markup.spec.ts",
+        "test:visual": "playwright test",
+        "test:storybook": "playwright test --config playwright.storybook.config.ts",
+        "test:package": "node -e \"if (!require('node:fs').existsSync('dist')) { console.error('test:package: run npm run build first'); process.exit(1); }\" && publint --strict && attw --pack . --profile esm-only && vitest run --config vitest.package.config.ts",
+        "test:install": "tsx tests/install/install.ts",
+        "test:mutation": "stryker run",
+        "audit:peers": "tsx scripts/ci/audit-peers.ts",
+        "audit:unused": "knip --no-progress --no-exit-code",
+        "audit:duplicates": "jscpd",
+        "docs:dev": "tsx scripts/docs/serve.ts",
+        "docs:dev:site": "vitepress dev docs --port 8084 --strictPort",
+        "docs:dev:storybook": "storybook dev --port 8086 --host localhost --exact-port --ci",
+        "docs:build": "npm run docs:build:site && npm run docs:build:storybook",
+        "docs:build:site": "tsx scripts/run-all.ts check:api check:catalog && vitepress build docs",
+        "docs:build:storybook": "storybook build --output-dir docs/.vitepress/dist/storybook",
+        "docs:serve": "vitepress serve docs --port 8084",
+        "complete": "npm run lint && npm run prettier:check && npm run verify:consistency && npm run type-check && npm run test:unit && npm run build && npm run test:package && npm run docs:build && npm run test:storybook && npm run test:visual",
+        "complete:light:fix": "npm run lint:fix && npm run prettier:fix && npm run verify:consistency && npm run type-check && npm run test:unit",
+        "prepare": "husky"
+    },
+    "peerDependencies": {
+        "@guebbit/css-ui": "^2.0.0-beta.1",
+        "vue": "^3.5.0",
+        "vue-router": "^4.5.0 || ^5.0.0"
+    },
+    "peerDependenciesMeta": {
+        "vue-router": {
+            "optional": true
+        }
+    },
+    "devDependencies": {
+        "@actions/workflow-parser": "^0.3.62",
+        "@arethetypeswrong/cli": "^0.18.6",
+        "@commitlint/cli": "^21.2.4",
+        "@commitlint/config-conventional": "^21.2.4",
+        "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
+        "@eslint/js": "^10.0.0",
+        "@guebbit/css-ui": "file:vendor/guebbit-css-ui-2.0.0-beta.1-20261225-0548.tgz",
+        "@mdit-vue/shared": "^4.0.0",
+        "@playwright/test": "^1.66.1",
+        "@storybook/addon-a11y": "^11.0.7",
+        "@storybook/addon-docs": "^11.0.7",
+        "@storybook/vue3-vite": "^11.0.7",
+        "@stryker-mutator/core": "^10.0.0",
+        "@stryker-mutator/vitest-runner": "^10.0.0",
+        "@stylistic/eslint-plugin": "^5.10.0",
+        "@tsconfig/node26": "^26.0.2",
+        "@types/node": "^26.6.6",
+        "@types/pngjs": "^6.0.5",
+        "@typescript-eslint/utils": "^8.73.0",
+        "@vitejs/plugin-vue": "^6.0.11",
+        "@vitejs/plugin-vue-jsx": "^5.1.7",
+        "@vitest/eslint-plugin": "^1.6.28",
+        "@vue/eslint-config-typescript": "^14.7.0",
+        "@vue/test-utils": "~2.6.0",
+        "@vue/tsconfig": "^0.9.0",
+        "axe-core": "^4.14.0",
+        "dependency-cruiser": "^18.7.2",
+        "eslint": "^10.15.0",
+        "eslint-import-resolver-typescript": "^4.4.5",
+        "eslint-plugin-boundaries": "^7.4.4",
+        "eslint-plugin-jsdoc": "^65.4.8",
+        "eslint-plugin-jsx-a11y-x": "^0.2.1",
+        "eslint-plugin-regexp": "^3.3.3",
+        "eslint-plugin-unicorn": "^80.0.0",
+        "eslint-plugin-vue": "~10.12.0",
+        "eslint-plugin-vuejs-accessibility": "^2.6.3",
+        "globals": "^17.4.0",
+        "husky": "^9.1.7",
+        "jiti": "^2.6.1",
+        "jscpd": "^5.4.3",
+        "jsdom": "^31.0.1",
+        "knip": "^6.45.1",
+        "lint-staged": "^17.6.1",
+        "parse5": "^8.1.1",
+        "pixelmatch": "^7.2.0",
+        "pngjs": "^7.0.0",
+        "postcss": "^8.5.33",
+        "prettier": "^3.10.1",
+        "publint": "^0.3.25",
+        "storybook": "^11.0.7",
+        "tsdown": "^0.23.10",
+        "tsx": "^4.23.15",
+        "typescript": "~6.0.0",
+        "unplugin-vue-components": "^32.1.0",
+        "vite": "^8.3.8",
+        "vitepress": "^1.6.4",
+        "vitest": "^5.1.0",
+        "vue": "^3.5.45",
+        "vue-component-meta": "^3.4.3",
+        "vue-router": "^5.5.1",
+        "vue-tsc": "^3.3.14",
+        "yaml": "^2.8.1",
+        "zod": "^4.4.3"
+    },
+    "devEngines": {
+        "runtime": {
+            "name": "node",
+            "version": ">=24.15",
+            "onFail": "error"
+        },
+        "packageManager": {
+            "name": "npm",
+            "version": ">=11.16.0",
+            "onFail": "error"
+        }
+    },
+    "allowScripts": {
+        "esbuild": true,
+        "fsevents": true
+    }
 }

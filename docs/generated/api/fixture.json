@@ -1,0 +1,400 @@
+{
+    "folder": "fixture",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiFixture",
+            "description": "The fixture with its public types: what specs, examples and the docs use.",
+            "props": [
+                {
+                    "name": "variant",
+                    "type": "'filled' | 'tonal' | 'outlined' | 'plain' | 'transparent'",
+                    "kind": "choice",
+                    "values": [
+                        "filled",
+                        "tonal",
+                        "outlined",
+                        "plain",
+                        "transparent"
+                    ],
+                    "required": false,
+                    "unset": "filled",
+                    "description": "Fill and border. Unset looks like `filled`."
+                },
+                {
+                    "name": "size",
+                    "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+                    "kind": "choice",
+                    "values": [
+                        "xs",
+                        "sm",
+                        "md",
+                        "lg",
+                        "xl"
+                    ],
+                    "required": false,
+                    "unset": "md",
+                    "description": "Size. Unset looks like `md`."
+                },
+                {
+                    "name": "shape",
+                    "type": "'rounded' | 'circular' | 'pill'",
+                    "kind": "choice",
+                    "values": [
+                        "rounded",
+                        "circular",
+                        "pill"
+                    ],
+                    "required": false,
+                    "description": "Corners. Unset: css-ui's own, slightly rounded."
+                },
+                {
+                    "name": "elevation",
+                    "type": "'flat' | 'elevated'",
+                    "kind": "choice",
+                    "values": [
+                        "flat",
+                        "elevated"
+                    ],
+                    "required": false,
+                    "description": "Shadow. Unset: css-ui's own depth."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "What sets the motion off; `hover` answers to keyboard focus too. Unset: no motion."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Faded, and nothing can be pressed. A link loses its address."
+                },
+                {
+                    "name": "loading",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Working: css-ui draws a ring in place of the content, and nothing can be pressed."
+                },
+                {
+                    "name": "block",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "As wide as the place it sits in."
+                },
+                {
+                    "name": "iconOnly",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Square, for a single icon. Give it a `label` too."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role: one of the theme's, or your own. Unset: the colour of the place it sits in."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiFixtureProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name, written as `aria-label` and never drawn. Unset: the visible text."
+                },
+                {
+                    "name": "type",
+                    "type": "'button' | 'submit' | 'reset'",
+                    "kind": "choice",
+                    "values": [
+                        "button",
+                        "submit",
+                        "reset"
+                    ],
+                    "required": false,
+                    "unset": "button",
+                    "description": "Button only: what it does in a form. Unset is `button`."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Makes it a link."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The open page: writes `aria-current=\"page\"`, and `animate=\"active\"` answers to it. Unset: not marked."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The label."
+                },
+                {
+                    "name": "icon",
+                    "type": "",
+                    "description": "An icon before the label. css-ui's icon class is added to it."
+                }
+            ],
+            "events": [
+                {
+                    "name": "press",
+                    "type": "[event: MouseEvent]",
+                    "description": "It was pressed, by pointer or keyboard. Not sent while disabled or loading."
+                }
+            ],
+            "classes": [
+                {
+                    "option": "variant",
+                    "value": "filled",
+                    "classes": []
+                },
+                {
+                    "option": "variant",
+                    "value": "tonal",
+                    "classes": [
+                        "button-tonal"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "button-outlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "plain",
+                    "classes": [
+                        "button-plain"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "transparent",
+                    "classes": [
+                        "button-transparent"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xs",
+                    "classes": [
+                        "button-xs"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "sm",
+                    "classes": [
+                        "button-sm"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "md",
+                    "classes": []
+                },
+                {
+                    "option": "size",
+                    "value": "lg",
+                    "classes": [
+                        "button-lg"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xl",
+                    "classes": [
+                        "button-xl"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "rounded",
+                    "classes": [
+                        "button-rounded"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "circular",
+                    "classes": [
+                        "button-circular"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "pill",
+                    "classes": [
+                        "button-pill"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "flat",
+                    "classes": [
+                        "button-flat"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "elevated",
+                    "classes": [
+                        "button-elevated"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "block",
+                    "value": "true",
+                    "classes": [
+                        "button-block"
+                    ]
+                },
+                {
+                    "option": "iconOnly",
+                    "value": "true",
+                    "classes": [
+                        "button-icon-only"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "button"
+                },
+                {
+                    "part": "icon",
+                    "class": "button-icon"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "padding",
+                    "css": "--button-padding",
+                    "type": "css",
+                    "single": true,
+                    "description": "Padding. The gap and every size derive from it. `8px` when unset."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--button-border-radius",
+                    "type": "css",
+                    "description": "Corner radius. The shapes change it. `2px` when unset."
+                },
+                {
+                    "name": "duration",
+                    "css": "--button-duration",
+                    "type": "css",
+                    "description": "Time of every change. `0.3s` when unset."
+                },
+                {
+                    "name": "tonal-opacity",
+                    "css": "--button-tonal-opacity",
+                    "type": "css",
+                    "description": "Share of the role colour in the fill of a tonal button, a percentage. `12%` when unset."
+                },
+                {
+                    "name": "scale-x",
+                    "css": "--button-scale-x",
+                    "type": "number",
+                    "description": "How many times the padding is at the sides of the label. `2.5` when unset."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--button-main-color",
+                    "type": "triplet",
+                    "description": "Fill, or the text of outlined and plain. The colour role when unset."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--button-on-main-color",
+                    "type": "triplet",
+                    "description": "Text and icon on the fill. The colour role's text when unset."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

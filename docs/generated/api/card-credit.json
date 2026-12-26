@@ -1,0 +1,411 @@
+{
+    "folder": "card-credit",
+    "level": "organism",
+    "components": [
+        {
+            "name": "UiCardCredit",
+            "description": "css-ui's credit card: a picture, a button that turns it, or a link.",
+            "props": [
+                {
+                    "name": "mode",
+                    "type": "'card' | 'email'",
+                    "kind": "choice",
+                    "values": [
+                        "card",
+                        "email"
+                    ],
+                    "required": false,
+                    "unset": "card",
+                    "description": "`email` draws an address in place of number and date, and no security code. Unset: `card`."
+                },
+                {
+                    "name": "holder",
+                    "type": "string",
+                    "kind": "text",
+                    "required": true,
+                    "description": "The holder's name, on the front in capitals and on the back as the signature. `''` draws nothing."
+                },
+                {
+                    "name": "number",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Card number. Required unless `mode=\"email\"`. Only digits are grouped in fours, anything else keeps its own spacing: `3782 822463 10005`. `''` draws nothing."
+                },
+                {
+                    "name": "expiration",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Expiry date, drawn as given: `10/25`. Required unless `mode=\"email\"`. `''` draws nothing."
+                },
+                {
+                    "name": "email",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Address, only with `mode=\"email\"` and required there."
+                },
+                {
+                    "name": "showNumber",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Draws the whole number. Unset: the last four digits, and the others are not in the page's HTML."
+                },
+                {
+                    "name": "flipped",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "Shows the back; `v-model:flipped`. With `as=\"button\"` a press changes it. `false` does not stop `animate`. Unset: only `animate` turns the card."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "When the card turns by itself: on hover and keyboard focus, or `always` turned. Unset: it does not."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "Credit card ending in …",
+                    "description": "Accessible name, all a screen reader hears of the card. Unset or blank: `Credit card ending in 8210`, `Credit card`, or `Card of` and the address."
+                },
+                {
+                    "name": "labels",
+                    "type": "{ number?: string; email?: string; holder?: string; expiration?: string; securityCode?: string; valid?: string; thru?: string }",
+                    "kind": "other",
+                    "required": false,
+                    "unset": "English",
+                    "description": "The small words printed on the card, each on its own. Unset: English."
+                },
+                {
+                    "name": "elevation",
+                    "type": "'elevated'",
+                    "kind": "choice",
+                    "values": [
+                        "elevated"
+                    ],
+                    "required": false,
+                    "description": "A shadow under both sides. Unset: none."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the card and its texts. Unset: the page's text colour."
+                },
+                {
+                    "name": "as",
+                    "type": "'div' | 'button'",
+                    "kind": "choice",
+                    "values": [
+                        "div",
+                        "button"
+                    ],
+                    "required": false,
+                    "default": "'div'",
+                    "description": "Tag of the card. Ignored when it is a link."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Makes the card a link. Unset: no link."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The open page: writes `aria-current=\"page\"`. Unset: not marked."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The card does not turn, and a link or button does nothing."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiCardCreditProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "logo",
+                    "type": "",
+                    "description": "An `<svg>` or `<img>`, top right of the front. It gets css-ui's class by itself. Unset: no logo."
+                }
+            ],
+            "events": [
+                {
+                    "name": "update:flipped",
+                    "type": "[flipped: boolean]",
+                    "description": "The other side was asked for: a press on `as=\"button\"` while `flipped` is set."
+                }
+            ],
+            "classes": [
+                {
+                    "option": "mode",
+                    "value": "card",
+                    "classes": []
+                },
+                {
+                    "option": "mode",
+                    "value": "email",
+                    "classes": [
+                        "card-email-mode"
+                    ]
+                },
+                {
+                    "option": "flipped",
+                    "value": "true",
+                    "classes": [
+                        "animate-on-active",
+                        "active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "elevated",
+                    "classes": [
+                        "card-elevated"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "card-credit"
+                },
+                {
+                    "part": "turner",
+                    "class": "credit-card-true"
+                },
+                {
+                    "part": "frontSide",
+                    "class": "front"
+                },
+                {
+                    "part": "backSide",
+                    "class": "back"
+                },
+                {
+                    "part": "logo",
+                    "class": "credit-card-logo"
+                },
+                {
+                    "part": "front",
+                    "class": "credit-card-front"
+                },
+                {
+                    "part": "wave",
+                    "class": "bottom-card"
+                },
+                {
+                    "part": "chip",
+                    "class": "credit-card-chip"
+                },
+                {
+                    "part": "chipShape",
+                    "class": "st2"
+                },
+                {
+                    "part": "chipLine",
+                    "class": "st12"
+                },
+                {
+                    "part": "number",
+                    "class": "svg-label-identification st2 st3 st4"
+                },
+                {
+                    "part": "name",
+                    "class": "svg-label-name st2 st5 st6"
+                },
+                {
+                    "part": "label",
+                    "class": "st7 st5 st8"
+                },
+                {
+                    "part": "expirationLabel",
+                    "class": "svg-label-expiration st7 st5 st8"
+                },
+                {
+                    "part": "expiration",
+                    "class": "svg-value-expiration st2 st5 st9"
+                },
+                {
+                    "part": "validThru",
+                    "class": "svg-label-expiration st2 st10 st11"
+                },
+                {
+                    "part": "arrow",
+                    "class": "svg-label-expiration st2"
+                },
+                {
+                    "part": "back",
+                    "class": "credit-card-back"
+                },
+                {
+                    "part": "backShape",
+                    "class": "back-card"
+                },
+                {
+                    "part": "speck",
+                    "class": "st0"
+                },
+                {
+                    "part": "stripe",
+                    "class": "st2"
+                },
+                {
+                    "part": "signatureStrip",
+                    "class": "st3"
+                },
+                {
+                    "part": "securityStrip",
+                    "class": "svg-label-expiration st5"
+                },
+                {
+                    "part": "securityCode",
+                    "class": "svg-value-security st6 st7"
+                },
+                {
+                    "part": "securityLabelGroup",
+                    "class": "st8"
+                },
+                {
+                    "part": "securityLabel",
+                    "class": "svg-label-security st9 st6 st10"
+                },
+                {
+                    "part": "textStrip",
+                    "class": "st11"
+                },
+                {
+                    "part": "signature",
+                    "class": "st12 st13"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "duration",
+                    "css": "--card-credit-duration",
+                    "type": "css",
+                    "start": "`0.6s`",
+                    "description": "Time the card takes to turn over."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--card-credit-border-radius",
+                    "type": "css",
+                    "start": "`5.8% / 9.2%`",
+                    "description": "Corner radius. Unset: it follows the card's size; a length such as `22px` is fixed."
+                },
+                {
+                    "name": "wave-color",
+                    "css": "--card-credit-wave-color",
+                    "type": "triplet",
+                    "start": "the card's text colour",
+                    "description": "Colour of the wave on the front. Unset: the card's text colour."
+                },
+                {
+                    "name": "wave-opacity",
+                    "css": "--card-credit-wave-opacity",
+                    "type": "number",
+                    "start": "`0.2`",
+                    "description": "Opacity of the wave, from 0 to 1."
+                },
+                {
+                    "name": "chip-color",
+                    "css": "--card-credit-chip-color",
+                    "type": "triplet",
+                    "start": "`255 255 255`",
+                    "description": "Colour of the chip."
+                },
+                {
+                    "name": "chip-on-color",
+                    "css": "--card-credit-chip-on-color",
+                    "type": "triplet",
+                    "start": "`0 0 0`",
+                    "description": "Colour of the chip's lines."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--card-credit-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`, then `0 0 0`",
+                    "description": "Colour of the card. Unset: the role, then the page's text colour."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--card-credit-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--surface`, then `255 255 255`",
+                    "description": "Colour of the texts, and of a logo with no fill of its own. Unset: the role's, then the page's surface."
+                },
+                {
+                    "name": "margin",
+                    "css": "--card-credit-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

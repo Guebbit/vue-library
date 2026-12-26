@@ -1,0 +1,536 @@
+{
+    "folder": "card-glow",
+    "level": "organism",
+    "components": [
+        {
+            "name": "UiCardGlow",
+            "description": "css-ui's card with light on its edge. A block, or one link with `href` or `to`.",
+            "props": [
+                {
+                    "name": "glow",
+                    "type": "'edge' | 'spectrum' | 'backlit'",
+                    "kind": "choice",
+                    "values": [
+                        "edge",
+                        "spectrum",
+                        "backlit"
+                    ],
+                    "required": false,
+                    "unset": "edge",
+                    "description": "Where the light is. `edge`: one colour on the edge. `spectrum`: every hue, from the role's own and around. `backlit`: none on the edge, a soft one behind the card. Unset looks like `edge`."
+                },
+                {
+                    "name": "paused",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Holds the light where it is; the ring still opens. Use it to let people stop the motion. Without it the light moves whenever `animate` is set."
+                },
+                {
+                    "name": "overline",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A short label with a point of light: over the title, or beside the icon when the slot `icon` is used. The slot `overline` wins. Unset: none."
+                },
+                {
+                    "name": "title",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The heading. The slot `title` wins. Unset: no heading."
+                },
+                {
+                    "name": "subtitle",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A quiet line under the title, never a heading. The slot `subtitle` wins. Unset: none."
+                },
+                {
+                    "name": "headingLevel",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6",
+                    "kind": "choice",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6
+                    ],
+                    "required": false,
+                    "default": "3",
+                    "description": "Level of the heading, 1 to 6. The size stays the same."
+                },
+                {
+                    "name": "image",
+                    "type": "ImageSource",
+                    "kind": "other",
+                    "required": false,
+                    "description": "The picture at the top; `alt` is required. The slot `media` wins. Unset: none."
+                },
+                {
+                    "name": "shape",
+                    "type": "'rounded'",
+                    "kind": "choice",
+                    "values": [
+                        "rounded"
+                    ],
+                    "required": false,
+                    "description": "Round corners, which the light follows. Unset: css-ui's soft ones."
+                },
+                {
+                    "name": "elevation",
+                    "type": "'flat'",
+                    "kind": "choice",
+                    "values": [
+                        "flat"
+                    ],
+                    "required": false,
+                    "description": "`flat`: no shadow and no light on the page, so `glow=\"backlit\"` shows no light at rest. Unset: css-ui's shadow."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the light; the body keeps the page's surface. Unset: the light has the colour of the text."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always' | 'once'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always",
+                        "once"
+                    ],
+                    "required": false,
+                    "description": "Any word makes the light travel; it says when the ring opens: on hover and keyboard focus, while `active`, always, or `once`: open, one turn, then still. Unset: the light rests and nothing reacts."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "No light and no reaction. A link loses its address and is announced as disabled; on any other card it is only a look, and what is inside still works."
+                },
+                {
+                    "name": "as",
+                    "type": "'div' | 'article'",
+                    "kind": "choice",
+                    "values": [
+                        "div",
+                        "article"
+                    ],
+                    "required": false,
+                    "default": "'div'",
+                    "description": "Tag of the card. Ignored when the card is a link."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Makes the whole card one link. Put no other link or button in it."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The open page: writes `aria-current=\"page\"`, and `animate=\"active\"` answers to it. Unset: not marked."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiCardGlowProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "media",
+                    "type": "",
+                    "description": "A video or a box of pictures, in place of `image`. It gets css-ui's class by itself."
+                },
+                {
+                    "name": "header",
+                    "type": "",
+                    "description": "The whole header row. With it the slot `icon` is not drawn, and the overline stands over the title."
+                },
+                {
+                    "name": "icon",
+                    "type": "",
+                    "description": "An svg, a picture or an icon component, in the header row beside the overline. It gets css-ui's class by itself."
+                },
+                {
+                    "name": "overline",
+                    "type": "",
+                    "description": "What stands inside the label, in place of `overline`."
+                },
+                {
+                    "name": "title",
+                    "type": "",
+                    "description": "What stands inside the heading, in place of `title`."
+                },
+                {
+                    "name": "subtitle",
+                    "type": "",
+                    "description": "What stands inside the quiet line, in place of `subtitle`. Text and inline elements only."
+                },
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The text, after title and subtitle."
+                },
+                {
+                    "name": "footer",
+                    "type": "",
+                    "description": "The bottom row, for buttons."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "glow",
+                    "value": "edge",
+                    "classes": []
+                },
+                {
+                    "option": "glow",
+                    "value": "spectrum",
+                    "classes": [
+                        "card-glow-spectrum"
+                    ]
+                },
+                {
+                    "option": "glow",
+                    "value": "backlit",
+                    "classes": [
+                        "card-glow-backlit"
+                    ]
+                },
+                {
+                    "option": "paused",
+                    "value": "true",
+                    "classes": [
+                        "card-glow-still"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "rounded",
+                    "classes": [
+                        "card-rounded"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "flat",
+                    "classes": [
+                        "card-flat"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "once",
+                    "classes": [
+                        "animate-once"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "card-glow"
+                },
+                {
+                    "part": "media",
+                    "class": "card-media"
+                },
+                {
+                    "part": "header",
+                    "class": "card-header"
+                },
+                {
+                    "part": "icon",
+                    "class": "card-icon"
+                },
+                {
+                    "part": "content",
+                    "class": "card-content"
+                },
+                {
+                    "part": "overline",
+                    "class": "card-tag"
+                },
+                {
+                    "part": "title",
+                    "class": "card-title"
+                },
+                {
+                    "part": "subtitle",
+                    "class": "card-subtitle"
+                },
+                {
+                    "part": "footer",
+                    "class": "card-footer"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "rim-width",
+                    "css": "--card-glow-rim-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "Width of the edge of an engaged card. At rest the edge looks like a thin line."
+                },
+                {
+                    "name": "comet-size",
+                    "css": "--card-glow-comet-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`11em`",
+                    "description": "Length of the light on the edge."
+                },
+                {
+                    "name": "start",
+                    "css": "--card-glow-start",
+                    "type": "css",
+                    "single": true,
+                    "start": "`9%`",
+                    "description": "Where the light rests, along the edge: `0%` is the top left corner, then clockwise."
+                },
+                {
+                    "name": "lap",
+                    "css": "--card-glow-lap",
+                    "type": "css",
+                    "single": true,
+                    "start": "`7s`",
+                    "description": "Time of one lap of the light. The ring turns in twice this time."
+                },
+                {
+                    "name": "spill",
+                    "css": "--card-glow-spill",
+                    "type": "css",
+                    "single": true,
+                    "start": "`48px`",
+                    "description": "How far the light of the engaged card reaches on the page."
+                },
+                {
+                    "name": "padding",
+                    "css": "--card-glow-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`",
+                    "description": "Padding of the sections."
+                },
+                {
+                    "name": "margin",
+                    "css": "--card-glow-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--card-glow-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`16px`",
+                    "description": "Corner radius. The light follows it."
+                },
+                {
+                    "name": "rounded-border-radius",
+                    "css": "--card-glow-rounded-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`30px`",
+                    "description": "Corner radius with `shape=\"rounded\"`."
+                },
+                {
+                    "name": "image-border-radius",
+                    "css": "--card-glow-image-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`16px`",
+                    "description": "Corner radius of a picture at the card's edge. `shape=\"rounded\"` sets it too."
+                },
+                {
+                    "name": "image-aspect-ratio",
+                    "css": "--card-glow-image-aspect-ratio",
+                    "type": "css",
+                    "start": "none",
+                    "description": "Shape of the picture: a ratio, `16 / 9`; for a `<div>` in the slot `media` a percentage, `33%`. Unset: the picture's own."
+                },
+                {
+                    "name": "divider-height",
+                    "css": "--card-glow-divider-height",
+                    "type": "css",
+                    "start": "`2px`",
+                    "description": "Height of an `<hr class=\"card-divider\">` in the content. The line shows once `--card-glow-divider-color` is set."
+                },
+                {
+                    "name": "duration",
+                    "css": "--card-glow-duration",
+                    "type": "css",
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time the ring takes to open."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--card-glow-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Colour of the light. Unset: the role's, then the page's text colour."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--card-glow-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the first",
+                    "description": "Second colour of the ring. Unset: the role's active colour, then the first colour."
+                }
+            ]
+        }
+    ],
+    "types": [
+        {
+            "name": "ImageSource",
+            "fields": [
+                {
+                    "name": "src",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "alt",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "width",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "height",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "srcset",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "sizes",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "loading",
+                    "type": "'lazy' | 'eager'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "fetchpriority",
+                    "type": "'high' | 'low' | 'auto'",
+                    "required": false,
+                    "description": "`high`: the browser fetches it before the others, for the large picture a page opens with."
+                },
+                {
+                    "name": "decoding",
+                    "type": "'async' | 'sync' | 'auto'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "crossorigin",
+                    "type": "'anonymous' | 'use-credentials' | ''",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "referrerpolicy",
+                    "type": "| '' | 'no-referrer' | 'no-referrer-when-downgrade' | 'origin' | 'origin-when-cross-origin' | 'same-origin' | 'strict-origin' | 'strict-origin-when-cross-origin' | 'unsafe-url'",
+                    "required": false,
+                    "description": ""
+                }
+            ],
+            "description": "A picture. The keys are the native attributes: `<img {...props.image} />`. `alt` is required and may be `''`; a bare address is not accepted, because it would hide a missing `alt`."
+        }
+    ]
+}

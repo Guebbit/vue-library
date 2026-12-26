@@ -1,0 +1,31 @@
+- group "Send me":
+  - checkbox "Offers" [checked]
+  - text: Offers
+  - checkbox "Travel tips"
+  - text: Travel tips
+  - checkbox "Changes to my trips Gate, platform and time, as soon as we know." [checked]
+  - text: Changes to my trips Gate, platform and time, as soon as we know.
+- group "Luggage":
+  - checkbox "All luggage" [checked=mixed]
+  - text: All luggage
+  - checkbox "Cabin bag" [checked]
+  - text: Cabin bag
+  - checkbox "Hold bag, 23 kg"
+  - text: Hold bag, 23 kg
+- radiogroup "Seat":
+  - radio "Window" [checked]
+  - text: Window
+  - radio "Aisle"
+  - text: Aisle
+  - radio "No wish"
+  - text: No wish
+- switch "Quiet coach" [checked]
+- text: Quiet coach
+- switch "Bring a bicycle"
+- text: Bring a bicycle
+- switch "Offline maps Keeps the maps of your next three trips on this phone." [checked]
+- text: Offline maps Keeps the maps of your next three trips on this phone.
+- switch "Use mobile data"
+- text: Use mobile data
+- checkbox "Remember this device"
+- text: Remember this device

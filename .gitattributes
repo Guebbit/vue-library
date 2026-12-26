@@ -1,0 +1,7 @@
+# Written by a script: collapsed in a diff.
+**/generated/** linguist-generated=true
+package-lock.json linguist-generated=true
+
+# Copied from css-ui byte for byte: no line-ending conversion, or its hash no longer matches.
+tests/reference/** -text linguist-vendored
+vendor/** -text linguist-vendored

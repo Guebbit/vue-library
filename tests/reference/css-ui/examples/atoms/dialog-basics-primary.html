@@ -1,0 +1,100 @@
+<!-- #region modal -->
+<button type="button" class="button use-brand animate-on-hover" commandfor="dialog-modal-brand" command="show-modal" onclick="this.command || document.getElementById('dialog-modal-brand').showModal()">Open the dialog</button>
+<dialog class="dialog use-brand" id="dialog-modal-brand" aria-labelledby="dialog-modal-brand-title" closedby="any">
+    <header class="dialog-header">
+        <h3 class="dialog-title" id="dialog-modal-brand-title">Your trip is booked</h3>
+        <form method="dialog"><button class="dialog-close" aria-label="Close"></button></form>
+    </header>
+    <div class="dialog-content">
+        <p>Two seats on the night train to Porto, Friday at 22:40. The tickets are in your inbox.</p>
+        <p>You can change the date for free until Thursday noon.</p>
+    </div>
+    <form method="dialog" class="dialog-footer">
+        <button class="button button-tonal animate-on-hover">Later</button>
+        <button class="button animate-on-hover" autofocus>See the tickets</button>
+    </form>
+</dialog>
+<!-- #endregion modal -->
+<!-- #region confirm -->
+<button type="button" class="button button-tonal use-brand animate-on-hover" commandfor="dialog-confirm-brand" command="show-modal" onclick="this.command || document.getElementById('dialog-confirm-brand').showModal()">Delete 3 photos</button>
+<dialog class="dialog dialog-sm use-brand" id="dialog-confirm-brand" role="alertdialog" aria-labelledby="dialog-confirm-brand-title" aria-describedby="dialog-confirm-brand-text">
+    <header class="dialog-header">
+        <h3 class="dialog-title" id="dialog-confirm-brand-title">Delete 3 photos?</h3>
+    </header>
+    <div class="dialog-content">
+        <p id="dialog-confirm-brand-text">They leave every album too. This cannot be undone.</p>
+    </div>
+    <form method="dialog" class="dialog-footer">
+        <button class="button button-tonal animate-on-hover" autofocus>Keep them</button>
+        <button class="button animate-on-hover" value="delete">Delete</button>
+    </form>
+</dialog>
+<!-- #endregion confirm -->
+<!-- #region form -->
+<button type="button" class="button button-tonal use-brand animate-on-hover" commandfor="dialog-form-brand" command="show-modal" onclick="this.command || document.getElementById('dialog-form-brand').showModal()">Add an address</button>
+<dialog class="dialog use-brand" id="dialog-form-brand" aria-labelledby="dialog-form-brand-title">
+    <form method="dialog">
+        <header class="dialog-header">
+            <h3 class="dialog-title" id="dialog-form-brand-title">New address</h3>
+            <button type="button" class="dialog-close" aria-label="Close" commandfor="dialog-form-brand" command="close" onclick="this.command || this.closest('dialog').close()"></button>
+        </header>
+        <div class="dialog-content" style="display: grid; gap: 16px">
+            <div class="field field-required">
+                <label class="field-label" for="dialog-form-brand-street">Street and number</label>
+                <div class="input input-outlined animate-on-hover">
+                    <input id="dialog-form-brand-street" type="text" autocomplete="street-address" required autofocus />
+                </div>
+            </div>
+            <div class="field field-required">
+                <label class="field-label" for="dialog-form-brand-city">City</label>
+                <div class="input input-outlined animate-on-hover">
+                    <input id="dialog-form-brand-city" type="text" autocomplete="address-level2" required />
+                </div>
+            </div>
+        </div>
+        <footer class="dialog-footer">
+            <button type="button" class="button button-tonal animate-on-hover" commandfor="dialog-form-brand" command="close" onclick="this.command || this.closest('dialog').close()">Cancel</button>
+            <button class="button animate-on-hover" value="save">Save</button>
+        </footer>
+    </form>
+</dialog>
+<!-- #endregion form -->
+<!-- #region long -->
+<button type="button" class="button button-tonal use-brand animate-on-hover" commandfor="dialog-long-brand" command="show-modal" onclick="this.command || document.getElementById('dialog-long-brand').showModal()">Read the house rules</button>
+<dialog class="dialog use-brand" id="dialog-long-brand" aria-labelledby="dialog-long-brand-title" closedby="any">
+    <header class="dialog-header">
+        <h3 class="dialog-title" id="dialog-long-brand-title">House rules</h3>
+        <form method="dialog"><button class="dialog-close" aria-label="Close"></button></form>
+    </header>
+    <div class="dialog-content">
+        <p><strong>Arrival.</strong> The keys wait in the box beside the green door from three in the afternoon. The code comes by message on the morning of your arrival.</p>
+        <p><strong>The stove.</strong> Open the small window before you light it, and keep the basket of wood away from the glass.</p>
+        <p><strong>Water.</strong> The house drinks from its own spring. In August the tank is small: a shower, not a bath.</p>
+        <p><strong>The cat.</strong> Her name is Ortica. She may come in, she may not sleep on the beds, and she will ask for both.</p>
+        <p><strong>Quiet.</strong> The valley carries every sound. After eleven the terrace is for stars and low voices.</p>
+        <p><strong>The garden.</strong> Take what is ripe: tomatoes by the wall, figs on the tree, herbs in the pots by the kitchen.</p>
+        <p><strong>Waste.</strong> Glass, paper and the rest go into the three bins behind the shed. The lorry comes on Tuesday.</p>
+        <p><strong>Leaving.</strong> By eleven. Strip the beds, close the shutters on the south side and put the keys back in the box.</p>
+    </div>
+    <form method="dialog" class="dialog-footer">
+        <button class="button animate-on-hover">Understood</button>
+    </form>
+</dialog>
+<!-- #endregion long -->
+<!-- #region open -->
+<div inert style="position: relative; contain: layout; overflow: hidden; inline-size: 100%; block-size: 22em; background: rgb(0 0 0 / 0.5)">
+    <dialog open class="dialog dialog-sm use-brand" aria-labelledby="dialog-open-brand-title">
+        <header class="dialog-header">
+            <h3 class="dialog-title" id="dialog-open-brand-title">Turn on reminders?</h3>
+            <button type="button" class="dialog-close" aria-label="Close"></button>
+        </header>
+        <div class="dialog-content">
+            <p>One message the evening before each class. Nothing else.</p>
+        </div>
+        <footer class="dialog-footer">
+            <button type="button" class="button button-tonal animate-on-hover">Not now</button>
+            <button type="button" class="button animate-on-hover">Turn on</button>
+        </footer>
+    </dialog>
+</div>
+<!-- #endregion open -->

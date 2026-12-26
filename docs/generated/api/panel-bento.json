@@ -1,0 +1,632 @@
+{
+    "folder": "panel-bento",
+    "level": "organism",
+    "components": [
+        {
+            "name": "UiPanelBento",
+            "description": "css-ui's grid of feature tiles. It holds `UiPanelBentoTile`s and nothing else.",
+            "props": [
+                {
+                    "name": "variant",
+                    "type": "'surface' | 'tonal' | 'outlined'",
+                    "kind": "choice",
+                    "values": [
+                        "surface",
+                        "tonal",
+                        "outlined"
+                    ],
+                    "required": false,
+                    "unset": "surface",
+                    "description": "Fill of the tiles: `tonal` tints them with the colour role, `outlined` leaves only a line. Unset: `surface`, a quiet fill."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of scenes, tint, light and filled tile. Unset: the page's text colour."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "Which tile is engaged, lights up and plays its scene once: the one under the pointer or with the keyboard focus, the one that is `active` or `current`, or all of them. Only `hover` makes the others step back. Unset: no tile reacts."
+                },
+                {
+                    "name": "as",
+                    "type": "'div' | 'ul'",
+                    "kind": "choice",
+                    "values": [
+                        "div",
+                        "ul"
+                    ],
+                    "required": false,
+                    "default": "'div'",
+                    "description": "Tag of the grid. With `ul` every tile takes `as=\"li\"`."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiPanelBentoProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The tiles, `UiPanelBentoTile`, as direct children: css-ui counts them."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "variant",
+                    "value": "surface",
+                    "classes": []
+                },
+                {
+                    "option": "variant",
+                    "value": "tonal",
+                    "classes": [
+                        "panel-bento-tonal"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "panel-bento-outlined"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "panel-bento"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "gap",
+                    "css": "--panel-bento-gap",
+                    "type": "css",
+                    "start": "`16px`",
+                    "description": "Space between two tiles. Unset: `16px`."
+                },
+                {
+                    "name": "row-height",
+                    "css": "--panel-bento-row-height",
+                    "type": "css",
+                    "start": "`15em`",
+                    "description": "Least height of a tile, where the grid has two or three columns. Unset: `15em`."
+                },
+                {
+                    "name": "padding",
+                    "css": "--panel-bento-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`",
+                    "description": "Padding of a tile. Unset: `24px`."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--panel-bento-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`",
+                    "description": "Corner of a tile. Unset: `24px`."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--panel-bento-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`1px`",
+                    "description": "Width of the tile's edge line. No line is `0px`, with the unit: a bare `0` also loses the round corners of the media. Unset: `1px`."
+                },
+                {
+                    "name": "media-height",
+                    "css": "--panel-bento-media-height",
+                    "type": "css",
+                    "start": "`9em`",
+                    "description": "Least height of the media. Unset: `9em`."
+                },
+                {
+                    "name": "edge-width",
+                    "css": "--panel-bento-edge-width",
+                    "type": "css",
+                    "start": "`2px`",
+                    "description": "Width of the light on the edge of the engaged tile. Unset: `2px`."
+                },
+                {
+                    "name": "duration",
+                    "css": "--panel-bento-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`1s`",
+                    "description": "Time a scene plays, and the light takes around the edge. Unset: `1s`."
+                },
+                {
+                    "name": "back-scale",
+                    "css": "--panel-bento-back-scale",
+                    "type": "number",
+                    "start": "`0.98`",
+                    "description": "Size of the tiles that step back; `1` keeps them still. Unset: `0.98`."
+                },
+                {
+                    "name": "back-opacity",
+                    "css": "--panel-bento-back-opacity",
+                    "type": "number",
+                    "start": "`0.45`",
+                    "description": "Opacity of the media in the tiles that step back. Unset: `0.45`."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--panel-bento-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then the text colour of the page",
+                    "description": "Colour of the scenes, of the tint and of a filled tile. Unset: the role, then the page's text colour."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--panel-bento-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--surface`",
+                    "description": "Text of a filled tile. Unset: the role's, then the page's surface."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--panel-bento-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting colour",
+                    "description": "Light on the engaged edge, and an engaged filled tile. Unset: the role's, then the resting colour."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--panel-bento-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-on-main-color`, then the resting colour",
+                    "description": "Text of an engaged filled tile. Unset: the role's, then the resting colour."
+                },
+                {
+                    "name": "margin",
+                    "css": "--panel-bento-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin of the grid. Unset: the page's `--margin`, then none."
+                }
+            ]
+        },
+        {
+            "name": "UiPanelBentoScene",
+            "description": "One of css-ui's drawings for a tile.",
+            "props": [
+                {
+                    "name": "kind",
+                    "type": "'bars' | 'orbit' | 'chat' | 'line' | 'toggles'",
+                    "kind": "choice",
+                    "values": [
+                        "bars",
+                        "orbit",
+                        "chat",
+                        "line",
+                        "toggles"
+                    ],
+                    "required": true,
+                    "description": "Which of css-ui's five drawings. A decoration: never let it stand for real numbers. Put it directly in the slot `media` of a tile."
+                },
+                {
+                    "name": "bars",
+                    "type": "5 | 6 | 7",
+                    "kind": "choice",
+                    "values": [
+                        5,
+                        6,
+                        7
+                    ],
+                    "required": false,
+                    "unset": "6",
+                    "description": "How many bars, only with `kind=\"bars\"`. Unset: 6."
+                }
+            ],
+            "slots": [],
+            "events": [],
+            "classes": [
+                {
+                    "option": "kind",
+                    "value": "bars",
+                    "classes": [
+                        "bento-scene-bars"
+                    ]
+                },
+                {
+                    "option": "kind",
+                    "value": "orbit",
+                    "classes": [
+                        "bento-scene-orbit"
+                    ]
+                },
+                {
+                    "option": "kind",
+                    "value": "chat",
+                    "classes": [
+                        "bento-scene-chat"
+                    ]
+                },
+                {
+                    "option": "kind",
+                    "value": "line",
+                    "classes": [
+                        "bento-scene-line"
+                    ]
+                },
+                {
+                    "option": "kind",
+                    "value": "toggles",
+                    "classes": [
+                        "bento-scene-toggles"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "bento-scene"
+                }
+            ],
+            "hostClasses": [],
+            "variables": []
+        },
+        {
+            "name": "UiPanelBentoTile",
+            "description": "A tile of css-ui's bento grid. A block, or one link with `href` or `to`.",
+            "props": [
+                {
+                    "name": "overline",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Small line above the title. Unset: not drawn."
+                },
+                {
+                    "name": "title",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The title. The slot `title` wins. Unset: not drawn."
+                },
+                {
+                    "name": "headingLevel",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6",
+                    "kind": "choice",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6
+                    ],
+                    "required": false,
+                    "default": "3",
+                    "description": "Level of the heading, 1 to 6. The size stays the same."
+                },
+                {
+                    "name": "text",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The text under the title. Unset: not drawn."
+                },
+                {
+                    "name": "image",
+                    "type": "ImageSource",
+                    "kind": "other",
+                    "required": false,
+                    "description": "A picture that fills the media, cropped. The slot `media` wins. Unset: no picture."
+                },
+                {
+                    "name": "mediaPlacement",
+                    "type": "'top' | 'bottom'",
+                    "kind": "choice",
+                    "values": [
+                        "top",
+                        "bottom"
+                    ],
+                    "required": false,
+                    "unset": "bottom",
+                    "description": "Where the media stands: before or after the texts. Unset: after them."
+                },
+                {
+                    "name": "span",
+                    "type": "'wide' | 'tall' | 'large'",
+                    "kind": "choice",
+                    "values": [
+                        "wide",
+                        "tall",
+                        "large"
+                    ],
+                    "required": false,
+                    "description": "Size in the grid: two columns, two rows, or both. One `span` on any tile turns css-ui's own arrangement off for all. Unset: the grid arranges three to eight tiles without a hole, the first one large."
+                },
+                {
+                    "name": "filled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Painted in the colour role: for the one tile to point out."
+                },
+                {
+                    "name": "animate",
+                    "type": "'always'",
+                    "kind": "choice",
+                    "values": [
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "`always` engages this tile whatever the grid's `animate` is: its scene plays once and its edge stays lit until you take it away. Unset: follows the grid."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look. The `animate` is that of the grid."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The tile does not react and stays readable. A link tile loses its address."
+                },
+                {
+                    "name": "as",
+                    "type": "'div' | 'article' | 'li'",
+                    "kind": "choice",
+                    "values": [
+                        "div",
+                        "article",
+                        "li"
+                    ],
+                    "required": false,
+                    "default": "'div'",
+                    "description": "Tag of the tile; `li` in a grid with `as=\"ul\"`. Ignored when it is a link."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Makes the whole tile one link. Put no other link or button in it. Unset: not a link."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The open page: writes `aria-current=\"page\"`, and `animate=\"active\"` answers to it. The `animate` is that of the grid. Unset: not marked."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "overline",
+                    "type": "",
+                    "description": "The small line above the title, in place of `overline`."
+                },
+                {
+                    "name": "title",
+                    "type": "",
+                    "description": "What stands inside the heading. In a list, put the link here."
+                },
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "More content after the text, for example a button. css-ui gives it no look of its own."
+                },
+                {
+                    "name": "media",
+                    "type": "",
+                    "description": "What stands in the media: a `UiPanelBentoScene`, a picture or a video. With only scenes in it, screen readers skip it."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "span",
+                    "value": "wide",
+                    "classes": [
+                        "bento-wide"
+                    ]
+                },
+                {
+                    "option": "span",
+                    "value": "tall",
+                    "classes": [
+                        "bento-tall"
+                    ]
+                },
+                {
+                    "option": "span",
+                    "value": "large",
+                    "classes": [
+                        "bento-large"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "filled",
+                    "value": "true",
+                    "classes": [
+                        "bento-filled"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "bento-tile"
+                },
+                {
+                    "part": "overline",
+                    "class": "bento-label"
+                },
+                {
+                    "part": "title",
+                    "class": "bento-title"
+                },
+                {
+                    "part": "text",
+                    "class": "bento-text"
+                },
+                {
+                    "part": "media",
+                    "class": "bento-media"
+                }
+            ],
+            "hostClasses": [],
+            "variables": []
+        }
+    ],
+    "types": [
+        {
+            "name": "ImageSource",
+            "fields": [
+                {
+                    "name": "src",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "alt",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "width",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "height",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "srcset",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "sizes",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "loading",
+                    "type": "'lazy' | 'eager'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "fetchpriority",
+                    "type": "'high' | 'low' | 'auto'",
+                    "required": false,
+                    "description": "`high`: the browser fetches it before the others, for the large picture a page opens with."
+                },
+                {
+                    "name": "decoding",
+                    "type": "'async' | 'sync' | 'auto'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "crossorigin",
+                    "type": "'anonymous' | 'use-credentials' | ''",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "referrerpolicy",
+                    "type": "| '' | 'no-referrer' | 'no-referrer-when-downgrade' | 'origin' | 'origin-when-cross-origin' | 'same-origin' | 'strict-origin' | 'strict-origin-when-cross-origin' | 'unsafe-url'",
+                    "required": false,
+                    "description": ""
+                }
+            ],
+            "description": "A picture. The keys are the native attributes: `<img {...props.image} />`. `alt` is required and may be `''`; a bare address is not accepted, because it would hide a missing `alt`."
+        }
+    ]
+}

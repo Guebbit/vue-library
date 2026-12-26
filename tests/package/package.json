@@ -1,0 +1,6 @@
+{
+    "name": "vue-ui-package-tests",
+    "description": "Makes this folder a package of its own, so Node looks `@guebbit/vue-ui` up in its node_modules instead of loading the repo's dist. See pack.setup.ts.",
+    "private": true,
+    "type": "module"
+}

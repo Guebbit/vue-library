@@ -1,0 +1,236 @@
+{
+    "folder": "animation-scroll-down-mouse",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiAnimationScrollDownMouse",
+            "description": "css-ui's mouse. A link with `href` or `to`, else a plain box.",
+            "props": [
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Address of the next section, such as `#content`. Unset, and without `to`: a plain box, only decoration."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Accessible name of the link, written as `aria-label`. A link needs one. Unset: no name is written. Not written on a plain box."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always' | 'once'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always",
+                        "once"
+                    ],
+                    "required": false,
+                    "unset": "still",
+                    "description": "Unset: stands still. `hover` also answers to keyboard focus, `active` waits for `active`, `once` runs one loop."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "chevron",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "An arrow under the mouse. Unset: none."
+                },
+                {
+                    "name": "glyph",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "One character that falls in place of the dot, such as `↓`. A longer text leaves the outline. Unset or empty: the dot. It is not a name."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Faded and still; a link cannot be reached or followed. Unset: off."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role. Unset: the page's text colour."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiAnimationScrollDownMouseProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [],
+            "events": [],
+            "classes": [
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "once",
+                    "classes": [
+                        "animate-once"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                },
+                {
+                    "option": "chevron",
+                    "value": "true",
+                    "classes": [
+                        "mouse-with-chevron"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "animation-scroll-down-mouse"
+                },
+                {
+                    "part": "glyph",
+                    "class": "mouse-custom-dot"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "size",
+                    "css": "--animation-scroll-down-mouse-size",
+                    "type": "css",
+                    "start": "`50px`",
+                    "description": "Height of the mouse; everything else follows it. Unset: `50px`."
+                },
+                {
+                    "name": "duration",
+                    "css": "--animation-scroll-down-mouse-duration",
+                    "type": "css",
+                    "start": "`1.5s`",
+                    "description": "Time of one loop. Unset: `1.5s`."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--animation-scroll-down-mouse-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Outline, dot and chevron. Unset: the role's colour, then the page's text colour."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--animation-scroll-down-mouse-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting colour",
+                    "description": "Outline, dot and chevron while engaged. Unset: the role's active colour, then the resting colour."
+                },
+                {
+                    "name": "outline-color",
+                    "css": "--animation-scroll-down-mouse-outline-color",
+                    "type": "triplet",
+                    "start": "the two colours above",
+                    "description": "The outline alone, at rest and engaged. Unset: the two colours above."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--animation-scroll-down-mouse-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the resting colour. Unset: `1`."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--animation-scroll-down-mouse-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the engaged colour. Unset: the resting opacity."
+                },
+                {
+                    "name": "margin",
+                    "css": "--animation-scroll-down-mouse-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin. Unset: the page's `--margin`, then none."
+                },
+                {
+                    "name": "padding",
+                    "css": "--animation-scroll-down-mouse-padding",
+                    "type": "css",
+                    "start": "`--padding`, then none",
+                    "description": "Space around the mouse, inside the link. Unset: the page's `--padding`, then none."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--animation-scroll-down-mouse-border-radius",
+                    "type": "css",
+                    "start": "the outline's corner",
+                    "description": "Corner of the focus ring. Unset: it follows the outline."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

@@ -1,0 +1,67 @@
+// #region full
+.demo-frame {
+    position: relative;
+    width: 160px;
+    height: 120px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #3b5bdb, #9c36b5);
+    @include positioning.position-base-layout();
+}
+
+.demo-fill {
+    @include positioning.position-full-layout(1, absolute);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgb(0 0 0 / 0.45);
+    color: #fff;
+    font-weight: 600;
+}
+// #endregion full
+
+// #region center
+.demo-center-frame {
+    position: relative;
+    width: 160px;
+    height: 120px;
+    border-radius: 8px;
+    background: var(--surface, #eee);
+}
+
+.demo-center-badge {
+    @include positioning.position-center-layout(1, absolute);
+    width: 48px;
+    height: 48px;
+    max-width: 48px;
+    max-height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #3b5bdb;
+    color: #fff;
+    font-weight: 700;
+}
+// #endregion center
+
+// #region pseudo
+.demo-pseudo {
+    position: relative;
+    width: 160px;
+    height: 120px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 600;
+    background: var(--surface, #eee);
+    overflow: hidden;
+
+    &::before {
+        @include positioning.pseudo-fill-base-layout(-1);
+        background: linear-gradient(135deg, #3b5bdb, #9c36b5);
+    }
+}
+// #endregion pseudo

@@ -1,0 +1,53 @@
+@import '../docs/.vitepress/theme/demo/stage.css';
+
+/*
+ * The ground of the browser tests: tests/browser/page/stage.css. Or that of the theme the reader wears
+ * on the site: `stage.css`.
+ */
+body {
+    background: var(--worn-ground, #f8f8f8);
+    color: var(--worn-ink, #1a1a1a);
+    color-scheme: var(--worn-scheme);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.dark body {
+    background: var(--worn-ground, #080808);
+    color: var(--worn-ink, #e6e6e6);
+}
+
+.demo-tile > figcaption {
+    font:
+        12px/1.5 ui-monospace,
+        monospace;
+}
+
+/* VitePress's own ground, which the css of one page asks for. */
+:root {
+    --vp-c-bg: #f8f8f8;
+}
+
+.dark {
+    --vp-c-bg: #080808;
+}
+
+/* What the reader has set and does not get, under the stage. */
+.story-notes > p {
+    max-width: 60em;
+    margin: 0;
+    padding: 4px 24px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* In the place of a slot whose text has a fault. */
+.slot-fault {
+    display: inline-block;
+    padding: 4px 8px;
+    border: 1px dashed;
+    font:
+        12px/1.5 ui-monospace,
+        monospace;
+    text-align: start;
+    overflow-wrap: anywhere;
+}

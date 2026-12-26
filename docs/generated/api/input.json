@@ -1,0 +1,1114 @@
+{
+    "folder": "input",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiInput",
+            "description": "css-ui's input box around an `<input>`. A number is held as a number, `null` when empty.",
+            "props": [
+                {
+                    "name": "modelValue",
+                    "type": "string, or number | null with type=\"number\"",
+                    "kind": "other",
+                    "required": false,
+                    "description": "The text, or for `type=\"number\"` a number, `null` when empty. Unset: the box keeps its value itself."
+                },
+                {
+                    "name": "modelModifiers",
+                    "type": "{ trim?: boolean | undefined; lazy?: boolean | undefined; }",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Set by `v-model.trim` and `v-model.lazy`. Unset: every change is sent as typed."
+                },
+                {
+                    "name": "type",
+                    "type": "'text' | 'email' | 'password' | 'search' | 'tel' | 'url' | 'number' | 'date' | 'datetime-local' | 'month' | 'week' | 'time' | 'color'",
+                    "kind": "other",
+                    "required": false,
+                    "default": "'text'",
+                    "description": "The native type. A checkbox, a radio and a file are other components."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name, written as `aria-label`. Unset: the name comes from UiField or a `<label>`; inside a UiField leave it out."
+                },
+                {
+                    "name": "variant",
+                    "type": "'filled' | 'tonal' | 'outlined' | 'underlined' | 'plain'",
+                    "kind": "choice",
+                    "values": [
+                        "filled",
+                        "tonal",
+                        "outlined",
+                        "underlined",
+                        "plain"
+                    ],
+                    "required": false,
+                    "unset": "filled",
+                    "description": "Fill and line. Unset draws the filled box; `outlined` and `tonal` are the everyday ones."
+                },
+                {
+                    "name": "size",
+                    "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+                    "kind": "choice",
+                    "values": [
+                        "xs",
+                        "sm",
+                        "md",
+                        "lg",
+                        "xl"
+                    ],
+                    "required": false,
+                    "unset": "md",
+                    "description": "As tall as a button of the same size. Unset is `md`. `xs` and `sm` are for screens with a mouse: a phone zooms the page on focus."
+                },
+                {
+                    "name": "shape",
+                    "type": "'rounded' | 'pill'",
+                    "kind": "choice",
+                    "values": [
+                        "rounded",
+                        "pill"
+                    ],
+                    "required": false,
+                    "description": "Corners. Unset keeps css-ui's small corner."
+                },
+                {
+                    "name": "elevation",
+                    "type": "'flat' | 'elevated'",
+                    "kind": "choice",
+                    "values": [
+                        "flat",
+                        "elevated"
+                    ],
+                    "required": false,
+                    "description": "Shadow of a filled box: none or stronger. Unset keeps the normal one."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "What makes it react: hover and keyboard focus, being active, or always. Unset: it reacts to the focus alone."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role. Unset takes the colours of the surface."
+                },
+                {
+                    "name": "status",
+                    "type": "'error' | 'success'",
+                    "kind": "choice",
+                    "values": [
+                        "error",
+                        "success"
+                    ],
+                    "required": false,
+                    "description": "`error` draws the mark and writes `aria-invalid=\"true\"`; `success` is only a look. Unset: css-ui shows an error by itself when the control is invalid. Say in a text what is wrong."
+                },
+                {
+                    "name": "loading",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "A turning ring and `aria-busy=\"true\"` on the box. The control stays in use: add `readonly` to stop typing."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Cannot be used and is not sent with a form."
+                },
+                {
+                    "name": "readonly",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Can be read, focused and copied, not changed. A dashed line shows it."
+                },
+                {
+                    "name": "prefix",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A short text before the value: `€`. Hidden from screen readers: say the unit in the label. Unset draws none."
+                },
+                {
+                    "name": "suffix",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A short text after the value: `kg`. Hidden from screen readers: say the unit in the label. Unset draws none."
+                },
+                {
+                    "name": "htmlSize",
+                    "type": "number",
+                    "kind": "number",
+                    "required": false,
+                    "description": "The native `size`: width in characters. Chromium ignores it on numbers. Unset: the browser's own width."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiInputProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "icon",
+                    "type": "",
+                    "description": "An svg or an icon component before the value. It gets css-ui's class by itself."
+                },
+                {
+                    "name": "start",
+                    "type": "",
+                    "description": "Buttons before the value. A native `<button>` gets css-ui's class; an icon inside it needs `class=\"input-icon\"`."
+                },
+                {
+                    "name": "prefix",
+                    "type": "",
+                    "description": "Replaces the text of `prefix`."
+                },
+                {
+                    "name": "suffix",
+                    "type": "",
+                    "description": "Replaces the text of `suffix`."
+                },
+                {
+                    "name": "end",
+                    "type": "",
+                    "description": "Buttons after the value. As `start`."
+                }
+            ],
+            "events": [
+                {
+                    "name": "update:modelValue",
+                    "type": "[value: string], or [value: number | null] with type=\"number\"",
+                    "description": "The new value, at each key, or on leaving the box with `.lazy`."
+                }
+            ],
+            "classes": [
+                {
+                    "option": "variant",
+                    "value": "filled",
+                    "classes": []
+                },
+                {
+                    "option": "variant",
+                    "value": "tonal",
+                    "classes": [
+                        "input-tonal"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "input-outlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "underlined",
+                    "classes": [
+                        "input-underlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "plain",
+                    "classes": [
+                        "input-plain"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xs",
+                    "classes": [
+                        "input-xs"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "sm",
+                    "classes": [
+                        "input-sm"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "md",
+                    "classes": []
+                },
+                {
+                    "option": "size",
+                    "value": "lg",
+                    "classes": [
+                        "input-lg"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xl",
+                    "classes": [
+                        "input-xl"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "rounded",
+                    "classes": [
+                        "input-rounded"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "pill",
+                    "classes": [
+                        "input-pill"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "flat",
+                    "classes": [
+                        "input-flat"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "elevated",
+                    "classes": [
+                        "input-elevated"
+                    ]
+                },
+                {
+                    "option": "status",
+                    "value": "error",
+                    "classes": [
+                        "input-error"
+                    ]
+                },
+                {
+                    "option": "status",
+                    "value": "success",
+                    "classes": [
+                        "input-success"
+                    ]
+                },
+                {
+                    "option": "loading",
+                    "value": "true",
+                    "classes": [
+                        "loading"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "input"
+                },
+                {
+                    "part": "icon",
+                    "class": "input-icon"
+                },
+                {
+                    "part": "prefix",
+                    "class": "input-prefix"
+                },
+                {
+                    "part": "suffix",
+                    "class": "input-suffix"
+                },
+                {
+                    "part": "button",
+                    "class": "input-button"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "padding",
+                    "css": "--input-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`8px`",
+                    "description": "Padding. The gap and every size derive from it."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--input-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "Corner radius. Wins over `shape`."
+                },
+                {
+                    "name": "margin",
+                    "css": "--input-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "duration",
+                    "css": "--input-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of every change."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--input-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`1px`",
+                    "description": "Width of the edge of a filled or tonal box. With a unit: `0px` for none."
+                },
+                {
+                    "name": "outlined-border-width",
+                    "css": "--input-outlined-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "Border width of `outlined`, line width of `underlined`."
+                },
+                {
+                    "name": "line-depth",
+                    "css": "--input-line-depth",
+                    "type": "css",
+                    "start": "`0%`",
+                    "description": "How far the line of outlined and underlined moves from the role colour toward the text colour, a percentage. `'25%'` reaches 3:1 on a white page with a bright role."
+                },
+                {
+                    "name": "border-color",
+                    "css": "--input-border-color",
+                    "type": "triplet",
+                    "start": "none: the role, or the fill a tone deeper",
+                    "description": "An own colour for the line, in every state: an error no longer colours the line."
+                },
+                {
+                    "name": "border-color-opacity",
+                    "css": "--input-border-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of that own colour."
+                },
+                {
+                    "name": "placeholder-opacity",
+                    "css": "--input-placeholder-opacity",
+                    "type": "number",
+                    "start": "`0.7`",
+                    "description": "Opacity of the placeholder."
+                },
+                {
+                    "name": "tonal-opacity",
+                    "css": "--input-tonal-opacity",
+                    "type": "css",
+                    "start": "`12%`",
+                    "description": "Share of the role colour in the fill of `variant=\"tonal\"`, a percentage: `'12%'`."
+                },
+                {
+                    "name": "active-tonal-opacity",
+                    "css": "--input-active-tonal-opacity",
+                    "type": "css",
+                    "start": "`24%`",
+                    "description": "The same while engaged or focused: `'24%'`."
+                },
+                {
+                    "name": "error-color",
+                    "css": "--input-error-color",
+                    "type": "triplet",
+                    "start": "`--error`, then `211 47 47`",
+                    "description": "Colour of the error state. Unset takes the theme's `--error`."
+                },
+                {
+                    "name": "success-color",
+                    "css": "--input-success-color",
+                    "type": "triplet",
+                    "start": "`--success`, then `46 125 50`",
+                    "description": "Colour of the success state. Unset takes the theme's `--success`."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--input-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--surface`",
+                    "description": "Fill; the line of outlined and underlined. Prefer `color`: set here, it also hides the colour of an error on the line."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--input-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--on-surface`",
+                    "description": "Text and icon on the fill."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--input-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting colour",
+                    "description": "Fill while engaged or focused."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--input-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-on-main-color`, then the resting colour",
+                    "description": "Text and icon while engaged or focused."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--input-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the fill."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--input-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the text."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--input-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the fill while engaged or focused."
+                },
+                {
+                    "name": "active-on-main-color-opacity",
+                    "css": "--input-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the text while engaged or focused."
+                }
+            ]
+        },
+        {
+            "name": "UiInputTextarea",
+            "description": "css-ui's input box around a `<textarea>`. Its height is set by `vars`, so `rows` and `cols` are not offered.",
+            "props": [
+                {
+                    "name": "modelValue",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The text. Unset: the box keeps its value itself."
+                },
+                {
+                    "name": "modelModifiers",
+                    "type": "{ trim?: boolean | undefined; lazy?: boolean | undefined; }",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Set by `v-model.trim` and `v-model.lazy`. Unset: every change is sent as typed."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name, written as `aria-label`. Unset: the name comes from UiField or a `<label>`; inside a UiField leave it out."
+                },
+                {
+                    "name": "variant",
+                    "type": "'filled' | 'tonal' | 'outlined' | 'underlined' | 'plain'",
+                    "kind": "choice",
+                    "values": [
+                        "filled",
+                        "tonal",
+                        "outlined",
+                        "underlined",
+                        "plain"
+                    ],
+                    "required": false,
+                    "unset": "filled",
+                    "description": "Fill and line. Unset draws the filled box; `outlined` and `tonal` are the everyday ones."
+                },
+                {
+                    "name": "size",
+                    "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+                    "kind": "choice",
+                    "values": [
+                        "xs",
+                        "sm",
+                        "md",
+                        "lg",
+                        "xl"
+                    ],
+                    "required": false,
+                    "unset": "md",
+                    "description": "As tall as a button of the same size. Unset is `md`. `xs` and `sm` are for screens with a mouse: a phone zooms the page on focus."
+                },
+                {
+                    "name": "shape",
+                    "type": "'rounded' | 'pill'",
+                    "kind": "choice",
+                    "values": [
+                        "rounded",
+                        "pill"
+                    ],
+                    "required": false,
+                    "description": "Corners. Unset keeps css-ui's small corner."
+                },
+                {
+                    "name": "elevation",
+                    "type": "'flat' | 'elevated'",
+                    "kind": "choice",
+                    "values": [
+                        "flat",
+                        "elevated"
+                    ],
+                    "required": false,
+                    "description": "Shadow of a filled box: none or stronger. Unset keeps the normal one."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "What makes it react: hover and keyboard focus, being active, or always. Unset: it reacts to the focus alone."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role. Unset takes the colours of the surface."
+                },
+                {
+                    "name": "status",
+                    "type": "'error' | 'success'",
+                    "kind": "choice",
+                    "values": [
+                        "error",
+                        "success"
+                    ],
+                    "required": false,
+                    "description": "`error` draws the mark and writes `aria-invalid=\"true\"`; `success` is only a look. Unset: css-ui shows an error by itself when the control is invalid. Say in a text what is wrong."
+                },
+                {
+                    "name": "loading",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "A turning ring and `aria-busy=\"true\"` on the box. The control stays in use: add `readonly` to stop typing."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Cannot be used and is not sent with a form."
+                },
+                {
+                    "name": "readonly",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Can be read, focused and copied, not changed. A dashed line shows it."
+                },
+                {
+                    "name": "prefix",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A short text before the value: `€`. Hidden from screen readers: say the unit in the label. Unset draws none."
+                },
+                {
+                    "name": "suffix",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A short text after the value: `kg`. Hidden from screen readers: say the unit in the label. Unset draws none."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiInputTextareaProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "icon",
+                    "type": "",
+                    "description": "An svg or an icon component before the value. It gets css-ui's class by itself."
+                },
+                {
+                    "name": "start",
+                    "type": "",
+                    "description": "Buttons before the value. A native `<button>` gets css-ui's class; an icon inside it needs `class=\"input-icon\"`."
+                },
+                {
+                    "name": "prefix",
+                    "type": "",
+                    "description": "Replaces the text of `prefix`."
+                },
+                {
+                    "name": "suffix",
+                    "type": "",
+                    "description": "Replaces the text of `suffix`."
+                },
+                {
+                    "name": "end",
+                    "type": "",
+                    "description": "Buttons after the value. As `start`."
+                }
+            ],
+            "events": [
+                {
+                    "name": "update:modelValue",
+                    "type": "[value: string]",
+                    "description": "The new value, at each key, or on leaving the box with `.lazy`."
+                }
+            ],
+            "classes": [
+                {
+                    "option": "variant",
+                    "value": "filled",
+                    "classes": []
+                },
+                {
+                    "option": "variant",
+                    "value": "tonal",
+                    "classes": [
+                        "input-tonal"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "input-outlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "underlined",
+                    "classes": [
+                        "input-underlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "plain",
+                    "classes": [
+                        "input-plain"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xs",
+                    "classes": [
+                        "input-xs"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "sm",
+                    "classes": [
+                        "input-sm"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "md",
+                    "classes": []
+                },
+                {
+                    "option": "size",
+                    "value": "lg",
+                    "classes": [
+                        "input-lg"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xl",
+                    "classes": [
+                        "input-xl"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "rounded",
+                    "classes": [
+                        "input-rounded"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "pill",
+                    "classes": [
+                        "input-pill"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "flat",
+                    "classes": [
+                        "input-flat"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "elevated",
+                    "classes": [
+                        "input-elevated"
+                    ]
+                },
+                {
+                    "option": "status",
+                    "value": "error",
+                    "classes": [
+                        "input-error"
+                    ]
+                },
+                {
+                    "option": "status",
+                    "value": "success",
+                    "classes": [
+                        "input-success"
+                    ]
+                },
+                {
+                    "option": "loading",
+                    "value": "true",
+                    "classes": [
+                        "loading"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "input"
+                },
+                {
+                    "part": "icon",
+                    "class": "input-icon"
+                },
+                {
+                    "part": "prefix",
+                    "class": "input-prefix"
+                },
+                {
+                    "part": "suffix",
+                    "class": "input-suffix"
+                },
+                {
+                    "part": "button",
+                    "class": "input-button"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "padding",
+                    "css": "--input-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`8px`",
+                    "description": "Padding. The gap and every size derive from it."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--input-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "Corner radius. Wins over `shape`."
+                },
+                {
+                    "name": "margin",
+                    "css": "--input-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "duration",
+                    "css": "--input-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of every change."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--input-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`1px`",
+                    "description": "Width of the edge of a filled or tonal box. With a unit: `0px` for none."
+                },
+                {
+                    "name": "outlined-border-width",
+                    "css": "--input-outlined-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "Border width of `outlined`, line width of `underlined`."
+                },
+                {
+                    "name": "line-depth",
+                    "css": "--input-line-depth",
+                    "type": "css",
+                    "start": "`0%`",
+                    "description": "How far the line of outlined and underlined moves from the role colour toward the text colour, a percentage. `'25%'` reaches 3:1 on a white page with a bright role."
+                },
+                {
+                    "name": "border-color",
+                    "css": "--input-border-color",
+                    "type": "triplet",
+                    "start": "none: the role, or the fill a tone deeper",
+                    "description": "An own colour for the line, in every state: an error no longer colours the line."
+                },
+                {
+                    "name": "border-color-opacity",
+                    "css": "--input-border-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of that own colour."
+                },
+                {
+                    "name": "placeholder-opacity",
+                    "css": "--input-placeholder-opacity",
+                    "type": "number",
+                    "start": "`0.7`",
+                    "description": "Opacity of the placeholder."
+                },
+                {
+                    "name": "tonal-opacity",
+                    "css": "--input-tonal-opacity",
+                    "type": "css",
+                    "start": "`12%`",
+                    "description": "Share of the role colour in the fill of `variant=\"tonal\"`, a percentage: `'12%'`."
+                },
+                {
+                    "name": "active-tonal-opacity",
+                    "css": "--input-active-tonal-opacity",
+                    "type": "css",
+                    "start": "`24%`",
+                    "description": "The same while engaged or focused: `'24%'`."
+                },
+                {
+                    "name": "error-color",
+                    "css": "--input-error-color",
+                    "type": "triplet",
+                    "start": "`--error`, then `211 47 47`",
+                    "description": "Colour of the error state. Unset takes the theme's `--error`."
+                },
+                {
+                    "name": "success-color",
+                    "css": "--input-success-color",
+                    "type": "triplet",
+                    "start": "`--success`, then `46 125 50`",
+                    "description": "Colour of the success state. Unset takes the theme's `--success`."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--input-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--surface`",
+                    "description": "Fill; the line of outlined and underlined. Prefer `color`: set here, it also hides the colour of an error on the line."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--input-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--on-surface`",
+                    "description": "Text and icon on the fill."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--input-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting colour",
+                    "description": "Fill while engaged or focused."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--input-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-on-main-color`, then the resting colour",
+                    "description": "Text and icon while engaged or focused."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--input-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the fill."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--input-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the text."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--input-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the fill while engaged or focused."
+                },
+                {
+                    "name": "active-on-main-color-opacity",
+                    "css": "--input-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the text while engaged or focused."
+                },
+                {
+                    "name": "textarea-rows",
+                    "css": "--input-textarea-rows",
+                    "type": "number",
+                    "start": "`3`",
+                    "description": "Lowest height, in lines. Unset: 3."
+                },
+                {
+                    "name": "textarea-max-rows",
+                    "css": "--input-textarea-max-rows",
+                    "type": "number",
+                    "start": "`10`",
+                    "description": "The height in lines at which it stops growing and scrolls. Unset: 10."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

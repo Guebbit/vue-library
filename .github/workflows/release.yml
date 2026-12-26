@@ -1,0 +1,96 @@
+name: Release
+
+# OFF. It puts versions on npm, and only the owner turns that on: CONTRIBUTING.md, "Releasing". Until
+# the repository variable `NPM_RELEASE` is `on`, a run by hand skips every job: nothing is built,
+# nothing is sent. `tests/unit/scripts/ci/switched-off.spec.ts` watches that. `"private": true` in
+# `package.json` is the second lock: npm refuses to publish such a package.
+#
+#   release-please  opens or updates the release pull request (version and CHANGELOG.md, from the
+#                   Conventional Commits); once that is merged, the next run tags it
+#   gate            on a new tag: every check, on the tagged commit
+#   publish         hands the package to npm, where it waits: it is public only once the owner
+#                   approves it there with a second factor
+#
+# No secret is stored. npm trusts this file by its name and gives the job a token of a few minutes.
+# https://docs.npmjs.com/trusted-publishers
+on:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: release
+    cancel-in-progress: false
+
+jobs:
+    release-please:
+        # From `main` only: that is where it opens its pull request and sets its tag.
+        if: vars.NPM_RELEASE == 'on' && github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            contents: write # the branch of the pull request, the tag and the GitHub release
+            issues: write # the labels
+            pull-requests: write # the release pull request
+        outputs:
+            release_created: ${{ steps.release.outputs.release_created }}
+            tag_name: ${{ steps.release.outputs.tag_name }}
+        steps:
+            - name: Open or update the release pull request, or tag the merged one
+              id: release
+              uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4
+              with:
+                  config-file: release-please-config.json
+                  manifest-file: .release-please-manifest.json
+
+    gate:
+        needs: release-please
+        if: vars.NPM_RELEASE == 'on' && needs.release-please.outputs.release_created == 'true'
+        runs-on: ubuntu-latest
+        timeout-minutes: 45
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout the tag
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  ref: ${{ needs.release-please.outputs.tag_name }}
+                  persist-credentials: false # no step after the checkout needs the token on disk
+
+            - name: Setup Node and install
+              uses: ./.github/actions/setup-node-and-install
+
+            - name: Install the browsers
+              run: npx playwright install --with-deps
+
+            - name: Run every check
+              run: npm run complete
+
+            - name: Install the packed library in an app of its own
+              run: npm run test:install
+
+    publish:
+        needs: [release-please, gate]
+        if: vars.NPM_RELEASE == 'on' && needs.release-please.outputs.release_created == 'true'
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            contents: read
+            id-token: write # how npm knows this workflow
+        steps:
+            - name: Checkout the tag
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  ref: ${{ needs.release-please.outputs.tag_name }}
+                  persist-credentials: false # no step after the checkout needs the token on disk
+
+            - name: Setup Node and install
+              uses: ./.github/actions/setup-node-and-install
+
+            - name: Build
+              run: npm run build
+
+            # A beta stands under a tag of its own, so `npm install` without a version never gives it.
+            - name: Hand the package to npm
+              run: npm stage publish --tag beta

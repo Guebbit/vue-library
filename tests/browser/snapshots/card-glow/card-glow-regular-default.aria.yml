@@ -1,0 +1,14 @@
+- text: New
+- heading "Live captions" [level=3]
+- paragraph: Every call, in forty languages
+- paragraph: Words appear as they are spoken, and the whole talk is saved as text you can search.
+- button "Turn it on"
+- link "Beta Ask the archive Ten years of reports answer in plain words, each with the page it was read from.":
+  - /url: "#assistant"
+  - text: Beta
+  - heading "Ask the archive" [level=3]
+  - paragraph: Ten years of reports answer in plain words, each with the page it was read from.
+- img "A small planet and its two rings over a night sky"
+- heading "Night mode for maps" [level=3]
+- paragraph: Out on the 3rd of March
+- paragraph: Roads stay bright and the rest goes quiet, so a glance is enough.

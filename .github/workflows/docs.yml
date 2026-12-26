@@ -1,0 +1,77 @@
+name: Docs
+
+# OFF. It publishes the docs site on GitHub Pages, and only the owner turns that on: CONTRIBUTING.md,
+# "Hosting the docs". Until the repository variable `DOCS_HOSTING` is `on`, a run by hand skips every
+# job: nothing is built, nothing is sent. `tests/unit/scripts/ci/switched-off.spec.ts` watches that.
+on:
+    workflow_dispatch:
+    # push:
+    #     branches:
+    #         - main
+
+permissions:
+    contents: read
+
+concurrency:
+    # One publication at a time; the one that runs is never cut off halfway.
+    group: pages
+    cancel-in-progress: false
+
+jobs:
+    build:
+        if: vars.DOCS_HOSTING == 'on'
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        permissions:
+            contents: read
+            pages: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false # no step after the checkout needs the token on disk
+
+            - name: Setup Node and install
+              uses: ./.github/actions/setup-node-and-install
+
+            - name: Configure Pages
+              id: pages
+              uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+            # The site lies in a folder named after the repository.
+            - name: Build the docs site
+              env:
+                  BASE_PATH: ${{ steps.pages.outputs.base_path }}
+              run: npm run docs:build:site -- --base "$BASE_PATH/"
+
+            # Into the folder `storybook/` of the site, so after it: the build of the site empties its folder.
+            - name: Build Storybook
+              env:
+                  BASE_PATH: ${{ steps.pages.outputs.base_path }}
+              run: npm run docs:build:storybook
+
+            - name: Check that every picture and every story is found there
+              env:
+                  BASE_PATH: ${{ steps.pages.outputs.base_path }}
+              run: npx tsx scripts/docs/site-files.ts "$BASE_PATH/"
+
+            - name: Upload the site
+              uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+              with:
+                  path: docs/.vitepress/dist
+
+    deploy:
+        if: vars.DOCS_HOSTING == 'on'
+        needs: build
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            pages: write
+            id-token: write
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
+            - name: Deploy
+              id: deployment
+              uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

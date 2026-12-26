@@ -1,0 +1,185 @@
+{
+    "folder": "animation-status-circle",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiAnimationStatusCircle",
+            "description": "css-ui's status dot.",
+            "props": [
+                {
+                    "name": "variant",
+                    "type": "'filled' | 'outlined'",
+                    "kind": "choice",
+                    "values": [
+                        "filled",
+                        "outlined"
+                    ],
+                    "required": false,
+                    "unset": "filled",
+                    "description": "`outlined` is a hollow dot without a halo, for \"offline\" or \"nobody\": a sign that does not need colour. Unset: the full dot, `filled`."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always' | 'once'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always",
+                        "once"
+                    ],
+                    "required": false,
+                    "unset": "still",
+                    "description": "Unset: stands still. `hover`: pulses while the pointer is on the dot itself, never on a touch screen. `active`: only while `active` is set. `always`: without end. `once`: one pulse, then it keeps the engaged colour."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Faded and still, whatever `animate` says. Unset: normal."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the dot and its halo. Unset: the role of an element around it, else the page's text colour."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiAnimationStatusCircleProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [],
+            "events": [],
+            "classes": [
+                {
+                    "option": "variant",
+                    "value": "filled",
+                    "classes": []
+                },
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "animation-status-circle-outlined"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "once",
+                    "classes": [
+                        "animate-once"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "animation-status-circle"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "duration",
+                    "css": "--animation-status-circle-duration",
+                    "type": "css",
+                    "start": "`2s`",
+                    "description": "Time of one pulse."
+                },
+                {
+                    "name": "opacity",
+                    "css": "--animation-status-circle-opacity",
+                    "type": "number",
+                    "start": "`0.5`",
+                    "description": "Opacity of the halo at rest, from 0 to 1."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--animation-status-circle-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Colour of the dot and of its halo."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--animation-status-circle-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting colour",
+                    "description": "Colour of the dot and of its halo while it pulses, and after `once`."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--animation-status-circle-main-color-opacity",
+                    "type": "number",
+                    "start": "`--main-color-opacity`, then `1`",
+                    "description": "Opacity of the dot, from 0 to 1. The halo does not follow it."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--animation-status-circle-active-main-color-opacity",
+                    "type": "number",
+                    "start": "`--active-main-color-opacity`, then the resting opacity",
+                    "description": "Opacity of the dot while it pulses, and after `once`, from 0 to 1."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

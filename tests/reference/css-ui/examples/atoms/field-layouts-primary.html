@@ -1,0 +1,45 @@
+<!-- #region horizontal -->
+<div class="field use-brand field-horizontal field-required" style="width: 34em; max-width: 100%">
+    <label class="field-label" for="fb-company">Company</label>
+    <div class="input use-brand input-outlined animate-on-hover">
+        <input id="fb-company" type="text" value="Harbour Studio" required aria-describedby="fb-company-help" />
+    </div>
+    <p class="field-help" id="fb-company-help">As it is written on the invoice.</p>
+</div>
+<!-- #endregion horizontal -->
+<!-- #region horizontal-error -->
+<div class="field use-brand field-horizontal" style="width: 34em; max-width: 100%">
+    <label class="field-label" for="fb-vat">VAT number</label>
+    <div class="input use-brand input-outlined animate-on-hover">
+        <input id="fb-vat" type="text" value="PT 5091" aria-invalid="true" aria-errormessage="fb-vat-error" />
+    </div>
+    <p class="field-help">Two letters, then nine digits.</p>
+    <p class="field-error" aria-live="polite" id="fb-vat-error">A Portuguese number has nine digits.</p>
+    <span class="field-counter">4 / 9</span>
+</div>
+<!-- #endregion horizontal-error -->
+<!-- #region floating -->
+<div class="field use-brand field-floating" style="width: 20em; max-width: 100%">
+    <label class="field-label" for="fb-city">City</label>
+    <div class="input use-brand input-outlined animate-on-hover">
+        <input id="fb-city" type="text" placeholder="Lisbon, Porto, Faro" />
+    </div>
+</div>
+<!-- #endregion floating -->
+<!-- #region floating-filled -->
+<div class="field use-brand field-floating" style="width: 20em; max-width: 100%">
+    <label class="field-label" for="fb-street">Street</label>
+    <div class="input use-brand input-tonal animate-on-hover">
+        <input id="fb-street" type="text" placeholder=" " value="Rua das Flores 28" aria-describedby="fb-street-help" />
+    </div>
+    <p class="field-help" id="fb-street-help">With the number of the house.</p>
+</div>
+<!-- #endregion floating-filled -->
+<!-- #region floating-textarea -->
+<div class="field use-brand field-floating" style="width: 20em; max-width: 100%">
+    <label class="field-label" for="fb-about">About the trip</label>
+    <div class="input use-brand input-outlined animate-on-hover">
+        <textarea id="fb-about" placeholder="Who travels, and what for"></textarea>
+    </div>
+</div>
+<!-- #endregion floating-textarea -->

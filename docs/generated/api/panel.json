@@ -1,0 +1,321 @@
+{
+    "folder": "panel",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiPanel",
+            "description": "css-ui's panel: content on top of a picture, a video or a page.",
+            "props": [
+                {
+                    "name": "image",
+                    "type": "ImageSource",
+                    "kind": "other",
+                    "required": false,
+                    "description": "The picture behind the content, cropped to cover. `alt` is required: `''` when it only decorates. Unset: no picture; the slot `media` takes a video or anything else."
+                },
+                {
+                    "name": "iframe",
+                    "type": "PanelIframe",
+                    "kind": "other",
+                    "required": false,
+                    "description": "A page behind the content: the attributes of an `<iframe>`. `src` and `title` are required. With `sizeFromMedia` it needs the variable `aspect-ratio`. Unset: none."
+                },
+                {
+                    "name": "overlay",
+                    "type": "'gradient' | false | true",
+                    "kind": "choice",
+                    "values": [
+                        "gradient",
+                        false,
+                        true
+                    ],
+                    "required": false,
+                    "default": "false",
+                    "description": "Dark layer between media and content. `gradient` darkens only the foot: use it with `placement=\"bottom\"` and keep the text in the lower 40 %. Unset: over media the text has only a shadow, enough on a dark picture, not on a light one."
+                },
+                {
+                    "name": "placement",
+                    "type": "'top' | 'center' | 'bottom'",
+                    "kind": "choice",
+                    "values": [
+                        "top",
+                        "center",
+                        "bottom"
+                    ],
+                    "required": false,
+                    "unset": "top",
+                    "description": "Where the content stands in the panel. With `center` and `bottom` put one element around the content: several would stand side by side. Unset: at the top."
+                },
+                {
+                    "name": "sizeFromMedia",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The media sets the height of the panel. Use one picture, video or iframe, and a short text: a longer one runs out at the bottom. Unset: the content sets the height; give a `min-height`."
+                },
+                {
+                    "name": "textShadow",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "A shadow on the text, also over a plain scrim. Unset: css-ui draws it by itself over media without a scrim and with `gradient`."
+                },
+                {
+                    "name": "as",
+                    "type": "'div' | 'section' | 'header' | 'article'",
+                    "kind": "choice",
+                    "values": [
+                        "div",
+                        "section",
+                        "header",
+                        "article"
+                    ],
+                    "required": false,
+                    "default": "'div'",
+                    "description": "Tag of the panel."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiPanelProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The content, above media and scrim."
+                },
+                {
+                    "name": "media",
+                    "type": "",
+                    "description": "Videos, pictures, or `<div>`s with a CSS picture. Each top element becomes a layer behind the content, after `image` and `iframe`; the last one lies in front."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "overlay",
+                    "value": "gradient",
+                    "classes": [
+                        "panel-overlay-gradient"
+                    ]
+                },
+                {
+                    "option": "placement",
+                    "value": "top",
+                    "classes": []
+                },
+                {
+                    "option": "placement",
+                    "value": "center",
+                    "classes": [
+                        "centered-mode"
+                    ]
+                },
+                {
+                    "option": "placement",
+                    "value": "bottom",
+                    "classes": [
+                        "bottom-mode"
+                    ]
+                },
+                {
+                    "option": "sizeFromMedia",
+                    "value": "true",
+                    "classes": [
+                        "content-size-mode"
+                    ]
+                },
+                {
+                    "option": "textShadow",
+                    "value": "true",
+                    "classes": [
+                        "shadow-text-mode"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "panel"
+                },
+                {
+                    "part": "overlay",
+                    "class": "panel-overlay"
+                },
+                {
+                    "part": "background",
+                    "class": "panel-background"
+                },
+                {
+                    "part": "content",
+                    "class": "panel-content"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "overlay-opacity",
+                    "css": "--panel-overlay-opacity",
+                    "type": "number",
+                    "start": "`0.75`",
+                    "description": "Opacity of the scrim, from 0 to 1. Unset: 0.75."
+                },
+                {
+                    "name": "overlay-color",
+                    "css": "--panel-overlay-color",
+                    "type": "triplet",
+                    "start": "`0 0 0`",
+                    "description": "Colour of the scrim. Unset: black, whatever the theme."
+                },
+                {
+                    "name": "on-overlay-color",
+                    "css": "--panel-on-overlay-color",
+                    "type": "triplet",
+                    "start": "`255 255 255`",
+                    "description": "Colour of the content while there is a picture or a scrim. Unset: white, whatever the theme."
+                },
+                {
+                    "name": "padding",
+                    "css": "--panel-padding",
+                    "type": "css",
+                    "start": "`0`",
+                    "description": "Padding of the content. The media stays edge to edge."
+                },
+                {
+                    "name": "overlay-image",
+                    "css": "--panel-overlay-image",
+                    "type": "css",
+                    "start": "none; set by `panel-overlay-gradient`",
+                    "description": "An image, for example a gradient, in place of the scrim's colour."
+                },
+                {
+                    "name": "background-image",
+                    "css": "--panel-background-image",
+                    "type": "css",
+                    "start": "`--background-image`, then `none`",
+                    "description": "`url()` of the CSS picture on a `<div>` in the slot `media`."
+                },
+                {
+                    "name": "aspect-ratio",
+                    "css": "--panel-aspect-ratio",
+                    "type": "css",
+                    "start": "`--aspect-ratio`, then `0`",
+                    "description": "Height of the media as a share of its width, for an iframe that sets the size: `56.25%` is 16:9."
+                },
+                {
+                    "name": "overlay-color-opacity",
+                    "css": "--panel-overlay-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the scrim's colour, on top of `overlay-opacity`. Unset: 1."
+                },
+                {
+                    "name": "on-overlay-color-opacity",
+                    "css": "--panel-on-overlay-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the content's colour. Unset: 1."
+                }
+            ]
+        }
+    ],
+    "types": [
+        {
+            "name": "ImageSource",
+            "fields": [
+                {
+                    "name": "src",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "alt",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "width",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "height",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "srcset",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "sizes",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "loading",
+                    "type": "'lazy' | 'eager'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "fetchpriority",
+                    "type": "'high' | 'low' | 'auto'",
+                    "required": false,
+                    "description": "`high`: the browser fetches it before the others, for the large picture a page opens with."
+                },
+                {
+                    "name": "decoding",
+                    "type": "'async' | 'sync' | 'auto'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "crossorigin",
+                    "type": "'anonymous' | 'use-credentials' | ''",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "referrerpolicy",
+                    "type": "| '' | 'no-referrer' | 'no-referrer-when-downgrade' | 'origin' | 'origin-when-cross-origin' | 'same-origin' | 'strict-origin' | 'strict-origin-when-cross-origin' | 'unsafe-url'",
+                    "required": false,
+                    "description": ""
+                }
+            ],
+            "description": "A picture. The keys are the native attributes: `<img {...props.image} />`. `alt` is required and may be `''`; a bare address is not accepted, because it would hide a missing `alt`."
+        },
+        {
+            "name": "PanelIframe",
+            "extends": "IframeHTMLAttributes",
+            "fields": [
+                {
+                    "name": "src",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "title",
+                    "type": "string",
+                    "required": true,
+                    "description": "What the page is, for a screen reader."
+                }
+            ],
+            "description": "A page behind the content: the attributes of an `<iframe>`, two of them required."
+        }
+    ]
+}

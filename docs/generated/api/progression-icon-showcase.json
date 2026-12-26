@@ -1,0 +1,310 @@
+{
+    "folder": "progression-icon-showcase",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiProgressionIconShowcase",
+            "description": "css-ui's ring around three items.",
+            "props": [
+                {
+                    "name": "items",
+                    "type": "readonly [ShowcaseItem, ShowcaseItem, ShowcaseItem]",
+                    "kind": "other",
+                    "required": true,
+                    "description": "Exactly three, shown one after the other. A text of one or two characters, a longer one is cut at the ring; or a picture, cropped to a circle. For `<svg>` icons give three names and draw them in the slot `item`. A list made in script needs `as const`."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "What is loading, for screen readers: the drawing becomes a progress indicator with this name, and its items are not read. Unset or blank: hidden from them, right when a visible text beside it says the same."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always' | 'once'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always",
+                        "once"
+                    ],
+                    "required": false,
+                    "unset": "runs",
+                    "description": "Unset: turns without end, in the resting colour. The words turn it in the role's active colour. `hover`: only under the pointer, never on a touch screen. `active`: only while `active` is set. `always`: without end. `once`: one loop, then the first item stays."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Faded and still around the first item, whatever `animate` says. Unset: normal."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the ring and its notch; the items keep the page's text colour. Unset: the role of an element around it, else the page's text colour."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiProgressionIconShowcaseProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "item",
+                    "type": "{ item: ShowcaseItem; index: number; }",
+                    "description": "Draws an entry in place of the text or picture, called once for each: one element, such as an `<svg>`. An entry it draws nothing for keeps its text or picture."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "once",
+                    "classes": [
+                        "animate-once"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "progression-icon-showcase"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "size",
+                    "css": "--progression-icon-showcase-size",
+                    "type": "css",
+                    "start": "`4em`",
+                    "description": "Width and height of the whole disc, a length and not a percentage. The ring is 0.8 of it, a letter 0.4. Unset: 4em."
+                },
+                {
+                    "name": "duration",
+                    "css": "--progression-icon-showcase-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`4s`",
+                    "description": "Time of one loop of the three items. The ring turns four times in it. Unset: 4s."
+                },
+                {
+                    "name": "margin",
+                    "css": "--progression-icon-showcase-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin. Unset: the theme's, else none."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--progression-icon-showcase-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Colour of the ring."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--progression-icon-showcase-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then the disc colour",
+                    "description": "Colour of the notch in the ring. Unset: the role's text colour, else the colour of the disc."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--progression-icon-showcase-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting colour",
+                    "description": "Colour of the ring while `animate` is at work. Unset: the role's active colour, else the resting one."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--progression-icon-showcase-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-on-main-color`, then the resting colour",
+                    "description": "Colour of the notch while `animate` is at work. Unset: as the ring's."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--progression-icon-showcase-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the ring, from 0 to 1."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--progression-icon-showcase-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the notch, from 0 to 1."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--progression-icon-showcase-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the ring while `animate` is at work. Unset: the resting one."
+                },
+                {
+                    "name": "active-on-main-color-opacity",
+                    "css": "--progression-icon-showcase-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the notch while `animate` is at work. Unset: the resting one."
+                },
+                {
+                    "name": "surface",
+                    "css": "--progression-icon-showcase-surface",
+                    "type": "triplet",
+                    "start": "`--surface`, then white",
+                    "description": "Colour of the disc behind ring and items. Unset: the page's surface colour."
+                },
+                {
+                    "name": "on-surface",
+                    "css": "--progression-icon-showcase-on-surface",
+                    "type": "triplet",
+                    "start": "`--on-surface`, then black",
+                    "description": "Colour of the items: letters and svg. Unset: the page's text colour, never the role."
+                }
+            ]
+        }
+    ],
+    "types": [
+        {
+            "name": "ShowcaseItem",
+            "type": "string | ImageSource",
+            "fields": [],
+            "description": "One of the three: a text of one or two characters, or a picture."
+        },
+        {
+            "name": "ImageSource",
+            "fields": [
+                {
+                    "name": "src",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "alt",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "width",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "height",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "srcset",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "sizes",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "loading",
+                    "type": "'lazy' | 'eager'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "fetchpriority",
+                    "type": "'high' | 'low' | 'auto'",
+                    "required": false,
+                    "description": "`high`: the browser fetches it before the others, for the large picture a page opens with."
+                },
+                {
+                    "name": "decoding",
+                    "type": "'async' | 'sync' | 'auto'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "crossorigin",
+                    "type": "'anonymous' | 'use-credentials' | ''",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "referrerpolicy",
+                    "type": "| '' | 'no-referrer' | 'no-referrer-when-downgrade' | 'origin' | 'origin-when-cross-origin' | 'same-origin' | 'strict-origin' | 'strict-origin-when-cross-origin' | 'unsafe-url'",
+                    "required": false,
+                    "description": ""
+                }
+            ],
+            "description": "A picture. The keys are the native attributes: `<img {...props.image} />`. `alt` is required and may be `''`; a bare address is not accepted, because it would hide a missing `alt`."
+        }
+    ]
+}

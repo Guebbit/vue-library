@@ -1,0 +1,323 @@
+name: CI
+
+# The merge gate. Everything here runs on every pull request and on every push to `main`, and the
+# `ci` job at the bottom is the single check to require in branch protection. That rule is a GitHub
+# setting, not a file: nothing here enforces it until the repository owner creates it.
+#
+# Many small jobs rather than one `npm run complete`: they run in parallel, and a red square names
+# what broke without anyone opening a log. `tests/unit/scripts/ci/ci-steps.spec.ts` keeps the two
+# lists the same.
+
+on:
+    pull_request:
+    push:
+        branches:
+            - main
+
+permissions:
+    contents: read
+
+concurrency:
+    # Cancel stale runs for the same branch/PR when newer commits arrive.
+    group: ci-${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    commitlint:
+        # Push-only backstop: lint the pushed range against .commitlintrc.cjs. A pull request is
+        # squash-merged, so its own commits never land; its TITLE becomes the commit subject and
+        # is linted by `pr-title.yml` instead.
+        if: github.event_name == 'push'
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  fetch-depth: 0 # the range below needs the history
+                  persist-credentials: false # no step after the checkout needs the token on disk
+
+            - name: Setup Node and install
+              uses: ./.github/actions/setup-node-and-install
+              with:
+                  ignore-scripts: 'true' # commitlint needs no built binary
+
+            - name: Lint commit messages
+              env:
+                  BEFORE: ${{ github.event.before }}
+                  AFTER: ${{ github.event.after }}
+              # `before` is all zeros on a branch's first push and unknown after a force push:
+              # neither is a range.
+              run: |
+                  if git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+                      npx commitlint --from "$BEFORE" --to "$AFTER" --verbose
+                  else
+                      echo "::notice::No known previous commit (first push or force push): nothing to lint."
+                  fi
+
+    lint:
+        # ESLint over src, tests, docs and scripts.
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false # no step after the checkout needs the token on disk
+
+            - name: Setup Node and install
+              uses: ./.github/actions/setup-node-and-install
+
+            - name: Lint
+              run: npm run lint
+
+    prettier:
+        # Separate from `lint`, so "you forgot to format" and "you wrote a lint error" are two
+        # different red squares.
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false # no step after the checkout needs the token on disk
+
+            - name: Setup Node and install
+              uses: ./.github/actions/setup-node-and-install
+
+            - name: Check formatting
+              run: npm run prettier:check
+
+    check:
+        # Generated files, docs references, import graph, workflows and written-down dates.
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false # no step after the checkout needs the token on disk
+
+            - name: Setup Node and install
+              uses: ./.github/actions/setup-node-and-install
+
+            - name: Check consistency
+              run: npm run verify:consistency
+
+    typecheck:
+        # `vue-tsc` over every project, type tests included.
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false # no step after the checkout needs the token on disk
+
+            - name: Setup Node and install
+              uses: ./.github/actions/setup-node-and-install
+
+            - name: Type check
+              run: npm run type-check
+
+    unit:
+        # Vitest in jsdom, on the Vue version of the lock file.
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false # no step after the checkout needs the token on disk
+
+            - name: Setup Node and install
+              uses: ./.github/actions/setup-node-and-install
+
+            - name: Run unit tests
+              run: npm run test:unit
+
+    unit-oldest-vue:
+        # The type check and the same tests on the oldest Vue the peer range promises. The script holds
+        # every package of Vue at that version, in a copy of the repo.
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false # no step after the checkout needs the token on disk
+
+            - name: Setup Node and install
+              uses: ./.github/actions/setup-node-and-install
+
+            - name: Check types and run unit tests on the oldest supported Vue
+              run: npm run test:oldest-vue
+
+    package:
+        # Builds the library, packs it, and loads the tarball the way an app would.
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false # no step after the checkout needs the token on disk
+
+            - name: Setup Node and install
+              uses: ./.github/actions/setup-node-and-install
+
+            - name: Build
+              run: npm run build
+
+            - name: Check the packed package
+              run: npm run test:package
+
+    install:
+        # Installs the packed library with npm in an empty folder, as the getting-started page says, and
+        # opens the app. Not a step of `complete`: it asks the npm registry.
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false # no step after the checkout needs the token on disk
+
+            - name: Setup Node and install
+              uses: ./.github/actions/setup-node-and-install
+
+            - name: Install the browser
+              run: npx playwright install --with-deps chromium
+
+            - name: Build
+              run: npm run build
+
+            - name: Install the packed library in an app of its own
+              run: npm run test:install
+
+    docs:
+        # `docs:build` fails on a dead link between pages.
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false # no step after the checkout needs the token on disk
+
+            - name: Setup Node and install
+              uses: ./.github/actions/setup-node-and-install
+
+            - name: Build the docs site
+              run: npm run docs:build
+
+    visual:
+        # The browser comparison with css-ui, in the three engines.
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false # no step after the checkout needs the token on disk
+
+            - name: Setup Node and install
+              uses: ./.github/actions/setup-node-and-install
+
+            - name: Install the browsers
+              run: npx playwright install --with-deps
+
+            - name: Build the docs site, which the docs tests read
+              run: npm run docs:build
+
+            - name: Draw every story
+              run: npm run test:storybook
+
+            - name: Compare in the browsers
+              run: npm run test:visual
+
+            - name: Keep the report of a red run
+              if: failure()
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: playwright-report
+                  path: |
+                      playwright-report
+                      test-results
+                  retention-days: 14
+                  if-no-files-found: ignore
+
+    dependency-review:
+        # On a pull request only: refuses a package the PR ADDS (or moves to a new version) that has a
+        # known high vulnerability. It judges the change, so an old advisory cannot block an unrelated
+        # PR; `audit.yml` reports what is already here.
+        # `fail-on-scopes`: the default is runtime only, which would let a vulnerable dev tool pass.
+        if: github.event_name == 'pull_request'
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false # no step after the checkout needs the token on disk
+
+            - name: Review the dependencies the pull request adds
+              uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+              with:
+                  fail-on-severity: high
+                  fail-on-scopes: runtime, development
+                  license-check: false
+
+    ci:
+        # The single status check to require in branch protection, so a new or renamed job above needs
+        # no change there. A skipped job (`commitlint` on a PR) is fine; a failed or cancelled one is not.
+        if: always()
+        needs:
+            - commitlint
+            - lint
+            - prettier
+            - check
+            - typecheck
+            - unit
+            - unit-oldest-vue
+            - package
+            - install
+            - docs
+            - visual
+            - dependency-review
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        permissions: {}
+        steps:
+            - name: Check that every job passed
+              env:
+                  FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+              run: |
+                  if [ "$FAILED" = 'true' ]; then
+                      echo "One or more required jobs failed."
+                      exit 1
+                  fi

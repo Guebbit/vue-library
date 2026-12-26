@@ -1,0 +1,58 @@
+<!-- #region actions -->
+<button type="button" class="button animate-on-hover" popovertarget="dropdown-actions-plain">Photo<svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9.5l6 6 6-6" /></g></svg></button>
+<ul popover class="dropdown" id="dropdown-actions-plain" role="list">
+    <li><button type="button" class="dropdown-item"><svg class="dropdown-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1-4L16 5l3 3L8 19z" /></g></svg>Rename<kbd class="dropdown-note">F2</kbd></button></li>
+    <li><button type="button" class="dropdown-item"><svg class="dropdown-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="1" /><path d="M16 8V4H4v12h4" /></g></svg>Duplicate<kbd class="dropdown-note">Ctrl D</kbd></button></li>
+    <li><button type="button" class="dropdown-item"><svg class="dropdown-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3M7 8l5-5 5 5M5 13v8h14v-8" /></g></svg>Share</button></li>
+    <li><button type="button" class="dropdown-item" disabled><svg class="dropdown-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="1" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></g></svg>Lock<span class="dropdown-note">Owner only</span></button></li>
+    <li><button type="button" class="dropdown-item dropdown-danger"><svg class="dropdown-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14" /></g></svg>Delete</button></li>
+</ul>
+<!-- #endregion actions -->
+<!-- #region links -->
+<button type="button" class="button button-tonal animate-on-hover" popovertarget="dropdown-links-plain">Trails<svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9.5l6 6 6-6" /></g></svg></button>
+<ul popover class="dropdown" id="dropdown-links-plain" role="list">
+    <li><a class="dropdown-item" href="#">Coast path<span class="dropdown-note">12 km</span></a></li>
+    <li><a class="dropdown-item" href="#" aria-current="page">Old railway<span class="dropdown-note">8 km</span></a></li>
+    <li><a class="dropdown-item" href="#">Three lakes<span class="dropdown-note">21 km</span></a></li>
+</ul>
+<!-- #endregion links -->
+<!-- #region groups -->
+<button type="button" class="button button-tonal animate-on-hover" popovertarget="dropdown-groups-plain">Account<svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9.5l6 6 6-6" /></g></svg></button>
+<div popover class="dropdown" id="dropdown-groups-plain">
+    <h3 class="popover-header" id="dropdown-groups-you-plain">Nadia Brandt</h3>
+    <ul class="dropdown-group" role="list" aria-labelledby="dropdown-groups-you-plain">
+        <li><a class="dropdown-item" href="#"><svg class="dropdown-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-9 16-9 16 0" /></g></svg>Profile</a></li>
+        <li><a class="dropdown-item" href="#"><svg class="dropdown-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1" /><path d="M3 10h18" /></g></svg>Payments<span class="dropdown-note">2 new</span></a></li>
+    </ul>
+    <h3 class="popover-header" id="dropdown-groups-show-plain">Show me</h3>
+    <ul class="dropdown-group" role="list" aria-labelledby="dropdown-groups-show-plain">
+        <li><button type="button" class="dropdown-item" aria-pressed="true">Weekends</button></li>
+        <li><button type="button" class="dropdown-item" aria-pressed="false">Holidays</button></li>
+    </ul>
+    <ul class="dropdown-group" role="list">
+        <li><button type="button" class="dropdown-item"><svg class="dropdown-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M10 4H4v16h6M9 12h12M16 7l5 5-5 5" /></g></svg>Sign out</button></li>
+    </ul>
+</div>
+<!-- #endregion groups -->
+<!-- #region more -->
+<button type="button" class="button button-tonal animate-on-hover" popovertarget="dropdown-more-plain">File<svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9.5l6 6 6-6" /></g></svg></button>
+<ul popover class="dropdown" id="dropdown-more-plain" role="list">
+    <li><button type="button" class="dropdown-item"><svg class="dropdown-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1-4L16 5l3 3L8 19z" /></g></svg>Open</button></li>
+    <li>
+        <button type="button" class="dropdown-item" popovertarget="dropdown-more-send-plain"><svg class="dropdown-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3M7 8l5-5 5 5M5 13v8h14v-8" /></g></svg>Send to</button>
+        <ul popover class="dropdown popover-end" id="dropdown-more-send-plain" role="list">
+            <li><button type="button" class="dropdown-item"><svg class="dropdown-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1" /><path d="M3 7l9 6 9-6" /></g></svg>Mail</button></li>
+            <li><button type="button" class="dropdown-item"><svg class="dropdown-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14l4-4M9 9l-4 4a4 4 0 0 0 6 6l3-3M15 15l4-4a4 4 0 0 0-6-6l-3 3" /></g></svg>Copy a link</button></li>
+        </ul>
+    </li>
+    <li><button type="button" class="dropdown-item"><svg class="dropdown-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h6l2 3h10v10H3z" /></g></svg>Move</button></li>
+</ul>
+<!-- #endregion more -->
+<!-- #region still -->
+<ul class="dropdown" role="list">
+    <li><a class="dropdown-item" href="#"><svg class="dropdown-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-9 16-9 16 0" /></g></svg>Profile</a></li>
+    <li><a class="dropdown-item" href="#" aria-current="page"><svg class="dropdown-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1" /><path d="M3 10h18" /></g></svg>Payments</a></li>
+    <li><button type="button" class="dropdown-item" disabled><svg class="dropdown-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="1" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></g></svg>Lock</button></li>
+    <li><button type="button" class="dropdown-item dropdown-danger"><svg class="dropdown-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14" /></g></svg>Delete</button></li>
+</ul>
+<!-- #endregion still -->

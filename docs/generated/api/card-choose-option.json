@@ -1,0 +1,671 @@
+{
+    "folder": "card-choose-option",
+    "level": "organism",
+    "components": [
+        {
+            "name": "UiCardChooseOption",
+            "description": "css-ui's card to choose from, with one value, or a list with `multiple`.",
+            "props": [
+                {
+                    "name": "modelValue",
+                    "type": "T | null, or readonly T[] with multiple",
+                    "kind": "other",
+                    "required": false,
+                    "description": "The `value` of the chosen option, a list with `multiple`. `null`: none. Unset: the card keeps it itself."
+                },
+                {
+                    "name": "options",
+                    "type": "readonly ChoiceOption<T>[] | readonly ChoiceOptionGroup<T>[]",
+                    "kind": "other",
+                    "required": true,
+                    "description": "The options, or groups of them: each group is a list with its `label` above. Do not mix the two. Give every option its own `value`."
+                },
+                {
+                    "name": "multiple",
+                    "type": "boolean",
+                    "kind": "other",
+                    "required": false,
+                    "default": "false",
+                    "description": "Several options can be chosen; the value is a list."
+                },
+                {
+                    "name": "title",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The heading. The slot `title` wins over it. Unset: no heading."
+                },
+                {
+                    "name": "subtitle",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A quiet line under the title, never a heading. The slot `subtitle` wins over it. Unset: not drawn."
+                },
+                {
+                    "name": "headingLevel",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6",
+                    "kind": "choice",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6
+                    ],
+                    "required": false,
+                    "default": "3",
+                    "description": "Level of the title, 1 to 6. The names of the options are one level below it, also without a title. The size stays the same."
+                },
+                {
+                    "name": "itemLabel",
+                    "type": "(option: ChoiceOption<T>) => string",
+                    "kind": "other",
+                    "required": false,
+                    "unset": "Choose, and the label",
+                    "description": "The name of an option's button for a screen reader. Keep the option's `label` in it. Unset is English: `Choose Express`."
+                },
+                {
+                    "name": "layout",
+                    "type": "'list' | 'grid'",
+                    "kind": "choice",
+                    "values": [
+                        "list",
+                        "grid"
+                    ],
+                    "required": false,
+                    "unset": "list",
+                    "description": "How the options lie. `grid`: boxes beside each other. Unset: rows."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "No option can be chosen, and all are dimmed. The card does not react."
+                },
+                {
+                    "name": "variant",
+                    "type": "'outlined' | 'plain'",
+                    "kind": "choice",
+                    "values": [
+                        "outlined",
+                        "plain"
+                    ],
+                    "required": false,
+                    "description": "`outlined`: a line and no shadow. `plain`: neither. Unset: no fill, with a shadow."
+                },
+                {
+                    "name": "elevation",
+                    "type": "'flat' | 'elevated'",
+                    "kind": "choice",
+                    "values": [
+                        "flat",
+                        "elevated"
+                    ],
+                    "required": false,
+                    "description": "Depth. Unset: css-ui's shadow."
+                },
+                {
+                    "name": "shape",
+                    "type": "'rounded'",
+                    "kind": "choice",
+                    "values": [
+                        "rounded"
+                    ],
+                    "required": false,
+                    "description": "Large corners. Unset: css-ui's small ones."
+                },
+                {
+                    "name": "blurred",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Blurs what is behind the card. Use it with `variant`: only then the text gets a ground of its own."
+                },
+                {
+                    "name": "border",
+                    "type": "CardBorder | readonly CardBorder[]",
+                    "kind": "other",
+                    "required": false,
+                    "description": "A line on one side or on all, always, while `active`, or on hover. Give a list for several sides. Unset: none."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the title and of chosen options. Unset: the page's text colour."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "When the title takes the engaged colour and the shadow grows: on hover and keyboard focus, while `active`, or always. The rows answer in any case. Unset: never."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look. Borders with `when: 'active'` answer to it too. It chooses no option."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiCardChooseOptionProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "title",
+                    "type": "",
+                    "description": "What stands inside the heading."
+                },
+                {
+                    "name": "subtitle",
+                    "type": "",
+                    "description": "What stands inside the line under it."
+                },
+                {
+                    "name": "icon",
+                    "type": "{ option: ChoiceOption<Offered<T>>; selected: boolean; }",
+                    "description": "What stands in the icon box of a row: an `<svg>`, an `<img>` or an icon component. Hide a drawing with `aria-hidden=\"true\"`. Unset: no box."
+                },
+                {
+                    "name": "label",
+                    "type": "{ option: ChoiceOption<Offered<T>>; selected: boolean; }",
+                    "description": "What stands in the name of an option. A link in it is pressed for itself and does not choose the option."
+                },
+                {
+                    "name": "note",
+                    "type": "{ option: ChoiceOption<Offered<T>>; selected: boolean; }",
+                    "description": "What stands in its second line. A link in it is pressed for itself, too."
+                },
+                {
+                    "name": "mark",
+                    "type": "{ option: ChoiceOption<Offered<T>>; selected: boolean; }",
+                    "description": "The drawing in the round button. Unset: a ring, and a check when chosen."
+                }
+            ],
+            "events": [
+                {
+                    "name": "update:modelValue",
+                    "type": "[value: T], or [value: T[]] with multiple",
+                    "description": "The value after a press; with `multiple` a new list, the newest last. A form's reset sends the first value again: `null` where there was none, which the type leaves out so that `v-model` takes a plain `ref`."
+                }
+            ],
+            "classes": [
+                {
+                    "option": "layout",
+                    "value": "list",
+                    "classes": []
+                },
+                {
+                    "option": "layout",
+                    "value": "grid",
+                    "classes": [
+                        "card-choose-option-grid"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "card-outlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "plain",
+                    "classes": [
+                        "card-plain"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "flat",
+                    "classes": [
+                        "card-flat"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "elevated",
+                    "classes": [
+                        "card-elevated"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "rounded",
+                    "classes": [
+                        "card-rounded"
+                    ]
+                },
+                {
+                    "option": "blurred",
+                    "value": "true",
+                    "classes": [
+                        "card-blurred"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "all-always",
+                    "classes": [
+                        "border-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "all-active",
+                    "classes": [
+                        "border-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "all-hover",
+                    "classes": [
+                        "border-on-hover"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "left-always",
+                    "classes": [
+                        "border-left-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "left-active",
+                    "classes": [
+                        "border-left-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "left-hover",
+                    "classes": [
+                        "border-left-on-hover"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "right-always",
+                    "classes": [
+                        "border-right-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "right-active",
+                    "classes": [
+                        "border-right-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "right-hover",
+                    "classes": [
+                        "border-right-on-hover"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "top-always",
+                    "classes": [
+                        "border-top-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "top-active",
+                    "classes": [
+                        "border-top-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "top-hover",
+                    "classes": [
+                        "border-top-on-hover"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "bottom-always",
+                    "classes": [
+                        "border-bottom-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "bottom-active",
+                    "classes": [
+                        "border-bottom-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "bottom-hover",
+                    "classes": [
+                        "border-bottom-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "card-choose-option"
+                },
+                {
+                    "part": "content",
+                    "class": "card-content"
+                },
+                {
+                    "part": "title",
+                    "class": "card-title"
+                },
+                {
+                    "part": "subtitle",
+                    "class": "card-subtitle"
+                },
+                {
+                    "part": "list",
+                    "class": "list-container"
+                },
+                {
+                    "part": "icon",
+                    "class": "list-icon"
+                },
+                {
+                    "part": "texts",
+                    "class": "list-content"
+                },
+                {
+                    "part": "label",
+                    "class": "item-title"
+                },
+                {
+                    "part": "note",
+                    "class": "item-sub-title"
+                },
+                {
+                    "part": "button",
+                    "class": "list-button"
+                },
+                {
+                    "part": "drawing",
+                    "class": "button-icon"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "inactive-color",
+                    "css": "--card-choose-option-inactive-color",
+                    "type": "triplet",
+                    "start": "`204 204 204`",
+                    "description": "Icon box of an option that is not chosen, whatever the role."
+                },
+                {
+                    "name": "inactive-on-color",
+                    "css": "--card-choose-option-inactive-on-color",
+                    "type": "triplet",
+                    "start": "`0 0 0`",
+                    "description": "Icon in that box."
+                },
+                {
+                    "name": "hover-opacity",
+                    "css": "--card-choose-option-hover-opacity",
+                    "type": "number",
+                    "start": "`0.1`",
+                    "description": "Tint of a row under the pointer or with the keyboard focus, from 0 to 1."
+                },
+                {
+                    "name": "selected-opacity",
+                    "css": "--card-choose-option-selected-opacity",
+                    "type": "number",
+                    "start": "`0.16`",
+                    "description": "Tint of a chosen row, from 0 to 1."
+                },
+                {
+                    "name": "disabled-opacity",
+                    "css": "--card-choose-option-disabled-opacity",
+                    "type": "number",
+                    "start": "`--disabled-opacity`, then `0.25`",
+                    "description": "Opacity of a row that cannot be chosen, from 0 to 1."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--card-choose-option-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Title, its line and the border."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--card-choose-option-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--surface`",
+                    "description": "Icon of a chosen option, when `active-on-main-color` is unset."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--card-choose-option-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting one",
+                    "description": "Box and mark of a chosen option, tints of the rows, title of an engaged card. Unset: `main-color`."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--card-choose-option-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-on-main-color`, then the resting one",
+                    "description": "Icon of a chosen option."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--card-choose-option-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the title's line and of the border, from 0 to 1."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--card-choose-option-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the icon of a chosen option, from 0 to 1."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--card-choose-option-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of box and mark of a chosen option. Unset: the resting one."
+                },
+                {
+                    "name": "active-on-main-color-opacity",
+                    "css": "--card-choose-option-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of its icon. Unset: the resting one."
+                },
+                {
+                    "name": "title-color",
+                    "css": "--card-choose-option-title-color",
+                    "type": "triplet",
+                    "start": "as in Card",
+                    "description": "Title, subtitle and group labels. Unset: the title has the role, the others the page's text."
+                },
+                {
+                    "name": "active-title-color",
+                    "css": "--card-choose-option-active-title-color",
+                    "type": "triplet",
+                    "start": "as in Card",
+                    "description": "The same while engaged."
+                },
+                {
+                    "name": "title-color-opacity",
+                    "css": "--card-choose-option-title-color-opacity",
+                    "type": "number",
+                    "start": "as in Card",
+                    "description": "Opacity of these texts, from 0 to 1."
+                },
+                {
+                    "name": "active-title-color-opacity",
+                    "css": "--card-choose-option-active-title-color-opacity",
+                    "type": "number",
+                    "start": "as in Card",
+                    "description": "The same while engaged. Unset: the resting one."
+                },
+                {
+                    "name": "border-color",
+                    "css": "--card-choose-option-border-color",
+                    "type": "triplet",
+                    "start": "the role, then `--border-color`; `1`",
+                    "description": "Border, also of `outlined`, at rest and engaged. It wins over the role."
+                },
+                {
+                    "name": "border-color-opacity",
+                    "css": "--card-choose-option-border-color-opacity",
+                    "type": "number",
+                    "start": "the role, then `--border-color`; `1`",
+                    "description": "Its opacity, from 0 to 1."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--card-choose-option-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`6px`",
+                    "description": "Width of the `border` lines; `outlined` takes half of it. Always with a unit: `0px`, not `0`."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--card-choose-option-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`6px`",
+                    "description": "Corner radius of the card and of its rows."
+                },
+                {
+                    "name": "rounded-border-radius",
+                    "css": "--card-choose-option-rounded-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`30px`",
+                    "description": "Corner radius of the card with `shape=\"rounded\"`."
+                },
+                {
+                    "name": "icon-size",
+                    "css": "--card-choose-option-icon-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`48px`",
+                    "description": "Size of the icon box. The icon is half of it."
+                },
+                {
+                    "name": "padding",
+                    "css": "--card-choose-option-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`",
+                    "description": "Padding of the card."
+                },
+                {
+                    "name": "margin",
+                    "css": "--card-choose-option-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "duration",
+                    "css": "--card-choose-option-duration",
+                    "type": "css",
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of the change of the card's shadow and border. The rows follow the theme's `--duration`."
+                }
+            ]
+        }
+    ],
+    "types": [
+        {
+            "name": "CardBorder",
+            "fields": [
+                {
+                    "name": "side",
+                    "type": "'all' | 'left' | 'right' | 'top' | 'bottom'",
+                    "required": false,
+                    "description": "The side. Unset means `all`."
+                },
+                {
+                    "name": "when",
+                    "type": "'hover' | 'active' | 'always'",
+                    "required": true,
+                    "description": "When the line is there."
+                }
+            ],
+            "description": "One `border` of the Card family. The prop takes one or a list."
+        }
+    ]
+}

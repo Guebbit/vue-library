@@ -1,0 +1,57 @@
+<!-- #region booking -->
+<form style="display: grid; gap: 16px; width: 22em; max-width: 100%" onsubmit="return false">
+    <div class="field field-required">
+        <label class="field-label" for="ff-name">Name on the ticket</label>
+        <div class="input input-outlined animate-on-hover">
+            <input id="ff-name" type="text" value="Inês Duarte" autocomplete="name" required />
+        </div>
+    </div>
+    <div class="field field-required">
+        <label class="field-label" for="ff-email">Email</label>
+        <div class="input input-outlined animate-on-hover">
+            <input id="ff-email" type="email" placeholder="name@example.com" autocomplete="email" required aria-describedby="ff-email-help" aria-errormessage="ff-email-error" />
+        </div>
+        <p class="field-help" id="ff-email-help">We send the tickets to this address.</p>
+        <p class="field-error" aria-live="polite" id="ff-email-error">Write an address with an @.</p>
+    </div>
+    <div class="field">
+        <label class="field-label" for="ff-note">Note for the host</label>
+        <div class="input input-outlined animate-on-hover">
+            <textarea id="ff-note" maxlength="140" aria-describedby="ff-note-count">We land at 22:40.</textarea>
+        </div>
+        <span class="field-counter" id="ff-note-count">17 / 140</span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end">
+        <button type="reset" class="button button-tonal animate-on-hover">Clear</button>
+        <button type="submit" class="button animate-on-hover">Book the trip</button>
+    </div>
+</form>
+<!-- #endregion booking -->
+<!-- #region one-row -->
+<form style="display: flex; gap: 12px; align-items: end; width: 26em; max-width: 100%" onsubmit="return false">
+    <div class="field" style="flex: 1">
+        <label class="field-label" for="ff-code">Discount code</label>
+        <div class="input input-outlined animate-on-hover">
+            <input id="ff-code" type="text" value="SPRING27" />
+        </div>
+    </div>
+    <button type="submit" class="button button-outlined animate-on-hover">Apply</button>
+</form>
+<!-- #endregion one-row -->
+<!-- #region small -->
+<form style="display: grid; gap: 12px; width: 16em; max-width: 100%" onsubmit="return false">
+    <div class="field">
+        <label class="field-label" for="ff-user">User</label>
+        <div class="input input-tonal input-sm animate-on-hover">
+            <input id="ff-user" type="text" value="ines.duarte" autocomplete="username" />
+        </div>
+    </div>
+    <div class="field">
+        <label class="field-label" for="ff-pass">Password</label>
+        <div class="input input-tonal input-sm animate-on-hover">
+            <input id="ff-pass" type="password" value="lisbon-porto" autocomplete="current-password" />
+        </div>
+    </div>
+    <button type="submit" class="button button-sm button-block animate-on-hover">Sign in</button>
+</form>
+<!-- #endregion small -->

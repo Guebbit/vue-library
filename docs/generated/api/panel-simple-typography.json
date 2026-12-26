@@ -1,0 +1,263 @@
+{
+    "folder": "panel-simple-typography",
+    "level": "molecule",
+    "components": [
+        {
+            "name": "UiPanelSimpleTypography",
+            "description": "css-ui's overline, title and paragraphs. A block, or one link with `href` or `to`.",
+            "props": [
+                {
+                    "name": "overline",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Small text above the title, with a short line before it. The slot `overline` wins. Unset: not drawn."
+                },
+                {
+                    "name": "title",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The heading. The slot `title` wins. Unset: no heading."
+                },
+                {
+                    "name": "headingLevel",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6",
+                    "kind": "choice",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6
+                    ],
+                    "required": false,
+                    "default": "3",
+                    "description": "Level of the heading, 1 to 6. The size stays the same."
+                },
+                {
+                    "name": "text",
+                    "type": "string | readonly string[]",
+                    "kind": "other",
+                    "required": false,
+                    "description": "One paragraph, or a list with one paragraph for each text. An empty text draws none. For bold words or links use the default slot. Unset: no paragraph."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of overline and title; the panel paints no background. Unset: both take the text colour around them."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "What engages the panel: its colours change and the title gets a line. `hover` also answers to keyboard focus, `active` needs `active` or `current`. Unset: it does not react."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "as",
+                    "type": "'div' | 'article'",
+                    "kind": "choice",
+                    "values": [
+                        "div",
+                        "article"
+                    ],
+                    "required": false,
+                    "default": "'div'",
+                    "description": "Tag of the root. Ignored when the panel is a link."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Makes the whole panel one link."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The open page: writes `aria-current=\"page\"`, and `animate=\"active\"` answers to it. Unset: not marked."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiPanelSimpleTypographyProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "overline",
+                    "type": "",
+                    "description": "Content of the small text above the title. Wins over the prop."
+                },
+                {
+                    "name": "title",
+                    "type": "",
+                    "description": "Content of the heading, inside its tag. Wins over the prop."
+                },
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "More text, after `text`. Each `<p>` at the top gets css-ui's paragraph class; anything else is left as it is."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "panel-simple-typography"
+                },
+                {
+                    "part": "overline",
+                    "class": "panel-category"
+                },
+                {
+                    "part": "title",
+                    "class": "panel-title"
+                },
+                {
+                    "part": "text",
+                    "class": "panel-text"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "max-width",
+                    "css": "--panel-simple-typography-max-width",
+                    "type": "css",
+                    "start": "`65ch`",
+                    "description": "Longest line of text. `none`: as wide as its place. Unset: `65ch`."
+                },
+                {
+                    "name": "margin",
+                    "css": "--panel-simple-typography-margin",
+                    "type": "css",
+                    "start": "`0`",
+                    "description": "Outer margin. `0 auto` puts the panel in the middle of a wider place. Unset: `0`."
+                },
+                {
+                    "name": "padding",
+                    "css": "--panel-simple-typography-padding",
+                    "type": "css",
+                    "start": "`--padding`, then none",
+                    "description": "Padding. Unset: the page's `--padding`, then none."
+                },
+                {
+                    "name": "duration",
+                    "css": "--panel-simple-typography-duration",
+                    "type": "css",
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of the colour change. Unset: the page's `--duration`, then `0.3s`."
+                },
+                {
+                    "name": "category-color",
+                    "css": "--panel-simple-typography-category-color",
+                    "type": "triplet",
+                    "start": "the role's active colour, its main colour, the text colour",
+                    "description": "Overline and its short line. Unset: the role's active colour, then its main colour, then the text colour."
+                },
+                {
+                    "name": "active-category-color",
+                    "css": "--panel-simple-typography-active-category-color",
+                    "type": "triplet",
+                    "start": "the resting colour",
+                    "description": "Overline and its short line while engaged. Unset: the resting colour."
+                },
+                {
+                    "name": "title-color",
+                    "css": "--panel-simple-typography-title-color",
+                    "type": "triplet",
+                    "start": "the role's main colour, then the text colour",
+                    "description": "Title. Unset: the role's main colour, then the text colour."
+                },
+                {
+                    "name": "active-title-color",
+                    "css": "--panel-simple-typography-active-title-color",
+                    "type": "triplet",
+                    "start": "`--panel-simple-typography-title-color`, the role's active colour, the resting colour",
+                    "description": "Title while engaged. Unset: `title-color`, then the role's active colour, then the resting colour."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--panel-simple-typography-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`",
+                    "description": "The role's main colour, for this panel only."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--panel-simple-typography-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the main colour",
+                    "description": "The role's active colour, for this panel only. Unset: the page's, then the main colour."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

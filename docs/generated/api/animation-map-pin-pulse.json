@@ -1,0 +1,193 @@
+{
+    "folder": "animation-map-pin-pulse",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiAnimationMapPinPulse",
+            "description": "css-ui's map pin.",
+            "props": [
+                {
+                    "name": "entrance",
+                    "type": "'drop' | 'bounce'",
+                    "kind": "choice",
+                    "values": [
+                        "drop",
+                        "bounce"
+                    ],
+                    "required": false,
+                    "description": "How the pin arrives, from the top of the window: `drop` falls, `bounce` falls and bounces once. Unset: it is there at once. With `animate` `hover` or `active` it arrives again each time the motion starts."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'once'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "once"
+                    ],
+                    "required": false,
+                    "unset": "runs",
+                    "description": "Unset: the ring pulses without end. `hover`: only while the pointer is over the pin's box, never on a touch screen. `active`: only while `active` is set. `once`: one pulse, then the ring stays still."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Faded and still, whatever `animate` says. Unset: normal."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the pin and its dot; ring and shadow keep their own colours. Unset: the role of an element around it, else the page's text colour."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiAnimationMapPinPulseProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [],
+            "events": [],
+            "classes": [
+                {
+                    "option": "entrance",
+                    "value": "drop",
+                    "classes": [
+                        "animation-drop"
+                    ]
+                },
+                {
+                    "option": "entrance",
+                    "value": "bounce",
+                    "classes": [
+                        "animation-bounce"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "once",
+                    "classes": [
+                        "animate-once"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "animation-map-pin-pulse"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "size",
+                    "css": "--animation-map-pin-pulse-size",
+                    "type": "css",
+                    "start": "`30px`",
+                    "description": "Width of the pin's head. The whole box is 1.8 times as wide and 2.1 times as high."
+                },
+                {
+                    "name": "duration",
+                    "css": "--animation-map-pin-pulse-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`1s`",
+                    "description": "Time of the drop or bounce. One pulse of the ring takes twice as long."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--animation-map-pin-pulse-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Colour of the pin."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--animation-map-pin-pulse-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--surface`",
+                    "description": "Colour of the dot in the middle of the pin."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--animation-map-pin-pulse-main-color-opacity",
+                    "type": "number",
+                    "start": "`--main-color-opacity`, then `1`",
+                    "description": "Opacity of the pin, from 0 to 1."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--animation-map-pin-pulse-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`--on-main-color-opacity`, then `1`",
+                    "description": "Opacity of the dot, from 0 to 1."
+                },
+                {
+                    "name": "pulse-color",
+                    "css": "--animation-map-pin-pulse-pulse-color",
+                    "type": "triplet",
+                    "start": "`--on-surface`",
+                    "description": "Colour the ring is made from: it is drawn half way to white. The role does not change it."
+                },
+                {
+                    "name": "shadow-color",
+                    "css": "--animation-map-pin-pulse-shadow-color",
+                    "type": "triplet",
+                    "start": "`--on-surface`",
+                    "description": "Colour of the shadow under the pin, drawn at 0.3. The role does not change it."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

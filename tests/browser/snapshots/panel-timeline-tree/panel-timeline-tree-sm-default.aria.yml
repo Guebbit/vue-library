@@ -1,0 +1,11 @@
+- list:
+  - listitem:
+    - text: Order placed We have your order.
+    - img "Tuesday, April 12, 2016 at 9:12 AM": 12 Apr., 9:12
+  - listitem:
+    - text: Packed Ready at the warehouse.
+    - img "Tuesday, April 12, 2016 at 11:40 AM": 12 Apr., 11:40
+  - listitem:
+    - text: On its way With the courier since this morning.
+    - img "Wednesday, April 13, 2016 at 8:05 AM": 13 Apr., 8:05
+  - listitem: Delivered Expected tomorrow.

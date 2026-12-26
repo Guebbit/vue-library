@@ -1,0 +1,44 @@
+<script setup lang="ts">
+import { onMounted, ref, useTemplateRef } from 'vue';
+import { UiButton, UiCard } from '@guebbit/vue-ui';
+
+const video = useTemplateRef<HTMLVideoElement>('video');
+
+const isPlaying = ref(false);
+
+onMounted(() => {
+    // Who asked for less motion starts with a still film.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) video.value?.pause();
+    isPlaying.value = video.value?.paused === false;
+});
+
+/** Stops the film, or goes on. A browser may refuse to play: then the button says so by itself. */
+const toggle = async () => {
+    if (isPlaying.value) video.value?.pause();
+    else await video.value?.play().catch(() => undefined);
+};
+</script>
+
+<template>
+    <UiCard overlay title="Morning on the lake" subtitle="Filmed from the north shore">
+        <template #background>
+            <video
+                ref="video"
+                autoplay
+                muted
+                loop
+                playsinline
+                aria-hidden="true"
+                @play="isPlaying = true"
+                @pause="isPlaying = false"
+            >
+                <source src="http://assets.guebbit.com/guebbit/video/normal.mp4" type="video/mp4" />
+            </video>
+        </template>
+        <template #actions>
+            <UiButton variant="tonal" color="surface" animate="hover" @click="toggle">
+                {{ isPlaying ? 'Pause video' : 'Play video' }}
+            </UiButton>
+        </template>
+    </UiCard>
+</template>

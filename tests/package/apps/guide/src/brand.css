@@ -1,0 +1,14 @@
+/* The colour, the text on it, and both while the pointer is there. */
+:root {
+    --brand: 190 24 93;
+    --on-brand: 255 255 255;
+    --active-brand: 131 24 67;
+    --active-on-brand: 255 255 255;
+}
+
+.use-brand {
+    --main-color: var(--brand);
+    --on-main-color: var(--on-brand);
+    --active-main-color: var(--active-brand);
+    --active-on-main-color: var(--active-on-brand);
+}

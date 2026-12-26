@@ -1,0 +1,10 @@
+- img "Friday, September 3, 2027": 3 Sep 2027 Fri
+- heading "The sound of planets" [level=3]
+- paragraph: An evening at the observatory
+- paragraph: Radio signals from ten worlds, played live under the open dome.
+- button "Details"
+- button "Tickets"
+- link "Share":
+  - /url: "#"
+- link "Save":
+  - /url: "#"

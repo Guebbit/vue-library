@@ -1,0 +1,282 @@
+{
+    "folder": "animation-trapezoid",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiAnimationTrapezoid",
+            "description": "css-ui's tilted shape, for the inside of a button, a card or any other element.",
+            "props": [
+                {
+                    "name": "variant",
+                    "type": "'filled' | 'outlined'",
+                    "kind": "choice",
+                    "values": [
+                        "filled",
+                        "outlined"
+                    ],
+                    "required": false,
+                    "unset": "filled",
+                    "description": "A fill, or only a line. Unset: `filled`."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "The shape reacts by itself, also in a disabled element. `hover`: only while the pointer is on a free part of the shape, never on keyboard focus. `active` needs `active`. Unset, the usual case: it follows the element that holds it and has `animationTrapezoidHostClass`."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Stays at rest, also when the element that holds it moves the other shapes."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of this shape alone. Unset: the role of the element that holds it, else the page's text colour."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiAnimationTrapezoidProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [],
+            "events": [],
+            "classes": [
+                {
+                    "option": "variant",
+                    "value": "filled",
+                    "classes": []
+                },
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "animation-trapezoid-outlined"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "animation-trapezoid"
+                }
+            ],
+            "hostClasses": [
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animation-trapezoid-animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animation-trapezoid-animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animation-trapezoid-animate-active"
+                    ]
+                }
+            ],
+            "variables": [
+                {
+                    "name": "opacity",
+                    "css": "--animation-trapezoid-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the whole shape, from 0 to 1."
+                },
+                {
+                    "name": "perspective",
+                    "css": "--animation-trapezoid-perspective",
+                    "type": "css",
+                    "start": "`10px`",
+                    "description": "Distance of the tilt, a length. A larger one bends the shape less: on a tall element take about a fifth of its height. Unset: `10px`, twice that on a phone."
+                },
+                {
+                    "name": "transform-rotate",
+                    "css": "--animation-trapezoid-transform-rotate",
+                    "type": "css",
+                    "start": "`2deg`",
+                    "description": "Tilt. A negative angle turns the shape upside down. Unset: `2deg`."
+                },
+                {
+                    "name": "transform-scale",
+                    "css": "--animation-trapezoid-transform-scale",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Size, `1` is as large as the element that holds it."
+                },
+                {
+                    "name": "position-top",
+                    "css": "--animation-trapezoid-position-top",
+                    "type": "css",
+                    "start": "`5%`",
+                    "description": "Distance from the top of the element that holds it. Unset: `5%`."
+                },
+                {
+                    "name": "position-left",
+                    "css": "--animation-trapezoid-position-left",
+                    "type": "css",
+                    "start": "`0`",
+                    "description": "Distance from the left of the element that holds it. Unset: `0`."
+                },
+                {
+                    "name": "border-size",
+                    "css": "--animation-trapezoid-border-size",
+                    "type": "css",
+                    "start": "`2px`",
+                    "description": "Line width of an outlined shape. Unset: `2px`."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--animation-trapezoid-border-radius",
+                    "type": "css",
+                    "start": "`6px`",
+                    "description": "Corner radius. Unset: `6px`."
+                },
+                {
+                    "name": "active-transform-rotate",
+                    "css": "--animation-trapezoid-active-transform-rotate",
+                    "type": "css",
+                    "start": "`transform-rotate`",
+                    "description": "Tilt while engaged. It does not follow `transform-rotate`: set both."
+                },
+                {
+                    "name": "active-transform-scale",
+                    "css": "--animation-trapezoid-active-transform-scale",
+                    "type": "number",
+                    "start": "`transform-scale * 1.04`",
+                    "description": "Size while engaged. Unset: `1.04`, whatever `transform-scale` is."
+                },
+                {
+                    "name": "active-position-top",
+                    "css": "--animation-trapezoid-active-position-top",
+                    "type": "css",
+                    "start": "`position-top`",
+                    "description": "Distance from the top while engaged. It does not follow `position-top`: set both."
+                },
+                {
+                    "name": "active-position-left",
+                    "css": "--animation-trapezoid-active-position-left",
+                    "type": "css",
+                    "start": "`position-left`",
+                    "description": "Distance from the left while engaged. It does not follow `position-left`: set both."
+                },
+                {
+                    "name": "active-border-size",
+                    "css": "--animation-trapezoid-active-border-size",
+                    "type": "css",
+                    "start": "`border-size`",
+                    "description": "Line width while engaged. It does not follow `border-size`: set both."
+                },
+                {
+                    "name": "duration",
+                    "css": "--animation-trapezoid-duration",
+                    "type": "css",
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of the change. Unset: the theme's `--duration`, then `0.3s`."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--animation-trapezoid-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Fill, or the line of an outlined shape. In an element with a role set `active-main-color` too, or the role's engaged colour takes its place."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--animation-trapezoid-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting colour",
+                    "description": "Fill or line while engaged."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--animation-trapezoid-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the fill or line, from 0 to 1."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--animation-trapezoid-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the fill or line while engaged. Unset: the resting one."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

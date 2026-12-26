@@ -1,0 +1,22 @@
+{
+    // An app of today, with nothing switched off: `skipLibCheck: false` reads our types too.
+    "compilerOptions": {
+        "target": "ESNext",
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "lib": ["ESNext", "DOM", "DOM.Iterable"],
+        "jsx": "preserve",
+        "jsxImportSource": "vue",
+        "strict": true,
+        "noEmit": true,
+        "skipLibCheck": false,
+        "types": ["vite/client", "@guebbit/vue-ui/jsx-slots"]
+    },
+    // #region strict
+    "vueCompilerOptions": {
+        "strictTemplates": true,
+        "dataAttributes": ["data-*"]
+    },
+    // #endregion strict
+    "include": ["src"]
+}

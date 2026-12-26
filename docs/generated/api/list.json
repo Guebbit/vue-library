@@ -1,0 +1,355 @@
+{
+    "folder": "list",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiList",
+            "description": "css-ui's list, on a `<ul>`.",
+            "props": [
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | ('hover' | 'active')[]",
+                    "kind": "choices",
+                    "values": [
+                        "hover",
+                        "active"
+                    ],
+                    "required": false,
+                    "description": "Which rows react: `hover` the one under the pointer or the keyboard, `active` the chosen one. Unset, no row reacts and a chosen row looks like the others. An inner list needs its own."
+                },
+                {
+                    "name": "divided",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "A thin line between two rows."
+                },
+                {
+                    "name": "horizontal",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Rows side by side."
+                },
+                {
+                    "name": "elevation",
+                    "type": "'elevated'",
+                    "kind": "choice",
+                    "values": [
+                        "elevated"
+                    ],
+                    "required": false,
+                    "description": "`elevated`: a shadow under each row. Set the variable `margin` too. Unset casts none."
+                },
+                {
+                    "name": "spring",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Rows as wide as their content, 55% at least; the row that reacts stretches."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of icons and tints. Unset takes the role around it, or the page's text colour."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiListProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The rows, each a `UiListItem`."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "divided",
+                    "value": "true",
+                    "classes": [
+                        "list-divided"
+                    ]
+                },
+                {
+                    "option": "horizontal",
+                    "value": "true",
+                    "classes": [
+                        "horizontal-list"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "elevated",
+                    "classes": [
+                        "with-shadow"
+                    ]
+                },
+                {
+                    "option": "spring",
+                    "value": "true",
+                    "classes": [
+                        "spring-list"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "list"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "padding",
+                    "css": "--list-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`0.5em`",
+                    "description": "Room of a row: 1.5 times this above and below, twice this at the sides."
+                },
+                {
+                    "name": "margin",
+                    "css": "--list-margin",
+                    "type": "css",
+                    "start": "`0`",
+                    "description": "Margin of each row. Set it with `elevation`, so that the shadows do not touch."
+                },
+                {
+                    "name": "duration",
+                    "css": "--list-duration",
+                    "type": "css",
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of every change."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--list-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Colour of the icons. The text keeps the page's colour."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--list-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting colour",
+                    "description": "Colour of the icon and of the tint in a row that reacts or is chosen."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--list-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the icons."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--list-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the icon in a row that reacts or is chosen."
+                },
+                {
+                    "name": "active-shadow-color",
+                    "css": "--list-active-shadow-color",
+                    "type": "triplet",
+                    "start": "`--active-shadow-color`, then the resting `--shadow-color`",
+                    "description": "Shadow colour of a row that reacts or is chosen, with `elevation`."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--list-border-radius",
+                    "type": "css",
+                    "start": "`--border-radius`, then none",
+                    "description": "Corner radius of a row."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--list-border-width",
+                    "type": "css",
+                    "start": "`--border-width`, then `0`",
+                    "description": "Border width of a row. Unset draws no border."
+                },
+                {
+                    "name": "border-color",
+                    "css": "--list-border-color",
+                    "type": "triplet",
+                    "start": "the role colour, then `--border-color`, then the text colour",
+                    "description": "Border colour of a row. It wins over `color`."
+                },
+                {
+                    "name": "border-color-opacity",
+                    "css": "--list-border-color-opacity",
+                    "type": "number",
+                    "start": "the opacity of the role colour, then `1`",
+                    "description": "Opacity of the border."
+                }
+            ]
+        },
+        {
+            "name": "UiListItem",
+            "description": "A row of a list. `class` and `style` go on the `<li>`, every other attribute and listener on its link or button, or on the `<li>` of a plain row.",
+            "props": [
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Makes the row a link. Unset, and without `to`, it is no link."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`. The row of the open page is marked by itself."
+                },
+                {
+                    "name": "button",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "group": "behaviour",
+                    "description": "Makes the row a button. A link wins over it."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The open page: writes `aria-current=\"page\"`, and `animate=\"active\"` answers to it. The `animate` is that of the list. Unset follows the router with `to`; `false` never marks it."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look. The `animate` is that of the list."
+                },
+                {
+                    "name": "animate",
+                    "type": "'always'",
+                    "kind": "choice",
+                    "values": [
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "`always`: the row always looks chosen, whatever the list's `animate`. Unset follows the list."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Dimmed; it does not react and cannot be followed or pressed."
+                },
+                {
+                    "name": "iconPlacement",
+                    "type": "'end' | 'start'",
+                    "kind": "choice",
+                    "values": [
+                        "end",
+                        "start"
+                    ],
+                    "required": false,
+                    "unset": "start",
+                    "description": "The icon before or after the label. Unset is `start`."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name of a link or a button without words. Unset: the text is the name. Not written on a plain row."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The label. Each element in it stands apart from the text beside it: wrap text mixed with elements in one `<span>`."
+                },
+                {
+                    "name": "icon",
+                    "type": "",
+                    "description": "An svg, an `<img>`, or a short text in a `<span>`. Its css-ui class is added for you; an `<img>` needs none."
+                },
+                {
+                    "name": "nested",
+                    "type": "",
+                    "description": "An inner `UiList`. Give it a row of its own, under the row it belongs to."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "icon",
+                    "class": "icon"
+                }
+            ],
+            "hostClasses": [],
+            "variables": []
+        }
+    ],
+    "types": []
+}

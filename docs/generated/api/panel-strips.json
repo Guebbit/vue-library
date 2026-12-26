@@ -1,0 +1,360 @@
+{
+    "folder": "panel-strips",
+    "level": "organism",
+    "components": [
+        {
+            "name": "UiPanelStrips",
+            "description": "css-ui's gallery of strips: text, links, or one choice.",
+            "props": [
+                {
+                    "name": "mode",
+                    "type": "'plain' | 'links' | 'choice'",
+                    "kind": "choice",
+                    "values": [
+                        "plain",
+                        "links",
+                        "choice"
+                    ],
+                    "required": false,
+                    "unset": "plain",
+                    "description": "What a strip is: text, a link, or one choice of several. It decides the fields of `items`, and writes no class. Unset: `plain`."
+                },
+                {
+                    "name": "items",
+                    "type": "readonly UiPanelStripsItem<T>[], all of one mode",
+                    "kind": "other",
+                    "required": true,
+                    "description": "The strips, two to eight. `title` in every one; `text`, `mark` and `image` if you like. With `links` also `href` or `to`, `current`, `active`, `disabled`; with `choice` also `value` and `disabled`; with `plain` also `active`."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name of the gallery. With `links` and `choice` leave it out only where `aria-labelledby` gives the name. Unset on plain strips: no name and no role."
+                },
+                {
+                    "name": "shape",
+                    "type": "'straight' | 'slanted' | 'rounded'",
+                    "kind": "choice",
+                    "values": [
+                        "straight",
+                        "slanted",
+                        "rounded"
+                    ],
+                    "required": false,
+                    "unset": "straight",
+                    "description": "`slanted`: leaning strips. `rounded`: separate strips with round corners. Unset: `straight`."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover'",
+                    "kind": "choice",
+                    "values": [
+                        "hover"
+                    ],
+                    "required": false,
+                    "description": "`hover`: a strip also opens under the pointer and with keyboard focus. Unset: only the chosen, current or active strip is open."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "No strip opens under the pointer, and no link or choice can be used."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role: the tint of the closed strips and the line over a caption. Unset: grey tint."
+                },
+                {
+                    "name": "modelValue",
+                    "type": "T | null",
+                    "kind": "other",
+                    "required": false,
+                    "description": "With `choice`: the `value` of the chosen strip; `null` for none. Unset: the component keeps it itself."
+                },
+                {
+                    "name": "name",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "With `choice`: the name the value is sent with in a form. Unset: a made one, so that the arrow keys work."
+                },
+                {
+                    "name": "form",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "With `choice`: the id of the form it belongs to. Unset: the form around it."
+                },
+                {
+                    "name": "required",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "With `choice`: the form is not sent while nothing is chosen. Unset: what the Field around it says."
+                },
+                {
+                    "name": "itemKey",
+                    "type": "(item: TItem, index: number) => string | number",
+                    "kind": "other",
+                    "required": false,
+                    "description": "The key of an item, for lists that change their order. Unset: its place in the list. Not with `choice`, where it is the `value`."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiPanelStripsProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "media",
+                    "type": "{ item: TItem & UiPanelStripsItem<Offered<T>>; index: number; active: boolean; }",
+                    "description": "One `<img>` or `<video>` in place of `image`. It gets css-ui's class by itself. `active`: the strip is chosen, current or active; hover is not known here."
+                },
+                {
+                    "name": "mark",
+                    "type": "{ item: TItem & UiPanelStripsItem<Offered<T>>; index: number; active: boolean; }",
+                    "description": "In place of the item's `mark`: a number or an icon. Hidden from screen readers."
+                },
+                {
+                    "name": "text",
+                    "type": "{ item: TItem & UiPanelStripsItem<Offered<T>>; index: number; active: boolean; }",
+                    "description": "In place of the item's `text`. With `links` and `choice` only text and inline elements, no link or control."
+                }
+            ],
+            "events": [
+                {
+                    "name": "update:modelValue",
+                    "type": "[value: T]",
+                    "description": "The `value` of the strip the user chose, with its own type. A form's reset sends the first value again: `null` where there was none, which the type leaves out so that `v-model` takes a plain `ref`."
+                }
+            ],
+            "classes": [
+                {
+                    "option": "shape",
+                    "value": "straight",
+                    "classes": []
+                },
+                {
+                    "option": "shape",
+                    "value": "slanted",
+                    "classes": [
+                        "panel-strips-slanted"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "rounded",
+                    "classes": [
+                        "panel-strips-rounded"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "panel-strips"
+                },
+                {
+                    "part": "item",
+                    "class": "strips-item"
+                },
+                {
+                    "part": "active",
+                    "class": "active"
+                },
+                {
+                    "part": "input",
+                    "class": "strips-input"
+                },
+                {
+                    "part": "media",
+                    "class": "strips-media"
+                },
+                {
+                    "part": "mark",
+                    "class": "strips-mark"
+                },
+                {
+                    "part": "content",
+                    "class": "strips-content"
+                },
+                {
+                    "part": "title",
+                    "class": "strips-title"
+                },
+                {
+                    "part": "text",
+                    "class": "strips-caption"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "min-height",
+                    "css": "--panel-strips-min-height",
+                    "type": "css",
+                    "start": "`28em`",
+                    "description": "Height of the strips. They grow when a caption needs more."
+                },
+                {
+                    "name": "grow",
+                    "css": "--panel-strips-grow",
+                    "type": "number",
+                    "start": "`5`",
+                    "description": "Width of the open strip, counted in closed strips."
+                },
+                {
+                    "name": "gap",
+                    "css": "--panel-strips-gap",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "Space between two strips. Always with a unit: `0px`, not `0`."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--panel-strips-border-radius",
+                    "type": "css",
+                    "start": "`12px`",
+                    "description": "Corner of the whole gallery."
+                },
+                {
+                    "name": "strip-radius",
+                    "css": "--panel-strips-strip-radius",
+                    "type": "css",
+                    "start": "`0`",
+                    "description": "Corner of each strip."
+                },
+                {
+                    "name": "padding",
+                    "css": "--panel-strips-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`1.5em`",
+                    "description": "Space around the title and the caption."
+                },
+                {
+                    "name": "duration",
+                    "css": "--panel-strips-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`0.5s`",
+                    "description": "Time a strip takes to open."
+                },
+                {
+                    "name": "title-size",
+                    "css": "--panel-strips-title-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`1.375em`",
+                    "description": "Size of the title."
+                },
+                {
+                    "name": "title-length",
+                    "css": "--panel-strips-title-length",
+                    "type": "css",
+                    "single": true,
+                    "start": "`9em`",
+                    "description": "The longest upright title, in the title's own `em`. A longer one ends in an ellipsis."
+                },
+                {
+                    "name": "muted",
+                    "css": "--panel-strips-muted",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "How much colour a closed strip loses: `1` leaves one colour, `0` leaves the picture as it is."
+                },
+                {
+                    "name": "slant",
+                    "css": "--panel-strips-slant",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2.5em`",
+                    "description": "With `shape=\"slanted\"`: how far the top of a strip leans. With a unit."
+                },
+                {
+                    "name": "band-height",
+                    "css": "--panel-strips-band-height",
+                    "type": "css",
+                    "single": true,
+                    "start": "`14em`",
+                    "description": "Height of the open band, when the gallery is narrow and stacked."
+                },
+                {
+                    "name": "overlay-color",
+                    "css": "--panel-strips-overlay-color",
+                    "type": "triplet",
+                    "start": "`0 0 0`",
+                    "description": "Colour of the dark layer under the texts."
+                },
+                {
+                    "name": "overlay-opacity",
+                    "css": "--panel-strips-overlay-opacity",
+                    "type": "number",
+                    "start": "`0.62`",
+                    "description": "Strength of that layer, from 0 to 1."
+                },
+                {
+                    "name": "on-overlay-color",
+                    "css": "--panel-strips-on-overlay-color",
+                    "type": "triplet",
+                    "start": "`255 255 255`",
+                    "description": "Colour of the texts."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--panel-strips-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then grey for the tint and the text colour for the line",
+                    "description": "Tint of the closed strips, and the line over the caption. Unset: the role's, else grey and the text colour."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--panel-strips-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the colour at rest",
+                    "description": "That line while the strip is open under the pointer or the focus. Unset: the role's, else the colour at rest."
+                },
+                {
+                    "name": "margin",
+                    "css": "--panel-strips-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

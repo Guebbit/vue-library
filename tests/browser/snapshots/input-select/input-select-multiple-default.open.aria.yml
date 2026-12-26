@@ -1,0 +1,16 @@
+- text: Lisbon Wellington
+- group:
+  - text: Stops on the way
+  - group "Stops on the way":
+    - searchbox "Filter the stops"
+    - text: By the sea
+    - checkbox "Lisbon 2 nights, tram 28 at the door" [checked]
+    - text: Lisbon 2 nights, tram 28 at the door
+    - checkbox "Bergen 1 night, the fish market"
+    - text: Bergen 1 night, the fish market
+    - checkbox "Wellington 3 nights, wind included" [checked]
+    - text: Wellington 3 nights, wind included Inland
+    - checkbox "Bologna 1 night, 40 km of arcades"
+    - text: Bologna 1 night, 40 km of arcades
+    - checkbox "Porto 2 nights, six bridges"
+    - text: Porto 2 nights, six bridges

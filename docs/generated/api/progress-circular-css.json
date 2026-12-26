@@ -1,0 +1,234 @@
+{
+    "folder": "progress-circular-css",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiProgressCircularCss",
+            "description": "css-ui's progress ring of one element.",
+            "props": [
+                {
+                    "name": "value",
+                    "type": "number | null",
+                    "kind": "other",
+                    "required": false,
+                    "unset": "unknown",
+                    "group": "content",
+                    "description": "How much is done, from 0 to 100. Drawn and read as a whole number; 100 only when it is really reached. Unset or `null`: nobody knows, and the ring turns."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "What is measured, for screen readers: `Upload`. It is not drawn. Leave it out only where `aria-labelledby` gives the name."
+                },
+                {
+                    "name": "display",
+                    "type": "'number' | 'numberless' | 'simplified'",
+                    "kind": "choice",
+                    "values": [
+                        "number",
+                        "numberless",
+                        "simplified"
+                    ],
+                    "required": false,
+                    "unset": "number",
+                    "description": "The middle of the ring. `numberless`: empty. `simplified`: a full disc, filled like a pie, without a number. Unset: `number`, the percentage. A turning ring never has a number."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always' | 'once'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always",
+                        "once"
+                    ],
+                    "required": false,
+                    "description": "When the active colours show: `hover` while the pointer is over the ring, never on a touch screen; `active` while `active` is set; `always` and `once` at all times. A turning ring turns only then, with `once` a single turn. Unset: the normal colours, and a turning ring turns without end."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Faded; a turning ring stands still. Only a look: say \"paused\" in `label`."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the part done. Unset: the role of an element around it, else the page's text colour."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiProgressCircularCssProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [],
+            "events": [],
+            "classes": [
+                {
+                    "option": "display",
+                    "value": "number",
+                    "classes": []
+                },
+                {
+                    "option": "display",
+                    "value": "numberless",
+                    "classes": [
+                        "numberless-mode"
+                    ]
+                },
+                {
+                    "option": "display",
+                    "value": "simplified",
+                    "classes": [
+                        "simplified-mode"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "once",
+                    "classes": [
+                        "animate-once"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "progress-circular-css"
+                },
+                {
+                    "part": "unknown",
+                    "class": "progress-circular-css-indeterminate"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "size",
+                    "css": "--progress-circular-css-size",
+                    "type": "css",
+                    "start": "`100%`",
+                    "description": "Width of the ring. Unset: `100%`, the width of its container."
+                },
+                {
+                    "name": "thickness",
+                    "css": "--progress-circular-css-thickness",
+                    "type": "css",
+                    "single": true,
+                    "start": "`11%`",
+                    "description": "Width of the band: a percentage of the ring's width, or a length. Unset: `11%`."
+                },
+                {
+                    "name": "duration",
+                    "css": "--progress-circular-css-duration",
+                    "type": "css",
+                    "start": "`0.5s`",
+                    "description": "Time of the fill on load, and of a later change of the value. Unset: `0.5s`."
+                },
+                {
+                    "name": "turn-duration",
+                    "css": "--progress-circular-css-turn-duration",
+                    "type": "css",
+                    "start": "`1.2s`",
+                    "description": "Time of one turn while the value is unknown. Unset: `1.2s`."
+                },
+                {
+                    "name": "margin",
+                    "css": "--progress-circular-css-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--progress-circular-css-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Colour of the part done."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--progress-circular-css-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-surface`; at 20% opacity with no role",
+                    "description": "Colour of the part still to do; the role does not change it. Three numbers only: with an opacity (`0 0 0 / 0.5`) the ring disappears."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--progress-circular-css-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting colour",
+                    "description": "Colour of the part done while `animate` shows the active colours."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--progress-circular-css-active-on-main-color",
+                    "type": "triplet",
+                    "start": "the resting colour",
+                    "description": "Colour of the part still to do while `animate` shows the active colours. Three numbers only: with an opacity the ring disappears."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

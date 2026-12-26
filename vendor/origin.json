@@ -1,0 +1,9 @@
+{
+    "version": "2.0.0-beta.1",
+    "snapshot": "20261225-0548",
+    "tarball": "vendor/guebbit-css-ui-2.0.0-beta.1-20261225-0548.tgz",
+    "integrity": "sha512-CWnubcGK/F0kZyAT3d7G7lu6aMrG8RjhVSLS88zDUdWv/0x5czlfh18V1+tSviU0xbD/iOSlxA3ULJkGR5AeJA==",
+    "copiedHash": "sha256-4oN3bBKfIew6BmE1S5UeVDfthnsveKqPEeY8zVLuyxM=",
+    "commit": "728bafe5a6856f7a6431b937dede03039e60859f",
+    "uncommitted": 0
+}

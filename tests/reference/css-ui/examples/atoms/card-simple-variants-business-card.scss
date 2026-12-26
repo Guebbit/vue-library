@@ -1,0 +1,17 @@
+.card {
+    &.custom-advanced-3 {
+        --main-color: 176 62 12;
+        --on-main-color: 255 255 255;
+        --shadow-color: 0 0 0;
+        --card-divider-color: 255 255 255;
+        text-shadow: 2px 2px 4px rgba(var(--shadow-color) / .4);
+
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+        }
+    }
+}

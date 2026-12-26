@@ -1,0 +1,322 @@
+{
+    "folder": "field",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiField",
+            "description": "css-ui's field around a form control: a `<div>`, or a `<fieldset>` with `group`.",
+            "props": [
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": true,
+                    "description": "The visible label. It names the control, or the group with `group`."
+                },
+                {
+                    "name": "hint",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A line of help under the control, read after its name. Unset or empty: no line."
+                },
+                {
+                    "name": "error",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "What is wrong. A text makes the field invalid and takes the place of the hint. An empty text keeps the line's room, so nothing moves and a screen reader hears the text when it comes. Unset: no line."
+                },
+                {
+                    "name": "invalid",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "Unset follows `error`. `false` with an `error`: the text waits until the browser's own check fails. `true` without an `error` hides the hint and shows nothing in its place."
+                },
+                {
+                    "name": "counter",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A short text at the end of the line, such as `46 / 140`. Your app writes it. Unset: none."
+                },
+                {
+                    "name": "required",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Draws the star and makes the control inside required. With `group`, checkboxes get only the star."
+                },
+                {
+                    "name": "layout",
+                    "type": "'stacked' | 'horizontal' | 'floating'",
+                    "kind": "choice",
+                    "values": [
+                        "stacked",
+                        "horizontal",
+                        "floating"
+                    ],
+                    "required": false,
+                    "unset": "stacked",
+                    "description": "Where the label stands. `horizontal`: beside the control when the field is 30em wide. `floating`: inside the empty control, which needs a `placeholder`, a space is enough. Unset: above, `stacked`."
+                },
+                {
+                    "name": "group",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "group": "behaviour",
+                    "description": "Several controls under one label. Each control needs a name of its own."
+                },
+                {
+                    "name": "id",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Id of the control; with `group`, of the field itself. Set it here and not on the control. Unset: made by Vue."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role: the label while the field is in use, and the line of a plain native control. A `UiInput` inside has a `color` of its own. Unset takes the role around it."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiFieldProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "{ control: FieldControlAttrs; }",
+                    "description": "One control, or several with `group`. Our own controls need nothing. On a native one write `v-bind=\"control\"`: id, description and state. With `group` it holds only the state; leave it off checkboxes, `required` would ask for every one."
+                },
+                {
+                    "name": "label",
+                    "type": "",
+                    "description": "Replaces the text of the label."
+                },
+                {
+                    "name": "hint",
+                    "type": "",
+                    "description": "Replaces the text of the hint."
+                },
+                {
+                    "name": "error",
+                    "type": "",
+                    "description": "Replaces the text of the error. The slot alone does not make the field invalid: set `invalid`."
+                },
+                {
+                    "name": "counter",
+                    "type": "",
+                    "description": "Replaces the text of the counter."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "layout",
+                    "value": "stacked",
+                    "classes": []
+                },
+                {
+                    "option": "layout",
+                    "value": "horizontal",
+                    "classes": [
+                        "field-horizontal"
+                    ]
+                },
+                {
+                    "option": "layout",
+                    "value": "floating",
+                    "classes": [
+                        "field-floating"
+                    ]
+                },
+                {
+                    "option": "required",
+                    "value": "true",
+                    "classes": [
+                        "field-required"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "field"
+                },
+                {
+                    "part": "label",
+                    "class": "field-label"
+                },
+                {
+                    "part": "group",
+                    "class": "field-group"
+                },
+                {
+                    "part": "hint",
+                    "class": "field-help"
+                },
+                {
+                    "part": "error",
+                    "class": "field-error"
+                },
+                {
+                    "part": "counter",
+                    "class": "field-counter"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "gap",
+                    "css": "--field-gap",
+                    "type": "css",
+                    "single": true,
+                    "start": "`6px`",
+                    "description": "Distance between the label, the control and the line under it."
+                },
+                {
+                    "name": "label-size",
+                    "css": "--field-label-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`0.75em`",
+                    "description": "Type size of the label, which is written in capitals."
+                },
+                {
+                    "name": "label-weight",
+                    "css": "--field-label-weight",
+                    "type": "number",
+                    "start": "`500`",
+                    "description": "Weight of the label."
+                },
+                {
+                    "name": "message-size",
+                    "css": "--field-message-size",
+                    "type": "css",
+                    "start": "`0.8125em`",
+                    "description": "Type size of the hint, the error and the counter."
+                },
+                {
+                    "name": "label-width",
+                    "css": "--field-label-width",
+                    "type": "css",
+                    "start": "`10em`",
+                    "description": "`layout=\"horizontal\"`: the widest the label's column gets."
+                },
+                {
+                    "name": "float-inset",
+                    "css": "--field-float-inset",
+                    "type": "css",
+                    "single": true,
+                    "start": "`12px`",
+                    "description": "`layout=\"floating\"`: how far inside the control the label rests. More with an icon."
+                },
+                {
+                    "name": "float-scale",
+                    "css": "--field-float-scale",
+                    "type": "number",
+                    "start": "`1.333`",
+                    "description": "`layout=\"floating\"`: how much larger the resting label is. Set it too when you change `label-size`."
+                },
+                {
+                    "name": "float-top",
+                    "css": "--field-float-top",
+                    "type": "css",
+                    "start": "`10px`",
+                    "description": "`layout=\"floating\"`: how far down the label rests in a textarea."
+                },
+                {
+                    "name": "float-color",
+                    "css": "--field-float-color",
+                    "type": "color",
+                    "start": "the text colour at 70%",
+                    "description": "`layout=\"floating\"`: colour of the resting label."
+                },
+                {
+                    "name": "group-direction",
+                    "css": "--field-group-direction",
+                    "type": "css",
+                    "start": "`row`",
+                    "description": "`group`: `'row'`, or `'column'` for one control under the other."
+                },
+                {
+                    "name": "error-color",
+                    "css": "--field-error-color",
+                    "type": "triplet",
+                    "start": "`--error`, then `211 47 47`",
+                    "description": "Colour of the error line and of the star. css-ui mixes it with the text colour, so that it can be read."
+                },
+                {
+                    "name": "duration",
+                    "css": "--field-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of the change between hint and error, and of the floating label."
+                }
+            ]
+        }
+    ],
+    "types": [
+        {
+            "name": "FieldControlAttrs",
+            "fields": [
+                {
+                    "name": "id",
+                    "type": "string",
+                    "required": false,
+                    "description": "Only in a Field for one control."
+                },
+                {
+                    "name": "aria-labelledby",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "aria-describedby",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "aria-errormessage",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "aria-invalid",
+                    "type": "'true'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "required",
+                    "type": "boolean",
+                    "required": false,
+                    "description": ""
+                }
+            ],
+            "description": "The attributes a control takes from its Field. A key is absent when it has no value."
+        }
+    ]
+}

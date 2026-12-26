@@ -1,0 +1,26 @@
+- text: Country
+- combobox "Country" [required]:
+  - option "Choose a country" [selected]
+  - option "Italy"
+  - option "Norway"
+  - option "Portugal"
+- paragraph: Where the bill goes.
+- text: Countries Italy Norway
+- group: Choose some
+- paragraph: Those you have seen.
+- text: Seat
+- group: Choose one
+- paragraph: Choose one of the two.
+- text: Guests Nora
+- button "Remove Nora"
+- textbox "Guests":
+  - /placeholder: Add a guest
+- paragraph: Press Enter after each name.
+- text: Send me news from
+- group "Send me news from":
+  - checkbox "Italy"
+  - text: Italy
+  - checkbox "Norway"
+  - text: Norway
+  - checkbox "Portugal"
+  - text: Portugal

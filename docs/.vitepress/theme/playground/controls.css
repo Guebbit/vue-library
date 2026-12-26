@@ -1,0 +1,450 @@
+/*
+ * The panel of a playground. Native fields, drawn by the site: every colour is VitePress's own, and
+ * nothing here reads a variable of css-ui, so that no theme changes the panel. A test holds that.
+ *
+ * Outline: in force because nothing is set. Filled: chosen by the reader, and so in the code.
+ */
+
+.demo-panel {
+    border-top: 1px solid var(--vp-c-divider);
+    color: var(--vp-c-text-2);
+    font: 13px/1.5 var(--vp-font-family-base);
+    /* Not around the stage: a component that fixes itself to the window would measure the box. */
+    container: demo-panel / inline-size;
+}
+
+/* The held stage has the line already. */
+.demo-stage-held + .demo-panel {
+    border-top: 0;
+}
+
+/* A group. */
+
+.demo-group + .demo-group {
+    border-top: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc .demo-group > * {
+    margin: 0;
+}
+
+.demo-group > summary {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    min-height: 34px;
+    padding: 7px 16px;
+    list-style: none;
+    cursor: pointer;
+}
+
+.demo-group > summary::-webkit-details-marker {
+    display: none;
+}
+
+.demo-group > summary::before {
+    flex: none;
+    align-self: center;
+    width: 7px;
+    height: 7px;
+    border: solid currentcolor;
+    border-width: 0 1.5px 1.5px 0;
+    content: '';
+    transform: rotate(-45deg);
+}
+
+.demo-group[open] > summary::before {
+    transform: translateY(-2px) rotate(45deg);
+}
+
+.demo-group-name {
+    flex: none;
+    color: var(--vp-c-text-1);
+    font-weight: 600;
+}
+
+.demo-group-names {
+    overflow: hidden;
+    flex: 1;
+    min-width: 0;
+    font: 12px/1.5 var(--vp-font-family-mono);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.demo-group[open] .demo-group-names {
+    visibility: hidden;
+}
+
+.demo-group-set {
+    flex: none;
+    padding: 0 8px;
+    border-radius: 10px;
+    background: var(--vp-c-default-soft);
+    color: var(--vp-c-text-1);
+    font-size: 12px;
+}
+
+/* One prop: its name and "?", the control beside them. */
+
+.demo-rows {
+    display: grid;
+    gap: 4px;
+    padding: 0 16px 14px;
+}
+
+.demo-control {
+    min-width: 0;
+    font: 12px/1.3 var(--vp-font-family-mono);
+}
+
+.demo-row {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    column-gap: 8px;
+    align-items: start;
+}
+
+.demo-control-head {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    min-width: 0;
+    min-height: 28px;
+}
+
+.demo-control-head > .demo-help {
+    flex: none;
+}
+
+.demo-control-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.demo-is-set .demo-control-name {
+    color: var(--vp-c-text-1);
+    font-weight: 600;
+}
+
+.demo-control > .demo-clash {
+    grid-column: 1 / -1;
+}
+
+/* Words side by side. They wrap, and are never cut. */
+
+.demo-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    min-width: 0;
+}
+
+.demo-word {
+    position: relative;
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    min-height: 28px;
+    padding: 0 9px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 6px;
+    font: 13px/1.5 var(--vp-font-family-base);
+    cursor: pointer;
+}
+
+.demo-word:hover {
+    border-color: var(--vp-c-text-3);
+    color: var(--vp-c-text-1);
+}
+
+/* The native field lies over its word, unseen: the word is what is pressed and drawn. */
+.demo-word input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.demo-word:has(input:focus-visible),
+.demo-by-key .demo-word:has(input:focus) {
+    outline: 2px solid var(--vp-c-text-1);
+    outline-offset: 2px;
+}
+
+.demo-word:has(input:checked) {
+    border-color: var(--vp-c-text-2);
+    color: var(--vp-c-text-1);
+}
+
+.demo-is-set .demo-word:has(input:checked) {
+    border-color: var(--vp-c-text-1);
+    background: var(--vp-c-text-1);
+    color: var(--vp-c-bg);
+}
+
+.demo-word-unset {
+    font-style: italic;
+}
+
+/* "unset" and css-ui's five roles stand on one line of the text column. */
+.demo-word:has(.demo-round) {
+    gap: 4px;
+    padding-inline: 6px;
+}
+
+.demo-round {
+    flex: none;
+    box-sizing: border-box;
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--vp-c-text-3);
+    border-radius: 50%;
+}
+
+.demo-round-none {
+    background: linear-gradient(135deg, transparent 46%, currentcolor 46% 54%, transparent 54%);
+}
+
+.demo-is-set .demo-word:has(input:checked) .demo-round {
+    border-color: var(--vp-c-bg);
+}
+
+/* A list, or a text. */
+
+.demo-field {
+    box-sizing: border-box;
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    padding: 0 9px;
+    border: 1px solid var(--vp-c-text-3);
+    border-radius: 6px;
+    background: var(--vp-c-bg);
+    color: var(--vp-c-text-1);
+    font: 13px/1.5 var(--vp-font-family-base);
+}
+
+.demo-field:hover {
+    border-color: var(--vp-c-text-1);
+}
+
+.demo-field::placeholder {
+    color: var(--vp-c-text-2);
+    font-style: italic;
+    opacity: 1;
+}
+
+/* VitePress takes the arrow away. */
+select.demo-field {
+    justify-self: start;
+    width: auto;
+    max-width: 100%;
+    appearance: auto;
+}
+
+.demo-field:is([type='number'], [type='datetime-local']) {
+    width: 14em;
+    max-width: 100%;
+}
+
+/* Yes or no: beside each other under the rows. */
+
+.demo-booleans {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 2px 8px;
+    padding: 0 16px 14px;
+}
+
+.vp-doc .demo-rows + .demo-booleans {
+    margin-top: -6px;
+}
+
+.demo-boolean {
+    display: grid;
+    grid-template-columns: minmax(0, auto) auto;
+    column-gap: 2px;
+    align-content: start;
+    align-items: center;
+    justify-content: start;
+}
+
+.demo-boolean > label {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    min-width: 0;
+    min-height: 28px;
+    cursor: pointer;
+}
+
+.demo-boolean input {
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    width: 30px;
+    height: 18px;
+    margin: 0;
+    border: 1px solid var(--vp-c-text-2);
+    border-radius: 9px;
+    background: var(--vp-c-bg);
+    appearance: none;
+    cursor: pointer;
+}
+
+.demo-boolean input::before {
+    position: absolute;
+    inset-block: 3px;
+    inset-inline-start: 3px;
+    width: 10px;
+    border-radius: 50%;
+    background: var(--vp-c-text-2);
+    content: '';
+    transition: inset-inline-start 0.12s;
+}
+
+.demo-boolean input:checked {
+    border-color: var(--vp-c-text-1);
+    background: var(--vp-c-text-1);
+}
+
+.demo-boolean input:checked::before {
+    inset-inline-start: 15px;
+    background: var(--vp-c-bg);
+}
+
+/* Variables. */
+
+.demo-variables {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 8px 32px;
+    padding: 0 16px 14px;
+}
+
+.demo-variable output {
+    flex: none;
+    margin-inline-start: auto;
+    font-variant-numeric: tabular-nums;
+}
+
+.demo-variable.demo-is-set output {
+    color: var(--vp-c-text-1);
+    font-weight: 600;
+}
+
+.demo-variable .demo-control-head > button:not(.demo-help) {
+    flex: none;
+    min-height: 24px;
+    margin-inline-start: 6px;
+    padding: 0 6px;
+    border-radius: 6px;
+    background: var(--vp-c-default-soft);
+    color: var(--vp-c-text-1);
+    font: 12px/1 var(--vp-font-family-base);
+}
+
+.demo-variable input {
+    height: 24px;
+    margin: 0;
+}
+
+.demo-variable input[type='range'] {
+    width: 100%;
+    accent-color: var(--vp-c-text-1);
+}
+
+.demo-variable input[type='color'] {
+    box-sizing: border-box;
+    width: 48px;
+    border: 1px solid var(--vp-c-text-3);
+    border-radius: 6px;
+}
+
+/*
+ * The component has no colour of its own here: it takes one from around it. A colour field cannot be
+ * empty and would show black, so its colour is hidden behind a line across an empty field.
+ */
+.demo-variable .demo-no-color {
+    background: linear-gradient(
+        to top right,
+        transparent calc(50% - 1px),
+        var(--vp-c-text-3) calc(50% - 1px) calc(50% + 1px),
+        transparent calc(50% + 1px)
+    );
+}
+
+.demo-no-color::-webkit-color-swatch {
+    visibility: hidden;
+}
+
+.demo-no-color::-moz-color-swatch {
+    visibility: hidden;
+}
+
+/* What has no control. */
+
+.vp-doc .demo-missing {
+    margin: 0;
+    padding: 0 16px 10px;
+    color: var(--vp-c-text-2);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* No room beside: the name stands above its control. */
+@container demo-panel (max-width: 519px) {
+    .demo-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .demo-rows {
+        gap: 8px;
+    }
+
+    .demo-group > summary,
+    .demo-rows,
+    .demo-booleans,
+    .demo-variables,
+    .vp-doc .demo-missing {
+        padding-inline: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .demo-boolean input::before {
+        transition: none;
+    }
+}
+
+/*
+ * The system's own colours take every background away. The switch is the system's again; a chosen
+ * word is told by its frame, and by the system's mark once the reader chose it.
+ */
+@media (forced-colors: active) {
+    .demo-boolean input {
+        appearance: auto;
+    }
+
+    .demo-boolean input::before {
+        content: none;
+    }
+
+    .demo-word:has(input:checked) {
+        border: 2px solid Highlight;
+    }
+
+    .demo-is-set .demo-word:has(input:checked) {
+        background: Highlight;
+        color: HighlightText;
+        forced-color-adjust: none;
+    }
+
+    .demo-round {
+        forced-color-adjust: none;
+    }
+}

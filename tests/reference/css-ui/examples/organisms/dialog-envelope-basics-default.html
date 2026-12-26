@@ -1,0 +1,59 @@
+<!-- #region invitation -->
+<button type="button" class="dialog-envelope-opener animate-on-hover" style="--dialog-envelope-seal: 'M'" commandfor="dialog-envelope-invitation-plain" command="show-modal" onclick="this.command || document.getElementById('dialog-envelope-invitation-plain').showModal()"><strong>For Nora</strong> A summer supper</button>
+<dialog class="dialog-envelope" style="--dialog-envelope-seal: 'M'" id="dialog-envelope-invitation-plain" aria-labelledby="dialog-envelope-invitation-plain-title" closedby="any">
+    <form method="dialog" class="dialog-envelope-letter">
+        <img class="dialog-envelope-media" src="/art/dialog-envelope-lanterns.svg" alt="Lanterns over a long table in a garden at dusk" />
+        <header class="dialog-header">
+            <h3 class="dialog-title" id="dialog-envelope-invitation-plain-title">Supper under the lanterns</h3>
+            <button class="dialog-close" aria-label="Close"></button>
+        </header>
+        <div class="dialog-content">
+            <p>Dear Nora, the long table goes back into the garden on Saturday, 14 June. We light the lanterns at eight. Bring a cardigan and one good story.</p>
+        </div>
+        <footer class="dialog-footer">
+            <button class="button button-tonal animate-on-hover" value="no">Not this time</button>
+            <button class="button animate-on-hover" value="yes" autofocus>I will be there</button>
+        </footer>
+    </form>
+</dialog>
+<!-- #endregion invitation -->
+<!-- #region prize -->
+<button type="button" class="dialog-envelope-opener animate-on-hover" style="--dialog-envelope-seal: '1st'" commandfor="dialog-envelope-prize-plain" command="show-modal" onclick="this.command || document.getElementById('dialog-envelope-prize-plain').showModal()"><strong>You won</strong> Open it to see what</button>
+<dialog class="dialog-envelope dialog-envelope-confetti dialog-sm" style="--dialog-envelope-seal: '1st'" id="dialog-envelope-prize-plain" aria-labelledby="dialog-envelope-prize-plain-title" closedby="any">
+    <form method="dialog" class="dialog-envelope-letter">
+        <img class="dialog-envelope-media" src="/art/dialog-envelope-balloons.svg" alt="Three hot-air balloons over the hills" />
+        <header class="dialog-header">
+            <h3 class="dialog-title" id="dialog-envelope-prize-plain-title">A balloon ride for two</h3>
+        </header>
+        <div class="dialog-content">
+            <p>Ticket 0417 was drawn first. Pick any clear morning before October.</p>
+        </div>
+        <footer class="dialog-footer">
+            <button class="button animate-on-hover" autofocus>Choose a day</button>
+        </footer>
+    </form>
+</dialog>
+<!-- #endregion prize -->
+<!-- #region newsletter -->
+<button type="button" class="dialog-envelope-opener dialog-envelope-airmail animate-on-hover" commandfor="dialog-envelope-newsletter-plain" command="show-modal" onclick="this.command || document.getElementById('dialog-envelope-newsletter-plain').showModal()"><strong>Letters from the road</strong> One a month</button>
+<dialog class="dialog-envelope dialog-envelope-airmail" id="dialog-envelope-newsletter-plain" aria-labelledby="dialog-envelope-newsletter-plain-title" closedby="any">
+    <form method="dialog" class="dialog-envelope-letter">
+        <header class="dialog-header">
+            <h3 class="dialog-title" id="dialog-envelope-newsletter-plain-title">Letters from the road</h3>
+            <button type="button" class="dialog-close" aria-label="Close" commandfor="dialog-envelope-newsletter-plain" command="close" onclick="this.command || this.closest('dialog').close()"></button>
+        </header>
+        <div class="dialog-content">
+            <p>One slow story a month, from a night train, a ferry or a mountain hut. No news, no offers.</p>
+            <div class="field field-required" style="margin-block-start: 16px">
+                <label class="field-label" for="dialog-envelope-newsletter-plain-email">Email</label>
+                <div class="input input-outlined animate-on-hover">
+                    <input id="dialog-envelope-newsletter-plain-email" type="email" autocomplete="email" required autofocus />
+                </div>
+            </div>
+        </div>
+        <footer class="dialog-footer">
+            <button class="button animate-on-hover" value="send">Send me the first</button>
+        </footer>
+    </form>
+</dialog>
+<!-- #endregion newsletter -->

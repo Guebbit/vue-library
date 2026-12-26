@@ -1,0 +1,1903 @@
+{
+    "folder": "input-upload",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiInputUpload",
+            "description": "css-ui's file field of one line. Nothing is sent: your app does that, or the form around it.",
+            "props": [
+                {
+                    "name": "modelValue",
+                    "type": "File | null, or File[] with multiple",
+                    "kind": "other",
+                    "required": false,
+                    "description": "The held file, or a list with `multiple`; `null` or `[]` when empty. The native input always holds the same files, so a plain form sends them. Unset: the control keeps them itself."
+                },
+                {
+                    "name": "multiple",
+                    "type": "boolean",
+                    "kind": "other",
+                    "required": false,
+                    "default": "false",
+                    "description": "Several files. A new choice replaces the old one. Unset: one file."
+                },
+                {
+                    "name": "accept",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "What may be chosen: endings and types with commas, `.pdf,image/*`. Checked for dropped and pasted files too. Write the ending beside the type: a browser does not know every type. Unset: any file."
+                },
+                {
+                    "name": "maxSize",
+                    "type": "number",
+                    "kind": "number",
+                    "required": false,
+                    "description": "The largest size of one file, in bytes: `4_000_000` is 4 MB. Unset: no limit."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name, written as `aria-label`. Unset: the name comes from UiField or a `<label>`. Inside a UiField leave it out."
+                },
+                {
+                    "name": "over",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The look of a file held over the box. Unset: the component sees it by itself. `true` or `false` forces it, for an app that takes drops on the whole page. A `disabled` or `loading` box never has it."
+                },
+                {
+                    "name": "variant",
+                    "type": "'filled' | 'tonal' | 'outlined' | 'underlined' | 'plain'",
+                    "kind": "choice",
+                    "values": [
+                        "filled",
+                        "tonal",
+                        "outlined",
+                        "underlined",
+                        "plain"
+                    ],
+                    "required": false,
+                    "unset": "filled",
+                    "description": "Fill and line. Unset draws the filled box; `outlined` and `tonal` are the everyday ones."
+                },
+                {
+                    "name": "size",
+                    "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+                    "kind": "choice",
+                    "values": [
+                        "xs",
+                        "sm",
+                        "md",
+                        "lg",
+                        "xl"
+                    ],
+                    "required": false,
+                    "unset": "md",
+                    "description": "As tall as a button of the same size. Unset is `md`."
+                },
+                {
+                    "name": "shape",
+                    "type": "'rounded' | 'pill'",
+                    "kind": "choice",
+                    "values": [
+                        "rounded",
+                        "pill"
+                    ],
+                    "required": false,
+                    "description": "Corners. Unset keeps css-ui's small corner."
+                },
+                {
+                    "name": "elevation",
+                    "type": "'flat' | 'elevated'",
+                    "kind": "choice",
+                    "values": [
+                        "flat",
+                        "elevated"
+                    ],
+                    "required": false,
+                    "description": "Shadow of a filled box: none or stronger. Unset keeps the normal one."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "What makes it react: hover and keyboard focus, being active, or always. Unset: it reacts to the focus alone."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role. Unset takes the colours of the surface."
+                },
+                {
+                    "name": "status",
+                    "type": "'error' | 'success'",
+                    "kind": "choice",
+                    "values": [
+                        "error",
+                        "success"
+                    ],
+                    "required": false,
+                    "description": "`error` draws the mark and writes `aria-invalid=\"true\"`; `success` is only a look. Unset: css-ui shows an error by itself when the control is invalid. Say in a text what is wrong: `error` of UiField."
+                },
+                {
+                    "name": "loading",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "A turning ring and `aria-busy=\"true\"`. Nothing can be chosen, dropped or pasted; focus and files stay, and a form still sends them."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Cannot be used and is not sent with a form."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiInputUploadProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [],
+            "events": [
+                {
+                    "name": "update:modelValue",
+                    "type": "[value: File | null], or [value: File[]] with multiple",
+                    "description": "The held files, after a choice, a drop, a paste or a form reset. Files that were refused are not in it."
+                },
+                {
+                    "name": "refuse",
+                    "type": "[readonly RefusedFile[]]",
+                    "description": "Files that were not taken, each with its reason: `type`, `size` or `count`. Sent after `update:modelValue`."
+                }
+            ],
+            "classes": [
+                {
+                    "option": "variant",
+                    "value": "filled",
+                    "classes": []
+                },
+                {
+                    "option": "variant",
+                    "value": "tonal",
+                    "classes": [
+                        "input-tonal"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "input-outlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "underlined",
+                    "classes": [
+                        "input-underlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "plain",
+                    "classes": [
+                        "input-plain"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xs",
+                    "classes": [
+                        "input-xs"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "sm",
+                    "classes": [
+                        "input-sm"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "md",
+                    "classes": []
+                },
+                {
+                    "option": "size",
+                    "value": "lg",
+                    "classes": [
+                        "input-lg"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xl",
+                    "classes": [
+                        "input-xl"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "flat",
+                    "classes": [
+                        "input-flat"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "elevated",
+                    "classes": [
+                        "input-elevated"
+                    ]
+                },
+                {
+                    "option": "status",
+                    "value": "error",
+                    "classes": [
+                        "input-error"
+                    ]
+                },
+                {
+                    "option": "status",
+                    "value": "success",
+                    "classes": [
+                        "input-success"
+                    ]
+                },
+                {
+                    "option": "over",
+                    "value": "true",
+                    "classes": [
+                        "input-upload-over"
+                    ]
+                },
+                {
+                    "option": "loading",
+                    "value": "true",
+                    "classes": [
+                        "loading"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "rounded",
+                    "classes": [
+                        "input-rounded"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "pill",
+                    "classes": [
+                        "input-pill"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "input-upload"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "margin",
+                    "css": "--input-upload-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "duration",
+                    "css": "--input-upload-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of every change."
+                },
+                {
+                    "name": "outlined-border-width",
+                    "css": "--input-upload-outlined-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "Width of the line of `outlined` and `underlined`, and of the dashes of a zone."
+                },
+                {
+                    "name": "line-depth",
+                    "css": "--input-upload-line-depth",
+                    "type": "css",
+                    "start": "`0%`",
+                    "description": "How far the line moves from the role colour toward the text colour, a percentage. `'25%'` reaches 3:1 on a white page with a bright role."
+                },
+                {
+                    "name": "border-color",
+                    "css": "--input-upload-border-color",
+                    "type": "triplet",
+                    "start": "none: the role, or the fill a tone deeper",
+                    "description": "An own colour for the line, in every state: an error no longer colours the line."
+                },
+                {
+                    "name": "border-color-opacity",
+                    "css": "--input-upload-border-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of that own colour."
+                },
+                {
+                    "name": "tonal-opacity",
+                    "css": "--input-upload-tonal-opacity",
+                    "type": "css",
+                    "start": "`12%`",
+                    "description": "Share of the role colour in the fill of `variant=\"tonal\"`, a percentage: `'12%'`."
+                },
+                {
+                    "name": "active-tonal-opacity",
+                    "css": "--input-upload-active-tonal-opacity",
+                    "type": "css",
+                    "start": "`24%`",
+                    "description": "The same while engaged, focused or with a file held over it: `'24%'`."
+                },
+                {
+                    "name": "error-color",
+                    "css": "--input-upload-error-color",
+                    "type": "triplet",
+                    "start": "`--error`, then `211 47 47`",
+                    "description": "Colour of the error state. Unset takes the theme's `--error`."
+                },
+                {
+                    "name": "success-color",
+                    "css": "--input-upload-success-color",
+                    "type": "triplet",
+                    "start": "`--success`, then `46 125 50`",
+                    "description": "Colour of the success state. Unset takes the theme's `--success`."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--input-upload-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then the page's text colour",
+                    "description": "The role: fill, line, tint, drawings. Prefer `color`: set here, it also hides the colour of an error on the line."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--input-upload-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--on-surface`",
+                    "description": "Text on the fill."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--input-upload-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting colour",
+                    "description": "Fill while engaged."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--input-upload-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-on-main-color`, then the resting colour",
+                    "description": "Text while engaged."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--input-upload-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the fill."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--input-upload-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the text."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--input-upload-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the fill while engaged."
+                },
+                {
+                    "name": "active-on-main-color-opacity",
+                    "css": "--input-upload-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the text while engaged."
+                },
+                {
+                    "name": "padding",
+                    "css": "--input-upload-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`8px`",
+                    "description": "Padding. Every size derives from it."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--input-upload-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "Corner radius. Wins over `shape`."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--input-upload-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`1px`",
+                    "description": "Width of the edge of a filled or tonal box. With a unit: `0px` for none."
+                }
+            ]
+        },
+        {
+            "name": "UiInputUploadAvatar",
+            "description": "css-ui's avatar with a file field over it. Nothing is sent: your app does that, or the form around it.",
+            "props": [
+                {
+                    "name": "modelValue",
+                    "type": "File | null",
+                    "kind": "other",
+                    "required": false,
+                    "description": "The chosen picture, `null` when empty. The native input always holds the same file, so a plain form sends it. Unset: the control keeps it itself."
+                },
+                {
+                    "name": "accept",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "image/*",
+                    "description": "What may be chosen: endings and types with commas, `.pdf,image/*`. Checked for dropped and pasted files too. Write the ending beside the type: a browser does not know every type. Unset: any picture."
+                },
+                {
+                    "name": "maxSize",
+                    "type": "number",
+                    "kind": "number",
+                    "required": false,
+                    "description": "The largest size of one file, in bytes: `4_000_000` is 4 MB. Unset: no limit."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name, written as `aria-label`. Unset: the name comes from UiField or a `<label>`. Inside a UiField leave it out."
+                },
+                {
+                    "name": "src",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Address of the present picture, shown until a file is chosen. Unset or broken: the initials."
+                },
+                {
+                    "name": "initials",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Shown when there is no picture. Unset: a drawn person."
+                },
+                {
+                    "name": "over",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The look of a file held over the box. Unset: the component sees it by itself. `true` or `false` forces it, for an app that takes drops on the whole page. A `disabled` or `loading` box never has it."
+                },
+                {
+                    "name": "variant",
+                    "type": "'filled' | 'tonal' | 'outlined' | 'underlined' | 'plain'",
+                    "kind": "choice",
+                    "values": [
+                        "filled",
+                        "tonal",
+                        "outlined",
+                        "underlined",
+                        "plain"
+                    ],
+                    "required": false,
+                    "unset": "filled",
+                    "description": "Fill and line. Unset draws the filled box; `outlined` and `tonal` are the everyday ones."
+                },
+                {
+                    "name": "size",
+                    "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+                    "kind": "choice",
+                    "values": [
+                        "xs",
+                        "sm",
+                        "md",
+                        "lg",
+                        "xl"
+                    ],
+                    "required": false,
+                    "unset": "md",
+                    "description": "Size of the text, and of what derives from it. Unset is `md`."
+                },
+                {
+                    "name": "shape",
+                    "type": "'rounded'",
+                    "kind": "choice",
+                    "values": [
+                        "rounded"
+                    ],
+                    "required": false,
+                    "description": "Corners. Unset is round; `rounded` makes it square."
+                },
+                {
+                    "name": "elevation",
+                    "type": "'flat' | 'elevated'",
+                    "kind": "choice",
+                    "values": [
+                        "flat",
+                        "elevated"
+                    ],
+                    "required": false,
+                    "description": "Shadow of a filled box: none or stronger. Unset keeps the normal one."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "What makes it react: hover and keyboard focus, being active, or always. Unset: it reacts to the focus alone."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role. Unset takes the colours of the surface."
+                },
+                {
+                    "name": "status",
+                    "type": "'error' | 'success'",
+                    "kind": "choice",
+                    "values": [
+                        "error",
+                        "success"
+                    ],
+                    "required": false,
+                    "description": "`error` draws the mark and writes `aria-invalid=\"true\"`; `success` is only a look. Unset: css-ui shows an error by itself when the control is invalid. Say in a text what is wrong: `error` of UiField."
+                },
+                {
+                    "name": "loading",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "A turning ring and `aria-busy=\"true\"`. Nothing can be chosen, dropped or pasted; focus and files stay, and a form still sends them."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Cannot be used and is not sent with a form."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiInputUploadAvatarProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [],
+            "events": [
+                {
+                    "name": "update:modelValue",
+                    "type": "[value: File | null]",
+                    "description": "The held picture, after a choice, a drop, a paste or a form reset. A refused file is not sent."
+                },
+                {
+                    "name": "refuse",
+                    "type": "[files: readonly RefusedFile[]]",
+                    "description": "Files that were not taken, each with its reason: `type`, `size` or `count`. Sent after `update:modelValue`."
+                }
+            ],
+            "classes": [
+                {
+                    "option": "variant",
+                    "value": "filled",
+                    "classes": []
+                },
+                {
+                    "option": "variant",
+                    "value": "tonal",
+                    "classes": [
+                        "input-tonal"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "input-outlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "underlined",
+                    "classes": [
+                        "input-underlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "plain",
+                    "classes": [
+                        "input-plain"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xs",
+                    "classes": [
+                        "input-xs"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "sm",
+                    "classes": [
+                        "input-sm"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "md",
+                    "classes": []
+                },
+                {
+                    "option": "size",
+                    "value": "lg",
+                    "classes": [
+                        "input-lg"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xl",
+                    "classes": [
+                        "input-xl"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "flat",
+                    "classes": [
+                        "input-flat"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "elevated",
+                    "classes": [
+                        "input-elevated"
+                    ]
+                },
+                {
+                    "option": "status",
+                    "value": "error",
+                    "classes": [
+                        "input-error"
+                    ]
+                },
+                {
+                    "option": "status",
+                    "value": "success",
+                    "classes": [
+                        "input-success"
+                    ]
+                },
+                {
+                    "option": "over",
+                    "value": "true",
+                    "classes": [
+                        "input-upload-over"
+                    ]
+                },
+                {
+                    "option": "loading",
+                    "value": "true",
+                    "classes": [
+                        "loading"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "rounded",
+                    "classes": [
+                        "input-rounded"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "input-upload"
+                },
+                {
+                    "part": "avatar",
+                    "class": "input-upload-avatar"
+                },
+                {
+                    "part": "icon",
+                    "class": "input-upload-icon"
+                },
+                {
+                    "part": "initials",
+                    "class": "input-upload-text"
+                },
+                {
+                    "part": "edit",
+                    "class": "input-upload-edit"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "margin",
+                    "css": "--input-upload-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "duration",
+                    "css": "--input-upload-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of every change."
+                },
+                {
+                    "name": "outlined-border-width",
+                    "css": "--input-upload-outlined-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "Width of the line of `outlined` and `underlined`, and of the dashes of a zone."
+                },
+                {
+                    "name": "line-depth",
+                    "css": "--input-upload-line-depth",
+                    "type": "css",
+                    "start": "`0%`",
+                    "description": "How far the line moves from the role colour toward the text colour, a percentage. `'25%'` reaches 3:1 on a white page with a bright role."
+                },
+                {
+                    "name": "border-color",
+                    "css": "--input-upload-border-color",
+                    "type": "triplet",
+                    "start": "none: the role, or the fill a tone deeper",
+                    "description": "An own colour for the line, in every state: an error no longer colours the line."
+                },
+                {
+                    "name": "border-color-opacity",
+                    "css": "--input-upload-border-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of that own colour."
+                },
+                {
+                    "name": "tonal-opacity",
+                    "css": "--input-upload-tonal-opacity",
+                    "type": "css",
+                    "start": "`12%`",
+                    "description": "Share of the role colour in the fill of `variant=\"tonal\"`, a percentage: `'12%'`."
+                },
+                {
+                    "name": "active-tonal-opacity",
+                    "css": "--input-upload-active-tonal-opacity",
+                    "type": "css",
+                    "start": "`24%`",
+                    "description": "The same while engaged, focused or with a file held over it: `'24%'`."
+                },
+                {
+                    "name": "error-color",
+                    "css": "--input-upload-error-color",
+                    "type": "triplet",
+                    "start": "`--error`, then `211 47 47`",
+                    "description": "Colour of the error state. Unset takes the theme's `--error`."
+                },
+                {
+                    "name": "success-color",
+                    "css": "--input-upload-success-color",
+                    "type": "triplet",
+                    "start": "`--success`, then `46 125 50`",
+                    "description": "Colour of the success state. Unset takes the theme's `--success`."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--input-upload-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then the page's text colour",
+                    "description": "The role: fill, line, tint, drawings. Prefer `color`: set here, it also hides the colour of an error on the line."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--input-upload-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--on-surface`",
+                    "description": "Text on the fill."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--input-upload-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting colour",
+                    "description": "Fill while engaged."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--input-upload-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-on-main-color`, then the resting colour",
+                    "description": "Text while engaged."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--input-upload-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the fill."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--input-upload-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the text."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--input-upload-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the fill while engaged."
+                },
+                {
+                    "name": "active-on-main-color-opacity",
+                    "css": "--input-upload-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the text while engaged."
+                },
+                {
+                    "name": "avatar-size",
+                    "css": "--input-upload-avatar-size",
+                    "type": "css",
+                    "start": "`5em`",
+                    "description": "Width and height."
+                },
+                {
+                    "name": "avatar-gap",
+                    "css": "--input-upload-avatar-gap",
+                    "type": "css",
+                    "start": "`3px`",
+                    "description": "Between the line and the picture."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--input-upload-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "Corner radius. Wins over `shape`."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--input-upload-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`1px`",
+                    "description": "Width of the edge of a filled or tonal one."
+                }
+            ]
+        },
+        {
+            "name": "UiInputUploadList",
+            "description": "css-ui's list of files on their way. It sends nothing: your app does, and says how far it is.",
+            "props": [
+                {
+                    "name": "items",
+                    "type": "readonly UploadItem[]",
+                    "kind": "other",
+                    "required": true,
+                    "description": "The rows. Your app sends the files and keeps `status`, `progress` and `message` up to date."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "default": "'Files'",
+                    "description": "The accessible name of the list."
+                },
+                {
+                    "name": "stopLabel",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "default": "'Stop'",
+                    "description": "Name of the button of a waiting or running row. The file's name follows it."
+                },
+                {
+                    "name": "removeLabel",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "default": "'Remove'",
+                    "description": "Name of the button that takes a finished or failed row away. The file's name follows it."
+                },
+                {
+                    "name": "retryLabel",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "default": "'Retry'",
+                    "description": "The button that tries again. For a screen reader the file's name follows it."
+                },
+                {
+                    "name": "waitingLabel",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "default": "'Wait'",
+                    "description": "Beside the bar of a waiting row."
+                },
+                {
+                    "name": "doneLabel",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "default": "'sent'",
+                    "description": "After the size of a sent row."
+                },
+                {
+                    "name": "errorLabel",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "default": "'Not sent'",
+                    "description": "Before the message of a failed row."
+                },
+                {
+                    "name": "locale",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "en",
+                    "description": "Language of the sizes and the percent, such as `it` or `en-GB`. Unset: English."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of bar and badge. Unset takes the page's text colour."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiInputUploadListProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "meta",
+                    "type": "{ item: TItem; }",
+                    "description": "Replaces the small line of a row, and draws one where there is none."
+                }
+            ],
+            "events": [
+                {
+                    "name": "remove",
+                    "type": "[item: UploadItem]",
+                    "description": "Stop or Remove was pressed: `item.status` tells which. The row goes when your app takes it out of `items`. The button is drawn only when you listen."
+                },
+                {
+                    "name": "retry",
+                    "type": "[item: UploadItem]",
+                    "description": "Try again was pressed. The button is drawn only when you listen."
+                }
+            ],
+            "classes": [
+                {
+                    "option": "itemStatus",
+                    "value": "waiting",
+                    "classes": [
+                        "loading"
+                    ]
+                },
+                {
+                    "option": "itemStatus",
+                    "value": "uploading",
+                    "classes": [
+                        "loading"
+                    ]
+                },
+                {
+                    "option": "itemStatus",
+                    "value": "done",
+                    "classes": [
+                        "input-success"
+                    ]
+                },
+                {
+                    "option": "itemStatus",
+                    "value": "error",
+                    "classes": [
+                        "input-error"
+                    ]
+                },
+                {
+                    "option": "itemDisabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "input-upload-list"
+                },
+                {
+                    "part": "item",
+                    "class": "input-upload-file"
+                },
+                {
+                    "part": "thumb",
+                    "class": "input-upload-thumb"
+                },
+                {
+                    "part": "name",
+                    "class": "input-upload-name"
+                },
+                {
+                    "part": "meta",
+                    "class": "input-upload-meta"
+                },
+                {
+                    "part": "progress",
+                    "class": "input-upload-progress"
+                },
+                {
+                    "part": "percent",
+                    "class": "input-upload-percent"
+                },
+                {
+                    "part": "actions",
+                    "class": "input-upload-actions"
+                },
+                {
+                    "part": "button",
+                    "class": "input-button"
+                },
+                {
+                    "part": "remove",
+                    "class": "input-upload-remove"
+                },
+                {
+                    "part": "retry",
+                    "class": "input-upload-retry"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "list-gap",
+                    "css": "--input-upload-list-gap",
+                    "type": "css",
+                    "start": "`8px`",
+                    "description": "Between two rows."
+                },
+                {
+                    "name": "thumb-size",
+                    "css": "--input-upload-thumb-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2.5em`",
+                    "description": "Picture or badge of a row."
+                },
+                {
+                    "name": "progress-height",
+                    "css": "--input-upload-progress-height",
+                    "type": "css",
+                    "start": "`4px`",
+                    "description": "Height of the bar."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--input-upload-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "Corner radius of a row."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--input-upload-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`1px`",
+                    "description": "Line of a row, 1px at least."
+                },
+                {
+                    "name": "duration",
+                    "css": "--input-upload-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of every change."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--input-upload-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then the page's text colour",
+                    "description": "The role: bar and badge. Prefer `color`."
+                },
+                {
+                    "name": "line-depth",
+                    "css": "--input-upload-line-depth",
+                    "type": "css",
+                    "start": "`0%`",
+                    "description": "How far the bar moves from the role colour toward the text colour, a percentage."
+                },
+                {
+                    "name": "tonal-opacity",
+                    "css": "--input-upload-tonal-opacity",
+                    "type": "css",
+                    "start": "`12%`",
+                    "description": "Share of the role colour in the badge, a percentage."
+                },
+                {
+                    "name": "error-color",
+                    "css": "--input-upload-error-color",
+                    "type": "triplet",
+                    "start": "`--error`, then `211 47 47`",
+                    "description": "Colour of a failed row. Unset takes the theme's `--error`."
+                },
+                {
+                    "name": "success-color",
+                    "css": "--input-upload-success-color",
+                    "type": "triplet",
+                    "start": "`--success`, then `46 125 50`",
+                    "description": "Colour of the mark of a sent row. Unset takes the theme's `--success`."
+                }
+            ]
+        },
+        {
+            "name": "UiInputUploadZone",
+            "description": "css-ui's drop zone for files. Nothing is sent: your app does that, or the form around it.",
+            "props": [
+                {
+                    "name": "modelValue",
+                    "type": "File | null, or File[] with multiple",
+                    "kind": "other",
+                    "required": false,
+                    "description": "The held file, or a list with `multiple`; `null` or `[]` when empty. The native input always holds the same files, so a plain form sends them. Unset: the control keeps them itself."
+                },
+                {
+                    "name": "multiple",
+                    "type": "boolean",
+                    "kind": "other",
+                    "required": false,
+                    "default": "false",
+                    "description": "Several files. A new choice replaces the old one. Unset: one file."
+                },
+                {
+                    "name": "accept",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "What may be chosen: endings and types with commas, `.pdf,image/*`. Checked for dropped and pasted files too. Write the ending beside the type: a browser does not know every type. Unset: any file."
+                },
+                {
+                    "name": "maxSize",
+                    "type": "number",
+                    "kind": "number",
+                    "required": false,
+                    "description": "The largest size of one file, in bytes: `4_000_000` is 4 MB. Unset: no limit."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name, written as `aria-label`. Unset: the name comes from UiField or from the zone's own text. Inside a UiField leave it out."
+                },
+                {
+                    "name": "text",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "Drop a file here, or",
+                    "description": "The line of text. Unset: \"Drop a file here, or browse\", with \"files\" for `multiple`."
+                },
+                {
+                    "name": "browse",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The word after `text`, with the look of a link. Unset: \"browse\" after the default text, none after your own."
+                },
+                {
+                    "name": "hint",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A small line under the text: formats, size. Unset: none."
+                },
+                {
+                    "name": "over",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The look of a file held over the box. Unset: the component sees it by itself. `true` or `false` forces it, for an app that takes drops on the whole page. A `disabled` or `loading` box never has it."
+                },
+                {
+                    "name": "variant",
+                    "type": "'filled' | 'tonal' | 'outlined' | 'underlined' | 'plain'",
+                    "kind": "choice",
+                    "values": [
+                        "filled",
+                        "tonal",
+                        "outlined",
+                        "underlined",
+                        "plain"
+                    ],
+                    "required": false,
+                    "unset": "filled",
+                    "description": "Fill and line. Unset draws the filled box; `outlined` and `tonal` are the everyday ones."
+                },
+                {
+                    "name": "size",
+                    "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+                    "kind": "choice",
+                    "values": [
+                        "xs",
+                        "sm",
+                        "md",
+                        "lg",
+                        "xl"
+                    ],
+                    "required": false,
+                    "unset": "md",
+                    "description": "Size of the text, and of what derives from it. Unset is `md`."
+                },
+                {
+                    "name": "shape",
+                    "type": "'rounded'",
+                    "kind": "choice",
+                    "values": [
+                        "rounded"
+                    ],
+                    "required": false,
+                    "description": "Corners. Unset keeps css-ui's own; `rounded` is rounder."
+                },
+                {
+                    "name": "elevation",
+                    "type": "'flat' | 'elevated'",
+                    "kind": "choice",
+                    "values": [
+                        "flat",
+                        "elevated"
+                    ],
+                    "required": false,
+                    "description": "Shadow of a filled box: none or stronger. Unset keeps the normal one."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "What makes it react: hover and keyboard focus, being active, or always. Unset: it reacts to the focus alone."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role. Unset takes the colours of the surface."
+                },
+                {
+                    "name": "status",
+                    "type": "'error' | 'success'",
+                    "kind": "choice",
+                    "values": [
+                        "error",
+                        "success"
+                    ],
+                    "required": false,
+                    "description": "`error` draws the mark and writes `aria-invalid=\"true\"`; `success` is only a look. Unset: css-ui shows an error by itself when the control is invalid. Say in a text what is wrong: `error` of UiField."
+                },
+                {
+                    "name": "loading",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "A turning ring and `aria-busy=\"true\"`. Nothing can be chosen, dropped or pasted; focus and files stay, and a form still sends them."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Cannot be used and is not sent with a form."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiInputUploadZoneProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "{ over: boolean; }",
+                    "description": "Replaces the line of text. `over` is true while a file is held over the zone. No link or button: it lies under the input."
+                },
+                {
+                    "name": "hint",
+                    "type": "",
+                    "description": "Replaces the text of `hint`. No link or button here either."
+                }
+            ],
+            "events": [
+                {
+                    "name": "update:modelValue",
+                    "type": "[value: File | null], or [value: File[]] with multiple",
+                    "description": "The held files, after a choice, a drop, a paste or a form reset. Files that were refused are not in it."
+                },
+                {
+                    "name": "refuse",
+                    "type": "[readonly RefusedFile[]]",
+                    "description": "Files that were not taken, each with its reason: `type`, `size` or `count`. Sent after `update:modelValue`."
+                }
+            ],
+            "classes": [
+                {
+                    "option": "variant",
+                    "value": "filled",
+                    "classes": []
+                },
+                {
+                    "option": "variant",
+                    "value": "tonal",
+                    "classes": [
+                        "input-tonal"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "input-outlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "underlined",
+                    "classes": [
+                        "input-underlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "plain",
+                    "classes": [
+                        "input-plain"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xs",
+                    "classes": [
+                        "input-xs"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "sm",
+                    "classes": [
+                        "input-sm"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "md",
+                    "classes": []
+                },
+                {
+                    "option": "size",
+                    "value": "lg",
+                    "classes": [
+                        "input-lg"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xl",
+                    "classes": [
+                        "input-xl"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "flat",
+                    "classes": [
+                        "input-flat"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "elevated",
+                    "classes": [
+                        "input-elevated"
+                    ]
+                },
+                {
+                    "option": "status",
+                    "value": "error",
+                    "classes": [
+                        "input-error"
+                    ]
+                },
+                {
+                    "option": "status",
+                    "value": "success",
+                    "classes": [
+                        "input-success"
+                    ]
+                },
+                {
+                    "option": "over",
+                    "value": "true",
+                    "classes": [
+                        "input-upload-over"
+                    ]
+                },
+                {
+                    "option": "loading",
+                    "value": "true",
+                    "classes": [
+                        "loading"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "rounded",
+                    "classes": [
+                        "input-rounded"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "input-upload"
+                },
+                {
+                    "part": "zone",
+                    "class": "input-upload-zone"
+                },
+                {
+                    "part": "icon",
+                    "class": "input-upload-icon"
+                },
+                {
+                    "part": "text",
+                    "class": "input-upload-text"
+                },
+                {
+                    "part": "browse",
+                    "class": "input-upload-browse"
+                },
+                {
+                    "part": "hint",
+                    "class": "input-upload-hint"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "margin",
+                    "css": "--input-upload-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "duration",
+                    "css": "--input-upload-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of every change."
+                },
+                {
+                    "name": "outlined-border-width",
+                    "css": "--input-upload-outlined-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "Width of the line of `outlined` and `underlined`, and of the dashes of a zone."
+                },
+                {
+                    "name": "line-depth",
+                    "css": "--input-upload-line-depth",
+                    "type": "css",
+                    "start": "`0%`",
+                    "description": "How far the line moves from the role colour toward the text colour, a percentage. `'25%'` reaches 3:1 on a white page with a bright role."
+                },
+                {
+                    "name": "border-color",
+                    "css": "--input-upload-border-color",
+                    "type": "triplet",
+                    "start": "none: the role, or the fill a tone deeper",
+                    "description": "An own colour for the line, in every state: an error no longer colours the line."
+                },
+                {
+                    "name": "border-color-opacity",
+                    "css": "--input-upload-border-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of that own colour."
+                },
+                {
+                    "name": "tonal-opacity",
+                    "css": "--input-upload-tonal-opacity",
+                    "type": "css",
+                    "start": "`12%`",
+                    "description": "Share of the role colour in the fill of `variant=\"tonal\"`, a percentage: `'12%'`."
+                },
+                {
+                    "name": "active-tonal-opacity",
+                    "css": "--input-upload-active-tonal-opacity",
+                    "type": "css",
+                    "start": "`24%`",
+                    "description": "The same while engaged, focused or with a file held over it: `'24%'`."
+                },
+                {
+                    "name": "error-color",
+                    "css": "--input-upload-error-color",
+                    "type": "triplet",
+                    "start": "`--error`, then `211 47 47`",
+                    "description": "Colour of the error state. Unset takes the theme's `--error`."
+                },
+                {
+                    "name": "success-color",
+                    "css": "--input-upload-success-color",
+                    "type": "triplet",
+                    "start": "`--success`, then `46 125 50`",
+                    "description": "Colour of the success state. Unset takes the theme's `--success`."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--input-upload-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then the page's text colour",
+                    "description": "The role: fill, line, tint, drawings. Prefer `color`: set here, it also hides the colour of an error on the line."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--input-upload-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--on-surface`",
+                    "description": "Text on the fill."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--input-upload-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting colour",
+                    "description": "Fill while engaged."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--input-upload-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-on-main-color`, then the resting colour",
+                    "description": "Text while engaged."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--input-upload-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the fill."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--input-upload-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the text."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--input-upload-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the fill while engaged."
+                },
+                {
+                    "name": "active-on-main-color-opacity",
+                    "css": "--input-upload-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the text while engaged."
+                },
+                {
+                    "name": "zone-padding",
+                    "css": "--input-upload-zone-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`",
+                    "description": "Room around the icon and the texts."
+                },
+                {
+                    "name": "zone-border-radius",
+                    "css": "--input-upload-zone-border-radius",
+                    "type": "css",
+                    "start": "`12px`; `24px` with `input-rounded`",
+                    "description": "Corner radius. Wins over `shape`."
+                },
+                {
+                    "name": "dash",
+                    "css": "--input-upload-dash",
+                    "type": "css",
+                    "single": true,
+                    "start": "`8px`",
+                    "description": "Length of a dash of the line."
+                },
+                {
+                    "name": "dash-gap",
+                    "css": "--input-upload-dash-gap",
+                    "type": "css",
+                    "single": true,
+                    "start": "`6px`",
+                    "description": "Gap between two dashes."
+                },
+                {
+                    "name": "march-duration",
+                    "css": "--input-upload-march-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`0.6s`",
+                    "description": "Time a dash takes to reach the next one while a file is held over the zone."
+                }
+            ]
+        }
+    ],
+    "types": [
+        {
+            "name": "RefusedFile",
+            "fields": [
+                {
+                    "name": "file",
+                    "type": "File",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "reason",
+                    "type": "'type' | 'size' | 'count'",
+                    "required": true,
+                    "description": "`count`: several files where one is held · `type`: not in `accept`, or a folder · `size`: over `maxSize`."
+                }
+            ],
+            "description": "A file that was not taken, and why."
+        },
+        {
+            "name": "UploadItem",
+            "type": "{ id: string | number; status: 'error' | 'done' | 'waiting' | 'uploading'; progress?: number | undefined; message?: string | undefined; preview?: string | undefined; disabled?: boolean | undefined; } & ({ file: File; name?: string | undefined; size?: number | undefined; } | { file?: undefined; name: string; size?: number | undefined; })",
+            "fields": [],
+            "description": "One row. Name and size are the file's, unless given; without a `file` a `name` is needed."
+        }
+    ]
+}

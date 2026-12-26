@@ -1,0 +1,813 @@
+{
+    "folder": "card-countdown",
+    "level": "molecule",
+    "components": [
+        {
+            "name": "UiCardCountdown",
+            "description": "css-ui's countdown: the time left to a date, one card for each unit.",
+            "props": [
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "What the time runs to: `Sale ends in`. The accessible name of the group, not drawn. Leave it out only where `aria-labelledby` gives the name."
+                },
+                {
+                    "name": "until",
+                    "type": "DateInput | null",
+                    "kind": "date",
+                    "required": false,
+                    "description": "The end. `'2030-12-31'` is the start of that day in `timeZone`. Unset or `null`: dashes and no timer, for a date that is still loading or for units of your own."
+                },
+                {
+                    "name": "units",
+                    "type": "readonly ('days' | 'hours' | 'minutes' | 'seconds')[]",
+                    "kind": "other",
+                    "required": false,
+                    "unset": "all four",
+                    "description": "The units shown, always from large to small. A unit left out goes into the next smaller one. The smallest is rounded up. Unset: all four."
+                },
+                {
+                    "name": "labels",
+                    "type": "Partial<Record<'days' | 'hours' | 'minutes' | 'seconds', string>>",
+                    "kind": "other",
+                    "required": false,
+                    "unset": "Days, Hours, Minutes, Seconds",
+                    "description": "The words under the numbers. Unset, each on its own: `Days`, `Hours`, `Minutes`, `Seconds`."
+                },
+                {
+                    "name": "locale",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "en",
+                    "description": "Language of the digits, never of the words. Unset: `en`."
+                },
+                {
+                    "name": "timeZone",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "UTC",
+                    "description": "Zone of an `until` without an offset. Unset: `UTC`."
+                },
+                {
+                    "name": "variant",
+                    "type": "'filled' | 'outlined' | 'plain' | 'transparent'",
+                    "kind": "choice",
+                    "values": [
+                        "filled",
+                        "outlined",
+                        "plain",
+                        "transparent"
+                    ],
+                    "required": false,
+                    "unset": "filled",
+                    "description": "Fill and border. `plain` reacts only with a `color`. Put on each unit it draws, not on units in the slot. Unset: filled."
+                },
+                {
+                    "name": "blurred",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Blurs what is behind each unit it draws, not units in the slot. Only seen with `outlined`, `plain` or `transparent`."
+                },
+                {
+                    "name": "elevation",
+                    "type": "'flat' | 'elevated'",
+                    "kind": "choice",
+                    "values": [
+                        "flat",
+                        "elevated"
+                    ],
+                    "required": false,
+                    "description": "Depth of each unit it draws, not of units in the slot. Unset: css-ui's shadow."
+                },
+                {
+                    "name": "shape",
+                    "type": "'rounded'",
+                    "kind": "choice",
+                    "values": [
+                        "rounded"
+                    ],
+                    "required": false,
+                    "description": "Large corners on each unit it draws, not on units in the slot. Unset: css-ui's small ones."
+                },
+                {
+                    "name": "border",
+                    "type": "CardBorder | readonly CardBorder[]",
+                    "kind": "other",
+                    "required": false,
+                    "description": "A line on one side or on all, always, while `active`, or on hover. Give a list for several sides. Put on each unit it draws, not on units in the slot. Unset: none."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of each unit it draws, not of units in the slot. Unset: the role of an element around it, else the page's surface."
+                },
+                {
+                    "name": "animate",
+                    "type": "'active' | 'hover' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "active",
+                        "hover",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "When each unit it draws reacts, not units in the slot: on hover, while `active`, or always. Unset: they stay still."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look. Borders with `when: 'active'` answer to it too. Put on each unit it draws, not on units in the slot."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The units it draws do not react. Only a look: the time goes on."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiCardCountdownProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values. Put on each unit it draws, not on units in the slot."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "{ time?: Partial<Record<'days' | 'hours' | 'minutes' | 'seconds', number>> | undefined; }",
+                    "description": "Your own units, in place of all the built-in ones. `time` holds the shown units and their numbers; it is missing on the server, before mount and without `until`."
+                }
+            ],
+            "events": [
+                {
+                    "name": "tick",
+                    "type": "[time: Partial<Record<'days' | 'hours' | 'minutes' | 'seconds', number>>]",
+                    "description": "A shown number changed. Also sent for the first numbers after mount."
+                },
+                {
+                    "name": "finish",
+                    "type": "[]",
+                    "description": "The end is reached: once for each `until`, after the last `tick`. Also sent when `until` is already past at mount."
+                }
+            ],
+            "classes": [],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "card-countdown-group"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "min-width",
+                    "css": "--card-countdown-min-width",
+                    "type": "css",
+                    "start": "`7em`",
+                    "description": "Least width of a unit, so that all units are equal. `0`: the width of the content."
+                },
+                {
+                    "name": "padding",
+                    "css": "--card-countdown-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`",
+                    "description": "Padding at the card's edge."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--card-countdown-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`6px`",
+                    "description": "Corner radius."
+                },
+                {
+                    "name": "rounded-border-radius",
+                    "css": "--card-countdown-rounded-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`30px`",
+                    "description": "Corner radius with `shape=\"rounded\"`."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--card-countdown-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`6px`",
+                    "description": "Width of the `border` lines; `outlined` takes half of it. Always with a unit: `0px`, not `0`."
+                },
+                {
+                    "name": "duration",
+                    "css": "--card-countdown-duration",
+                    "type": "css",
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of every transition."
+                },
+                {
+                    "name": "margin",
+                    "css": "--card-countdown-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--card-countdown-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--surface`",
+                    "description": "Fill and border; the number of an outlined or plain unit. Set `on-main-color` with it."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--card-countdown-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--on-surface`",
+                    "description": "Text on the fill."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--card-countdown-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting fill with 8 % of its text colour",
+                    "description": "Fill while engaged."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--card-countdown-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-on-main-color`, then the resting one",
+                    "description": "Text while engaged."
+                },
+                {
+                    "name": "border-color",
+                    "css": "--card-countdown-border-color",
+                    "type": "triplet",
+                    "start": "the role, then `--border-color`; `1`",
+                    "description": "Border, also of `outlined`, at rest and engaged. It wins over the role."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--card-countdown-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of `main-color`, from 0 to 1."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--card-countdown-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of `on-main-color`, from 0 to 1."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--card-countdown-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of `active-main-color`, from 0 to 1. Unset: the resting opacity."
+                },
+                {
+                    "name": "active-on-main-color-opacity",
+                    "css": "--card-countdown-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of `active-on-main-color`, from 0 to 1. Unset: the resting opacity."
+                },
+                {
+                    "name": "border-color-opacity",
+                    "css": "--card-countdown-border-color-opacity",
+                    "type": "number",
+                    "start": "the role, then `--border-color`; `1`",
+                    "description": "Opacity of `border-color`, from 0 to 1."
+                }
+            ]
+        },
+        {
+            "name": "UiCardCountdownUnit",
+            "description": "One unit of css-ui's countdown, for units drawn by hand.",
+            "props": [
+                {
+                    "name": "unit",
+                    "type": "'days' | 'hours' | 'minutes' | 'seconds'",
+                    "kind": "choice",
+                    "values": [
+                        "days",
+                        "hours",
+                        "minutes",
+                        "seconds"
+                    ],
+                    "required": true,
+                    "group": "content",
+                    "description": "Which unit it is. It gives the machine-readable duration and the word."
+                },
+                {
+                    "name": "value",
+                    "type": "number",
+                    "kind": "number",
+                    "required": false,
+                    "unset": "––",
+                    "group": "content",
+                    "description": "The number: whole, 0 or more. At least two digits are drawn. Unset: two dashes."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "Days, Hours, Minutes, Seconds",
+                    "description": "The word under the number. Unset: the English name of `unit`."
+                },
+                {
+                    "name": "locale",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "unset": "en",
+                    "description": "Language of the digits. Unset: `en`."
+                },
+                {
+                    "name": "variant",
+                    "type": "'filled' | 'outlined' | 'plain' | 'transparent'",
+                    "kind": "choice",
+                    "values": [
+                        "filled",
+                        "outlined",
+                        "plain",
+                        "transparent"
+                    ],
+                    "required": false,
+                    "unset": "filled",
+                    "description": "Fill and border. `plain` reacts only with a `color`. Unset: filled."
+                },
+                {
+                    "name": "blurred",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Blurs what is behind. Only seen with `outlined`, `plain` or `transparent`."
+                },
+                {
+                    "name": "elevation",
+                    "type": "'flat' | 'elevated'",
+                    "kind": "choice",
+                    "values": [
+                        "flat",
+                        "elevated"
+                    ],
+                    "required": false,
+                    "description": "Depth. Unset: css-ui's shadow."
+                },
+                {
+                    "name": "shape",
+                    "type": "'rounded'",
+                    "kind": "choice",
+                    "values": [
+                        "rounded"
+                    ],
+                    "required": false,
+                    "description": "Large corners. Unset: css-ui's small ones."
+                },
+                {
+                    "name": "border",
+                    "type": "CardBorder | readonly CardBorder[]",
+                    "kind": "other",
+                    "required": false,
+                    "description": "A line on one side or on all, always, while `active`, or on hover. Give a list for several sides. Unset: none."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role. Unset: the role of an element around it, else the page's surface."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "When it reacts: on hover, while `active`, or always. Unset: it stays still."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look. Borders with `when: 'active'` answer to it too."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "It does not react. Only a look."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiCardCountdownUnitProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [],
+            "events": [],
+            "classes": [
+                {
+                    "option": "variant",
+                    "value": "filled",
+                    "classes": []
+                },
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "card-outlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "plain",
+                    "classes": [
+                        "card-plain"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "transparent",
+                    "classes": [
+                        "card-transparent"
+                    ]
+                },
+                {
+                    "option": "blurred",
+                    "value": "true",
+                    "classes": [
+                        "card-blurred"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "flat",
+                    "classes": [
+                        "card-flat"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "elevated",
+                    "classes": [
+                        "card-elevated"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "rounded",
+                    "classes": [
+                        "card-rounded"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "all-always",
+                    "classes": [
+                        "border-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "all-active",
+                    "classes": [
+                        "border-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "all-hover",
+                    "classes": [
+                        "border-on-hover"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "left-always",
+                    "classes": [
+                        "border-left-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "left-active",
+                    "classes": [
+                        "border-left-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "left-hover",
+                    "classes": [
+                        "border-left-on-hover"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "right-always",
+                    "classes": [
+                        "border-right-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "right-active",
+                    "classes": [
+                        "border-right-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "right-hover",
+                    "classes": [
+                        "border-right-on-hover"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "top-always",
+                    "classes": [
+                        "border-top-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "top-active",
+                    "classes": [
+                        "border-top-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "top-hover",
+                    "classes": [
+                        "border-top-on-hover"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "bottom-always",
+                    "classes": [
+                        "border-bottom-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "bottom-active",
+                    "classes": [
+                        "border-bottom-on-active"
+                    ]
+                },
+                {
+                    "option": "border",
+                    "value": "bottom-hover",
+                    "classes": [
+                        "border-bottom-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "card-countdown"
+                },
+                {
+                    "part": "timer",
+                    "class": "timer"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "min-width",
+                    "css": "--card-countdown-min-width",
+                    "type": "css",
+                    "start": "`7em`",
+                    "description": "Least width of a unit, so that all units are equal. `0`: the width of the content."
+                },
+                {
+                    "name": "padding",
+                    "css": "--card-countdown-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`",
+                    "description": "Padding at the card's edge."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--card-countdown-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`6px`",
+                    "description": "Corner radius."
+                },
+                {
+                    "name": "rounded-border-radius",
+                    "css": "--card-countdown-rounded-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`30px`",
+                    "description": "Corner radius with `shape=\"rounded\"`."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--card-countdown-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`6px`",
+                    "description": "Width of the `border` lines; `outlined` takes half of it. Always with a unit: `0px`, not `0`."
+                },
+                {
+                    "name": "duration",
+                    "css": "--card-countdown-duration",
+                    "type": "css",
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of every transition."
+                },
+                {
+                    "name": "margin",
+                    "css": "--card-countdown-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--card-countdown-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--surface`",
+                    "description": "Fill and border; the number of an outlined or plain unit. Set `on-main-color` with it."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--card-countdown-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--on-surface`",
+                    "description": "Text on the fill."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--card-countdown-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting fill with 8 % of its text colour",
+                    "description": "Fill while engaged."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--card-countdown-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-on-main-color`, then the resting one",
+                    "description": "Text while engaged."
+                },
+                {
+                    "name": "border-color",
+                    "css": "--card-countdown-border-color",
+                    "type": "triplet",
+                    "start": "the role, then `--border-color`; `1`",
+                    "description": "Border, also of `outlined`, at rest and engaged. It wins over the role."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--card-countdown-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of `main-color`, from 0 to 1."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--card-countdown-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of `on-main-color`, from 0 to 1."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--card-countdown-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of `active-main-color`, from 0 to 1. Unset: the resting opacity."
+                },
+                {
+                    "name": "active-on-main-color-opacity",
+                    "css": "--card-countdown-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of `active-on-main-color`, from 0 to 1. Unset: the resting opacity."
+                },
+                {
+                    "name": "border-color-opacity",
+                    "css": "--card-countdown-border-color-opacity",
+                    "type": "number",
+                    "start": "the role, then `--border-color`; `1`",
+                    "description": "Opacity of `border-color`, from 0 to 1."
+                }
+            ]
+        }
+    ],
+    "types": [
+        {
+            "name": "DateInput",
+            "type": "string | number | Date",
+            "fields": [],
+            "description": "What every date prop takes. A number is milliseconds. A string is ISO:\n\n- `'2026-12-25'` is a calendar day: `timeZone` never moves it. Pass this text for a day, not `new Date('2026-12-25')`, which is midnight UTC and still the 24th in America;\n- with an offset or `Z` it is an instant, shown in `timeZone`;\n- with a time and no offset (`'2026-12-25T20:00'`) it is the clock time in `timeZone`."
+        },
+        {
+            "name": "CardBorder",
+            "fields": [
+                {
+                    "name": "side",
+                    "type": "'all' | 'left' | 'right' | 'top' | 'bottom'",
+                    "required": false,
+                    "description": "The side. Unset means `all`."
+                },
+                {
+                    "name": "when",
+                    "type": "'hover' | 'active' | 'always'",
+                    "required": true,
+                    "description": "When the line is there."
+                }
+            ],
+            "description": "One `border` of the Card family. The prop takes one or a list."
+        }
+    ]
+}

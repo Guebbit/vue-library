@@ -1,0 +1,255 @@
+{
+    "folder": "button-parallelogram",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiButtonParallelogram",
+            "description": "css-ui's parallelogram button. A native `<button>`, or a link with `href` or `to`.",
+            "props": [
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "When the shape tilts to the other side and takes the second colour: on hover and keyboard focus, while it is active, or always. Unset: it does not move."
+                },
+                {
+                    "name": "ends",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "When the two ends of the shape differ in colour from its middle: the same three words, on their own or beside `animate`. With a `color`, that role needs an active colour, or nothing shows. Unset: one colour."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the shape. The label keeps the colour of the text around it. Unset: a light tint of that text colour."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look. `ends=\"active\"` answers to it too. For a toggle use `pressed`."
+                },
+                {
+                    "name": "pressed",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "Makes it a toggle and writes `aria-pressed`. Seen only with `animate=\"active\"` or `ends=\"active\"`. Unset: a plain button. Not for links."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The open page: writes `aria-current=\"page\"`, and `animate=\"active\"` answers to it. Unset: not marked."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Cannot be used. A link loses its address and is announced as disabled."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name, for a button without words. Unset: the text is the name."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Makes it a link."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "type",
+                    "type": "'button' | 'submit' | 'reset'",
+                    "kind": "choice",
+                    "values": [
+                        "button",
+                        "submit",
+                        "reset"
+                    ],
+                    "required": false,
+                    "unset": "button",
+                    "description": "Unset is `button`, so in a form write `submit`. Not used on a link."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiButtonParallelogramProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The label."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "ends",
+                    "value": "hover",
+                    "classes": [
+                        "focus-on-hover"
+                    ]
+                },
+                {
+                    "option": "ends",
+                    "value": "active",
+                    "classes": [
+                        "focus-on-active"
+                    ]
+                },
+                {
+                    "option": "ends",
+                    "value": "always",
+                    "classes": [
+                        "focus-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "button-parallelogram"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "tilt",
+                    "css": "--button-parallelogram-tilt",
+                    "type": "css",
+                    "start": "`10deg`",
+                    "description": "Slant of the shape at rest, an angle: `'10deg'`."
+                },
+                {
+                    "name": "active-tilt",
+                    "css": "--button-parallelogram-active-tilt",
+                    "type": "css",
+                    "start": "`-10deg`",
+                    "description": "Slant of the shape while engaged. Needs `animate`."
+                },
+                {
+                    "name": "padding",
+                    "css": "--button-parallelogram-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`8px`",
+                    "description": "Space above and below the label. The sides take four times this value, the coloured ends two and a half."
+                },
+                {
+                    "name": "duration",
+                    "css": "--button-parallelogram-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of every change."
+                },
+                {
+                    "name": "margin",
+                    "css": "--button-parallelogram-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--button-parallelogram-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Colour of the shape. Its opacity has a variable of its own."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--button-parallelogram-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting colour",
+                    "description": "Second colour: of the shape while engaged, or of the ends when only they react."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--button-parallelogram-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the colour, from 0 to 1, before css-ui halves it."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--button-parallelogram-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "The same while engaged. On the shape it works only with a colour."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

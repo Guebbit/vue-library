@@ -1,0 +1,226 @@
+{
+    "folder": "progression-book-front",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiProgressionBookFront",
+            "description": "css-ui's open book.",
+            "props": [
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name: a screen reader hears a progress indicator with this name. Unset or blank: the book is hidden from screen readers, which is right beside a visible text."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always' | 'once'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always",
+                        "once"
+                    ],
+                    "required": false,
+                    "unset": "runs",
+                    "description": "Unset: the pages turn without end, in the resting colours. `always`: the same in the role's active colours. `hover`: only while the pointer is over the book, never on a touch screen. `active`: only while the prop `active` is set. `once`: every page turns one time, then the book rests open; a new `key` plays it again."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Faded and at rest, whatever `animate` says. Unset: neither. It does not change what a screen reader hears."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role that fills cover and pages. Unset takes the role of an element around it, else the theme's `--surface`; with neither the pages are see-through."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiProgressionBookFrontProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [],
+            "events": [],
+            "classes": [
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "once",
+                    "classes": [
+                        "animate-once"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "progression-book-front"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "size",
+                    "css": "--progression-book-front-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`100px`",
+                    "description": "Width of the whole book, a length; the height is about 0.65 times this. In `em` it follows the text around it. A percentage is of the text size, not of the container."
+                },
+                {
+                    "name": "duration",
+                    "css": "--progression-book-front-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`1s`",
+                    "description": "Time of one loop: every page turns once in it."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--progression-book-front-border-radius",
+                    "type": "css",
+                    "start": "`--border-radius`, then none",
+                    "description": "Corner radius of the book and its pages. Use a length: with a percentage the pages do not match the book."
+                },
+                {
+                    "name": "margin",
+                    "css": "--progression-book-front-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin. In `em` it counts from the size of the book, not from the text."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--progression-book-front-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--surface`",
+                    "description": "Fill of cover and pages. Wins over `color`."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--progression-book-front-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the fill, from 0 to 1. Below 1 the lines behind a page show through."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--progression-book-front-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-surface`",
+                    "description": "Colour of the outline and the page edges. Unset: the page's text colour, whatever `color` is."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--progression-book-front-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the lines, from 0 to 1."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--progression-book-front-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting colour",
+                    "description": "Fill while an `animate` word is at work. Unset: the role's active colour, else the resting fill."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--progression-book-front-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of that fill. Unset: the resting opacity."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--progression-book-front-active-on-main-color",
+                    "type": "triplet",
+                    "start": "the resting colour",
+                    "description": "Colour of the lines while an `animate` word is at work. Unset: the resting colour."
+                },
+                {
+                    "name": "active-on-main-color-opacity",
+                    "css": "--progression-book-front-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of those lines. Unset: the resting opacity."
+                },
+                {
+                    "name": "shadow-color",
+                    "css": "--progression-book-front-shadow-color",
+                    "type": "triplet",
+                    "start": "the book's own line colour, then `--on-main-color`, then `--on-surface`",
+                    "description": "Shade a page takes while it lifts. Unset: `on-main-color`, else the role's text colour, else the page's."
+                },
+                {
+                    "name": "shadow-color-opacity",
+                    "css": "--progression-book-front-shadow-color-opacity",
+                    "type": "number",
+                    "start": "`0.08`",
+                    "description": "Strength of that shade, from 0 to 1. css-ui: 0.08."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

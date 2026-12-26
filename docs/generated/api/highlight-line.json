@@ -1,0 +1,351 @@
+{
+    "folder": "highlight-line",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiHighlightLine",
+            "description": "css-ui's line on a text, a link, or one of our components.",
+            "props": [
+                {
+                    "name": "as",
+                    "type": "tag name | component",
+                    "kind": "other",
+                    "required": false,
+                    "default": "'span'",
+                    "description": "The tag or component that gets the effect. Unset: a `span`, or an `a` with `href` or `to`."
+                },
+                {
+                    "name": "position",
+                    "type": "'bottom' | 'top' | 'middle' | 'left' | 'right' | 'full' | 'marker'",
+                    "kind": "choice",
+                    "values": [
+                        "bottom",
+                        "top",
+                        "middle",
+                        "left",
+                        "right",
+                        "full",
+                        "marker"
+                    ],
+                    "required": true,
+                    "description": "Where the line is drawn. `full` is a bar behind the text, `marker` a soft band that follows it from row to row."
+                },
+                {
+                    "name": "from",
+                    "type": "'center' | 'start' | 'afar' | 'afar-start'",
+                    "kind": "choice",
+                    "values": [
+                        "center",
+                        "start",
+                        "afar",
+                        "afar-start"
+                    ],
+                    "required": false,
+                    "unset": "center",
+                    "description": "Where the line grows from. Unset: its centre. No effect with `marker`, which always grows from its start."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "When the line shows; `hover` also answers to keyboard focus, `active` needs `active`. Unset: it never shows."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "No reaction. A button gets the native attribute, a link loses its address, any other tag gets a class."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role. Unset: the role around it, or the page's text colour."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Address: the element becomes a link. For `target` or `rel` write `as=\"a\"` too."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The open page: writes `aria-current=\"page\"`, and `animate=\"active\"` answers to it. Unset: not marked."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiHighlightLineProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values. The element's own go in `style`."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The content. A component in `as` keeps all its own slots."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "position",
+                    "value": "bottom",
+                    "classes": [
+                        "highlight-line-bottom"
+                    ]
+                },
+                {
+                    "option": "position",
+                    "value": "top",
+                    "classes": [
+                        "highlight-line-top"
+                    ]
+                },
+                {
+                    "option": "position",
+                    "value": "middle",
+                    "classes": [
+                        "highlight-line-middle"
+                    ]
+                },
+                {
+                    "option": "position",
+                    "value": "left",
+                    "classes": [
+                        "highlight-line-left"
+                    ]
+                },
+                {
+                    "option": "position",
+                    "value": "right",
+                    "classes": [
+                        "highlight-line-right"
+                    ]
+                },
+                {
+                    "option": "position",
+                    "value": "full",
+                    "classes": [
+                        "highlight-line-full"
+                    ]
+                },
+                {
+                    "option": "position",
+                    "value": "marker",
+                    "classes": [
+                        "highlight-line-marker"
+                    ]
+                },
+                {
+                    "option": "from",
+                    "value": "center",
+                    "classes": []
+                },
+                {
+                    "option": "from",
+                    "value": "start",
+                    "classes": [
+                        "highlight-line-from-start"
+                    ]
+                },
+                {
+                    "option": "from",
+                    "value": "afar",
+                    "classes": [
+                        "highlight-line-from-afar"
+                    ]
+                },
+                {
+                    "option": "from",
+                    "value": "afar-start",
+                    "classes": [
+                        "highlight-line-from-afar",
+                        "highlight-line-from-start"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "highlight-line"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "size",
+                    "css": "--highlight-line-size",
+                    "type": "css",
+                    "start": "`0.2em`; marker `0.5em`",
+                    "description": "Thickness of the line at rest. Seen only with a `length`: for the line that shows, set `active-size`."
+                },
+                {
+                    "name": "active-size",
+                    "css": "--highlight-line-active-size",
+                    "type": "css",
+                    "start": "`size`; marker `0.5em`",
+                    "description": "Thickness of the line when it shows. Not for `full`."
+                },
+                {
+                    "name": "length",
+                    "css": "--highlight-line-length",
+                    "type": "css",
+                    "start": "`0`",
+                    "description": "Length at rest, `0` unless set. Not for `full`."
+                },
+                {
+                    "name": "active-length",
+                    "css": "--highlight-line-active-length",
+                    "type": "css",
+                    "start": "`100%`",
+                    "description": "Length when it shows. Not for `full`."
+                },
+                {
+                    "name": "distance",
+                    "css": "--highlight-line-distance",
+                    "type": "css",
+                    "single": true,
+                    "start": "`-0.5em`; marker `0.15em`",
+                    "description": "Distance from the edge of the element; negative is outside. Not for `middle` and `full`."
+                },
+                {
+                    "name": "duration",
+                    "css": "--highlight-line-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "the theme's `--duration`, then `0.3s`",
+                    "description": "Time the line takes to grow. It leaves in two thirds of it."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--highlight-line-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface` at 70%",
+                    "description": "Colour of the line. For `full` set `on-main-color` too."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--highlight-line-main-color-opacity",
+                    "type": "number",
+                    "start": "`1` with a colour, `0.7` without; marker `0.35`",
+                    "description": "Opacity of the line."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--highlight-line-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting colour",
+                    "description": "Colour of the line when it shows."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--highlight-line-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the line when it shows."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--highlight-line-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--surface`",
+                    "description": "Colour of the text on the bar of `full`."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--highlight-line-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of that text."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--highlight-line-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-on-main-color`, then `--highlight-line-on-main-color`",
+                    "description": "Colour of that text when the bar shows."
+                },
+                {
+                    "name": "active-on-main-color-opacity",
+                    "css": "--highlight-line-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`--highlight-line-on-main-color-opacity`",
+                    "description": "Its opacity when the bar shows."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

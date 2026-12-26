@@ -1,0 +1,67 @@
+<!-- #region sizes -->
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+    <label class="input-choice use-brand input-xs animate-on-hover"><input type="checkbox" name="cb-size" checked /> Extra small</label>
+    <label class="input-choice use-brand input-sm animate-on-hover"><input type="checkbox" name="cb-size" checked /> Small</label>
+    <label class="input-choice use-brand animate-on-hover"><input type="checkbox" name="cb-size" checked /> Medium</label>
+    <label class="input-choice use-brand input-lg animate-on-hover"><input type="checkbox" name="cb-size" checked /> Large</label>
+    <label class="input-choice use-brand input-xl animate-on-hover"><input type="checkbox" name="cb-size" checked /> Extra large</label>
+</div>
+<!-- #endregion sizes -->
+<!-- #region sizes-of-all -->
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+    <label class="input-choice use-brand input-sm animate-on-hover"><input type="radio" name="cb-size-r" checked /> Small</label>
+    <label class="input-choice use-brand input-choice-switch input-sm animate-on-hover"><input type="checkbox" role="switch" name="cb-size-s" checked /> Small</label>
+    <div class="input-choice use-brand input-choice-segmented input-sm animate-on-hover" role="radiogroup" aria-label="Small units">
+        <label class="input-choice-segment"><input type="radio" name="cb-size-u" checked /> km</label>
+        <label class="input-choice-segment"><input type="radio" name="cb-size-u" /> mi</label>
+    </div>
+    <label class="input-choice use-brand input-lg animate-on-hover"><input type="radio" name="cb-size-r" /> Large</label>
+    <label class="input-choice use-brand input-choice-switch input-lg animate-on-hover"><input type="checkbox" role="switch" name="cb-size-t" checked /> Large</label>
+    <div class="input-choice use-brand input-choice-segmented input-lg animate-on-hover" role="radiogroup" aria-label="Large units">
+        <label class="input-choice-segment"><input type="radio" name="cb-size-v" checked /> km</label>
+        <label class="input-choice-segment"><input type="radio" name="cb-size-v" /> mi</label>
+    </div>
+</div>
+<!-- #endregion sizes-of-all -->
+<!-- #region disabled -->
+<div style="display: grid; gap: 4px">
+    <label class="input-choice use-brand"><input type="checkbox" name="cb-off" checked disabled /> Seat reserved</label>
+    <label class="input-choice use-brand input-choice-switch"><input type="checkbox" role="switch" name="cb-off-s" disabled /> Night train</label>
+    <div class="input-choice use-brand input-choice-segmented animate-on-hover" role="radiogroup" aria-label="Class">
+        <label class="input-choice-segment"><input type="radio" name="cb-class" checked /> Second</label>
+        <label class="input-choice-segment"><input type="radio" name="cb-class" /> First</label>
+        <label class="input-choice-segment"><input type="radio" name="cb-class" disabled /> Sleeper</label>
+    </div>
+</div>
+<!-- #endregion disabled -->
+<!-- #region error -->
+<div style="display: grid; gap: 4px">
+    <label class="input-choice use-brand animate-on-hover"><input type="checkbox" name="cb-terms" required aria-invalid="true" /> I accept the conditions of carriage</label>
+    <label class="input-choice use-brand animate-on-hover"><input type="radio" name="cb-pay" aria-invalid="true" /> Pay now</label>
+    <label class="input-choice use-brand input-choice-switch animate-on-hover"><input type="checkbox" role="switch" name="cb-err-s" aria-invalid="true" /> Share my position</label>
+</div>
+<!-- #endregion error -->
+<!-- #region success -->
+<div style="display: grid; gap: 4px">
+    <label class="input-choice use-brand input-success animate-on-hover"><input type="checkbox" name="cb-ok" checked /> Address checked</label>
+    <label class="input-choice use-brand input-choice-switch input-success animate-on-hover"><input type="checkbox" role="switch" name="cb-ok-s" checked /> Two-step sign-in</label>
+</div>
+<!-- #endregion success -->
+<!-- #region readonly -->
+<div style="display: grid; gap: 4px">
+    <label class="input-choice use-brand input-readonly"><input type="checkbox" name="cb-ro" checked onclick="return false" /> Included in your fare</label>
+    <label class="input-choice use-brand input-readonly"><input type="checkbox" name="cb-ro" onclick="return false" /> Lounge access</label>
+</div>
+<!-- #endregion readonly -->
+<!-- #region in-a-field -->
+<fieldset class="field field-required" style="width: 20em; max-width: 100%; --field-group-direction: column" aria-describedby="cb-meal-error">
+    <legend class="field-label">Meal</legend>
+    <div class="field-group">
+        <label class="input-choice use-brand animate-on-hover"><input type="radio" name="cb-meal" value="veg" aria-invalid="true" /> Vegetarian</label>
+        <label class="input-choice use-brand animate-on-hover"><input type="radio" name="cb-meal" value="fish" aria-invalid="true" /> Fish</label>
+        <label class="input-choice use-brand animate-on-hover"><input type="radio" name="cb-meal" value="none" aria-invalid="true" /> No meal</label>
+    </div>
+    <p class="field-help">Served after take-off.</p>
+    <p class="field-error" aria-live="polite" id="cb-meal-error">Choose one of the three.</p>
+</fieldset>
+<!-- #endregion in-a-field -->

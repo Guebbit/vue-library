@@ -1,0 +1,58 @@
+<!-- #region entry -->
+<div class="input-select input-outlined animate-on-hover" style="width: 24em">
+    <span class="input-select-tag">ines@example.org<button type="button" class="input-select-remove" aria-label="Remove ines@example.org"></button></span>
+    <span class="input-select-tag">kofi@example.org<button type="button" class="input-select-remove" aria-label="Remove kofi@example.org"></button></span>
+    <span class="input-select-tag input-select-tag-error">marta@example<button type="button" class="input-select-remove" aria-label="Remove marta@example, not an address"></button></span>
+    <input type="text" aria-label="Add a guest" placeholder="Add a guest" />
+</div>
+<!-- #endregion entry -->
+<!-- #region many -->
+<div class="input-select input-tonal input-rounded animate-on-hover" style="width: 22em">
+    <span class="input-select-tag">css<button type="button" class="input-select-remove" aria-label="Remove css"></button></span>
+    <span class="input-select-tag">forms<button type="button" class="input-select-remove" aria-label="Remove forms"></button></span>
+    <span class="input-select-tag">accessibility<button type="button" class="input-select-remove" aria-label="Remove accessibility"></button></span>
+    <span class="input-select-tag">a-very-long-tag-that-somebody-pasted-from-a-spreadsheet-cell<button type="button" class="input-select-remove" aria-label="Remove the long tag"></button></span>
+    <span class="input-select-tag">no-script<button type="button" class="input-select-remove" aria-label="Remove no-script"></button></span>
+    <span class="input-select-tag">dark theme<button type="button" class="input-select-remove" aria-label="Remove dark theme"></button></span>
+    <span class="input-select-tag">v2<button type="button" class="input-select-remove" aria-label="Remove v2"></button></span>
+    <span class="input-select-tag">pinned</span>
+    <input type="text" aria-label="Add a tag" placeholder="Add a tag" />
+</div>
+<!-- #endregion many -->
+<!-- #region filled -->
+<div class="input-select input-lg animate-on-hover" style="width: 22em">
+    <span class="input-select-tag">Lisbon<button type="button" class="input-select-remove" aria-label="Remove Lisbon"></button></span>
+    <span class="input-select-tag">Bergen<button type="button" class="input-select-remove" aria-label="Remove Bergen"></button></span>
+    <input type="text" aria-label="Add a city" placeholder="Add a city" />
+</div>
+<!-- #endregion filled -->
+<!-- #region error -->
+<div class="input-select input-outlined animate-on-hover" style="width: 20em">
+    <span class="input-select-tag">Nora<button type="button" class="input-select-remove" aria-label="Remove Nora"></button></span>
+    <span class="input-select-tag">Tomás<button type="button" class="input-select-remove" aria-label="Remove Tomás"></button></span>
+    <input type="text" aria-label="Players, four at least" aria-invalid="true" placeholder="Two more" />
+</div>
+<!-- #endregion error -->
+<!-- #region disabled -->
+<div class="input-select input-outlined" role="group" aria-label="Rights" aria-disabled="true" style="width: 20em">
+    <span class="input-select-tag">Read<button type="button" class="input-select-remove" aria-label="Remove Read" disabled></button></span>
+    <span class="input-select-tag">Comment<button type="button" class="input-select-remove" aria-label="Remove Comment" disabled></button></span>
+    <input type="text" aria-label="Rights" disabled />
+</div>
+<!-- #endregion disabled -->
+<!-- #region chips -->
+<div class="input-select input-select-chips input-pill" role="group" aria-label="Diet" style="width: 22em">
+    <label class="input-select-chip"><input type="checkbox" name="is-diet" value="vegetarian" checked /> Vegetarian</label>
+    <label class="input-select-chip"><input type="checkbox" name="is-diet" value="vegan" /> Vegan</label>
+    <label class="input-select-chip"><input type="checkbox" name="is-diet" value="gluten" checked /> No gluten</label>
+    <label class="input-select-chip"><input type="checkbox" name="is-diet" value="lactose" /> No lactose</label>
+    <label class="input-select-chip"><input type="checkbox" name="is-diet" value="nuts" disabled /> No nuts</label>
+</div>
+<!-- #endregion chips -->
+<!-- #region chips-one -->
+<div class="input-select input-select-chips input-sm" role="radiogroup" aria-label="Size">
+    <label class="input-select-chip"><input type="radio" name="is-size" value="s" /> Small</label>
+    <label class="input-select-chip"><input type="radio" name="is-size" value="m" checked /> Medium</label>
+    <label class="input-select-chip"><input type="radio" name="is-size" value="l" /> Large</label>
+</div>
+<!-- #endregion chips-one -->

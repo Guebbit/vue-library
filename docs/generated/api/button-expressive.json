@@ -1,0 +1,1063 @@
+{
+    "folder": "button-expressive",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiButtonExpressive",
+            "description": "css-ui's button with an effect. A native `<button>`, or a link with `href` or `to`.",
+            "props": [
+                {
+                    "name": "variant",
+                    "type": "'filled' | 'outlined' | 'plain' | 'transparent'",
+                    "kind": "choice",
+                    "values": [
+                        "filled",
+                        "outlined",
+                        "plain",
+                        "transparent"
+                    ],
+                    "required": false,
+                    "unset": "filled",
+                    "description": "Fill and border. Unset draws the filled button. There is no `tonal` here."
+                },
+                {
+                    "name": "size",
+                    "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+                    "kind": "choice",
+                    "values": [
+                        "xs",
+                        "sm",
+                        "md",
+                        "lg",
+                        "xl"
+                    ],
+                    "required": false,
+                    "unset": "md",
+                    "description": "Size. Unset is the medium size, `md`. Not `xs` together with `effect`: the area to tap would be too small."
+                },
+                {
+                    "name": "shape",
+                    "type": "'rounded' | 'circular' | 'pill'",
+                    "kind": "choice",
+                    "values": [
+                        "rounded",
+                        "circular",
+                        "pill"
+                    ],
+                    "required": false,
+                    "description": "Corners. Unset keeps css-ui's small corner."
+                },
+                {
+                    "name": "elevation",
+                    "type": "'flat' | 'elevated'",
+                    "kind": "choice",
+                    "values": [
+                        "flat",
+                        "elevated"
+                    ],
+                    "required": false,
+                    "description": "Shadow: none or stronger. Unset keeps the normal one."
+                },
+                {
+                    "name": "solid",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "A solid drop below the button, in its own colour made darker: give the button a `color`. Drawn in place of `elevation`. Unset: no drop."
+                },
+                {
+                    "name": "pushDown",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "While engaged the button moves down. Needs `animate`; not together with `effect`. Unset: it stays in place."
+                },
+                {
+                    "name": "effect",
+                    "type": "'rollup' | 'rollup-top' | 'rollup-right' | 'rollup-left' | 'rollup-top-left' | 'rollup-bottom-right' | 'doors' | 'doors-vertical' | 'mirror' | 'popup-horizontal' | 'popup-vertical' | 'popup-explosion' | 'popup-fill' | 'popup-drop' | 'popup-bounce' | 'popup-slide'",
+                    "kind": "choice",
+                    "values": [
+                        "rollup",
+                        "rollup-top",
+                        "rollup-right",
+                        "rollup-left",
+                        "rollup-top-left",
+                        "rollup-bottom-right",
+                        "doors",
+                        "doors-vertical",
+                        "mirror",
+                        "popup-horizontal",
+                        "popup-vertical",
+                        "popup-explosion",
+                        "popup-fill",
+                        "popup-drop",
+                        "popup-bounce",
+                        "popup-slide"
+                    ],
+                    "required": false,
+                    "description": "What crosses the button while it is engaged. The side in a rollup's name is where it comes from; `rollup` alone comes from below. Needs `animate`, or `openOn` for the doors. Unset: no effect."
+                },
+                {
+                    "name": "openOn",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "Doors only: when they open. It takes the place of `animate`, which only tilts them. `doors-vertical` differs from `doors` only when they open. Unset: they never open."
+                },
+                {
+                    "name": "invert",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The two colours of the effect swapped, so that it is seen on a filled button."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "What makes it react: hover and keyboard focus, being active, or always. An effect and `pushDown` show only with it. Unset: it never reacts."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role. Unset takes the colours of the surface."
+                },
+                {
+                    "name": "iconOnly",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "As wide as it is tall, for one icon. Needs `label`."
+                },
+                {
+                    "name": "chip",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "A small button in the page's own case, for a tag or a filter. The icon gets its own box."
+                },
+                {
+                    "name": "column",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Icon above the text."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look. `openOn=\"active\"` answers to it too. For a toggle use `pressed`."
+                },
+                {
+                    "name": "pressed",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "Makes it a toggle and writes `aria-pressed`. Seen with `animate=\"active\"` or `openOn=\"active\"`. Unset: a plain button. Not for links."
+                },
+                {
+                    "name": "current",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "description": "The open page: writes `aria-current=\"page\"`, and `animate=\"active\"` answers to it. Unset: not marked."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Cannot be used. A link loses its address and is announced as disabled."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name, for a button without words. Unset: the text is the name."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Makes it a link."
+                },
+                {
+                    "name": "to",
+                    "type": "string | RouteLocationRaw",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Router address: makes it a link. Wins over `href`."
+                },
+                {
+                    "name": "type",
+                    "type": "'button' | 'submit' | 'reset'",
+                    "kind": "choice",
+                    "values": [
+                        "button",
+                        "submit",
+                        "reset"
+                    ],
+                    "required": false,
+                    "unset": "button",
+                    "description": "Unset is `button`, so in a form write `submit`. Not used on a link."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiButtonExpressiveProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The label."
+                },
+                {
+                    "name": "icon",
+                    "type": "",
+                    "description": "An svg, a picture or an icon component, before the label. It gets css-ui's class by itself. With `chip` it stands in the icon box."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "variant",
+                    "value": "filled",
+                    "classes": []
+                },
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "button-outlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "plain",
+                    "classes": [
+                        "button-plain"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "transparent",
+                    "classes": [
+                        "button-transparent"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xs",
+                    "classes": [
+                        "button-xs"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "sm",
+                    "classes": [
+                        "button-sm"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "md",
+                    "classes": []
+                },
+                {
+                    "option": "size",
+                    "value": "lg",
+                    "classes": [
+                        "button-lg"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "xl",
+                    "classes": [
+                        "button-xl"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "rounded",
+                    "classes": [
+                        "button-rounded"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "circular",
+                    "classes": [
+                        "button-circular"
+                    ]
+                },
+                {
+                    "option": "shape",
+                    "value": "pill",
+                    "classes": [
+                        "button-pill"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "flat",
+                    "classes": [
+                        "button-flat"
+                    ]
+                },
+                {
+                    "option": "elevation",
+                    "value": "elevated",
+                    "classes": [
+                        "button-elevated"
+                    ]
+                },
+                {
+                    "option": "iconOnly",
+                    "value": "true",
+                    "classes": [
+                        "button-icon-only"
+                    ]
+                },
+                {
+                    "option": "chip",
+                    "value": "true",
+                    "classes": [
+                        "button-chip"
+                    ]
+                },
+                {
+                    "option": "column",
+                    "value": "true",
+                    "classes": [
+                        "button-column"
+                    ]
+                },
+                {
+                    "option": "solid",
+                    "value": "true",
+                    "classes": [
+                        "solid-elevation"
+                    ]
+                },
+                {
+                    "option": "pushDown",
+                    "value": "true",
+                    "classes": [
+                        "animate-push-down"
+                    ]
+                },
+                {
+                    "option": "effect",
+                    "value": "rollup",
+                    "classes": [
+                        "rollup-button"
+                    ]
+                },
+                {
+                    "option": "effect",
+                    "value": "rollup-top",
+                    "classes": [
+                        "rollup-button",
+                        "highlight-rollup-reverse"
+                    ]
+                },
+                {
+                    "option": "effect",
+                    "value": "rollup-right",
+                    "classes": [
+                        "rollup-button",
+                        "highlight-rollup-horizontal"
+                    ]
+                },
+                {
+                    "option": "effect",
+                    "value": "rollup-left",
+                    "classes": [
+                        "rollup-button",
+                        "highlight-rollup-horizontal",
+                        "highlight-rollup-reverse"
+                    ]
+                },
+                {
+                    "option": "effect",
+                    "value": "rollup-top-left",
+                    "classes": [
+                        "rollup-button",
+                        "highlight-rollup-skew"
+                    ]
+                },
+                {
+                    "option": "effect",
+                    "value": "rollup-bottom-right",
+                    "classes": [
+                        "rollup-button",
+                        "highlight-rollup-skew",
+                        "highlight-rollup-reverse"
+                    ]
+                },
+                {
+                    "option": "effect",
+                    "value": "doors",
+                    "classes": [
+                        "rollup-button",
+                        "highlight-rollup-doors"
+                    ]
+                },
+                {
+                    "option": "effect",
+                    "value": "doors-vertical",
+                    "classes": [
+                        "rollup-button",
+                        "highlight-rollup-doors",
+                        "highlight-rollup-doors-vertical"
+                    ]
+                },
+                {
+                    "option": "effect",
+                    "value": "mirror",
+                    "classes": [
+                        "rollup-button",
+                        "highlight-rollup-mirror"
+                    ]
+                },
+                {
+                    "option": "effect",
+                    "value": "popup-horizontal",
+                    "classes": [
+                        "popup-button",
+                        "highlight-popup-horizontal"
+                    ]
+                },
+                {
+                    "option": "effect",
+                    "value": "popup-vertical",
+                    "classes": [
+                        "popup-button",
+                        "highlight-popup-vertical"
+                    ]
+                },
+                {
+                    "option": "effect",
+                    "value": "popup-explosion",
+                    "classes": [
+                        "popup-button",
+                        "highlight-popup-explosion"
+                    ]
+                },
+                {
+                    "option": "effect",
+                    "value": "popup-fill",
+                    "classes": [
+                        "popup-button",
+                        "highlight-popup-fill"
+                    ]
+                },
+                {
+                    "option": "effect",
+                    "value": "popup-drop",
+                    "classes": [
+                        "popup-button",
+                        "highlight-popup-drop"
+                    ]
+                },
+                {
+                    "option": "effect",
+                    "value": "popup-bounce",
+                    "classes": [
+                        "popup-button",
+                        "highlight-popup-bounce"
+                    ]
+                },
+                {
+                    "option": "effect",
+                    "value": "popup-slide",
+                    "classes": [
+                        "popup-button",
+                        "highlight-popup-slide"
+                    ]
+                },
+                {
+                    "option": "openOn",
+                    "value": "hover",
+                    "classes": [
+                        "highlight-rollup-doors-open-on-hover"
+                    ]
+                },
+                {
+                    "option": "openOn",
+                    "value": "active",
+                    "classes": [
+                        "highlight-rollup-doors-open-on-active"
+                    ]
+                },
+                {
+                    "option": "openOn",
+                    "value": "always",
+                    "classes": [
+                        "highlight-rollup-doors-open-active"
+                    ]
+                },
+                {
+                    "option": "invert",
+                    "value": "true",
+                    "classes": [
+                        "highlight-invert"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "button-expressive"
+                },
+                {
+                    "part": "icon",
+                    "class": "button-icon"
+                },
+                {
+                    "part": "image",
+                    "class": "button-image"
+                },
+                {
+                    "part": "chipIcon",
+                    "class": "text-icon"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "padding",
+                    "css": "--button-expressive-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`8px`",
+                    "description": "Padding. The gap and every size derive from it."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--button-expressive-border-radius",
+                    "type": "css",
+                    "start": "`2px`",
+                    "description": "Corner radius. Wins over `shape`."
+                },
+                {
+                    "name": "margin",
+                    "css": "--button-expressive-margin",
+                    "type": "css",
+                    "start": "`--margin`, then none",
+                    "description": "Outer margin."
+                },
+                {
+                    "name": "elevation-height",
+                    "css": "--button-expressive-elevation-height",
+                    "type": "css",
+                    "single": true,
+                    "start": "`8px`",
+                    "description": "Height of the solid drop, and how far `pushDown` moves the button."
+                },
+                {
+                    "name": "solid-color",
+                    "css": "--button-expressive-solid-color",
+                    "type": "color",
+                    "start": "the fill mixed with 40 % black; with no role `--on-surface` at half strength",
+                    "description": "Colour of the solid drop, a whole CSS colour, the same at rest and engaged. Unset: the fill, darker."
+                },
+                {
+                    "name": "duration",
+                    "css": "--button-expressive-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of every change, the effect too."
+                },
+                {
+                    "name": "scale-y",
+                    "css": "--button-expressive-scale-y",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "How many times the padding stands above and below the label. Wins over `size`."
+                },
+                {
+                    "name": "scale-x",
+                    "css": "--button-expressive-scale-x",
+                    "type": "number",
+                    "start": "`2.5`",
+                    "description": "How many times the padding stands at the sides. Wins over `size`."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--button-expressive-border-width",
+                    "type": "css",
+                    "start": "`--border-width`, then `0`",
+                    "description": "Border width of a button that is not outlined."
+                },
+                {
+                    "name": "edge",
+                    "css": "--button-expressive-edge",
+                    "type": "css",
+                    "single": true,
+                    "start": "`0px`",
+                    "description": "Taken off the padding: give it the width of the border and the button stays as tall. With a unit: `0px`, not `0`."
+                },
+                {
+                    "name": "border-color",
+                    "css": "--button-expressive-border-color",
+                    "type": "triplet",
+                    "start": "the main colour, then `--border-color`, then the text colour. Outlined: the text colour, and engaged the colour of the sweep or popup",
+                    "description": "Border colour, of an outlined button too, at rest and engaged."
+                },
+                {
+                    "name": "border-color-opacity",
+                    "css": "--button-expressive-border-color-opacity",
+                    "type": "number",
+                    "start": "the opacity of the fill, then `1`",
+                    "description": "Opacity of the border colour."
+                },
+                {
+                    "name": "outlined-border-width",
+                    "css": "--button-expressive-outlined-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "Border width of `variant=\"outlined\"`."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--button-expressive-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--surface`",
+                    "description": "Fill; the text colour of outlined and plain. The effect takes it too when there is no active colour."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--button-expressive-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--on-surface`",
+                    "description": "Text and icon on the fill."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--button-expressive-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the resting fill with 8 % of its text colour",
+                    "description": "Fill while engaged, and the colour of the effect."
+                },
+                {
+                    "name": "active-on-main-color",
+                    "css": "--button-expressive-active-on-main-color",
+                    "type": "triplet",
+                    "start": "`--active-on-main-color`, then the resting colour",
+                    "description": "Text and icon while engaged."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--button-expressive-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the fill."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--button-expressive-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the text."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--button-expressive-active-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the fill while engaged."
+                },
+                {
+                    "name": "active-on-main-color-opacity",
+                    "css": "--button-expressive-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "the resting opacity",
+                    "description": "Opacity of the text while engaged."
+                },
+                {
+                    "name": "rollup-duration",
+                    "css": "--button-expressive-rollup-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`--button-expressive-duration`",
+                    "description": "Time of a rollup, doors or mirror alone."
+                },
+                {
+                    "name": "rollup-padding",
+                    "css": "--button-expressive-rollup-padding",
+                    "type": "css",
+                    "start": "`--button-expressive-padding`",
+                    "description": "Padding of a rollup button without a `size`."
+                },
+                {
+                    "name": "rollup-main-color",
+                    "css": "--button-expressive-rollup-main-color",
+                    "type": "triplet",
+                    "start": "the main and the active colour",
+                    "description": "Colour of the sweep, doors or reflection alone."
+                },
+                {
+                    "name": "rollup-active-main-color",
+                    "css": "--button-expressive-rollup-active-main-color",
+                    "type": "triplet",
+                    "start": "the main and the active colour",
+                    "description": "The same while engaged."
+                },
+                {
+                    "name": "rollup-on-main-color",
+                    "css": "--button-expressive-rollup-on-main-color",
+                    "type": "triplet",
+                    "start": "doors: `--on-main-color`, then `--surface`; inverted: the colour of the fill",
+                    "description": "Colour of the text over the doors and over an inverted sweep."
+                },
+                {
+                    "name": "rollup-active-on-main-color",
+                    "css": "--button-expressive-rollup-active-on-main-color",
+                    "type": "triplet",
+                    "start": "doors: `--active-on-main-color`, then `--surface`; inverted: the colour of the fill",
+                    "description": "The same while engaged."
+                },
+                {
+                    "name": "rollup-main-color-opacity",
+                    "css": "--button-expressive-rollup-main-color-opacity",
+                    "type": "number",
+                    "start": "`--main-color-opacity`, then `1`",
+                    "description": "Opacity of the sweep, doors or reflection."
+                },
+                {
+                    "name": "rollup-active-main-color-opacity",
+                    "css": "--button-expressive-rollup-active-main-color-opacity",
+                    "type": "number",
+                    "start": "`--active-main-color-opacity`, then `1`",
+                    "description": "The same while engaged."
+                },
+                {
+                    "name": "rollup-on-main-color-opacity",
+                    "css": "--button-expressive-rollup-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`--on-main-color-opacity`, then `1`",
+                    "description": "Opacity of the text over the doors and over an inverted sweep."
+                },
+                {
+                    "name": "rollup-active-on-main-color-opacity",
+                    "css": "--button-expressive-rollup-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`--active-on-main-color-opacity`, then `1`",
+                    "description": "The same while engaged."
+                },
+                {
+                    "name": "rollup-sweep",
+                    "css": "--button-expressive-rollup-sweep",
+                    "type": "color",
+                    "start": "the active colour; the fill mixed with 16 % black",
+                    "description": "Sweep on a filled button whose role has an active colour, a whole CSS colour."
+                },
+                {
+                    "name": "rollup-shade",
+                    "css": "--button-expressive-rollup-shade",
+                    "type": "color",
+                    "start": "the active colour; the fill mixed with 16 % black",
+                    "description": "Sweep on a filled button whose role has no active colour, a whole CSS colour. Unset: the fill, darker."
+                },
+                {
+                    "name": "rollup-skew",
+                    "css": "--button-expressive-rollup-skew",
+                    "type": "css",
+                    "single": true,
+                    "start": "`-45deg`",
+                    "description": "Slant of the two slanted sweeps, an angle: `'-45deg'`."
+                },
+                {
+                    "name": "rollup-skew-distance",
+                    "css": "--button-expressive-rollup-skew-distance",
+                    "type": "css",
+                    "single": true,
+                    "start": "`-20px`",
+                    "description": "How far outside the button a slanted sweep starts and ends: `'-20px'`."
+                },
+                {
+                    "name": "rollup-tilt",
+                    "css": "--button-expressive-rollup-tilt",
+                    "type": "css",
+                    "single": true,
+                    "start": "`15deg`",
+                    "description": "Slant of the two doors, an angle: `'15deg'`."
+                },
+                {
+                    "name": "rollup-opacity",
+                    "css": "--button-expressive-rollup-opacity",
+                    "type": "number",
+                    "start": "`0.2`",
+                    "description": "Strength of the reflection of `effect=\"mirror\"`."
+                },
+                {
+                    "name": "rollup-active-opacity",
+                    "css": "--button-expressive-rollup-active-opacity",
+                    "type": "number",
+                    "start": "`0.2`",
+                    "description": "The same while engaged."
+                },
+                {
+                    "name": "rollup-rotation",
+                    "css": "--button-expressive-rollup-rotation",
+                    "type": "css",
+                    "start": "`35deg`",
+                    "description": "Angle of the reflection: `'35deg'`."
+                },
+                {
+                    "name": "rollup-active-rotation",
+                    "css": "--button-expressive-rollup-active-rotation",
+                    "type": "css",
+                    "start": "`10deg`",
+                    "description": "The same while engaged."
+                },
+                {
+                    "name": "rollup-position-top",
+                    "css": "--button-expressive-rollup-position-top",
+                    "type": "css",
+                    "start": "`-70%`",
+                    "description": "Height at which the reflection lies: `'-70%'`."
+                },
+                {
+                    "name": "rollup-active-position-top",
+                    "css": "--button-expressive-rollup-active-position-top",
+                    "type": "css",
+                    "start": "`-40%`",
+                    "description": "The same while engaged."
+                },
+                {
+                    "name": "popup-duration",
+                    "css": "--button-expressive-popup-duration",
+                    "type": "css",
+                    "start": "`--button-expressive-duration`",
+                    "description": "Time of a popup alone."
+                },
+                {
+                    "name": "popup-padding",
+                    "css": "--button-expressive-popup-padding",
+                    "type": "css",
+                    "start": "`--button-expressive-padding`",
+                    "description": "Padding of a popup button without a `size`."
+                },
+                {
+                    "name": "popup-border-width",
+                    "css": "--button-expressive-popup-border-width",
+                    "type": "css",
+                    "start": "`--button-expressive-outlined-border-width`",
+                    "description": "Border width of an outlined popup button."
+                },
+                {
+                    "name": "popup-main-color",
+                    "css": "--button-expressive-popup-main-color",
+                    "type": "triplet",
+                    "start": "the main and the active colour",
+                    "description": "Colour of the popup alone."
+                },
+                {
+                    "name": "popup-active-main-color",
+                    "css": "--button-expressive-popup-active-main-color",
+                    "type": "triplet",
+                    "start": "the main and the active colour",
+                    "description": "The same while engaged."
+                },
+                {
+                    "name": "popup-on-main-color",
+                    "css": "--button-expressive-popup-on-main-color",
+                    "type": "triplet",
+                    "start": "the colour of the fill: `--button-expressive-main-color`, then the role, then `--surface`",
+                    "description": "Colour of the text of an inverted popup."
+                },
+                {
+                    "name": "popup-active-on-main-color",
+                    "css": "--button-expressive-popup-active-on-main-color",
+                    "type": "triplet",
+                    "start": "the colour of the fill: `--button-expressive-main-color`, then the role, then `--surface`",
+                    "description": "The same while engaged."
+                },
+                {
+                    "name": "popup-main-color-opacity",
+                    "css": "--button-expressive-popup-main-color-opacity",
+                    "type": "number",
+                    "start": "`--main-color-opacity`, then `1`",
+                    "description": "Opacity of the popup."
+                },
+                {
+                    "name": "popup-active-main-color-opacity",
+                    "css": "--button-expressive-popup-active-main-color-opacity",
+                    "type": "number",
+                    "start": "`--active-main-color-opacity`, then `1`",
+                    "description": "The same while engaged."
+                },
+                {
+                    "name": "popup-on-main-color-opacity",
+                    "css": "--button-expressive-popup-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`--on-main-color-opacity`, then `1`",
+                    "description": "Opacity of the text of an inverted popup."
+                },
+                {
+                    "name": "popup-active-on-main-color-opacity",
+                    "css": "--button-expressive-popup-active-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`--active-on-main-color-opacity`, then `1`",
+                    "description": "The same while engaged."
+                },
+                {
+                    "name": "popup-delay",
+                    "css": "--button-expressive-popup-delay",
+                    "type": "css",
+                    "start": "nine tenths of `--button-expressive-duration`",
+                    "description": "Wait before the bounce of `effect=\"popup-bounce\"`."
+                },
+                {
+                    "name": "popup-slide-easing",
+                    "css": "--button-expressive-popup-slide-easing",
+                    "type": "css",
+                    "start": "`cubic-bezier(0.31, -0.105, 0.43, 1.59)`",
+                    "description": "Easing of `effect=\"popup-slide\"`."
+                },
+                {
+                    "name": "chip-padding",
+                    "css": "--button-expressive-chip-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`4px`",
+                    "description": "The padding of a chip: its sizes derive from it."
+                },
+                {
+                    "name": "chip-rounded-border-radius",
+                    "css": "--button-expressive-chip-rounded-border-radius",
+                    "type": "css",
+                    "start": "`9999px`",
+                    "description": "Corner radius of a chip with `shape=\"pill\"`."
+                },
+                {
+                    "name": "chip-icon-rotate",
+                    "css": "--button-expressive-chip-icon-rotate",
+                    "type": "css",
+                    "start": "`0deg`",
+                    "description": "Turn of a chip's icon: `'10deg'`."
+                },
+                {
+                    "name": "chip-icon-scale",
+                    "css": "--button-expressive-chip-icon-scale",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Scale of a chip's icon."
+                },
+                {
+                    "name": "chip-icon-slide-x",
+                    "css": "--button-expressive-chip-icon-slide-x",
+                    "type": "css",
+                    "start": "`0`",
+                    "description": "Shift of a chip's icon on x: `'2px'`."
+                },
+                {
+                    "name": "chip-icon-slide-y",
+                    "css": "--button-expressive-chip-icon-slide-y",
+                    "type": "css",
+                    "start": "`0`",
+                    "description": "Shift of a chip's icon on y."
+                },
+                {
+                    "name": "chip-icon-active-rotate",
+                    "css": "--button-expressive-chip-icon-active-rotate",
+                    "type": "css",
+                    "start": "the resting values",
+                    "description": "Turn of a chip's icon while engaged."
+                },
+                {
+                    "name": "chip-icon-active-scale",
+                    "css": "--button-expressive-chip-icon-active-scale",
+                    "type": "number",
+                    "start": "the resting values",
+                    "description": "Scale of a chip's icon while engaged."
+                },
+                {
+                    "name": "chip-icon-active-slide-x",
+                    "css": "--button-expressive-chip-icon-active-slide-x",
+                    "type": "css",
+                    "start": "the resting values",
+                    "description": "Shift of a chip's icon on x while engaged."
+                },
+                {
+                    "name": "chip-icon-active-slide-y",
+                    "css": "--button-expressive-chip-icon-active-slide-y",
+                    "type": "css",
+                    "start": "the resting values",
+                    "description": "Shift of a chip's icon on y while engaged."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

@@ -1,0 +1,208 @@
+{
+    "folder": "animation-raindrop-concentric",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiAnimationRaindropConcentric",
+            "description": "css-ui's rings on water.",
+            "props": [
+                {
+                    "name": "pattern",
+                    "type": "'even' | 'irregular' | 'drift'",
+                    "kind": "choice",
+                    "values": [
+                        "even",
+                        "irregular",
+                        "drift"
+                    ],
+                    "required": false,
+                    "unset": "even",
+                    "description": "How the rings follow each other. `even`, the same as unset: one after the other, at one pace. `irregular`: each ring has its own speed. `drift`: heavier rings, each at its own pace, that end in the role's active colour."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the rings. Unset takes the role of the element around it, else the page's text colour."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always' | 'once'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always",
+                        "once"
+                    ],
+                    "required": false,
+                    "unset": "still",
+                    "description": "Unset: stands still. When the rings run: `hover` while the pointer is over them, never on a touch screen; `active` while `active` is set; `always` without end; `once` a single run, after which no ring is left. A new `key` runs it again."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The rings stand still and fade."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiAnimationRaindropConcentricProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [],
+            "events": [],
+            "classes": [
+                {
+                    "option": "pattern",
+                    "value": "even",
+                    "classes": []
+                },
+                {
+                    "option": "pattern",
+                    "value": "irregular",
+                    "classes": [
+                        "animate-irregular"
+                    ]
+                },
+                {
+                    "option": "pattern",
+                    "value": "drift",
+                    "classes": [
+                        "animation-raindrop-concentric-drift"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "once",
+                    "classes": [
+                        "animate-once"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "animation-raindrop-concentric"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "size",
+                    "css": "--animation-raindrop-concentric-size",
+                    "type": "css",
+                    "start": "`150px`",
+                    "description": "Diameter a ring is drawn at. A running ring grows from nothing to five times this."
+                },
+                {
+                    "name": "border-size",
+                    "css": "--animation-raindrop-concentric-border-size",
+                    "type": "css",
+                    "start": "`0.067em` (10px at 150px)",
+                    "description": "Thickness of the line. It grows with the ring, to five times this. In `em` it follows `size`."
+                },
+                {
+                    "name": "duration",
+                    "css": "--animation-raindrop-concentric-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`15s`",
+                    "description": "Time one ring takes from the centre to its full size. With `pattern=\"drift\"`, the time of the slowest ring."
+                },
+                {
+                    "name": "margin",
+                    "css": "--animation-raindrop-concentric-margin",
+                    "type": "css",
+                    "start": "`--margin`, then `0`",
+                    "description": "Outer margin. It moves the point."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--animation-raindrop-concentric-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Colour of the rings."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--animation-raindrop-concentric-main-color-opacity",
+                    "type": "number",
+                    "start": "`--main-color-opacity`, then `1`",
+                    "description": "Opacity of the rings, from 0 to 1."
+                },
+                {
+                    "name": "active-main-color",
+                    "css": "--animation-raindrop-concentric-active-main-color",
+                    "type": "triplet",
+                    "start": "`--active-main-color`, then the ring colour",
+                    "description": "Colour of the rings while they run. With `pattern=\"drift\"`, the colour they end in."
+                },
+                {
+                    "name": "active-main-color-opacity",
+                    "css": "--animation-raindrop-concentric-active-main-color-opacity",
+                    "type": "number",
+                    "start": "`--active-main-color-opacity`, then the ring's opacity",
+                    "description": "Opacity of that colour, from 0 to 1."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

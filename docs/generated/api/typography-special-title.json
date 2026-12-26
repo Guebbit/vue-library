@@ -1,0 +1,510 @@
+{
+    "folder": "typography-special-title",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiTypographySpecialTitle",
+            "description": "css-ui's heading with a treatment.",
+            "props": [
+                {
+                    "name": "headingLevel",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6",
+                    "kind": "choice",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6
+                    ],
+                    "required": true,
+                    "description": "The heading tag, `h1` to `h6`. It has no default: only the page knows its outline."
+                },
+                {
+                    "name": "src",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "Address of a picture for the title. It is decoration, so it has no `alt`. Unset: no picture."
+                },
+                {
+                    "name": "picture",
+                    "type": "'behind' | 'overlay' | 'clipped'",
+                    "kind": "choice",
+                    "values": [
+                        "behind",
+                        "overlay",
+                        "clipped"
+                    ],
+                    "required": false,
+                    "unset": "behind",
+                    "description": "Where the picture of `src` goes: `behind` the text, `overlay` under a dark veil with white text, `clipped` seen through the letters only. Needs `src`. Unset: `behind`."
+                },
+                {
+                    "name": "letters",
+                    "type": "'gradient' | 'depth' | 'outlined' | 'shadow'",
+                    "kind": "choice",
+                    "values": [
+                        "gradient",
+                        "depth",
+                        "outlined",
+                        "shadow"
+                    ],
+                    "required": false,
+                    "description": "How the letters are drawn. Over a drawing or a picture only `outlined` shows. Unset: plain letters."
+                },
+                {
+                    "name": "line",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "A line on each side of the text; with a drawing or a picture, one line behind both. Unset: none."
+                },
+                {
+                    "name": "band",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "A band behind the title, taller than the text. Unset: none."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the drawing, line, band, painted letters and coloured parts. Plain text keeps the page's colour. Unset: the role around the title, else the page's text colour."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always"
+                    ],
+                    "required": false,
+                    "description": "When the title is engaged: its parts with `when` change and outlined letters fill. `hover` answers to a focused link inside too. Unset: never."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiTypographySpecialTitleProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The words and the parts. Spaces between pieces are dropped: keep words that belong together in one `<span>`."
+                },
+                {
+                    "name": "drawing",
+                    "type": "",
+                    "description": "One `<svg aria-hidden=\"true\">` or `<img alt=\"\">`, centred behind the text. It is `1em` wide and tall until you give it a size in `em`."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "picture",
+                    "value": "behind",
+                    "classes": [
+                        "title-with-picture"
+                    ]
+                },
+                {
+                    "option": "picture",
+                    "value": "overlay",
+                    "classes": [
+                        "title-with-picture",
+                        "title-overlay"
+                    ]
+                },
+                {
+                    "option": "picture",
+                    "value": "clipped",
+                    "classes": [
+                        "title-with-picture",
+                        "title-clipped"
+                    ]
+                },
+                {
+                    "option": "letters",
+                    "value": "gradient",
+                    "classes": [
+                        "title-with-gradient"
+                    ]
+                },
+                {
+                    "option": "letters",
+                    "value": "depth",
+                    "classes": [
+                        "title-with-depth"
+                    ]
+                },
+                {
+                    "option": "letters",
+                    "value": "outlined",
+                    "classes": [
+                        "title-outlined"
+                    ]
+                },
+                {
+                    "option": "letters",
+                    "value": "shadow",
+                    "classes": [
+                        "title-with-shadow"
+                    ]
+                },
+                {
+                    "option": "line",
+                    "value": "true",
+                    "classes": [
+                        "title-with-line"
+                    ]
+                },
+                {
+                    "option": "band",
+                    "value": "true",
+                    "classes": [
+                        "title-with-band"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "typography-special-title"
+                },
+                {
+                    "part": "withDrawing",
+                    "class": "title-with-drawing"
+                },
+                {
+                    "part": "drawing",
+                    "class": "special-title-drawing"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "padding-block",
+                    "css": "--typography-special-title-padding-block",
+                    "type": "css",
+                    "start": "`0`",
+                    "description": "Room above and below the text, for a drawing or a picture taller than one line: the title does not grow with it."
+                },
+                {
+                    "name": "line-height",
+                    "css": "--typography-special-title-line-height",
+                    "type": "css",
+                    "start": "`0.2em`",
+                    "description": "Thickness of the line, not the line height of the text."
+                },
+                {
+                    "name": "line-gap",
+                    "css": "--typography-special-title-line-gap",
+                    "type": "css",
+                    "single": true,
+                    "start": "`0em`",
+                    "description": "Opening in the middle of the line behind a drawing. Always with a unit: `0em`."
+                },
+                {
+                    "name": "border-style",
+                    "css": "--typography-special-title-border-style",
+                    "type": "css",
+                    "start": "`solid`",
+                    "description": "Style of the line beside a text: `dashed`, `dotted`."
+                },
+                {
+                    "name": "depth",
+                    "css": "--typography-special-title-depth",
+                    "type": "css",
+                    "single": true,
+                    "start": "`0.12em`",
+                    "description": "How far the side of `letters=\"depth\"` reaches."
+                },
+                {
+                    "name": "outline-width",
+                    "css": "--typography-special-title-outline-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`0.03em`",
+                    "description": "Thickness of the outline of `letters=\"outlined\"`."
+                },
+                {
+                    "name": "gradient-angle",
+                    "css": "--typography-special-title-gradient-angle",
+                    "type": "css",
+                    "start": "`90deg`",
+                    "description": "Direction of the gradient of `letters=\"gradient\"`."
+                },
+                {
+                    "name": "gradient-color",
+                    "css": "--typography-special-title-gradient-color",
+                    "type": "triplet",
+                    "start": "the role colour, a step round the colour wheel",
+                    "description": "Second colour of the gradient. Unset: worked out from the role."
+                },
+                {
+                    "name": "gradient-color-opacity",
+                    "css": "--typography-special-title-gradient-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of that second colour, from 0 to 1."
+                },
+                {
+                    "name": "image-size",
+                    "css": "--typography-special-title-image-size",
+                    "type": "css",
+                    "start": "`auto`; `cover` with `title-overlay` and `title-clipped`",
+                    "description": "Size of the picture, as `background-size`."
+                },
+                {
+                    "name": "overlay-opacity",
+                    "css": "--typography-special-title-overlay-opacity",
+                    "type": "number",
+                    "start": "`0`; `0.5` with `title-overlay`",
+                    "description": "Strength of the veil over the picture of `src`, from 0 to 1."
+                },
+                {
+                    "name": "overlay-color",
+                    "css": "--typography-special-title-overlay-color",
+                    "type": "triplet",
+                    "start": "`0 0 0`",
+                    "description": "Colour of the veil."
+                },
+                {
+                    "name": "adjust",
+                    "css": "--typography-special-title-adjust",
+                    "type": "css",
+                    "start": "`0`",
+                    "description": "Top margin of an enlarged part: a negative length lifts it."
+                },
+                {
+                    "name": "line-duration",
+                    "css": "--typography-special-title-line-duration",
+                    "type": "css",
+                    "start": "`0.2s`",
+                    "description": "Time a part takes to appear, and outlined letters to fill."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--typography-special-title-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Drawing, line, gradient, side, outlined letters, coloured and highlighted parts, text on a band."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--typography-special-title-on-main-color",
+                    "type": "triplet",
+                    "start": "`--on-main-color`, then `--on-surface` (band) or `--surface`",
+                    "description": "The band, and the text of a highlighted part."
+                },
+                {
+                    "name": "text-color",
+                    "css": "--typography-special-title-text-color",
+                    "type": "triplet",
+                    "start": "`--on-surface`; white with `title-overlay`",
+                    "description": "Text of a title with a drawing or a picture."
+                },
+                {
+                    "name": "background-color",
+                    "css": "--typography-special-title-background-color",
+                    "type": "triplet",
+                    "start": "`--background-color`, `--background`, `--surface`, then the reverse of the text colour",
+                    "description": "What lies behind a title with a drawing or a picture: the box of the drawing and the soft edge of the letters."
+                },
+                {
+                    "name": "shadow-color",
+                    "css": "--typography-special-title-shadow-color",
+                    "type": "triplet",
+                    "start": "`--shadow-color`, then `0 0 0`",
+                    "description": "Colour of the soft shadow."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--typography-special-title-main-color-opacity",
+                    "type": "number",
+                    "start": "`--main-color-opacity`, then `1`",
+                    "description": "Opacity of the main colour, from 0 to 1."
+                },
+                {
+                    "name": "on-main-color-opacity",
+                    "css": "--typography-special-title-on-main-color-opacity",
+                    "type": "number",
+                    "start": "`--on-main-color-opacity`, then `1`",
+                    "description": "Opacity of the band and of the text of a highlighted part, from 0 to 1."
+                },
+                {
+                    "name": "text-color-opacity",
+                    "css": "--typography-special-title-text-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the text over a drawing or a picture, from 0 to 1."
+                },
+                {
+                    "name": "background-color-opacity",
+                    "css": "--typography-special-title-background-color-opacity",
+                    "type": "number",
+                    "start": "`--background-color-opacity`, then `1`",
+                    "description": "Opacity of the box of the drawing. 0 shows what is behind it."
+                }
+            ]
+        },
+        {
+            "name": "UiTypographySpecialTitlePart",
+            "description": "One piece of a special title.",
+            "props": [
+                {
+                    "name": "enlarge",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Twice the size, never broken into lines. Unset: the title's size."
+                },
+                {
+                    "name": "colored",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Text in the role's colour. Unset: the title's colour."
+                },
+                {
+                    "name": "highlight",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "On a fill of the role's colour, with the role's text colour. It wins over `colored`. Unset: no fill."
+                },
+                {
+                    "name": "when",
+                    "type": "'appear' | 'disappear'",
+                    "kind": "choice",
+                    "values": [
+                        "appear",
+                        "disappear"
+                    ],
+                    "required": false,
+                    "description": "Shown, or hidden, only while the title is engaged. One short word: it never breaks into lines. Unset: always shown."
+                },
+                {
+                    "name": "as",
+                    "type": "'span' | 'b' | 'strong' | 'em'",
+                    "kind": "choice",
+                    "values": [
+                        "span",
+                        "b",
+                        "strong",
+                        "em"
+                    ],
+                    "required": false,
+                    "default": "'span'",
+                    "description": "The tag. Unset: `span`."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The text of the part."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "enlarge",
+                    "value": "true",
+                    "classes": [
+                        "special-title-enlarge"
+                    ]
+                },
+                {
+                    "option": "colored",
+                    "value": "true",
+                    "classes": [
+                        "special-title-color"
+                    ]
+                },
+                {
+                    "option": "highlight",
+                    "value": "true",
+                    "classes": [
+                        "special-title-highlight"
+                    ]
+                },
+                {
+                    "option": "when",
+                    "value": "appear",
+                    "classes": [
+                        "special-title-appear-on-active"
+                    ]
+                },
+                {
+                    "option": "when",
+                    "value": "disappear",
+                    "classes": [
+                        "special-title-disappear-on-active"
+                    ]
+                }
+            ],
+            "parts": [],
+            "hostClasses": [],
+            "variables": []
+        }
+    ],
+    "types": []
+}

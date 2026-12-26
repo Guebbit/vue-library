@@ -1,0 +1,352 @@
+{
+    "folder": "dialog",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiDialog",
+            "description": "css-ui's dialog. The button that opens it is yours: `@click`, or `commandfor` with its `id`.",
+            "props": [
+                {
+                    "name": "open",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "unset": "closed",
+                    "description": "Whether it is open, for `v-model:open`. Unset: closed at first, then it keeps its own state."
+                },
+                {
+                    "name": "id",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The id of the dialog, for a button's `commandfor`. Unset: one is made."
+                },
+                {
+                    "name": "title",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The heading, which also names the dialog. The slot `title` wins. Without one, set `label`."
+                },
+                {
+                    "name": "headingLevel",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6",
+                    "kind": "choice",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6
+                    ],
+                    "required": false,
+                    "default": "3",
+                    "description": "Level of the heading, 1 to 6."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name of a dialog without a title. Not used when there is one."
+                },
+                {
+                    "name": "nonModal",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The page behind stays in use, and there is no dark layer. Escape does not close it, unless `closedby` says so. Read when it opens."
+                },
+                {
+                    "name": "closedby",
+                    "type": "'any' | 'closerequest' | 'none'",
+                    "kind": "choice",
+                    "values": [
+                        "any",
+                        "closerequest",
+                        "none"
+                    ],
+                    "required": false,
+                    "unset": "closerequest, and none with nonModal",
+                    "description": "What closes it besides its buttons: `closerequest` is Escape or the phone's back gesture, `any` also a click outside, `none` nothing. Unset: `closerequest`, and `none` with `nonModal`."
+                },
+                {
+                    "name": "noClose",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Leaves the close button out. Then give another way to close it."
+                },
+                {
+                    "name": "closeLabel",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "default": "'Close'",
+                    "description": "The accessible name of the close button."
+                },
+                {
+                    "name": "placement",
+                    "type": "'center' | 'start' | 'end' | 'bottom'",
+                    "kind": "choice",
+                    "values": [
+                        "center",
+                        "start",
+                        "end",
+                        "bottom"
+                    ],
+                    "required": false,
+                    "unset": "center",
+                    "description": "Where it stands. `start` and `end` are a drawer at the side where the text starts or ends, `bottom` is a sheet from below. Unset: in the middle."
+                },
+                {
+                    "name": "size",
+                    "type": "'sm' | 'md' | 'lg'",
+                    "kind": "choice",
+                    "values": [
+                        "sm",
+                        "md",
+                        "lg"
+                    ],
+                    "required": false,
+                    "unset": "md",
+                    "description": "Width: `sm` is 22em, `lg` 48em. Unset is `md`, 32em."
+                },
+                {
+                    "name": "formScope",
+                    "type": "'actions' | 'all'",
+                    "kind": "choice",
+                    "values": [
+                        "actions",
+                        "all"
+                    ],
+                    "required": false,
+                    "description": "Which part is a form that closes the dialog. `actions`: the slot `actions`, for a question. `all`: title, content and actions, for fields: Enter sends them. Unset: none. The buttons that close need `type=\"submit\"`."
+                },
+                {
+                    "name": "contentAs",
+                    "type": "'div' | 'nav'",
+                    "kind": "choice",
+                    "values": [
+                        "div",
+                        "nav"
+                    ],
+                    "required": false,
+                    "default": "'div'",
+                    "description": "The element of the content. Give a `nav` its name through `contentAttrs`."
+                },
+                {
+                    "name": "contentAttrs",
+                    "type": "HTMLAttributes",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Attributes, `class` and `style` for the element of the content. Unset: none."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the line; the buttons inside take it too. Unset: the line has the colour of the text."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiDialogProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values. They are written on the dialog itself."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "title",
+                    "type": "",
+                    "description": "The heading, in place of the prop `title`. Text only."
+                },
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The content. Only this part scrolls."
+                },
+                {
+                    "name": "actions",
+                    "type": "",
+                    "description": "The buttons, in the last row. They wrap on a narrow screen."
+                }
+            ],
+            "events": [
+                {
+                    "name": "close",
+                    "type": "[value: string]",
+                    "description": "It has closed. `value` is that of the button that did it, else an empty text. Comes after `update:open`, also for a change of your own."
+                },
+                {
+                    "name": "update:open",
+                    "type": "[open: boolean]",
+                    "description": "It was opened or closed by the user or by a native command. Not sent for a change of your own."
+                }
+            ],
+            "classes": [
+                {
+                    "option": "placement",
+                    "value": "center",
+                    "classes": []
+                },
+                {
+                    "option": "placement",
+                    "value": "start",
+                    "classes": [
+                        "dialog-start"
+                    ]
+                },
+                {
+                    "option": "placement",
+                    "value": "end",
+                    "classes": [
+                        "dialog-end"
+                    ]
+                },
+                {
+                    "option": "placement",
+                    "value": "bottom",
+                    "classes": [
+                        "dialog-bottom"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "sm",
+                    "classes": [
+                        "dialog-sm"
+                    ]
+                },
+                {
+                    "option": "size",
+                    "value": "md",
+                    "classes": []
+                },
+                {
+                    "option": "size",
+                    "value": "lg",
+                    "classes": [
+                        "dialog-lg"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "dialog"
+                },
+                {
+                    "part": "header",
+                    "class": "dialog-header"
+                },
+                {
+                    "part": "title",
+                    "class": "dialog-title"
+                },
+                {
+                    "part": "close",
+                    "class": "dialog-close"
+                },
+                {
+                    "part": "content",
+                    "class": "dialog-content"
+                },
+                {
+                    "part": "footer",
+                    "class": "dialog-footer"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "width",
+                    "css": "--dialog-width",
+                    "type": "css",
+                    "start": "`32em`",
+                    "description": "Width of the box, a drawer or a sheet; never more than the screen. Wins over `size`."
+                },
+                {
+                    "name": "inset",
+                    "css": "--dialog-inset",
+                    "type": "css",
+                    "single": true,
+                    "start": "`16px`",
+                    "description": "The least distance between the box and the edge of the screen."
+                },
+                {
+                    "name": "padding",
+                    "css": "--dialog-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`",
+                    "description": "Padding of the parts. Half of it lies between two parts."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--dialog-border-radius",
+                    "type": "css",
+                    "start": "`2px`",
+                    "description": "Corner of the box. A drawer and a sheet have none at the edge of the screen."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--dialog-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`4px`",
+                    "description": "Height of the coloured line along the first edge. With a unit: `'0px'` for none, not `'0'`."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--dialog-main-color",
+                    "type": "triplet",
+                    "start": "the role's `--main-color`, then the text colour",
+                    "description": "Colour of that line, in place of the role's."
+                },
+                {
+                    "name": "overlay-opacity",
+                    "css": "--dialog-overlay-opacity",
+                    "type": "number",
+                    "start": "`0.5`",
+                    "description": "Opacity of the layer over the page behind, 0 to 1."
+                },
+                {
+                    "name": "overlay-color",
+                    "css": "--dialog-overlay-color",
+                    "type": "triplet",
+                    "start": "`--overlay-color`, then black",
+                    "description": "Colour of that layer."
+                },
+                {
+                    "name": "layer",
+                    "css": "--dialog-layer",
+                    "type": "number",
+                    "start": "`100`",
+                    "description": "How high (z-index) a dialog with `nonModal` lies. A modal one is over everything."
+                },
+                {
+                    "name": "duration",
+                    "css": "--dialog-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "Time of the opening. Closing takes two thirds of it."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

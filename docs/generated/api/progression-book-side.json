@@ -1,0 +1,163 @@
+{
+    "folder": "progression-book-side",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiProgressionBookSide",
+            "description": "css-ui's book seen from the side.",
+            "props": [
+                {
+                    "name": "label",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The accessible name: a screen reader hears a progress indicator with this name. Unset or blank: the drawing is hidden from screen readers, which is right beside a visible text."
+                },
+                {
+                    "name": "animate",
+                    "type": "'hover' | 'active' | 'always' | 'once'",
+                    "kind": "choice",
+                    "values": [
+                        "hover",
+                        "active",
+                        "always",
+                        "once"
+                    ],
+                    "required": false,
+                    "unset": "still",
+                    "description": "Unset: stands still, closed. `always` keeps turning the pages, `active` does while the prop `active` is set, `hover` under the mouse pointer and never on a touch screen, `once` plays one loop and ends closed. A new `key` on the component plays `once` again."
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Selected: writes the class `active`, which `animate=\"active\"` answers to. Only a look."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Faded and closed, whatever `animate` says. Unset: neither. What a screen reader hears does not change: say it in `label`, \"Loading, paused\"."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the book. Unset takes the role of the element around it, else the page's text colour."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiProgressionBookSideProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [],
+            "events": [],
+            "classes": [
+                {
+                    "option": "animate",
+                    "value": "hover",
+                    "classes": [
+                        "animate-on-hover"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "active",
+                    "classes": [
+                        "animate-on-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "always",
+                    "classes": [
+                        "animate-active"
+                    ]
+                },
+                {
+                    "option": "animate",
+                    "value": "once",
+                    "classes": [
+                        "animate-once"
+                    ]
+                },
+                {
+                    "option": "active",
+                    "value": "true",
+                    "classes": [
+                        "active"
+                    ]
+                },
+                {
+                    "option": "disabled",
+                    "value": "true",
+                    "classes": [
+                        "disabled"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "progression-book-side"
+                },
+                {
+                    "part": "book",
+                    "class": "book"
+                },
+                {
+                    "part": "pages",
+                    "class": "pages"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "size",
+                    "css": "--progression-book-side-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`216px`",
+                    "description": "Width of the whole drawing, a length; the height is 0.65 times this. A percentage is of the text size, not of the container."
+                },
+                {
+                    "name": "duration",
+                    "css": "--progression-book-side-duration",
+                    "type": "css",
+                    "start": "`7s`",
+                    "description": "Time of one whole loop, forth and back."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--progression-book-side-main-color",
+                    "type": "triplet",
+                    "start": "`--main-color`, then `--on-surface`",
+                    "description": "Colour of the book, three numbers without an opacity. Wins over `color`."
+                },
+                {
+                    "name": "main-color-opacity",
+                    "css": "--progression-book-side-main-color-opacity",
+                    "type": "number",
+                    "start": "`--main-color-opacity`, then `1`",
+                    "description": "Opacity of the whole book, from 0 to 1. Not used while `disabled`, which has its own."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

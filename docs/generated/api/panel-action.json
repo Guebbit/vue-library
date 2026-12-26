@@ -1,0 +1,382 @@
+{
+    "folder": "panel-action",
+    "level": "molecule",
+    "components": [
+        {
+            "name": "UiPanelAction",
+            "description": "css-ui's panel with a title, a text and buttons.",
+            "props": [
+                {
+                    "name": "title",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The title, drawn as a heading. The slot `title` wins over it. Unset: no heading."
+                },
+                {
+                    "name": "headingLevel",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6",
+                    "kind": "choice",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6
+                    ],
+                    "required": false,
+                    "default": "3",
+                    "description": "Level of the heading, 1 to 6. It changes the tag, not the look."
+                },
+                {
+                    "name": "text",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The text under the title, as one paragraph. For more, use the default slot. Unset: no paragraph."
+                },
+                {
+                    "name": "image",
+                    "type": "ImageSource",
+                    "kind": "other",
+                    "required": false,
+                    "description": "The picture behind the text. `alt` is required: `''` when it only decorates. Unset: no picture; the slot `media` takes a video or anything else."
+                },
+                {
+                    "name": "overlay",
+                    "type": "'gradient' | false | true",
+                    "kind": "choice",
+                    "values": [
+                        "gradient",
+                        false,
+                        true
+                    ],
+                    "required": false,
+                    "default": "false",
+                    "description": "Dark layer between picture and text. `gradient` darkens only the foot: use it with `placement=\"bottom\"`. Unset: the text has only its shadow, enough on a dark picture, not on a light one."
+                },
+                {
+                    "name": "placement",
+                    "type": "'top' | 'center' | 'bottom'",
+                    "kind": "choice",
+                    "values": [
+                        "top",
+                        "center",
+                        "bottom"
+                    ],
+                    "required": false,
+                    "unset": "top",
+                    "description": "Where title, text and actions stand in a panel taller than they are. `center` also centres the lines, unless the actions stand beside the text. Unset: at the top."
+                },
+                {
+                    "name": "actionsPlacement",
+                    "type": "'below' | 'left' | 'right'",
+                    "kind": "choice",
+                    "values": [
+                        "below",
+                        "left",
+                        "right"
+                    ],
+                    "required": false,
+                    "unset": "below",
+                    "description": "Where the actions stand. `left` and `right` put them beside the text while there is room, else under it; on right-to-left pages the two sides change places. Unset: below."
+                },
+                {
+                    "name": "sizeFromMedia",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "The picture sets the height of the panel. Keep the text short: a longer one runs out at the bottom. Unset: the content sets it, and `min-height` makes it taller."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role of the buttons inside. It never colours the panel. Unset: the buttons keep the colours around the panel."
+                },
+                {
+                    "name": "as",
+                    "type": "'div' | 'section' | 'header' | 'article'",
+                    "kind": "choice",
+                    "values": [
+                        "div",
+                        "section",
+                        "header",
+                        "article"
+                    ],
+                    "required": false,
+                    "default": "'div'",
+                    "description": "Tag of the panel."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiPanelActionProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "title",
+                    "type": "",
+                    "description": "What stands inside the heading, in place of `title`."
+                },
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "More content after `text`. Give elements, not bare text: spacing and line length are set on elements."
+                },
+                {
+                    "name": "actions",
+                    "type": "",
+                    "description": "The buttons. The panel lays out their row; their look is the button's own."
+                },
+                {
+                    "name": "media",
+                    "type": "",
+                    "description": "A video, a `<div>` with a CSS picture, or an iframe inside a `<div>`. Each top element becomes a layer behind the text, after `image`; the last one lies in front."
+                }
+            ],
+            "events": [],
+            "classes": [
+                {
+                    "option": "overlay",
+                    "value": "gradient",
+                    "classes": [
+                        "panel-overlay-gradient"
+                    ]
+                },
+                {
+                    "option": "placement",
+                    "value": "top",
+                    "classes": []
+                },
+                {
+                    "option": "placement",
+                    "value": "center",
+                    "classes": [
+                        "centered-mode"
+                    ]
+                },
+                {
+                    "option": "placement",
+                    "value": "bottom",
+                    "classes": [
+                        "bottom-mode"
+                    ]
+                },
+                {
+                    "option": "sizeFromMedia",
+                    "value": "true",
+                    "classes": [
+                        "content-size-mode"
+                    ]
+                },
+                {
+                    "option": "actionsPlacement",
+                    "value": "below",
+                    "classes": []
+                },
+                {
+                    "option": "actionsPlacement",
+                    "value": "left",
+                    "classes": [
+                        "panel-left-actions"
+                    ]
+                },
+                {
+                    "option": "actionsPlacement",
+                    "value": "right",
+                    "classes": [
+                        "panel-right-actions"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "panel-action"
+                },
+                {
+                    "part": "overlay",
+                    "class": "panel-overlay"
+                },
+                {
+                    "part": "background",
+                    "class": "panel-background"
+                },
+                {
+                    "part": "content",
+                    "class": "panel-content"
+                },
+                {
+                    "part": "title",
+                    "class": "panel-title"
+                },
+                {
+                    "part": "actions",
+                    "class": "panel-actions"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "overlay-opacity",
+                    "css": "--panel-action-overlay-opacity",
+                    "type": "number",
+                    "start": "`0.75`",
+                    "description": "Opacity of the scrim, from 0 to 1. Unset: 0.75."
+                },
+                {
+                    "name": "overlay-color",
+                    "css": "--panel-action-overlay-color",
+                    "type": "triplet",
+                    "start": "`0 0 0`",
+                    "description": "Colour of the scrim. Unset: black, whatever the theme."
+                },
+                {
+                    "name": "on-overlay-color",
+                    "css": "--panel-action-on-overlay-color",
+                    "type": "triplet",
+                    "start": "`255 255 255`",
+                    "description": "Colour of the content while there is a picture or a scrim. Unset: white, whatever the theme."
+                },
+                {
+                    "name": "padding",
+                    "css": "--panel-action-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24px`",
+                    "description": "Padding of the content, and the space before the actions. Half of it lies between two other parts, and between two actions."
+                },
+                {
+                    "name": "overlay-image",
+                    "css": "--panel-action-overlay-image",
+                    "type": "css",
+                    "start": "none; set by `panel-overlay-gradient`",
+                    "description": "An image, for example a gradient, in place of the scrim's colour."
+                },
+                {
+                    "name": "background-image",
+                    "css": "--panel-action-background-image",
+                    "type": "css",
+                    "start": "`--background-image`, then `none`",
+                    "description": "`url()` of the CSS picture on a `<div>` in the slot `media`."
+                },
+                {
+                    "name": "aspect-ratio",
+                    "css": "--panel-action-aspect-ratio",
+                    "type": "css",
+                    "start": "`--aspect-ratio`, then `0`",
+                    "description": "Height of the media as a share of its width, for an iframe that sets the size: `56.25%` is 16:9."
+                },
+                {
+                    "name": "overlay-color-opacity",
+                    "css": "--panel-action-overlay-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the scrim's colour, on top of `overlay-opacity`. Unset: 1."
+                },
+                {
+                    "name": "on-overlay-color-opacity",
+                    "css": "--panel-action-on-overlay-color-opacity",
+                    "type": "number",
+                    "start": "`1`",
+                    "description": "Opacity of the content's colour. Unset: 1."
+                },
+                {
+                    "name": "text-width",
+                    "css": "--panel-action-text-width",
+                    "type": "css",
+                    "start": "`65ch`",
+                    "description": "Longest line of the title and of the text. `none`: the whole panel."
+                }
+            ]
+        }
+    ],
+    "types": [
+        {
+            "name": "ImageSource",
+            "fields": [
+                {
+                    "name": "src",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "alt",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                },
+                {
+                    "name": "width",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "height",
+                    "type": "number | string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "srcset",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "sizes",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "loading",
+                    "type": "'lazy' | 'eager'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "fetchpriority",
+                    "type": "'high' | 'low' | 'auto'",
+                    "required": false,
+                    "description": "`high`: the browser fetches it before the others, for the large picture a page opens with."
+                },
+                {
+                    "name": "decoding",
+                    "type": "'async' | 'sync' | 'auto'",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "crossorigin",
+                    "type": "'anonymous' | 'use-credentials' | ''",
+                    "required": false,
+                    "description": ""
+                },
+                {
+                    "name": "referrerpolicy",
+                    "type": "| '' | 'no-referrer' | 'no-referrer-when-downgrade' | 'origin' | 'origin-when-cross-origin' | 'same-origin' | 'strict-origin' | 'strict-origin-when-cross-origin' | 'unsafe-url'",
+                    "required": false,
+                    "description": ""
+                }
+            ],
+            "description": "A picture. The keys are the native attributes: `<img {...props.image} />`. `alt` is required and may be `''`; a bare address is not accepted, because it would hide a missing `alt`."
+        }
+    ]
+}

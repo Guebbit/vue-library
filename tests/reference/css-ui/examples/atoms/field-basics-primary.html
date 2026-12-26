@@ -1,0 +1,44 @@
+<!-- #region help -->
+<div class="field use-brand" style="width: 20em; max-width: 100%">
+    <label class="field-label" for="fb-email">Email</label>
+    <div class="input use-brand input-outlined animate-on-hover">
+        <input id="fb-email" type="email" placeholder="name@example.com" aria-describedby="fb-email-help" />
+    </div>
+    <p class="field-help" id="fb-email-help">We send the tickets to this address.</p>
+</div>
+<!-- #endregion help -->
+<!-- #region required -->
+<div class="field use-brand field-required" style="width: 20em; max-width: 100%">
+    <label class="field-label" for="fb-name">Name on the ticket</label>
+    <div class="input use-brand input-outlined animate-on-hover">
+        <input id="fb-name" type="text" value="Inês Duarte" required />
+    </div>
+</div>
+<!-- #endregion required -->
+<!-- #region error -->
+<div class="field use-brand field-required" style="width: 20em; max-width: 100%">
+    <label class="field-label" for="fb-card">Card number</label>
+    <div class="input use-brand input-outlined animate-on-hover">
+        <input id="fb-card" type="text" inputmode="numeric" value="4242 4242 42" required aria-invalid="true" aria-describedby="fb-card-help" aria-errormessage="fb-card-error" />
+    </div>
+    <p class="field-help" id="fb-card-help">The 16 digits on the front.</p>
+    <p class="field-error" aria-live="polite" id="fb-card-error">Six digits are missing.</p>
+</div>
+<!-- #endregion error -->
+<!-- #region counter -->
+<div class="field use-brand" style="width: 20em; max-width: 100%">
+    <label class="field-label" for="fb-note">Note for the host</label>
+    <div class="input use-brand input-tonal animate-on-hover">
+        <textarea id="fb-note" maxlength="140" aria-describedby="fb-note-help fb-note-count">We land at 22:40 and reach the house by taxi.</textarea>
+    </div>
+    <p class="field-help" id="fb-note-help">Arrival time, allergies, a cot.</p>
+    <span class="field-counter" id="fb-note-count">46 / 140</span>
+</div>
+<!-- #endregion counter -->
+<!-- #region native -->
+<div class="field use-brand" style="width: 20em; max-width: 100%">
+    <label class="field-label" for="fb-plain">A plain native control</label>
+    <input id="fb-plain" type="text" value="No Input around it" aria-describedby="fb-plain-help" />
+    <p class="field-help" id="fb-plain-help">Field needs nothing of Input.</p>
+</div>
+<!-- #endregion native -->

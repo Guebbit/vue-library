@@ -1,0 +1,23 @@
+- group "What we do":
+  - list:
+    - listitem:
+      - paragraph: Service
+      - heading "Shops that sell while you sleep" [level=3]
+      - paragraph: Catalogue, payments and stock in one place, ready in six weeks.
+      - paragraph:
+        - link "How a shop is built":
+          - /url: "#boxed"
+    - listitem:
+      - paragraph: Service
+      - heading "A name people remember" [level=3]
+      - paragraph: Logo, colours and a voice. One small book holds all of it.
+      - paragraph:
+        - link "See three brands":
+          - /url: "#boxed"
+    - listitem:
+      - text: 24/7
+      - heading "Care after the launch" [level=3]
+      - paragraph: Someone answers at night too. Updates and backups are on us.
+      - paragraph:
+        - link "Read the care plan":
+          - /url: "#boxed"

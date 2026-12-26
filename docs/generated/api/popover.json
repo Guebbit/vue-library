@@ -1,0 +1,339 @@
+{
+    "folder": "popover",
+    "level": "atom",
+    "components": [
+        {
+            "name": "UiPopover",
+            "description": "css-ui's popover. The button that opens it is yours, and names its `id`.",
+            "props": [
+                {
+                    "name": "id",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "The id its button names: `popovertarget=\"…\"`. Needed, except with `inPage`."
+                },
+                {
+                    "name": "open",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "unset": "closed",
+                    "description": "Whether it is open, for `v-model:open`. Unset: closed at first, then it keeps its own state."
+                },
+                {
+                    "name": "inPage",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "No popover but a note: always there, in its place in the page. Then `placement` only gives it an arrow."
+                },
+                {
+                    "name": "title",
+                    "type": "string",
+                    "kind": "text",
+                    "required": false,
+                    "description": "A short heading. The slot `title` wins. Unset: none."
+                },
+                {
+                    "name": "headingLevel",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6",
+                    "kind": "choice",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6
+                    ],
+                    "required": false,
+                    "default": "3",
+                    "description": "Level of the heading, 1 to 6."
+                },
+                {
+                    "name": "placement",
+                    "type": "'bottom' | 'top' | 'start' | 'end'",
+                    "kind": "choice",
+                    "values": [
+                        "bottom",
+                        "top",
+                        "start",
+                        "end"
+                    ],
+                    "required": false,
+                    "unset": "bottom",
+                    "description": "Where it stands: under its button, over it (`top`), or beside it, where the text starts or ends. It turns over where there is no room. Unset: `bottom`. With `inPage`, `top`, `start` and `end` give the arrow toward what lies on the other side; unset gives none."
+                },
+                {
+                    "name": "align",
+                    "type": "'center' | 'start' | 'end'",
+                    "kind": "choice",
+                    "values": [
+                        "center",
+                        "start",
+                        "end"
+                    ],
+                    "required": false,
+                    "unset": "center",
+                    "description": "Along its button: the two start, or end, on one line. Unset: in the middle."
+                },
+                {
+                    "name": "variant",
+                    "type": "'filled' | 'outlined' | 'tonal'",
+                    "kind": "choice",
+                    "values": [
+                        "filled",
+                        "outlined",
+                        "tonal"
+                    ],
+                    "required": false,
+                    "unset": "filled",
+                    "description": "Fill and border: a line in the role colour, or a pale tint of it. Unset: filled with the role, or with the page's surface. Not for a `tooltip`."
+                },
+                {
+                    "name": "tooltip",
+                    "type": "boolean",
+                    "kind": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "description": "Small, for a few words, in the page's colours reversed or in the role. Add `interestfor` to its button to open it for the pointer and the focus too."
+                },
+                {
+                    "name": "color",
+                    "type": "'primary' | 'secondary' | 'success' | 'error' | 'surface'",
+                    "kind": "choice",
+                    "values": [
+                        "primary",
+                        "secondary",
+                        "success",
+                        "error",
+                        "surface"
+                    ],
+                    "required": false,
+                    "description": "Colour role. Unset takes the colours of the page; the buttons inside take the role too."
+                },
+                {
+                    "name": "vars",
+                    "type": "UiPopoverProps['vars']",
+                    "kind": "vars",
+                    "required": false,
+                    "description": "css-ui's variables of this component, without their prefix. Unset: css-ui's values. They are written on the box itself."
+                }
+            ],
+            "slots": [
+                {
+                    "name": "title",
+                    "type": "",
+                    "description": "The heading, in place of the prop `title`."
+                },
+                {
+                    "name": "default",
+                    "type": "",
+                    "description": "The text. It scrolls when the box is as tall as it may be."
+                },
+                {
+                    "name": "actions",
+                    "type": "",
+                    "description": "The buttons, at the end of the last row."
+                }
+            ],
+            "events": [
+                {
+                    "name": "update:open",
+                    "type": "[open: boolean]",
+                    "description": "It was opened or closed by the user, by its button or by another popover. Not sent for a change of your own."
+                }
+            ],
+            "classes": [
+                {
+                    "option": "placement",
+                    "value": "bottom",
+                    "classes": []
+                },
+                {
+                    "option": "placement",
+                    "value": "top",
+                    "classes": [
+                        "popover-top"
+                    ]
+                },
+                {
+                    "option": "placement",
+                    "value": "start",
+                    "classes": [
+                        "popover-start"
+                    ]
+                },
+                {
+                    "option": "placement",
+                    "value": "end",
+                    "classes": [
+                        "popover-end"
+                    ]
+                },
+                {
+                    "option": "align",
+                    "value": "center",
+                    "classes": []
+                },
+                {
+                    "option": "align",
+                    "value": "start",
+                    "classes": [
+                        "popover-align-start"
+                    ]
+                },
+                {
+                    "option": "align",
+                    "value": "end",
+                    "classes": [
+                        "popover-align-end"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "filled",
+                    "classes": []
+                },
+                {
+                    "option": "variant",
+                    "value": "outlined",
+                    "classes": [
+                        "popover-outlined"
+                    ]
+                },
+                {
+                    "option": "variant",
+                    "value": "tonal",
+                    "classes": [
+                        "popover-tonal"
+                    ]
+                },
+                {
+                    "option": "tooltip",
+                    "value": "true",
+                    "classes": [
+                        "popover-tooltip"
+                    ]
+                }
+            ],
+            "parts": [
+                {
+                    "part": "root",
+                    "class": "popover"
+                },
+                {
+                    "part": "title",
+                    "class": "popover-header"
+                },
+                {
+                    "part": "content",
+                    "class": "popover-content"
+                },
+                {
+                    "part": "footer",
+                    "class": "popover-footer"
+                }
+            ],
+            "hostClasses": [],
+            "variables": [
+                {
+                    "name": "padding",
+                    "css": "--popover-padding",
+                    "type": "css",
+                    "single": true,
+                    "start": "`16px`",
+                    "description": "Padding at the edge of the box. Half of it lies between two parts."
+                },
+                {
+                    "name": "border-radius",
+                    "css": "--popover-border-radius",
+                    "type": "css",
+                    "single": true,
+                    "start": "`8px`",
+                    "description": "Corner of the box."
+                },
+                {
+                    "name": "border-width",
+                    "css": "--popover-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`1px`",
+                    "description": "Line around the box and its arrow, with its unit."
+                },
+                {
+                    "name": "outlined-border-width",
+                    "css": "--popover-outlined-border-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`2px`",
+                    "description": "The same line with `variant=\"outlined\"`."
+                },
+                {
+                    "name": "arrow-size",
+                    "css": "--popover-arrow-size",
+                    "type": "css",
+                    "single": true,
+                    "start": "`8px`",
+                    "description": "How far the arrow reaches out of the box. With a unit: `'0px'` for none, not `'0'`."
+                },
+                {
+                    "name": "gap",
+                    "css": "--popover-gap",
+                    "type": "css",
+                    "single": true,
+                    "start": "`4px`",
+                    "description": "Distance between the arrow and the button."
+                },
+                {
+                    "name": "max-width",
+                    "css": "--popover-max-width",
+                    "type": "css",
+                    "single": true,
+                    "start": "`20em`",
+                    "description": "Never wider than this, nor than the screen."
+                },
+                {
+                    "name": "max-height",
+                    "css": "--popover-max-height",
+                    "type": "css",
+                    "single": true,
+                    "start": "`24em`",
+                    "description": "Never taller than this, nor than the room there is: then the text scrolls."
+                },
+                {
+                    "name": "tonal-opacity",
+                    "css": "--popover-tonal-opacity",
+                    "type": "css",
+                    "start": "`12%`",
+                    "description": "Share of the role in the fill of `variant=\"tonal\"`: a percentage, `'12%'`."
+                },
+                {
+                    "name": "duration",
+                    "css": "--popover-duration",
+                    "type": "css",
+                    "single": true,
+                    "start": "`var(--duration, 0.3s)`",
+                    "description": "It arrives in two thirds of this time and leaves in half."
+                },
+                {
+                    "name": "main-color",
+                    "css": "--popover-main-color",
+                    "type": "triplet",
+                    "start": "the role, then `--surface` and `--on-surface`",
+                    "description": "Colour of the box, in place of the role's."
+                },
+                {
+                    "name": "on-main-color",
+                    "css": "--popover-on-main-color",
+                    "type": "triplet",
+                    "start": "the role, then `--surface` and `--on-surface`",
+                    "description": "Colour of its text."
+                }
+            ]
+        }
+    ],
+    "types": []
+}

@@ -1,0 +1,30 @@
+{
+    "extends": "@vue/tsconfig/tsconfig.dom.json",
+    // The site's config and theme. Example files are reached by glob or address, never by a typed
+    // import: tsconfig.examples.json alone knows their extra colour roles.
+    "include": [
+        "./**/*",
+        "../examples/types.ts",
+        "../../scripts/docs/**/*.ts",
+        "../../scripts/css-ui/class-lists.ts",
+        "../../scripts/generated-files.ts",
+        "../../scripts/git-base.ts",
+        "../../src/**/*",
+        "../../vite.shared.ts"
+    ],
+    "exclude": ["./dist/**", "./cache/**"],
+    "compilerOptions": {
+        "composite": true,
+        "noEmit": true,
+        "tsBuildInfoFile": "../../node_modules/.tmp/tsconfig.docs.tsbuildinfo",
+
+        "lib": ["ESNext", "DOM", "DOM.Iterable"],
+        "types": ["node"],
+
+        // The same map as `sourceAlias` in vite.shared.ts: the package name means our source.
+        "paths": {
+            "@guebbit/vue-ui": ["../../src/index.ts"],
+            "@guebbit/vue-ui/*": ["../../src/components/*/index.ts", "../../src/*.ts"]
+        }
+    }
+}

@@ -426,7 +426,7 @@
         "@storybook/vue3-vite": "^11.0.7",
         "@stryker-mutator/core": "^10.0.0",
         "@stryker-mutator/vitest-runner": "^10.0.0",
-        "@stylistic/eslint-plugin": "^5.10.0",
+        "@stylistic/eslint-plugin": "^6.0.1",
         "@tsconfig/node26": "^26.0.2",
         "@types/node": "^26.6.6",
         "@types/pngjs": "^6.0.5",

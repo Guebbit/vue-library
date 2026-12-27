@@ -794,7 +794,7 @@ const buildApp = async (css: string): Promise<Map<string, string | Uint8Array>> 
             vue(),
             vueJsx()
         ],
-        build: { write: false, cssMinify: false, minify: false }
+        build: { write: false, minify: false }
     })) as Rolldown.RolldownOutput;
     return new Map(
         output.map((file) => [`/${file.fileName}`, file.type === 'chunk' ? file.code : file.source])

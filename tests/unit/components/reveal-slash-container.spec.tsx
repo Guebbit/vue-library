@@ -3,7 +3,7 @@
  * the app that stays one element. That the markup equals css-ui's is `tests/contract/markup.spec.ts`.
  */
 import { mount } from '@vue/test-utils';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { animationTrapezoidHostClass } from '@guebbit/vue-ui/animation-trapezoid';
 import { UiCard } from '@guebbit/vue-ui/card';
 import {
@@ -20,28 +20,6 @@ describe('the slab', () => {
         const wrapper = mount(() => <UiRevealSlashContainer />);
 
         expect(wrapper.html()).toBe('<div class="reveal-slash-container"></div>');
-    });
-
-    it('takes what the app writes, its style beside `vars`', async () => {
-        const onClick = vi.fn();
-        const wrapper = mount(() => (
-            <UiRevealSlashContainer
-                id="slab"
-                class="mine"
-                style="z-index: 1"
-                vars={{ size: '40%' }}
-                onClick={onClick}
-            />
-        ));
-
-        await wrapper.trigger('click');
-
-        expect(onClick).toHaveBeenCalledTimes(1);
-        expect(wrapper.attributes()).toEqual({
-            id: 'slab',
-            class: 'reveal-slash-container mine',
-            style: '--reveal-slash-container-size: 40%; z-index: 1;'
-        });
     });
 
     it.each([

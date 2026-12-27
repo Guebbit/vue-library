@@ -1,5 +1,7 @@
 # Contributing
 
+Whoever takes part keeps to the [code of conduct](CODE_OF_CONDUCT.md).
+
 ## Set up
 
 Node and npm in the versions of `devEngines` in `package.json`; with nvm, `nvm use` takes the one of `.nvmrc`.
@@ -26,7 +28,7 @@ From quick to slow.
 | before a pull request is merged                                 | `npm run complete`: that, the package, the site and the browsers                                                                                                                |
 | after a change of the package's entries or of "Getting started" | `npm run build && npm run test:install`: a real install in an empty folder. It needs the network                                                                                |
 
-The hook of a commit runs the third line on its own. CI runs all of them, and the oldest Vue: `npm run test:oldest-vue`.
+The hook of a commit runs the third line on its own. CI runs all of them, and the oldest Vue: `npm run test:oldest-vue`. Once a week it also tries the newest one, a release candidate too: `npm run test:next-vue`. That never stops a pull request; it opens an issue.
 
 ## Browser tests
 
@@ -51,6 +53,10 @@ They combine: `npm run test:visual -- compare --grep "button/" --project=chromiu
 | `VISUAL_PORT=4410`                 | another port, for two copies of the repository at once. WebKit's container takes the next one           |
 
 A red comparison is never silenced: [A new component](docs/library/new-component.md#when-the-comparison-is-red) says what to do.
+
+### In CI
+
+There they run in parts beside each other, by browser and by file. A red part keeps its report as an artifact of the run, `playwright-report-…`, with a trace of each red test: unpack it, then `npx playwright show-report playwright-report`.
 
 ## Storybook
 
@@ -106,6 +112,22 @@ npm run test:package -- -u
 ```
 
 Until the first stable release a name changes directly, without the old one beside it. The commit says so with `!`: `feat(card)!: …`.
+
+## Mutation tests
+
+`npm run test:mutation` breaks the code of `src/internal` in hundreds of small ways and shows which breaks no unit test notices, in `reports/mutation/index.html`. Worth its few minutes after a change of that code: read what survived. There is no score to reach. For a component or a composable (`-- --mutate src/composables/use-menu-keys.ts`) the number says little: what they do is tested in real browsers, which this does not run.
+
+## Settings on GitHub
+
+What no file can switch on. Only the owner does this, once, in this order:
+
+1. `main` is the default branch and holds the workflows. The weekly ones run from there only.
+2. Make the repository public. Then a runner has the 16 GB that `npm run lint` needs: it takes nearly 6.
+3. Under Settings → General, allow squash merging only, with "Pull request title" as the default message. With the list of commits in it, one long line turns `main` red.
+4. Under Settings → Rules, ask for a pull request before `main` changes, with 0 approvals, and for two checks: `ci` and `pr-title`. `ci` speaks for every job of its file.
+5. Under Settings → Advanced Security, switch on Dependabot alerts, and CodeQL in its default setup. CI looks only at what a pull request adds, and at what an app installs.
+6. Leave Issues on: a red weekly run opens one, and closes it when it is green again.
+7. GitHub stops weekly runs after 60 days without a commit. Start them again under Actions.
 
 ## Releasing
 

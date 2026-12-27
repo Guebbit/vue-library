@@ -53,6 +53,17 @@ it('`in-page` is no popover, and warns once about `open`', () => {
     expect(warnings).toEqual([expect.stringMatching(/^UiPopoverComic.*leave out `open`/)]);
 });
 
+it('its text takes attributes beside css-ui’s class, in a tooltip too', () => {
+    const wrapper = show(
+        `<div><UiPopoverComic id="a" tooltip :content-attrs="{ class: 'mine', tabindex: 0 }">x</UiPopoverComic></div>`
+    );
+
+    expect(wrapper.get('.popover-comic > *').attributes()).toEqual({
+        class: 'popover-content mine',
+        tabindex: '0'
+    });
+});
+
 it('writes its variables on the balloon', () => {
     const wrapper = show(
         `<div><UiPopoverComic id="a" :vars="{ dots: '0px' }">x</UiPopoverComic></div>`

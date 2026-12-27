@@ -34,6 +34,7 @@ import { UiButton, UiPopover } from '@guebbit/vue-ui';
         title="In version 4"
         color="brand"
         :vars="{ 'max-height': '16em' }"
+        :content-attrs="{ tabindex: 0 }"
     >
         <p><strong>Maps.</strong> They work without a network. Load a region at home and walk.</p>
         <p>

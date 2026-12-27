@@ -38,7 +38,7 @@ Say nothing and the box lies below. Where there is no room it turns over to the 
 - The button with `popovertarget` is the anchor by itself. A script that opens the box names it: `box.showPopover({ source: button })`.
 - **Tooltip.** The examples open on a click, which works everywhere and for a finger. `interestfor` on the button opens it on hover and focus too, in Chrome and Edge 142. Link the words with `aria-describedby`.
 - The arrow is left out where the box had to move along its button, since it would point beside it. Firefox shows a popover without its arrow; a note has it there too.
-- Give the scrolling to `popover-content`: put long text in it, not straight in the box.
+- Give the scrolling to `popover-content`: put long text in it, not straight in the box. With `tabindex="0"` on it the keyboard reaches the text in Safari too.
 - Older browsers: before Chrome 129, Firefox 147 and Safari 26 the box opens in the middle of the screen. Before Chrome 114, Firefox 125 and Safari 17 it is always there, in its place in the page. It fades away in Chrome and Edge, and closes at once in Firefox and Safari.
 
 ## Classes

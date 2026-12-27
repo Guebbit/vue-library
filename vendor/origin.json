@@ -1,9 +1,9 @@
 {
     "version": "2.0.0-beta.1",
-    "snapshot": "20261225-0548",
-    "tarball": "vendor/guebbit-css-ui-2.0.0-beta.1-20261225-0548.tgz",
-    "integrity": "sha512-CWnubcGK/F0kZyAT3d7G7lu6aMrG8RjhVSLS88zDUdWv/0x5czlfh18V1+tSviU0xbD/iOSlxA3ULJkGR5AeJA==",
-    "copiedHash": "sha256-4oN3bBKfIew6BmE1S5UeVDfthnsveKqPEeY8zVLuyxM=",
-    "commit": "728bafe5a6856f7a6431b937dede03039e60859f",
+    "snapshot": "20261227-1834",
+    "tarball": "vendor/guebbit-css-ui-2.0.0-beta.1-20261227-1834.tgz",
+    "integrity": "sha512-DXEnErfdOMa68nVkB8yYDnFdJSrn/e8aIAO25tNccKOWe/dM/naY4IWU1A5AIN+C0Vmt9ift2NnIjSchBvS0Qg==",
+    "copiedHash": "sha256-jszd2l/yMrR3TDP+DdIXhAdB5nOvAGMaNXG5Fw4Mjj0=",
+    "commit": "146fa0268814c6454d208913be1597f0a2632d29",
     "uncommitted": 0
 }

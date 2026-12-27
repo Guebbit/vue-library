@@ -11,9 +11,6 @@ import { warn } from './warn';
 /** The level of a heading: the tag, no class. */
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 
-/** The level a component with a `title` takes when the app gives none. */
-export type DefaultHeadingLevel = 3;
-
 /** The levels HTML has. */
 const HEADING_LEVELS: readonly HeadingLevel[] = [1, 2, 3, 4, 5, 6];
 
@@ -63,7 +60,12 @@ export interface ImageSource {
         | 'unsafe-url';
 }
 
-/** The shared props. A component never renames one or gives it another meaning. */
+/**
+ * The shared props. A component never renames one or gives it another meaning. No code reads the
+ * list: it is for who writes a component (`docs/library/new-component.md`).
+ *
+ * @public
+ */
 export interface SharedProps {
     /** Colour role. */
     color?: Color;
@@ -90,7 +92,7 @@ export interface SharedProps {
     overline?: string;
     /** The heading text, drawn with `headingLevel`. The slot `title` wins over it. */
     title?: string;
-    /** Default {@link DefaultHeadingLevel}. */
+    /** Default `3`. */
     headingLevel?: HeadingLevel;
     /** Language of dates and numbers. Unset is `en`. */
     locale?: string;

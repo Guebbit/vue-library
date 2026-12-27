@@ -3,7 +3,17 @@
  * What stands inside css-ui's popovers: a heading, the text, the actions. A few words alone stand in
  * the box by themselves.
  */
-import { Comment, Fragment, h, isVNode, Text, type VNode, type VNodeChild } from 'vue';
+import {
+    Comment,
+    Fragment,
+    h,
+    type HTMLAttributes,
+    isVNode,
+    mergeProps,
+    Text,
+    type VNode,
+    type VNodeChild
+} from 'vue';
 import { uiClass } from '../internal/classes';
 import { type HeadingLevel, headingTag } from '../internal/shared-props';
 import { hasContent, inPlaces, orText } from '../internal/slot-class';
@@ -12,6 +22,7 @@ import { hasContent, inPlaces, orText } from '../internal/slot-class';
 export interface PopoverPartsProps {
     title?: string;
     headingLevel: HeadingLevel;
+    contentAttrs?: HTMLAttributes;
 }
 
 /** The slots it draws. */
@@ -70,7 +81,8 @@ export const usePopoverParts =
         const content = slots.default?.();
         const actions = slots.actions?.();
 
-        const isAlone = !hasContent(title) && !hasContent(actions);
+        // Attributes for the part need the part.
+        const isAlone = !hasContent(title) && !hasContent(actions) && !props.contentAttrs;
         if (isAlone && textIsBare() && lengthOf(content) <= FEW_WORDS) return [content];
 
         return inPlaces([
@@ -81,7 +93,14 @@ export const usePopoverParts =
                     [title]
                 ),
             hasContent(content) &&
-                h('div', { key: 'content', class: uiClass(parts.content) }, [content]),
+                h(
+                    'div',
+                    mergeProps(
+                        { key: 'content', class: uiClass(parts.content) },
+                        { ...props.contentAttrs }
+                    ),
+                    [content]
+                ),
             hasContent(actions) &&
                 h('div', { key: 'footer', class: uiClass(parts.footer) }, [actions])
         ]);

@@ -53,6 +53,13 @@
                     "description": "Level of the heading, 1 to 6."
                 },
                 {
+                    "name": "contentAttrs",
+                    "type": "HTMLAttributes",
+                    "kind": "other",
+                    "required": false,
+                    "description": "Attributes, `class` and `style` for the element of the text, such as `tabindex` for a long one. With them even a few words have that element. Unset: none."
+                },
+                {
                     "name": "placement",
                     "type": "'bottom' | 'top' | 'start' | 'end'",
                     "kind": "choice",

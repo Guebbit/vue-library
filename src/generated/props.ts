@@ -5661,6 +5661,8 @@ export interface UiPopoverProps {
     title?: string;
     /** Level of the heading, 1 to 6. */
     headingLevel?: HeadingLevel;
+    /** Attributes, `class` and `style` for the element of the text, such as `tabindex` for a long one. With them even a few words have that element. Unset: none. */
+    contentAttrs?: HTMLAttributes;
     /** Where it stands: under its button, over it (`top`), or beside it, where the text starts or ends. It turns over where there is no room. Unset: `bottom`. With `inPage`, `top`, `start` and `end` give the arrow toward what lies on the other side; unset gives none. */
     placement?: 'bottom' | 'top' | 'start' | 'end';
     /** Along its button: the two start, or end, on one line. Unset: in the middle. */
@@ -5714,6 +5716,8 @@ export interface UiPopoverComicProps {
     title?: string;
     /** Level of the heading, 1 to 6. */
     headingLevel?: HeadingLevel;
+    /** Attributes, `class` and `style` for the element of the text, such as `tabindex` for a long one. With them even a few words have that element. Unset: none. */
+    contentAttrs?: HTMLAttributes;
     /** Where it stands: under its button, over it (`top`), or beside it, where the text starts or ends. It turns over where there is no room. Unset: `bottom`. With `inPage`, `top`, `start` and `end` give the tail toward what lies on the other side; unset gives none. */
     placement?: 'bottom' | 'top' | 'start' | 'end';
     /** Along its button: the two start, or end, on one line. Unset: in the middle. */

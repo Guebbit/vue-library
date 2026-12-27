@@ -14,16 +14,16 @@ Every component can be rendered on a server, with Nuxt or with Vue alone, and wa
 
 ## Nuxt
 
-Install both packages as in [Getting started](/guide/getting-started#_2-install). The css goes in `nuxt.config.ts`, with your theme last, and the line for the build of Vite 8 too: <!-- doc-paths:ignore -->
+Install both packages as in [Getting started](/guide/getting-started#_2-install). The css goes in `nuxt.config.ts`, with your theme last: <!-- doc-paths:ignore -->
 
 ```ts
 export default defineNuxtConfig({
     css: [
         '@guebbit/css-ui/dist/css-ui.css',
         '@guebbit/css-ui/dist/roles.css',
+        // Your colours, last.
         '~/assets/theme.css'
-    ],
-    vite: { build: { cssMinify: false } }
+    ]
 });
 ```
 
@@ -40,3 +40,9 @@ app.mount('#reviews');
 ```
 
 Set the same prefix on the server.
+
+## A strict Content Security Policy
+
+`vars`, a progress and a few other props are written by the server as an attribute `style`. A policy without `'unsafe-inline'` drops it, and it does not come back when the page wakes up. Allow the attribute alone, and `<style>` blocks stay forbidden: `style-src 'self'; style-src-attr 'unsafe-inline'`.
+
+What is drawn first in the browser needs nothing.

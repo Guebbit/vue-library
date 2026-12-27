@@ -71,7 +71,13 @@ import { UiButton, UiDialog, UiField, UiInput } from '@guebbit/vue-ui';
     <UiButton variant="tonal" animate="hover" commandfor="dialog-long-plain" command="show-modal"
         >Read the house rules</UiButton
     >
-    <UiDialog id="dialog-long-plain" title="House rules" closedby="any" form-scope="actions">
+    <UiDialog
+        id="dialog-long-plain"
+        title="House rules"
+        closedby="any"
+        form-scope="actions"
+        :content-attrs="{ tabindex: 0 }"
+    >
         <p>
             <strong>Arrival.</strong> The keys wait in the box beside the green door from three in
             the afternoon. The code comes by message on the morning of your arrival.

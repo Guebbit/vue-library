@@ -62,17 +62,20 @@ const watchMessages = (page: Page): { take(): string[] } => {
     };
 };
 
-/** Keeps the page off the network: an outside picture is a local one, anything else is empty. */
-const closeNetwork = (page: Page): Promise<unknown> => {
-    const { origin } = new URL(pageUrl(process.env));
-    return page.route(
+/**
+ * Keeps the page off the network: an outside picture is a local one, anything else is empty.
+ *
+ * @param page - the page
+ * @param origin - the one server it may ask
+ */
+export const closeNetwork = (page: Page, origin: string): Promise<unknown> =>
+    page.route(
         (url) => url.protocol.startsWith('http') && url.origin !== origin,
         (route) =>
             route.request().resourceType() === 'image'
                 ? route.fulfill({ path: LOCAL_PICTURE, contentType: 'image/svg+xml' })
                 : route.fulfill({ body: '' })
     );
-};
 
 /**
  * Opens the page and waits until it can draw.
@@ -82,7 +85,7 @@ const closeNetwork = (page: Page): Promise<unknown> => {
  */
 export const openStage = async (page: Page): Promise<{ take(): string[] }> => {
     const messages = watchMessages(page);
-    await closeNetwork(page);
+    await closeNetwork(page, new URL(pageUrl(process.env)).origin);
     await page.goto(pageUrl(process.env));
     await page
         .waitForFunction(() => 'stage' in globalThis, undefined, { timeout: 20_000 })

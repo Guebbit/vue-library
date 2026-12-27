@@ -57,6 +57,16 @@ test('a demo opens as it stands on the page, and leads back', async ({ page, con
     await expect(opened.getByRole('heading', { level: 1 })).toHaveText(/^Button/);
 });
 
+// The switch "Right to left" sets `dir` alone: docs/guide/theming.md, "Right to left".
+test('its css asks for the direction, as css-ui does, and for no language', () => {
+    const css = globSync('storybook/**/*.css', { cwd: SITE })
+        .map((file) => readFileSync(path.join(SITE, file), 'utf8'))
+        .join('\n');
+
+    expect(css).toMatch(/\.dropdown-item[^{}]*:dir\(rtl\)/);
+    expect(css).not.toContain(':lang(');
+});
+
 test('a playground and the menu lead there too, and the name of the site back', async ({
     page,
     context

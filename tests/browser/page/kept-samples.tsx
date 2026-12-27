@@ -2,7 +2,17 @@
  * @module
  * Every component that opens a box, in a view that `<KeepAlive>` puts aside and brings back.
  */
-import { createApp, defineComponent, h, KeepAlive, nextTick, type Ref, ref, type VNode } from 'vue';
+import {
+    computed,
+    createApp,
+    defineComponent,
+    h,
+    KeepAlive,
+    nextTick,
+    type Ref,
+    ref,
+    type VNode
+} from 'vue';
 import { UiDialog } from '../../../src/components/dialog/index';
 import { UiDialogEnvelope } from '../../../src/components/dialog-envelope/index';
 import { UiDisclosure } from '../../../src/components/disclosure/index';
@@ -176,6 +186,31 @@ export const keepAndReturn = async (kind: KeptKind): Promise<KeptResult> => {
     app.unmount();
     listeners.stop();
     return { opened, leftListening, back, again };
+};
+
+/**
+ * Opens a box the app keeps open whatever it is told, goes to another view and comes back.
+ *
+ * @param kind - which box
+ * @returns whether it is open while the view is there, and when the view is back
+ */
+export const keepRefusing = async (kind: KeptKind): Promise<boolean[]> => {
+    const isAsked = ref(false);
+    const open = computed({ get: () => isAsked.value, set: () => undefined });
+    const isHere = ref(true);
+    const View = defineComponent({ render: () => h('section', KINDS[kind](open)) });
+    const app = createApp(() => h(KeepAlive, () => (isHere.value ? h(View) : undefined)));
+    app.mount(stage());
+    isAsked.value = true;
+    await settle();
+    const before = look(open).isOpen;
+    isHere.value = false;
+    await settle();
+    isHere.value = true;
+    await settle();
+    const after = look(open).isOpen;
+    app.unmount();
+    return [before, after];
 };
 
 /**

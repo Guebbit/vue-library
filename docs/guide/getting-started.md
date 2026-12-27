@@ -53,14 +53,7 @@ The order counts: css-ui, its colour roles, then your colours.
 
 This loads all of css-ui, 1.8 MB, or 160 kB as it is sent compressed. It is never wrong, and the [resolver](/guide/resolver) later loads only what you use.
 
-::: warning One line for the build
-Vite 8 cannot minify three selectors of css-ui. The dev server works, but a build stops with `Invalid state`. Until css-ui is cured, add this line to `vite.config.ts`: <!-- doc-paths:ignore -->
-
-<<< ../../tests/package/apps/getting-started/vite.config.ts#minify{ts}
-
-It has a price: your own css is not minified either. With the [resolver](/guide/resolver) you need the line only for `UiDropdown` and `UiDropdownSigns`.
-
-:::
+Does a page of yours read from right to left? See [Theming](/guide/theming#right-to-left).
 
 ## 4. Your colours
 
@@ -70,7 +63,7 @@ Write `src/theme.css`. <!-- doc-paths:ignore -->
 
 These five are the roles css-ui knows. Give all five, for some components use them by themselves. `color-scheme` is for the browser, which draws the calendar of a date field and the scrollbars to suit.
 
-For colours of your own, light and dark: [Make your theme](/guide/theme-editor) shows them on real components and writes this file.
+For colours of your own, light and dark: the [theme editor](/guide/theme-editor) shows them on real components and writes this file.
 
 ## 5. The first component
 
@@ -83,6 +76,6 @@ Start it with `npm run dev` and open the address it prints: a button in your fir
 ## Next
 
 - [All components](/#components), each with its options to play with and its code to copy.
-- [Make your theme](/guide/theme-editor): pick five colours, copy the file.
+- [Theme editor](/guide/theme-editor): pick five colours, copy the file.
 - [Theming](/guide/theming): a dark theme, and one component with other values.
 - [Loading components](/guide/resolver): without an import, and only the css in use.

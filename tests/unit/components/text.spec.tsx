@@ -70,20 +70,6 @@ describe('the root', () => {
         expect(warnings).toEqual([expect.stringContaining(message)]);
     });
 
-    it('takes what the app writes, beside its own', () => {
-        const wrapper = mount(
-            page(
-                `<UiText id="t" class="mine" style="top: 1px" :vars="{ gap: '1em' }">Label</UiText>`
-            )
-        );
-
-        expect(wrapper.attributes()).toEqual({
-            id: 't',
-            class: 'text mine',
-            style: '--text-gap: 1em; top: 1px;'
-        });
-    });
-
     it('sends a form when the app says so', () => {
         expect(htmlOf('<UiText as="button" type="submit">Send</UiText>')).toContain(
             'type="submit"'

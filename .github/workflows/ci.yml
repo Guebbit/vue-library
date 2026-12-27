@@ -1,8 +1,9 @@
 name: CI
 
-# The merge gate. Everything here runs on every pull request and on every push to `main`, and the
-# `ci` job at the bottom is the single check to require in branch protection. That rule is a GitHub
-# setting, not a file: nothing here enforces it until the repository owner creates it.
+# The merge gate. Everything here runs on every pull request and on every push to `main`. Two checks
+# are to be required in branch protection: the `ci` job at the bottom, which speaks for all others
+# here, and `pr-title` of `pr-title.yml`. That rule is a GitHub setting, not a file: nothing here
+# enforces it until the repository owner creates it (CONTRIBUTING.md, "Settings on GitHub").
 #
 # Many small jobs rather than one `npm run complete`: they run in parallel, and a red square names
 # what broke without anyone opening a log. `tests/unit/scripts/ci/ci-steps.spec.ts` keeps the two
@@ -231,10 +232,10 @@ jobs:
             - name: Build the docs site
               run: npm run docs:build
 
-    visual:
-        # The browser comparison with css-ui, in the three engines.
+    storybook:
+        # Every story of the built Storybook, light and dark.
         runs-on: ubuntu-latest
-        timeout-minutes: 30
+        timeout-minutes: 40
         permissions:
             contents: read
         steps:
@@ -246,23 +247,84 @@ jobs:
             - name: Setup Node and install
               uses: ./.github/actions/setup-node-and-install
 
-            - name: Install the browsers
-              run: npx playwright install --with-deps
+            - name: Install the browser
+              run: npx playwright install --with-deps chromium
 
-            - name: Build the docs site, which the docs tests read
+            - name: Build the docs site, Storybook in it
               run: npm run docs:build
 
             - name: Draw every story
               run: npm run test:storybook
 
-            - name: Compare in the browsers
-              run: npm run test:visual
-
-            - name: Keep the report of a red run
+            - name: Keep the traces of a red run
               if: failure()
               uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
               with:
-                  name: playwright-report
+                  name: storybook-traces
+                  path: test-results
+                  retention-days: 14
+                  if-no-files-found: ignore
+
+    visual:
+        # The browser comparison with css-ui, in the three engines: together over a quarter of an hour
+        # on a fast computer, so in parts side by side. `files` is a pattern for the path of a spec.
+        # `ci-steps.spec.ts` counts that each spec is in one part, in each engine.
+        #
+        # The time limit is at least twice what each part takes on a runner three times slower than ours.
+        strategy:
+            fail-fast: false # one red part says nothing about the others
+            matrix:
+                include:
+                    - part: docs
+                      browser: chromium
+                      files: browser/docs
+                    - part: axe
+                      browser: chromium
+                      files: browser/axe
+                    - part: keyboard
+                      browser: chromium
+                      files: browser/keyboard/
+                    - part: rest
+                      browser: chromium
+                      files: browser/(?!docs|axe|keyboard/)
+                    - part: all
+                      browser: firefox
+                      files: browser/
+                    - part: all
+                      browser: webkit
+                      files: browser/
+        name: visual (${{ matrix.browser }}, ${{ matrix.part }})
+        runs-on: ubuntu-latest
+        timeout-minutes: 40
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false # no step after the checkout needs the token on disk
+
+            - name: Setup Node and install
+              uses: ./.github/actions/setup-node-and-install
+
+            - name: Install the browser
+              run: npx playwright install --with-deps ${{ matrix.browser }}
+
+            - name: Build the docs site, which the docs tests read
+              if: matrix.part == 'docs' || matrix.part == 'all'
+              run: npm run docs:build:site
+
+            - name: Compare in the browser
+              env:
+                  FILES: ${{ matrix.files }}
+                  BROWSER: ${{ matrix.browser }}
+              run: npm run test:visual -- "$FILES" --project="$BROWSER"
+
+            - name: Keep the report of a red run, a trace of each red test in it
+              if: failure()
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: playwright-report-${{ matrix.browser }}-${{ matrix.part }}
                   path: |
                       playwright-report
                       test-results
@@ -272,7 +334,8 @@ jobs:
     dependency-review:
         # On a pull request only: refuses a package the PR ADDS (or moves to a new version) that has a
         # known high vulnerability. It judges the change, so an old advisory cannot block an unrelated
-        # PR; `audit.yml` reports what is already here.
+        # PR. What is already here: `audit.yml` asks about our peers alone, Dependabot's alerts, a
+        # setting on GitHub, about our tools too.
         # `fail-on-scopes`: the default is runtime only, which would let a vulnerable dev tool pass.
         if: github.event_name == 'pull_request'
         runs-on: ubuntu-latest
@@ -293,8 +356,8 @@ jobs:
                   license-check: false
 
     ci:
-        # The single status check to require in branch protection, so a new or renamed job above needs
-        # no change there. A skipped job (`commitlint` on a PR) is fine; a failed or cancelled one is not.
+        # One status check for all jobs of this file, so a new or renamed job above needs no change in
+        # branch protection. A skipped job (`commitlint` on a PR) is fine; a failed or cancelled one is not.
         if: always()
         needs:
             - commitlint
@@ -307,6 +370,7 @@ jobs:
             - package
             - install
             - docs
+            - storybook
             - visual
             - dependency-review
         runs-on: ubuntu-latest

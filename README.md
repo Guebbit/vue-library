@@ -45,7 +45,7 @@ const count = ref(0);
 </template>
 ```
 
-The third file, `theme.css`, is a few css variables, and a build with Vite 8 needs `build: { cssMinify: false }` in `vite.config.ts`. [Getting started](docs/guide/getting-started.md) has both, with every step. <!-- doc-paths:ignore -->
+The third file, `theme.css`, is a few css variables. [Getting started](docs/guide/getting-started.md) has it, with every step.
 
 ## Documentation
 

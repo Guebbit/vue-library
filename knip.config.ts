@@ -17,8 +17,12 @@ const config: KnipConfig = {
         'tests/**/*.{ts,tsx}',
         'scripts/**/*.{ts,mts}',
         // Reached by VitePress's own path and by glob.
-        'docs/.vitepress/theme/index.ts',
         'docs/examples/**/*.vue',
+        // Read by `scripts/css-ui/drift.ts` and by the comparison with css-ui, from each folder.
+        'docs/examples/*/exceptions.ts',
+        'src/components/*/left-out.ts',
+        // Checked by the type tests, which list the folder.
+        'tests/types/**/*.template.vue',
         // Imported by the modules .storybook/docs-pages.ts writes.
         '.storybook/runtime/*.ts',
         // Built by their path into a script of the head, taken by an alias, imported by a page.
@@ -29,7 +33,9 @@ const config: KnipConfig = {
     // Storybook's own frame brings it: https://storybook.js.org/docs/addons/writing-addons
     ignoreDependencies: ['react'],
     // knip reports on what we write, not on what we generate or copy.
-    ignore: ['**/generated/**', 'tests/reference/**', 'tests/package/apps/**']
+    ignore: ['**/generated/**', 'tests/package/apps/**'],
+    // `Ui<Name>Raw`, the component before its cast: `scripts/docs/api/read.ts` asks for it by name.
+    ignoreIssues: { 'src/components/*/Ui*.tsx': ['exports'] }
 };
 
 export default config;

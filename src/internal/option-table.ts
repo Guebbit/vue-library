@@ -11,25 +11,25 @@
  * `variant` of the Button and Card families: fill and border. `filled` writes no class.
  * A component takes the words css-ui draws for it.
  */
-export type Variant = 'filled' | 'tonal' | 'outlined' | 'plain' | 'transparent';
+type Variant = 'filled' | 'tonal' | 'outlined' | 'plain' | 'transparent';
 
 /** `variant` of the Input family. */
-export type InputVariant = 'filled' | 'tonal' | 'outlined' | 'underlined' | 'plain';
+type InputVariant = 'filled' | 'tonal' | 'outlined' | 'underlined' | 'plain';
 
 /** `variant` of PanelBento. */
-export type BentoVariant = 'surface' | 'tonal' | 'outlined';
+type BentoVariant = 'surface' | 'tonal' | 'outlined';
 
 /** `size`: always a word, never a length. `md` writes no class. A length is one of `vars`. */
-export type Size = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+type Size = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
 /** `shape`: the corners. Unset is css-ui's own corner. */
-export type Shape = 'rounded' | 'circular' | 'pill';
+type Shape = 'rounded' | 'circular' | 'pill';
 
 /** `shape` of PanelStrips, which alone has `straight` and `slanted`. */
-export type PanelStripsShape = 'straight' | 'slanted' | 'rounded';
+type PanelStripsShape = 'straight' | 'slanted' | 'rounded';
 
 /** `elevation`: the shadow. Unset is css-ui's own depth. */
-export type Elevation = 'flat' | 'elevated';
+type Elevation = 'flat' | 'elevated';
 
 /**
  * `animate`: what sets the motion off. No component has a default: unset adds no class.
@@ -47,10 +47,10 @@ export type IconPlacement = 'start' | 'end';
 export type InputStatus = 'error' | 'success';
 
 /** The side of a card's `border`. */
-export type BorderSide = 'all' | 'left' | 'right' | 'top' | 'bottom';
+type BorderSide = 'all' | 'left' | 'right' | 'top' | 'bottom';
 
 /** When a card's `border` is drawn. */
-export type BorderWhen = 'always' | 'active' | 'hover';
+type BorderWhen = 'always' | 'active' | 'hover';
 
 /** One `border` of the Card family. The prop takes one or a list. */
 export interface CardBorder {
@@ -68,7 +68,7 @@ export type BorderKey = `${BorderSide}-${BorderWhen}`;
  * `null`: the value writes nothing, because css-ui draws it when the option is unset. So an option
  * has at most one `null` value, and unset looks the same.
  */
-export type ClassEntry = string | null;
+type ClassEntry = string | null;
 
 /** The rows of one option: some of the allowed words, each with its class. */
 export type OptionWords<TWords extends string> = Readonly<Partial<Record<TWords, ClassEntry>>>;

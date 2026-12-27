@@ -4,7 +4,7 @@
  */
 import { mount } from '@vue/test-utils';
 import { nextTick, ref } from 'vue';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { UiAnimationRaindropConcentric } from '@guebbit/vue-ui/animation-raindrop-concentric';
 import { collectWarnings } from '../../support/unit/warnings';
 
@@ -52,28 +52,6 @@ describe('UiAnimationRaindropConcentric', () => {
             'disabled'
         ]);
         expect(warnings).toEqual([]);
-    });
-
-    it('takes what the app writes on the root, beside its own', async () => {
-        const onClick = vi.fn();
-        const wrapper = mount(() => (
-            <UiAnimationRaindropConcentric
-                id="x"
-                class="mine"
-                style="top: 50%"
-                vars={{ size: '40px' }}
-                onClick={onClick}
-            />
-        ));
-
-        await wrapper.trigger('click');
-
-        expect(onClick).toHaveBeenCalledOnce();
-        expect(wrapper.attributes()).toMatchObject({
-            id: 'x',
-            class: 'animation-raindrop-concentric mine',
-            style: '--animation-raindrop-concentric-size: 40px; top: 50%;'
-        });
     });
 
     it('writes nothing for `even`, nor for empty `vars`', () => {

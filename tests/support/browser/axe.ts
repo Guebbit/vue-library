@@ -50,7 +50,7 @@ const loadAxe = async (page: Page): Promise<void> => {
  *
  * An endless loop, a stopped animation and one that follows the scroll have no end to wait for.
  */
-const comeToRest = async (places: Element | Element[]): Promise<void> => {
+export const comeToRest = async (places: Element | Element[]): Promise<void> => {
     const moving = (): Animation[] =>
         [places]
             .flat()
@@ -62,11 +62,16 @@ const comeToRest = async (places: Element | Element[]): Promise<void> => {
                     timeline === document.timeline &&
                     effect?.getComputedTiming().endTime !== Infinity
             );
-    for (let now = moving(); now.length > 0; now = moving()) {
+    let isStill = false;
+    while (!isStill) {
+        const now = moving();
         // One that is taken away is refused: it has ended too.
         await Promise.allSettled(now.map(({ finished }) => finished));
-        // The page hears of the end with the next frame, and may start another one then.
+        // Also when nothing moves: on a busy computer WebKit calls a fade finished while the colours
+        // are still those of the last frame. And the page hears of the end with the next frame, and
+        // may start another one then.
         await new Promise(requestAnimationFrame);
+        isStill = now.length === 0 && moving().length === 0;
     }
 };
 

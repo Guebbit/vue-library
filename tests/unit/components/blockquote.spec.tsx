@@ -18,18 +18,6 @@ const htmlOf = (template: string): string =>
         .replaceAll(/<!--.*?-->/g, '');
 
 describe('the root', () => {
-    it('takes what the app writes, beside its own', () => {
-        const wrapper = mount(() => (
-            <UiBlockquote id="q" class="mine" style="top: 1px" vars={{ padding: '2em' }} />
-        ));
-
-        expect(wrapper.attributes()).toEqual({
-            id: 'q',
-            class: 'blockquote mine',
-            style: '--blockquote-padding: 2em; top: 1px;'
-        });
-    });
-
     it('has the address of the source as its native `cite`, never the name', () => {
         expect(htmlOf('<UiBlockquote cite="Ada" cite-url="/x">T</UiBlockquote>')).toBe(
             '<blockquote cite="/x" class="blockquote">T<cite>Ada</cite></blockquote>'

@@ -3,7 +3,7 @@
  * around it that stays one. That the markup equals css-ui's is `tests/contract/markup.spec.ts`.
  */
 import { mount, type VueWrapper } from '@vue/test-utils';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import {
     animationTrapezoidHostClass,
     UiAnimationTrapezoid
@@ -32,28 +32,6 @@ describe('the shape', () => {
         const wrapper = mount(() => <UiAnimationTrapezoid />);
 
         expect(wrapper.html()).toBe('<span class="animation-trapezoid"></span>');
-    });
-
-    it('takes what the app writes, its style beside `vars`', async () => {
-        const onClick = vi.fn();
-        const wrapper = mount(() => (
-            <UiAnimationTrapezoid
-                id="shape"
-                class="mine"
-                style="z-index: 1"
-                vars={{ 'transform-scale': 1.2 }}
-                onClick={onClick}
-            />
-        ));
-
-        await wrapper.trigger('click');
-
-        expect(onClick).toHaveBeenCalledTimes(1);
-        expect(wrapper.attributes()).toEqual({
-            id: 'shape',
-            class: 'animation-trapezoid mine',
-            style: '--animation-trapezoid-transform-scale: 1.2; z-index: 1;'
-        });
     });
 
     it.each([

@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { expect, type Locator, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page, type Response, test } from '@playwright/test';
 import { ROOT } from '../../scripts/docs/repo-references';
 import { type AxeFailure, runAxe } from '../support/browser/axe';
 import {
@@ -32,6 +32,22 @@ const tonal = (page: Page): Locator =>
     demo(page, 'button-tonal-default').locator('.demo-live > *').first();
 
 serveSite();
+
+test('docs/served: a page with a film and pictures from outside asks no other computer @engines', async ({
+    page
+}) => {
+    const outside: Response[] = [];
+    page.on('response', (response) => {
+        if (new URL(response.url()).hostname !== '127.0.0.1') outside.push(response);
+    });
+    await openLive(page, '/components/card.html');
+
+    const hosts = new Set(outside.map((response) => new URL(response.url()).hostname));
+    expect([...hosts].toSorted()).toEqual(['assets.guebbit.com', 'placedog.net']);
+    // An answer the test made itself comes from no address.
+    const addresses = await Promise.all(outside.map((response) => response.serverAddr()));
+    expect(addresses.filter(Boolean)).toEqual([]);
+});
 
 test.describe('without JavaScript', () => {
     test.use({ javaScriptEnabled: false });

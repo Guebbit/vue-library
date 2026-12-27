@@ -17,7 +17,11 @@ export default defineConfig({
     fullyParallel: true,
     forbidOnly: Boolean(process.env.CI),
     reporter: 'list',
-    use: { ...devices['Desktop Chrome'], baseURL: `http://127.0.0.1:${PORT}/storybook/` },
+    use: {
+        ...devices['Desktop Chrome'],
+        baseURL: `http://127.0.0.1:${PORT}/storybook/`,
+        trace: process.env.CI ? 'retain-on-failure' : 'off'
+    },
     webServer: {
         command: `vite preview --host 127.0.0.1 --port ${PORT} --strictPort --outDir ${SITE}`,
         url: `http://127.0.0.1:${PORT}/storybook/index.json`

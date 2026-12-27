@@ -64,9 +64,12 @@ const config: StorybookConfig = {
                 vueJsx(),
                 basePictures(PICTURES)
             ],
-            // Lightning CSS, Vite 8's own, stops at css-ui's `::after:dir(rtl)`:
-            // docs/library/css-ui-findings.md.
-            build: { copyPublicDir: false, cssMinify: 'esbuild', chunkSizeWarningLimit: 2000 }
+            build: {
+                copyPublicDir: false,
+                // The direction switch sets `dir` alone: docs/guide/theming.md, "Right to left".
+                cssTarget: ['chrome120', 'edge120', 'firefox114', 'safari16.4'],
+                chunkSizeWarningLimit: 2000
+            }
         })
 };
 

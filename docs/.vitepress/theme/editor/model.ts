@@ -47,7 +47,7 @@ const BLACK = '000000';
 const WHITE = 'ffffff';
 
 /** css-ui's limits, from "Contrast" in its guide to theming. */
-export const LIMITS = {
+const LIMITS = {
     /** A text on its ground. */
     text: 4.5,
     /** The same at rest, where the role has no pair of its own under the pointer. */

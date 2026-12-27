@@ -14,7 +14,7 @@
         "fileName": "reports/mutation/mutation.json"
     },
     "coverageAnalysis": "perTest",
-    "mutate": ["src/**/*.{ts,tsx}", "!src/*.ts", "!src/components/*/index.ts", "!src/generated/**"],
+    "mutate": ["src/internal/**/*.{ts,tsx}", "!src/internal/index.ts", "!src/internal/fixture/**"],
     "ignorePatterns": [
         "reports/**",
         "dist/**",

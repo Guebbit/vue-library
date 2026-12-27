@@ -2,14 +2,17 @@
  * What holds for every component the package exports, found by itself: a new folder is in here as
  * soon as it is exported.
  */
-import { mount } from '@vue/test-utils';
-import type { Component } from 'vue';
-import { describe, expect, it } from 'vitest';
+import { flushPromises, mount } from '@vue/test-utils';
+import { type Component, defineComponent, h, nextTick, ref } from 'vue';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as library from '@guebbit/vue-ui';
 import type { Controls } from '../../../docs/examples/types';
+import type { ApiFile } from '../../../scripts/docs/api/types';
 import { animateClasses } from '../../../src/internal/animate-classes';
 import { asStub } from '../../support/stub';
 import { expectWarning } from '../../support/unit/expect-warning';
+import { watchLeftovers } from '../../support/unit/leftovers';
+import { stubPopovers } from '../../support/unit/popover-stub';
 import { sortAttributes } from '../../support/unit/sort-attributes';
 import { collectWarnings } from '../../support/unit/warnings';
 
@@ -263,5 +266,171 @@ describe('the validator of `animate`', () => {
         const wrapper = mount(component, { props: { ...requiredOf(component), animate: word } });
 
         expect(wrapper.classes()).toContain(className);
+    });
+});
+
+/** The first of css-ui's variables of each component that has some, as its API table names it. */
+const firstVariable = new Map(
+    Object.values(
+        import.meta.glob<ApiFile>('/docs/generated/api/*.json', { import: 'default', eager: true })
+    )
+        .flatMap((file) => file.components)
+        .flatMap(({ name, variables }) => (variables[0] ? [[name, variables[0]] as const] : []))
+);
+
+/** Where something an app writes goes when that is not the root, and why. */
+interface Elsewhere {
+    /** The element that takes the attributes and listeners, as a css selector. */
+    attributes: string;
+    /** The one that takes `class` and `style`. Unset: the root. */
+    look?: string;
+    why: string;
+}
+
+const CONTROL: Elsewhere = {
+    attributes: 'input, select, textarea',
+    why: '`autocomplete`, `data-` and `@focus` are for the native control; the look is for the box'
+};
+
+const ELSEWHERE: Record<string, Elsewhere> = {
+    UiInput: CONTROL,
+    UiInputTextarea: CONTROL,
+    UiInputChoiceCard: CONTROL,
+    UiInputChoiceCheckbox: CONTROL,
+    UiInputChoiceRadio: CONTROL,
+    UiInputChoiceSwitch: CONTROL,
+    UiInputSelect: CONTROL,
+    UiInputSelectTags: CONTROL,
+    UiInputUpload: CONTROL,
+    UiInputUploadAvatar: CONTROL,
+    UiInputUploadZone: CONTROL,
+    UiInputSelectList: {
+        attributes: '.input-select-list',
+        why: 'the list has the role and the name of the group'
+    },
+    UiDropdownGroup: {
+        attributes: '.dropdown-group',
+        look: '.dropdown-group',
+        why: 'the title stands beside the list, so there is no root around both'
+    },
+    UiDropdownItem: {
+        attributes: '.dropdown-item',
+        look: '.dropdown-item',
+        why: 'the `<li>` is only its place in the list: the button in it is the entry'
+    }
+};
+
+/** The element inside, or the root itself where no selector is given. */
+const within = (root: HTMLElement, selector = ':scope'): HTMLElement =>
+    [root, ...root.querySelectorAll<HTMLElement>('*')].find((element) =>
+        selector === ':scope' ? element === root : element.matches(selector)
+    ) ?? expect.fail(`nothing in the component is \`${selector}\``);
+
+describe('what an app writes on a component', () => {
+    it.each(components)('reaches the html of %s', (name, component) => {
+        collectWarnings();
+        const { attributes, look: lookPlace } = ELSEWHERE[name] ?? {};
+        const variable = 'vars' in component.props ? firstVariable.get(name) : undefined;
+        const props = {
+            ...requiredOf(component),
+            ...(variable && { vars: { [variable.name]: '7' } })
+        };
+        const bare = mount(component, { props }).element as HTMLElement;
+        const heard = vi.fn();
+
+        const root = mount(component, {
+            props,
+            attrs: {
+                class: 'of-the-app',
+                style: 'z-index: 7',
+                'data-of-the-app': 'yes',
+                onPing: heard
+            }
+        }).element as HTMLElement;
+        const target = within(root, attributes);
+        const box = within(root, lookPlace);
+        target.dispatchEvent(new Event('ping'));
+
+        // Beside its own: an app's class and style take nothing of ours away.
+        expect([...box.classList]).toEqual(
+            expect.arrayContaining([...within(bare, lookPlace).classList, 'of-the-app'])
+        );
+        expect(box.style.cssText).toBe(
+            `${within(bare, lookPlace).style.cssText} z-index: 7;`.trim()
+        );
+        expect(root.outerHTML).toContain(variable ? `${variable.css}: 7;` : '');
+        expect(target.dataset.ofTheApp).toBe('yes');
+        expect(heard).toHaveBeenCalledOnce();
+    });
+
+    it('has a reason only for components that need one', () => {
+        const names = new Set(components.map(([name]) => name));
+
+        expect(Object.keys(ELSEWHERE).filter((name) => !names.has(name))).toEqual([]);
+    });
+});
+
+/** Each component as its playground starts, with its values, and open where it can be. */
+const opened = held.flatMap(({ name, component, props }) =>
+    'open' in component.props
+        ? [
+              { name, component, props, state: 'closed' },
+              { name, component, props: { ...props, open: true, inPage: false }, state: 'open' },
+              ...('tooltip' in component.props
+                  ? [
+                        {
+                            name,
+                            component,
+                            props: { ...props, open: true, inPage: false, tooltip: true },
+                            state: 'open as a tooltip'
+                        }
+                    ]
+                  : [])
+          ]
+        : [{ name, component, props, state: 'drawn' }]
+);
+
+describe('a component that goes', () => {
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
+    it.each(opened)('$name leaves nothing behind, $state', async ({ component, props }) => {
+        collectWarnings();
+        stubPopovers();
+        const left = watchLeftovers();
+
+        // Taken away as an app does it: `unmount()` of the test tools empties the page first.
+        const isThere = ref(true);
+        mount(() => (isThere.value ? h(component, props) : undefined), { attachTo: document.body });
+        await flushPromises();
+        vi.advanceTimersByTime(0);
+        isThere.value = false;
+        await nextTick();
+        vi.advanceTimersByTime(0);
+
+        expect(left.now()).toEqual([]);
+    });
+
+    it('would be told of a listener, a timer and an address left behind', () => {
+        const left = watchLeftovers();
+        const careless = defineComponent({
+            setup: () => {
+                document.addEventListener('paste', vi.fn());
+                addEventListener('resize', vi.fn(), { passive: true });
+                setTimeout(vi.fn(), 9);
+                URL.createObjectURL(new Blob());
+            },
+            render: () => h('p')
+        });
+
+        mount(careless).unmount();
+
+        expect(left.now()).toEqual([
+            'document: paste',
+            'window: resize',
+            'a timer',
+            'an address of a file'
+        ]);
     });
 });

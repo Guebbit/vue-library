@@ -43,7 +43,7 @@ export interface PopoverOpenProps {
 }
 
 /** The listeners of the root. */
-export interface PopoverListeners {
+interface PopoverListeners {
     onBeforetoggle: (event: ToggleEvent) => void;
     onToggle: (event: ToggleEvent) => void;
     onFocusin: (event: FocusEvent) => void;

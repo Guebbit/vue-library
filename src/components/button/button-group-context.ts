@@ -7,7 +7,7 @@ import type { ChoiceValue, OptionValue } from '../../internal/index';
 import type { options } from './UiButton.options';
 
 /** The look a group gives its buttons; a button's own wins. */
-export interface ButtonGroupLook {
+interface ButtonGroupLook {
     readonly variant?: OptionValue<typeof options, 'variant'>;
     readonly size?: OptionValue<typeof options, 'size'>;
     readonly animate?: OptionValue<typeof options, 'animate'>;

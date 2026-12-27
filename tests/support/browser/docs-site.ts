@@ -10,6 +10,7 @@ import path from 'node:path';
 import { type Locator, type Page, test } from '@playwright/test';
 import { serve } from 'vitepress';
 import { ROOT } from '../../../scripts/docs/repo-references';
+import { closeNetwork } from './stage';
 
 /** The page of the private component the site is tried on. */
 export const FIXTURE = '/library/fixture.html';
@@ -41,8 +42,10 @@ export const open = async (page: Page, address: string): Promise<string[]> => {
     const said: string[] = [];
     page.on('console', (message) => said.push(message.text()));
     page.on('pageerror', (error) => said.push(error.message));
-    const { port } = server!.address() as AddressInfo;
-    await page.goto(`http://127.0.0.1:${port}${address}`);
+    const origin = `http://127.0.0.1:${(server!.address() as AddressInfo).port}`;
+    // A slow server elsewhere is no fault of the site: Safari waits for a whole film.
+    await closeNetwork(page, origin);
+    await page.goto(origin + address);
     return said;
 };
 

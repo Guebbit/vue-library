@@ -71,6 +71,8 @@ export const useSinglePress = (
     };
 
     const stop = (): void => {
+        // The box may close after this, as it goes: no click is waited for then.
+        isPressed = false;
         stopListening();
         stopRefusing();
     };

@@ -1,11 +1,15 @@
 #!/usr/bin/env tsx
 /**
- * The type check and the unit tests on the oldest Vue the package promises — `npm run test:oldest-vue`.
+ * The type check and the unit tests on another Vue than the lock file's.
+ *
+ * - `npm run test:oldest-vue`: the oldest one the package promises.
+ * - `npm run test:next-vue`: the newest one there is, a release candidate or a beta too.
+ * - `npm run test:oldest-vue -- --vue=3.6.0-rc.20`: that one. A tag of npm, such as `rc`, is one too.
  *
  * They run in a copy of the working tree outside the repo, so the installed packages stay as they
- * are. A folder to make the copy in may follow `--`. Every package of Vue is held at that one version: `npm install vue@3.5.0`
- * alone leaves a second, newer set beside it, and a component of one set draws nothing on the
- * server renderer of the other.
+ * are. A folder to make the copy in may follow `--`. Every package of Vue is held at that one version:
+ * `npm install vue@3.5.0` alone leaves a second, newer set beside it, and a component of one set draws
+ * nothing on the server renderer of the other.
  */
 import { execFile, execFileSync } from 'node:child_process';
 import {
@@ -19,6 +23,7 @@ import {
 } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { parseArgs } from 'node:util';
 import { z } from 'zod';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
@@ -49,8 +54,51 @@ const manifestShape = z.looseObject({
     overrides: z.record(z.string(), z.unknown()).default({})
 });
 
+/** The part of npm's answer about all versions read here. They come from the oldest to the newest. */
+const publishedShape = z.object({
+    versions: z.array(z.string()),
+    time: z.record(z.string(), z.string())
+});
+
+/** Which Vue, and the folder for the copy. */
+const { values, positionals } = parseArgs({
+    options: { vue: { type: 'string' } },
+    allowPositionals: true
+});
+
 /** Where everything below happens. */
-const copy = mkdtempSync(path.join(process.argv[2] ?? os.tmpdir(), 'vue-ui-oldest-vue-'));
+const copy = mkdtempSync(path.join(positionals[0] ?? os.tmpdir(), 'vue-ui-other-vue-'));
+
+/** Asks npm, in the repo: its settings are there. */
+const askNpm = (...args: string[]): unknown =>
+    JSON.parse(
+        execFileSync('npm', [...args, '--json'], {
+            cwd: ROOT,
+            encoding: 'utf8',
+            maxBuffer: MAX_BUFFER
+        })
+    );
+
+/**
+ * The newest Vue npm would install: `.npmrc` refuses one that is only days old. No tag of npm's says
+ * it: `rc` stays where it is when the release is out.
+ */
+const newestVue = (): string => {
+    const days = z.coerce.number().parse(askNpm('config', 'get', 'min-release-age') ?? 0);
+    const { versions, time } = publishedShape.parse(askNpm('view', 'vue', 'versions', 'time'));
+    const limit = Date.now() - days * 24 * 60 * 60 * 1000;
+    const newest = versions.findLast((version) => Date.parse(time[version]) <= limit);
+    if (!newest) throw new Error('npm names no version of Vue that is old enough');
+    return newest;
+};
+
+/** The version to take: `undefined` for the oldest of the peer range. */
+const chosenVue = (): string | undefined => {
+    const { vue } = values;
+    if (vue === undefined) return undefined;
+    if (vue === 'newest') return newestVue();
+    return z.string().parse(askNpm('view', `vue@${vue}`, 'version'));
+};
 
 /** Copies what git knows or would take, and the installed packages. */
 const fillCopy = (): void => {
@@ -72,15 +120,17 @@ const fillCopy = (): void => {
 };
 
 /**
- * Holds every package of Vue at the oldest version of the peer range, and gives that version. The
- * type checker keeps the parser it was installed with: it cannot read a `v-model.trim` with an old one.
+ * Holds every package of Vue at one version, and gives it. The type checker keeps the parser it was
+ * installed with: it cannot read a `v-model.trim` with an old one.
+ *
+ * @param chosen - the version; unset, the oldest of the peer range
  */
-const pinVue = (): string => {
+const pinVue = (chosen: string | undefined): string => {
     const file = path.join(copy, 'package.json');
     const manifest = manifestShape.parse(JSON.parse(readFileSync(file, 'utf8')));
-    const oldest = manifest.peerDependencies.vue.slice(1);
-    manifest.devDependencies.vue = oldest;
-    for (const name of ['vue', ...VUE_PACKAGES]) manifest.overrides[name] = oldest;
+    const vue = chosen ?? manifest.peerDependencies.vue.slice(1);
+    manifest.devDependencies.vue = vue;
+    for (const name of ['vue', ...VUE_PACKAGES]) manifest.overrides[name] = vue;
     const { version } = installedShape.parse(
         JSON.parse(
             readFileSync(path.join(ROOT, 'node_modules/@vue/compiler-dom/package.json'), 'utf8')
@@ -94,7 +144,7 @@ const pinVue = (): string => {
         }
     };
     writeFileSync(file, JSON.stringify(manifest, undefined, 4));
-    return oldest;
+    return vue;
 };
 
 /** Runs one npm script in the copy, prints what it said once it is done, and tells if it passed. */
@@ -115,7 +165,7 @@ const run = (script: string): Promise<boolean> =>
 
 try {
     fillCopy();
-    console.log(`Vue ${pinVue()}, in a copy of the repo.`);
+    console.log(`Vue ${pinVue(chosenVue())}, in a copy of the repo.`);
     execFileSync('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund'], {
         cwd: copy,
         stdio: 'inherit'

@@ -195,7 +195,8 @@ const TAKES: Record<ApiVariable['type'], string> = {
 const UNITS: readonly (readonly [RegExp, string])[] = [
     [/duration|\dm?s\b/, 'one time'],
     [/\ddeg\b/, 'one angle'],
-    [/`-?[\d.]+%/, 'one length or percentage']
+    [/`-?[\d.]+%/, 'one length or percentage'],
+    [/`[\d.]+ \/ [\d.]+`/, 'one ratio']
 ];
 
 /** What one variable takes: a single value where css-ui calculates with it. */

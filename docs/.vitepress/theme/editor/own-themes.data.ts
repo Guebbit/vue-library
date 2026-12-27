@@ -18,7 +18,7 @@ const FILES = {
 };
 
 /** Our themes, by where a reader meets them. */
-export interface OwnThemes {
+interface OwnThemes {
     /** What this site wears by itself. */
     site: Theme;
     /** Of the page "Getting started", with the dark one of the page "Theming". */

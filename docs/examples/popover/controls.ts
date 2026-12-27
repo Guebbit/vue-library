@@ -13,6 +13,9 @@ export default {
             'main-color': true,
             'on-main-color': true
         },
-        skip: { id: 'It joins the box to its button. See "Open from your code" below.' }
+        skip: {
+            id: 'It joins the box to its button. See "Open from your code" below.',
+            contentAttrs: 'Attributes of one element. See "Keyboard and screen readers" below.'
+        }
     }
 } satisfies Controls;

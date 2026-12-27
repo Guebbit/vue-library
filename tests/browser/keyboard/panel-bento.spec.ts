@@ -84,6 +84,16 @@ test('panel-bento/ours-list: the link in each heading is a stop, and lights its 
         await expect
             .poll(() => lightsOf(stage))
             .toEqual([0, 1, 2].map((place) => (place === index ? 1 : 0)));
+        // The others step back, though the focus is in the tile and not on it.
+        await expect
+            .poll(() =>
+                stage
+                    .locator('.bento-tile')
+                    .evaluateAll((tiles) =>
+                        tiles.map((tile) => new DOMMatrix(getComputedStyle(tile).transform).a)
+                    )
+            )
+            .toEqual([0, 1, 2].map((place) => (place === index ? 1 : 0.98)));
     }
     await page.keyboard.press('Tab');
     await expect(stage.locator(':focus')).toHaveCount(0);

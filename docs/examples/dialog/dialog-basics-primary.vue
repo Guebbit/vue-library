@@ -95,6 +95,7 @@ import { UiButton, UiDialog, UiField, UiInput } from '@guebbit/vue-ui';
         color="brand"
         closedby="any"
         form-scope="actions"
+        :content-attrs="{ tabindex: 0 }"
     >
         <p>
             <strong>Arrival.</strong> The keys wait in the box beside the green door from three in

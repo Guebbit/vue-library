@@ -48,7 +48,8 @@ jobs:
         needs: release-please
         if: vars.NPM_RELEASE == 'on' && needs.release-please.outputs.release_created == 'true'
         runs-on: ubuntu-latest
-        timeout-minutes: 45
+        # All of `ci.yml` one after the other: nobody waits for it, and a slow runner may.
+        timeout-minutes: 180
         permissions:
             contents: read
         steps:

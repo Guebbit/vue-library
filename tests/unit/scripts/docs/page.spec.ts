@@ -88,7 +88,8 @@ const VARIABLES: ApiVariable[] = [
     { name: 'thickness', start: '`11%`', single: true as const },
     { name: 'fade', start: '`3em`, steep `12%`', single: true as const },
     { name: 'tint', start: '`6%`', single: true as const, share: true as const },
-    { name: 'turn', start: '`5deg`', single: true as const }
+    { name: 'turn', start: '`5deg`', single: true as const },
+    { name: 'shape', start: '`4 / 3`', single: true as const }
 ].map((variable) => ({
     css: `--bare-${variable.name}`,
     type: 'css',
@@ -491,7 +492,8 @@ describe('the page of a family', () => {
             'one length or percentage',
             'one length or percentage',
             'one percentage',
-            'one angle'
+            'one angle',
+            'one ratio'
         ]);
     });
 

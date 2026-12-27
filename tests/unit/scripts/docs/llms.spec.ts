@@ -83,11 +83,6 @@ describe('llms.txt', () => {
         expect(held).toContain('Not on npm yet');
         expect(published).not.toContain('Not on npm yet');
     });
-
-    it('drops the line about the build with its cause', () => {
-        expect(text).toContain('cssMinify');
-        expect(textOf({ ...real, app: { ...real.app, config: '' } })).not.toContain('cssMinify');
-    });
 });
 
 describe('a shortened comment', () => {

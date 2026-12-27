@@ -3,7 +3,14 @@
  * css-ui's popover drawn as a comic balloon that speaks, thinks or shouts. It opens, closes and
  * stands as `UiPopover` does; tail, dots and shadow are css-ui's and add no element.
  */
-import { defineComponent, type PropType, shallowRef, type SlotsType, type VNodeChild } from 'vue';
+import {
+    defineComponent,
+    type HTMLAttributes,
+    type PropType,
+    shallowRef,
+    type SlotsType,
+    type VNodeChild
+} from 'vue';
 import {
     type PopoverAttributes,
     type PopoverRule,
@@ -48,6 +55,11 @@ export const UiPopoverComicRaw = defineComponent({
         title: { type: String, default: undefined },
         /** Level of the heading, 1 to 6. */
         headingLevel: { type: Number as PropType<HeadingLevel>, default: 3 },
+        /**
+         * Attributes, `class` and `style` for the element of the text, such as `tabindex` for a
+         * long one. With them even a few words have that element. Unset: none.
+         */
+        contentAttrs: { type: Object as PropType<HTMLAttributes>, default: undefined },
         /**
          * Where it stands: under its button, over it (`top`), or beside it, where the text starts
          * or ends. It turns over where there is no room. Unset: `bottom`. With `inPage`, `top`,

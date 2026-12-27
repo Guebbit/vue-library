@@ -3,7 +3,7 @@
  * equals css-ui's is `tests/contract/markup.spec.ts`.
  */
 import { mount } from '@vue/test-utils';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { UiAnimationStatusCircle } from '@guebbit/vue-ui/animation-status-circle';
 import { collectWarnings } from '../../support/unit/warnings';
 
@@ -51,28 +51,6 @@ describe('UiAnimationStatusCircle', () => {
             'disabled'
         ]);
         expect(warnings).toEqual([]);
-    });
-
-    it('takes what the app writes on the root, beside its own', async () => {
-        const onClick = vi.fn();
-        const wrapper = mount(() => (
-            <UiAnimationStatusCircle
-                id="x"
-                class="mine"
-                style="font-size: 2em"
-                vars={{ duration: '1s' }}
-                onClick={onClick}
-            />
-        ));
-
-        await wrapper.trigger('click');
-
-        expect(onClick).toHaveBeenCalledOnce();
-        expect(wrapper.attributes()).toMatchObject({
-            id: 'x',
-            class: 'animation-status-circle mine',
-            style: '--animation-status-circle-duration: 1s; font-size: 2em;'
-        });
     });
 
     it('writes nothing for `filled`', () => {

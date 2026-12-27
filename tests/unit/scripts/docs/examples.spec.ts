@@ -233,8 +233,8 @@ describe('the region loader in Vite 8', () => {
             appWith('./docs/examples/button/button-made-up.second-one.vue')
         );
 
-        // Without an argument it is one space.
-        expect(output).toMatch(/"two"[^"]*createTextVNode\(\)[^"]*"b", null, "three"/);
+        // One space: Vue 3.5 leaves it out as the default, Vue 3.6 writes it.
+        expect(output).toMatch(/"two"[^"]*createTextVNode\((?:" "[^)]*)?\)[^"]*"b", null, "three"/);
     });
 
     it('stops at an unknown region, and names file and region', async () => {

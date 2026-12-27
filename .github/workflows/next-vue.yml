@@ -1,0 +1,59 @@
+name: Next Vue (scheduled)
+
+# The type check and the unit tests on the newest Vue there is, a release candidate or a beta too, so
+# that a change of Vue's is known before it is released. Never part of `ci`: no pull request is wrong
+# because Vue has moved. `scripts/ci/oldest-vue.ts` picks the version.
+#
+# A red run opens (or updates) one tracking issue of its own, in a job of its own, as `audit.yml` does.
+
+on:
+    schedule:
+        - cron: '43 6 * * 5' # Friday, 06:43 UTC
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: next-vue-${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    next-vue:
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false # no step after the checkout needs the token on disk
+
+            - name: Setup Node and install
+              uses: ./.github/actions/setup-node-and-install
+
+            - name: Check types and run unit tests on the newest Vue
+              run: npm run test:next-vue
+
+    next-vue-notify:
+        # `!cancelled()` and the separate job: see `audit.yml`.
+        needs: [next-vue]
+        if: ${{ !cancelled() }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        permissions:
+            contents: read
+            issues: write
+            actions: read # to list which job failed
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false # no step after the checkout needs the token on disk
+
+            - name: Open, update or close the issue about the next Vue
+              uses: ./.github/actions/notify-failure
+              with:
+                  results: ${{ join(needs.*.result, ',') }}
+                  workflow-name: 'next Vue'

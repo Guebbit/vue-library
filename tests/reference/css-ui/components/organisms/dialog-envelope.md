@@ -49,7 +49,7 @@ How it rests once it is open, held here in a small frame: the letter alone, with
 | Class | Description |
 | :--- | :--- |
 | `dialog-envelope` | The envelope and its letter, on a `<dialog>` |
-| `dialog-envelope-letter` | The letter: the box around all the parts. It is as tall as its text, and `dialog-content` scrolls when the screen is too low |
+| `dialog-envelope-letter` | The letter: the box around all the parts. It is as tall as its text, and `dialog-content` scrolls when the screen is too low: give it `tabindex="0"` when its text is long |
 | `dialog-envelope-media` | A picture along the top of the letter. On a low screen it gives its room to the text |
 | `dialog-envelope-opener` | The closed envelope on the page, on a `<button>`. Its text is the address |
 | `dialog-envelope-airmail` | Pale paper with a striped border. On the dialog and on its opener |

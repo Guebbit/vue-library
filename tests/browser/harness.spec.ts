@@ -4,7 +4,7 @@
  */
 import type { Locator, Page } from '@playwright/test';
 import { listExamples } from '../../scripts/docs/examples/read';
-import { runAxe, weakTexts } from '../support/browser/axe';
+import { comeToRest, runAxe, weakTexts } from '../support/browser/axe';
 import {
     attachPictures,
     compareDrawings,
@@ -331,3 +331,25 @@ for (const [name, judge] of Object.entries({
             expect(await judge(page)).toEqual([]);
         });
     });
+
+test('harness/axe: a fade that ended while the page was busy is drawn to its end first @engines', async ({
+    page
+}) => {
+    await draw(page, '<p class="appear">Words</p>');
+
+    const opacity = await page.evaluate<string>(`(async () => {
+        const text = document.querySelector('.appear');
+        await new Promise(requestAnimationFrame);
+        // The next task comes before the next frame, and long after the end.
+        const { port1, port2 } = new MessageChannel();
+        const nextTask = new Promise((resolve) => { port1.onmessage = resolve; });
+        port2.postMessage('');
+        const start = performance.now();
+        while (performance.now() - start < 1000);
+        await nextTask;
+        await (${comeToRest.toString()})(text);
+        return getComputedStyle(text).opacity;
+    })()`);
+
+    expect(opacity).toBe('1');
+});

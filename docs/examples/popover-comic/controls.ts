@@ -21,6 +21,7 @@ export default {
             'active-on-main-color': true
         },
         skip: {
+            contentAttrs: 'Attributes of one element. See "Good to know" below.',
             id: 'It joins the balloon to its button. See "Open from your code" below.',
             open: 'The button opens it, once `inPage` is off. See "Open from your code" below.'
         }

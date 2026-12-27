@@ -7,7 +7,7 @@ import type { Color, OptionValue } from '../../internal/index';
 import type { options } from './UiDisclosure.options';
 
 /** The look a group gives its rows; a row's own wins. */
-export interface DisclosureGroupLook {
+interface DisclosureGroupLook {
     readonly variant?: OptionValue<typeof options, 'variant'>;
     readonly sign?: OptionValue<typeof options, 'sign'>;
     readonly animate?:

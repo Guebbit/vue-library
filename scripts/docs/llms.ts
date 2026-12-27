@@ -32,7 +32,7 @@ export interface LlmsSources {
     apis: Partial<Record<string, ApiFile>>;
     pages: SitePages;
     /** The files of the getting-started app. */
-    app: Record<'main' | 'theme' | 'component' | 'config', string>;
+    app: Record<'main' | 'theme' | 'component', string>;
 }
 
 /**
@@ -135,11 +135,6 @@ const headText = ({ manifest, install, app }: LlmsSources): string[] => [
     code('ts', app.main),
     '`src/theme.css`: each role is three numbers, and `--on-…` is the text on it.',
     code('css', app.theme),
-    ...(app.config.includes('cssMinify')
-        ? [
-              '`vite.config.ts` needs `build: { cssMinify: false }` with Vite 8: it cannot minify the whole of css-ui yet.'
-          ]
-        : []),
     'A component:',
     code('vue', app.component),
     '## Rules',
@@ -209,8 +204,7 @@ export const readSources = (): LlmsSources => {
         app: {
             main: read(`${app}/src/main.ts`),
             theme: read(`${app}/src/theme.css`),
-            component: read(`${app}/src/App.vue`),
-            config: read(`${app}/vite.config.ts`)
+            component: read(`${app}/src/App.vue`)
         }
     };
 };

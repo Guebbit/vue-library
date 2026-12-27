@@ -126,7 +126,10 @@ import { UiCard } from '@guebbit/vue-ui';
     <UiCard animate="hover" :heading-level="2" title="Title of lorem ipsum">
         <template #media>
             <video preload="metadata" playsinline loop autoplay title="" muted v-bind="{ alt: '' }">
-                <source src="http://assets.guebbit.com/guebbit/video/normal.mp4" type="video/mp4" />
+                <source
+                    src="https://assets.guebbit.com/guebbit/video/normal.mp4"
+                    type="video/mp4"
+                />
             </video>
         </template>
         <h5 class="card-subtitle">Subtitle of lorem ipsum</h5>
@@ -141,7 +144,10 @@ import { UiCard } from '@guebbit/vue-ui';
     <UiCard overlay animate="hover" :heading-level="2" title="Title of lorem ipsum">
         <template #background>
             <video preload="metadata" playsinline loop autoplay title="" muted v-bind="{ alt: '' }">
-                <source src="http://assets.guebbit.com/guebbit/video/normal.mp4" type="video/mp4" />
+                <source
+                    src="https://assets.guebbit.com/guebbit/video/normal.mp4"
+                    type="video/mp4"
+                />
             </video>
         </template>
         <h5 class="card-subtitle">Subtitle of lorem ipsum</h5>

@@ -67,7 +67,7 @@ Removed by `v-if`, or left by `KeepAlive`, it closes first and gives the focus b
 - In a dialog or a list the first Escape closes the tooltip, the next one what is around it.
 - On a touch screen a tooltip opens only by a press, so give the button `popovertarget` too.
 - A box with fields or a choice: give it `role="dialog"` and `aria-label`.
-- A long text without a link or button: put it in a `<div tabindex="0">`, so that every keyboard can scroll it.
+- A long text without any control: `:content-attrs="{ tabindex: 0 }"`, so that every keyboard can scroll it.
 
 ### Good to know
 

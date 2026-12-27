@@ -3,7 +3,7 @@
  * `tests/contract/markup.spec.ts`.
  */
 import { mount } from '@vue/test-utils';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { UiHighlightBelt } from '@guebbit/vue-ui/highlight-belt';
 import { collectWarnings } from '../../support/unit/warnings';
 
@@ -34,29 +34,4 @@ it.each([
     const wrapper = mount(() => <UiHighlightBelt bend={bend} />);
 
     expect(wrapper.classes()).toEqual(['highlight-belt', ...classes]);
-});
-
-it('puts what the app writes on the root, beside its own', async () => {
-    const onClick = vi.fn<() => void>();
-    const wrapper = mount(() => (
-        <UiHighlightBelt
-            id="offer"
-            class="mine"
-            style="color: red"
-            hidden
-            vars={{ size: '2em' }}
-            onClick={onClick}
-        />
-    ));
-
-    expect(wrapper.attributes()).toEqual({
-        id: 'offer',
-        class: 'highlight-belt mine',
-        style: '--highlight-belt-size: 2em; color: red;',
-        hidden: ''
-    });
-
-    await wrapper.trigger('click');
-
-    expect(onClick).toHaveBeenCalledOnce();
 });

@@ -516,6 +516,56 @@ describe('in a Field', () => {
     });
 });
 
+describe('what a group says by itself', () => {
+    it.each(['UiInputChoiceRadioGroup', 'UiInputChoiceSegmented', 'UiInputChoiceRating'])(
+        '%s is read-only and wrong as a whole, not radio by radio',
+        (name) => {
+            const wrapper = show(
+                `<${name} label="g" ${name.endsWith('Rating') ? ':max="2"' : ':options="s.options"'} readonly status="error" />`,
+                { options: optionsOf('a', 'b') }
+            );
+
+            expect(wrapper.get('[role="radiogroup"]').attributes()).toMatchObject({
+                'aria-readonly': 'true',
+                'aria-invalid': 'true'
+            });
+            expect(
+                inputsOf(wrapper).map((input) => [
+                    input.getAttribute('aria-readonly'),
+                    input.getAttribute('aria-invalid')
+                ])
+            ).toEqual([
+                [null, null],
+                [null, null]
+            ]);
+        }
+    );
+
+    it.each(['aria-invalid="true"', ':aria-invalid="true"'])(
+        'is drawn as wrong when the app writes %s',
+        (attribute) => {
+            const wrapper = show(
+                `<UiInputChoiceSegmented label="g" :options="s.options" ${attribute} />`,
+                { options: optionsOf('a') }
+            );
+
+            expect(wrapper.classes()).toContain('input-error');
+        }
+    );
+
+    it('makes up a name for radios alone: boxes without one are not sent', () => {
+        const wrapper = show(
+            `<div>
+                <UiInputChoiceSegmented label="g" :options="s.options" />
+                <UiInputChoiceSegmented label="h" :options="s.options" multiple />
+            </div>`,
+            { options: optionsOf('a') }
+        );
+
+        expect(inputsOf(wrapper).map((input) => input.hasAttribute('name'))).toEqual([true, false]);
+    });
+});
+
 describe('a segmented control with `multiple`', () => {
     it('says error and read-only on each box, and never writes `required`', () => {
         const warnings = collectWarnings();
@@ -595,6 +645,31 @@ describe('a form’s reset', () => {
         expect(ticksOf(wrapper)).toBe(first);
         expect(state).toMatchObject({ list: ['a'], one: 'a', many: ['b'], stars: 2, yes: false });
         expect(events).toEqual(['one', 'many', 'stars', 'yes']);
+    });
+
+    it.each([
+        ['a group that belongs to a form elsewhere', 'form="far"', optionsOf('a', 'b')],
+        ['a group whose options come later', '', []]
+    ])('brings back %s', async (_, attribute, options) => {
+        const state = reactive({ v: 'a', options });
+        const group = `<UiInputChoiceSegmented v-model="s.v" label="g" :options="s.options" ${attribute} />`;
+        const wrapper = show(
+            attribute
+                ? `<div><form id="far"></form>${group}</div>`
+                : `<div><form>${group}</form></div>`,
+            state
+        );
+        state.options = optionsOf('a', 'b');
+        await flushPromises();
+        await press(wrapper, 1);
+
+        expect(state.v).toBe('b');
+
+        wrapper.get<HTMLFormElement>('form').element.reset();
+        await flushPromises();
+
+        expect(state.v).toBe('a');
+        expect(ticksOf(wrapper)).toBe('10');
     });
 });
 

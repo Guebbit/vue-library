@@ -46,6 +46,21 @@ for (const [kind, isStillOpen] of Object.entries(KINDS))
         });
     });
 
+for (const kind of Object.keys(KINDS) as KeptKind[])
+    test(`@engines a box the app keeps open is open when its view is back: ${kind}`, async ({
+        page
+    }) => {
+        const seen = await page.evaluate(
+            async ([module, asked]) => {
+                const { keepRefusing } = (await import(module)) as Samples;
+                return keepRefusing(asked);
+            },
+            [MODULE, kind] as const
+        );
+
+        expect(seen).toEqual([true, true]);
+    });
+
 test('@engines a file zone hears a paste only while its view is there', async ({ page }) => {
     const counts = await page.evaluate(
         async (module) => ((await import(module)) as Samples).keepZone(),

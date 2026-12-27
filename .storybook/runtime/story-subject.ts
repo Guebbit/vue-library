@@ -69,8 +69,14 @@ const contentOf = (text: string): Content => {
     return content;
 };
 
+/** What is read of a component instance. Vue 3.6 types a parent wider than 3.5 does. */
+interface Place {
+    vnode?: VNode;
+    parent: Place | null;
+}
+
 /** Whether a node is another one, or stands in it. */
-const holds = (nodes: VNodeChild, wanted: VNode): boolean =>
+const holds = (nodes: VNodeChild, wanted: VNode | undefined): boolean =>
     Array.isArray(nodes)
         ? nodes.some((node) => holds(node, wanted))
         : isVNode(nodes) &&
@@ -98,7 +104,7 @@ export const StorySubject = defineComponent({
 
         /** The slot in which a component stands. */
         const slotAround = (inner: ComponentPublicInstance | null): string | undefined => {
-            for (let at = inner?.$ ?? null; at; at = at.parent)
+            for (let at: Place | null | undefined = inner?.$; at; at = at.parent)
                 for (const [name, nodes] of drawn) if (holds(nodes, at.vnode)) return name;
             return undefined;
         };

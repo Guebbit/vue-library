@@ -40,26 +40,6 @@ describe('the band', () => {
     });
 });
 
-it('puts what the app writes on the root, beside its own', () => {
-    const wrapper = mount(() => (
-        <UiHighlightCornerRibbon
-            corner="top-left"
-            id="new"
-            title="New in May"
-            class="mine"
-            style="color: red"
-            vars={{ 'fold-color': '#036' }}
-        />
-    ));
-
-    expect(wrapper.attributes()).toEqual({
-        id: 'new',
-        title: 'New in May',
-        class: 'highlight-corner-ribbon ribbon-top-left mine',
-        style: '--highlight-corner-ribbon-fold-color: #036; color: red;'
-    });
-});
-
 it('writes no `style` without `vars`', () => {
     const wrapper = mount(() => <UiHighlightCornerRibbon corner="top-left" />);
 

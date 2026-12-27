@@ -29,7 +29,12 @@ import { UiButton, UiPopover } from '@guebbit/vue-ui';
     <UiButton variant="tonal" animate="hover" popovertarget="popover-long-plain"
         >What is new</UiButton
     >
-    <UiPopover id="popover-long-plain" title="In version 4" :vars="{ 'max-height': '16em' }">
+    <UiPopover
+        id="popover-long-plain"
+        title="In version 4"
+        :vars="{ 'max-height': '16em' }"
+        :content-attrs="{ tabindex: 0 }"
+    >
         <p><strong>Maps.</strong> They work without a network. Load a region at home and walk.</p>
         <p>
             <strong>Tides.</strong> High and low water for four hundred harbours, on the first page.

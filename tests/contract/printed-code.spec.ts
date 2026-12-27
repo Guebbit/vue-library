@@ -99,8 +99,7 @@ const snippets: { file: string; page: string; code: string }[] = listFolders()
 
 /** What the reader's app has: Nuxt's own function, and a component. */
 const OF_THE_APP: Readonly<Record<string, string>> = {
-    defineNuxtConfig:
-        "declare const defineNuxtConfig: (config: { css: string[]; vite: import('vite').UserConfig }) => object;",
+    defineNuxtConfig: 'declare const defineNuxtConfig: (config: { css: string[] }) => object;',
     Reviews: "declare const Reviews: import('vue').Component;"
 };
 

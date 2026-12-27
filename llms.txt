@@ -50,8 +50,6 @@ body {
 }
 ```
 
-`vite.config.ts` needs `build: { cssMinify: false }` with Vite 8: it cannot minify the whole of css-ui yet.
-
 A component:
 
 ```vue
@@ -1944,6 +1942,7 @@ Props:
 - `inPage`: `boolean`. No popover but a note: always there, in its place in the page.
 - `title`: `string`. A short heading.
 - `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Level of the heading, 1 to 6. Default: `3`.
+- `contentAttrs`: `HTMLAttributes`. Attributes, `class` and `style` for the element of the text, such as `tabindex` for a long one.
 - `placement`: `'bottom' | 'top' | 'start' | 'end'`. Where it stands: under its button, over it (`top`), or beside it, where the text starts or ends. Default: `bottom`.
 - `align`: `'center' | 'start' | 'end'`. Along its button: the two start, or end, on one line. Default: `center`.
 - `variant`: `'filled' | 'outlined' | 'tonal'`. Fill and border: a line in the role colour, or a pale tint of it. Default: `filled`.
@@ -1969,6 +1968,7 @@ Props:
 - `inPage`: `boolean`. No popover but a note: always there, in its place in the page.
 - `title`: `string`. A short heading.
 - `headingLevel`: `1 | 2 | 3 | 4 | 5 | 6`. Level of the heading, 1 to 6. Default: `3`.
+- `contentAttrs`: `HTMLAttributes`. Attributes, `class` and `style` for the element of the text, such as `tabindex` for a long one.
 - `placement`: `'bottom' | 'top' | 'start' | 'end'`. Where it stands: under its button, over it (`top`), or beside it, where the text starts or ends. Default: `bottom`.
 - `align`: `'center' | 'start' | 'end'`. Along its button: the two start, or end, on one line. Default: `center`.
 - `voice`: `'speech' | 'thought' | 'shout'`. `thought` is a cloud with bubbles for a tail, `shout` a burst with spikes and a large title. Default: `speech`.
@@ -2462,7 +2462,7 @@ Props:
 - [Getting started](https://guebbit.github.io/vue-library/guide/getting-started)
 - [All components](https://guebbit.github.io/vue-library/#components)
 - [Theming](https://guebbit.github.io/vue-library/guide/theming)
-- [Make your theme](https://guebbit.github.io/vue-library/guide/theme-editor)
+- [Theme editor](https://guebbit.github.io/vue-library/guide/theme-editor)
 - [Add your own colour](https://guebbit.github.io/vue-library/guide/add-your-own-colour)
 - [Forms](https://guebbit.github.io/vue-library/guide/forms)
 - [Links and the router](https://guebbit.github.io/vue-library/guide/links)

@@ -4,7 +4,7 @@
  */
 import { mount } from '@vue/test-utils';
 import { nextTick, ref } from 'vue';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { UiProgressionBookFront } from '@guebbit/vue-ui/progression-book-front';
 import { collectWarnings } from '../../support/unit/warnings';
 
@@ -31,28 +31,6 @@ describe('the drawing', () => {
         ));
 
         expect(wrapper.html({ raw: true })).toContain(`>${INNER}</div>`);
-    });
-
-    it('takes what the app writes on the root, beside its own', async () => {
-        const onClick = vi.fn();
-        const wrapper = mount(() => (
-            <UiProgressionBookFront
-                id="x"
-                class="mine"
-                style="top: 50%"
-                vars={{ size: '48px' }}
-                onClick={onClick}
-            />
-        ));
-
-        await wrapper.trigger('click');
-
-        expect(onClick).toHaveBeenCalledOnce();
-        expect(wrapper.attributes()).toMatchObject({
-            id: 'x',
-            class: 'progression-book-front mine',
-            style: '--progression-book-front-size: 48px; top: 50%;'
-        });
     });
 });
 

@@ -41,7 +41,7 @@ The last tile is a dialog that is open in the page, held in a small frame, to sh
 - **Closing** needs no script: a button in a `<form method="dialog">` closes the dialog, and so does Escape. `closedby="any"` also closes it with a click outside, where the browser knows the attribute.
 - The browser puts the focus on the first control, which is often the close button. Give `autofocus` to the control that should have it.
 - A colour role on the dialog colours its line, and the buttons inside take it too.
-- Only `dialog-content` scrolls. A form around the parts, as a direct child of the dialog, takes no box, so the content still scrolls inside it.
+- Only `dialog-content` scrolls. Give it `tabindex="0"` when its text is long: Safari's keyboard does not reach it otherwise. A form around the parts, as a direct child of the dialog, takes no box, so the content still scrolls inside it.
 - The page behind cannot be used, but a wheel over the dark layer still scrolls it. To hold it, the page itself says `html:has(dialog:modal) { overflow: hidden; }`.
 - Older browsers: before Chrome 117, Firefox 129 and Safari 17.5 the dialog opens at once. It is seen leaving in Chrome and Edge; in Firefox and Safari it closes at once.
 

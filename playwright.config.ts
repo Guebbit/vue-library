@@ -21,6 +21,8 @@ export default defineConfig({
         ['html', { open: 'never', outputFolder: 'playwright-report' }],
         ['./tests/support/browser/left-out-reporter.ts']
     ],
+    // A red test in CI cannot be looked at again here. It takes a fifth more time.
+    use: { trace: process.env.CI ? 'retain-on-failure' : 'off' },
     projects: createProjects(process.env),
     webServer: createServers(process.env, process.argv)
 });

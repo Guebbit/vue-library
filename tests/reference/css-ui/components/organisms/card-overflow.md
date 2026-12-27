@@ -82,8 +82,6 @@ Set a size on the card itself. A colour may also stand on anything around it. A 
 | `--card-overflow-margin` | Outer margin | `--margin`, then none |
 | `--card-overflow-label-ink`<br>`--card-overflow-engaged-fill`<br>`--card-overflow-edge` | Private: the card writes them | not for use |
 
-After a [design by Nathan Taylor](https://codepen.io/nathantaylor/pen/WOgBQN).
-
 <style lang="scss">
 @use "../src/components/atoms/button-expressive";
 @use "../src/components/atoms/highlight-line";

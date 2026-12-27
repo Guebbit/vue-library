@@ -54,7 +54,7 @@ export interface Word {
 }
 
 /** css-ui's colour roles. */
-export const ROLES: readonly string[] = ['primary', 'secondary', 'success', 'error', 'surface'];
+const ROLES = new Set(['primary', 'secondary', 'success', 'error', 'surface']);
 
 /** What one line of the text column holds, "unset" and the room between the words included. */
 const LINE_CHARACTERS = 48;
@@ -140,7 +140,7 @@ export const unsetLabel = (prop: ApiProp, settings: ControlSettings): string | u
 const takesRole = ({ kind, values = [] }: ApiProp): boolean =>
     kind === 'choice' &&
     values.includes('primary') &&
-    values.every((value) => ROLES.includes(String(value)));
+    values.every((value) => ROLES.has(String(value)));
 
 /** Whether the words of a control stand on one line. */
 const fitsLine = (prop: ApiProp, settings: ControlSettings): boolean => {

@@ -757,6 +757,16 @@ describe('UiInputSelectTags', () => {
         expect(document.activeElement?.getAttribute('aria-label')).toBe('Remove a');
     });
 
+    it('says on its text box that the tags are wrong', () => {
+        const wrapper = show(
+            '<div><UiInputSelectTags label="x" status="error" /><UiInputSelectTags label="y" status="success" /></div>'
+        );
+
+        expect(
+            wrapper.findAll('input[type="text"]').map((box) => box.attributes('aria-invalid'))
+        ).toEqual(['true', undefined]);
+    });
+
     it('is required only while there is no tag', async () => {
         const state = reactive({ v: [] as string[] });
         const wrapper = show(

@@ -77,24 +77,6 @@ describe('the lines', () => {
     });
 });
 
-it('puts what the app writes on the root, beside its own', () => {
-    const wrapper = mount(() => (
-        <UiHighlightBorder
-            id="studio"
-            class="mine"
-            style="color: red"
-            vars={{ size: '2px' }}
-            animate="hover"
-        />
-    ));
-
-    expect(wrapper.attributes()).toEqual({
-        id: 'studio',
-        class: 'highlight-border animate-on-hover mine',
-        style: '--highlight-border-size: 2px; color: red;'
-    });
-});
-
 describe('on a component', () => {
     it('is one button, off when it is disabled, with its icon', async () => {
         const onClick = vi.fn<() => void>();

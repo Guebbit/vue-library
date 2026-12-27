@@ -65,6 +65,7 @@ Buttons, `id`, focus, tooltips, `interestfor`, `popover="manual"`, forms and old
 - The outline takes the colour of the text. The shadow and the strip behind the title take the **active** colour of the role. A role without one gets a shadow in its own colour, hardly seen: give the theme an `--active-…` pair, or set `'active-main-color'` in `vars`.
 - A small thought keeps its long tail. `'arrow-size'` in `vars` makes it shorter.
 - There is no tail where the balloon had to move along its button, nor in Firefox behind a button. A note has it there too.
+- `contentAttrs` takes attributes for the element around the text, such as `{ tabindex: 0 }` for a long one.
 - With reduced motion it only fades.
 
 <Api name="popover-comic" />

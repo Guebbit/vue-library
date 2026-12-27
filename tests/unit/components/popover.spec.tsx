@@ -65,6 +65,18 @@ describe('a text', () => {
         ]);
     });
 
+    it('takes attributes beside css-ui’s class, and then stands in its part at any length', () => {
+        const wrapper = show(
+            `<UiPopover id="a" :content-attrs="{ class: 'mine', style: { gap: '1px' }, tabindex: 0 }">x</UiPopover>`
+        );
+
+        expect(wrapper.get('.popover > *').attributes()).toEqual({
+            class: 'popover-content mine',
+            style: 'gap: 1px;',
+            tabindex: '0'
+        });
+    });
+
     it('that is not there draws nothing', () => {
         expect(show('<UiPopover id="a" />').get('.popover').element.childElementCount).toBe(0);
         expect(partsOf('<b v-if="false" />', 'title="T"')).toEqual(['popover-header']);

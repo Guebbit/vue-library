@@ -313,6 +313,7 @@
                     "name": "ratio",
                     "css": "--card-diorama-ratio",
                     "type": "css",
+                    "single": true,
                     "start": "`4 / 3`",
                     "description": "Width to height of the card: `4 / 3`. Wins over `portrait`."
                 },

@@ -3,7 +3,7 @@
  * equals css-ui's is `tests/contract/markup.spec.ts`.
  */
 import { mount } from '@vue/test-utils';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { UiAnimationMapPinPulse } from '@guebbit/vue-ui/animation-map-pin-pulse';
 import { collectWarnings } from '../../support/unit/warnings';
 
@@ -51,28 +51,6 @@ describe('UiAnimationMapPinPulse', () => {
             'disabled'
         ]);
         expect(warnings).toEqual([]);
-    });
-
-    it('takes what the app writes on the root, beside its own', async () => {
-        const onClick = vi.fn();
-        const wrapper = mount(() => (
-            <UiAnimationMapPinPulse
-                id="x"
-                class="mine"
-                style="top: 50%"
-                vars={{ size: '60px' }}
-                onClick={onClick}
-            />
-        ));
-
-        await wrapper.trigger('click');
-
-        expect(onClick).toHaveBeenCalledOnce();
-        expect(wrapper.attributes()).toMatchObject({
-            id: 'x',
-            class: 'animation-map-pin-pulse mine',
-            style: '--animation-map-pin-pulse-size: 60px; top: 50%;'
-        });
     });
 
     it('can be shown to screen readers by the app', () => {

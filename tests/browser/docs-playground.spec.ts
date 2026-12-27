@@ -108,6 +108,8 @@ test.describe('the playground', () => {
         await openLive(page, FIXTURE);
         const help = playground(page).getByRole('button', { name: 'What size does' });
         await help.focus();
+        // Safari moves the page to it only with the next frame, and a page that moves closes the text.
+        await expect(help).toBeInViewport();
         await page.keyboard.press('Enter');
         const text = playground(page).locator('.demo-help-text:popover-open');
 

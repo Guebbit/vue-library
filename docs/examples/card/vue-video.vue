@@ -32,7 +32,10 @@ const toggle = async () => {
                 @play="isPlaying = true"
                 @pause="isPlaying = false"
             >
-                <source src="http://assets.guebbit.com/guebbit/video/normal.mp4" type="video/mp4" />
+                <source
+                    src="https://assets.guebbit.com/guebbit/video/normal.mp4"
+                    type="video/mp4"
+                />
             </video>
         </template>
         <template #actions>

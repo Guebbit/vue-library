@@ -7,7 +7,7 @@ order: 12
 
 The look is css-ui's, and the colours are yours: a theme is a few css variables. The library sets none.
 
-[Make your theme](/guide/theme-editor) shows your colours on real components, says where a text is hard to read, and writes the file.
+The [theme editor](/guide/theme-editor) shows your colours on real components, says where a text is hard to read, and writes the file.
 
 ## The five roles
 
@@ -52,6 +52,24 @@ A role that carries white text on a light page is mostly too dark on a dark one:
 The names are in the Variables table of each component's page, and TypeScript knows them. The table also says what each one takes. "One length" is one: css-ui calculates with it, and `16px 32px` would leave the button without any padding.
 
 For all buttons at once, write the full names in your css, loaded after css-ui: `.button { --button-padding: 16px }`. With the [resolver](/guide/resolver) the css of a component comes later than your theme: import the theme after `App` in `src/main.ts`, or write `.button.button`. <!-- doc-paths:ignore -->
+
+## Right to left
+
+Write `<html lang="ar" dir="rtl">`, with your language, and css-ui mirrors itself.
+
+A release build of Vite 8 mirrors by `lang` alone: for older browsers it writes a list of languages where css-ui asks for the direction. With `dir="rtl"` and no such language nothing is mirrored, and an Arabic page with `dir="ltr"` is. If your `dir` and `lang` do not always go together, add this to `vite.config.ts`: <!-- doc-paths:ignore -->
+
+```ts
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+    build: {
+        cssTarget: ['chrome120', 'edge120', 'firefox114', 'safari16.4']
+    }
+});
+```
+
+It has a price: Chrome and Edge before version 120 then mirror nothing.
 
 ## More
 

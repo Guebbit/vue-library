@@ -10,11 +10,10 @@
  * fails the same check.
  */
 import { execFile, spawnSync } from 'node:child_process';
-import { globSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
-import { build as viteBuild } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { componentMap } from '../../src/generated/component-map';
 import { typeErrors as readTypeErrors } from '../support/unit/run-compiler';
@@ -65,24 +64,12 @@ const build = async (app: string): Promise<Built> => {
 const typeErrors = (app: string, project = 'tsconfig.app.json'): Promise<string> =>
     readTypeErrors(project, appFolder(app));
 
-/** Builds one css file as an app would, minified, and writes nothing. */
-const minify = (file: string): Promise<unknown> =>
-    viteBuild({
-        configFile: false,
-        logLevel: 'silent',
-        root: import.meta.dirname,
-        build: {
-            write: false,
-            rolldownOptions: { input: tool(`@guebbit/css-ui/dist/${file}`) }
-        }
-    });
-
 /** Runs a module in plain Node beside the installed package, and reads the JSON it prints. */
 const fromNode = (code: string): unknown => {
     const { stdout, stderr } = spawnSync(
         process.execPath,
         ['--input-type=module', '--eval', code],
-        { cwd: import.meta.dirname, encoding: 'utf8' }
+        { cwd: import.meta.dirname, encoding: 'utf8', env: environment }
     );
     expect(stderr).toBe('');
     return JSON.parse(stdout);
@@ -168,7 +155,7 @@ describe.concurrent('the app of the getting-started page', () => {
         // A class of a component the app does not use: all of css-ui is there.
         for (const part of ['.button-tonal', '.panel-timeline-tree', '.use-primary'])
             expect(css).toContain(part);
-        expect(css.lastIndexOf('--primary: 79 70 229')).toBeGreaterThan(
+        expect(css.lastIndexOf('--primary:79 70 229')).toBeGreaterThan(
             css.lastIndexOf('.use-primary')
         );
         expect(script).toContain('button');
@@ -192,26 +179,34 @@ describe.concurrent('the app with the code of the guides', () => {
     });
 });
 
-describe('the css of css-ui', () => {
-    // The first page of the guide says which components need `cssMinify: false`: these two. Red as soon
-    // as css-ui is right. Then empty the list, and take `cssMinify` out of `apps/plain` and
-    // `apps/getting-started`; the spec of that page then asks for its box to go too.
-    it('minifies with Vite 8, but for the two dropdowns', async () => {
-        const files = globSync('{atoms,molecules,organisms}/*.css', {
-            cwd: tool('@guebbit/css-ui/dist')
-        });
-        const builds = await Promise.allSettled(files.map((file) => minify(file)));
+/** Bytes a button may cost an app that needs nothing else: 6.4 kB when this was written. */
+const BUTTON_LIMIT = 7000;
 
-        expect(files.length).toBeGreaterThan(70);
-        expect(files.filter((_, index) => builds[index].status === 'rejected').toSorted()).toEqual([
-            'molecules/dropdown-signs.css',
-            'molecules/dropdown.css'
-        ]);
-    });
+describe('one component from the root entry', () => {
+    it('brings no other component along', () => {
+        // As an app's build: minified, for production, Vue apart.
+        const script = fromNode(`
+            import { build } from 'vite';
+            const entry = 'virtual:one-button';
+            const { output } = await build({
+                configFile: false,
+                logLevel: 'error',
+                plugins: [{
+                    name: 'one-button',
+                    resolveId: (id) => (id === entry ? id : undefined),
+                    load: (id) =>
+                        id === entry
+                            ? "import { UiButton } from '@guebbit/vue-ui'; console.log(UiButton);"
+                            : undefined
+                }],
+                build: { write: false, rollupOptions: { input: entry, external: ['vue'] } }
+            });
+            console.log(JSON.stringify(output[0].code));
+        `) as string;
 
-    // The day it is minified this one is red too, and so is the list above.
-    it('css-ui.css minifies with Vite 8: not yet', async () => {
-        await expect(minify('css-ui.css')).rejects.toThrow('[lightningcss minify] Invalid state');
+        expect(script).toContain('button-tonal');
+        expect(script).not.toContain('card-fan');
+        expect(script.length).toBeLessThan(BUTTON_LIMIT);
     });
 });
 

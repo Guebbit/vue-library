@@ -71,14 +71,6 @@ describe('the getting-started page', () => {
         expect(page.includes('::: warning Not on npm yet')).toBe(manifest.private === true);
     });
 
-    it('asks for the line in the Vite config as long as its app needs it, and no longer', () => {
-        const config = read('tests/package/apps/getting-started/vite.config.ts');
-
-        expect(shown.includes(`${APP}vite.config.ts#minify`)).toBe(config.includes('cssMinify'));
-        for (const said of ['::: warning One line for the build', '`UiDropdownSigns`'])
-            expect(page.includes(said)).toBe(config.includes('cssMinify'));
-    });
-
     it('names the Node and the npm that the copy of the repository needs', () => {
         const { runtime, packageManager } = manifest.devEngines;
         const [node, npm] = [runtime, packageManager].map(({ version }) =>

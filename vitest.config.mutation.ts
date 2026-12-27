@@ -13,9 +13,14 @@ export default mergeConfig(
             // with a pool of its own would multiply the two numbers.
             maxWorkers: 1,
             fileParallelism: false,
-            // They test `scripts/`, which is not mutated, against the real repo, which the sandbox
-            // is not: no mutant to kill, and a false red would stop the dry run.
-            exclude: ['tests/unit/scripts/**']
+            exclude: [
+                // They test `scripts/`, which is not mutated, or read the source as text, which is not
+                // what is written once it holds the mutants: a false red would stop the first run.
+                'tests/unit/scripts/**',
+                'tests/contract/**',
+                // They change `process.env.TZ`, and Stryker runs Vitest in threads, which have none.
+                'tests/unit/components/{card-calendar,list-opening-hours,panel-timeline-tree}.spec.tsx'
+            ]
         }
     })
 );

@@ -1,5 +1,5 @@
 ---
-title: Make your theme
+title: Theme editor
 order: 13
 aside: false
 pageClass: wide-page theme-editor-page
@@ -9,7 +9,7 @@ pageClass: wide-page theme-editor-page
 import ThemeEditor from '../.vitepress/theme/editor/theme-editor.vue';
 </script>
 
-# Make your theme
+# Theme editor
 
 Five colours, for a light and a dark page. Every demo of this site wears them while you work, on the ground they are made for, and at the end you copy one file.
 

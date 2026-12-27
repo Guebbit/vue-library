@@ -15,7 +15,8 @@ import { asStub } from '../support/stub';
 import { PACKAGE_NAME, packedEntries, UNPACKED } from './unpacked';
 
 // Without it Vue's compiler follows no import of a type. https://vuejs.org/api/sfc-script-setup.html
-registerTS(() => ts);
+// Vue 3.6 has a TypeScript of its own among its types, which is not the installed one to the checker.
+registerTS(asStub<Parameters<typeof registerTS>[0]>(() => ts));
 
 /** A component as the packed file holds it: Vue's own declaration of its props. */
 interface Packed {
